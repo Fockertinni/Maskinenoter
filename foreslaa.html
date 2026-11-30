@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="auth/vagt.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Foreslå en note eller rettelse · Maskinenoter</title>
+<style>
+:root{--bg:#0a131c;--surface:#122130;--hover:#182a3c;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;--ok:#6fd08c;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(90% 70% at 70% 0%,#14283b,var(--bg) 70%) fixed var(--bg);color:var(--fg);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+.top{display:flex;justify-content:space-between;gap:1rem;margin-bottom:2rem}
+.top a{color:var(--muted);text-decoration:none}.top a:hover{color:var(--fg)}
+.kicker{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.3rem 0 .5rem;font-size:clamp(1.9rem,5vw,2.5rem);line-height:1.1;letter-spacing:-.03em}
+.under{color:var(--muted);margin:0 0 2rem;max-width:60ch}
+h2{font-size:1.2rem;margin:3rem 0 1rem}
+form{display:grid;gap:1.2rem}
+label,.lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
+.hj{display:block;color:var(--muted);font-weight:400;font-size:.85rem;margin-top:.1rem}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;width:100%}
+textarea{min-height:12rem;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
+.valg{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.valg label{margin:0;display:flex;gap:.6rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem;cursor:pointer;font-weight:600}
+.valg label span{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.valg input{width:auto;margin-top:.25rem;accent-color:var(--accent)}
+.valg label:has(input:checked){border-color:var(--accent)}
+@media (max-width:520px){.valg{grid-template-columns:1fr}}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;display:flex;justify-content:space-between;gap:.6rem;align-items:center}
+.side button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.9rem}
+.knap{font:inherit;font-weight:650;background:var(--accent);color:#0a131c;border:0;border-radius:10px;padding:.7rem 1.3rem;cursor:pointer;justify-self:start}
+.knap:disabled{opacity:.5}
+.besked{border-radius:12px;padding:.9rem 1rem;border:1px solid var(--line);background:var(--surface)}
+.besked.ok{border-color:#2b6b41;color:var(--ok)}
+.besked.fejl{border-color:#6a2c26;color:var(--fejl)}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.liste li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+.liste .h{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.liste .m{color:var(--muted);font-size:.88rem}
+.liste .svar{margin:.5rem 0 0;padding:.5rem .7rem;border-left:3px solid var(--accent);background:var(--hover);border-radius:0 8px 8px 0;white-space:pre-wrap;font-size:.95rem}
+.status{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.1rem .55rem;white-space:nowrap;align-self:flex-start}
+.status.afventer{background:#2b3a4c;color:#cfd9e3}.status.godkendt{background:#1e4a2e;color:var(--ok)}.status.afvist{background:#4a2420;color:var(--fejl)}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">‹ Maskinenoter</a><a href="javascript:history.back()">Tilbage</a></div>
+  <p class="kicker">Fællesskab</p>
+  <h1>Foreslå en note eller rettelse</h1>
+  <p class="under">Har du fundet en fejl, mangler der noget, eller har du selv gode noter til et fag? Send det her. Martin læser alle forslag, og du kan følge dit forslag nederst på siden.</p>
+
+  <form id="form">
+    <div>
+      <span class="lbl" id="type-lbl">Hvad vil du foreslå?</span>
+      <div class="valg" role="radiogroup" aria-labelledby="type-lbl">
+        <label><input type="radio" name="type" value="rettelse" checked><div>En rettelse<span>Noget er forkert, uklart eller mangler på en side</span></div></label>
+        <label><input type="radio" name="type" value="ny"><div>En ny note<span>Et nyt emne, egne noter, opgaver eller et fag der mangler</span></div></label>
+      </div>
+    </div>
+
+    <div id="side-felt" hidden>
+      <span class="lbl">Siden det handler om</span>
+      <div class="side"><span id="side-navn"></span><button type="button" id="side-fjern">Fjern</button></div>
+    </div>
+
+    <div>
+      <label for="fag">Fag</label>
+      <select id="fag">
+        <option value="">Vælg fag (valgfrit)</option>
+        <optgroup label="M4"><option>Elektroteknik 1</option><option>Grundlæggende termodynamik</option><option>Studiekompetence og metode</option></optgroup>
+        <optgroup label="M5"><option>Elektroteknik 2</option><option>Procesanalyse og automation 1</option><option>Forbrændingsmotoranlæg</option><option>Driftsøkonomi</option></optgroup>
+        <optgroup label="M6"><option>El-autorisation 1</option><option>Procesanalyse og automation 2</option><option>Energiforsyningsanlæg</option><option>Organisation</option></optgroup>
+        <optgroup label="M7"><option>El-autorisation 2</option><option>Procesanalyse og automation 3</option><option>Køle- og indeklimaanlæg</option><option>Ledelsessystemer</option></optgroup>
+        <optgroup label="M8 og M9"><option>Valgfag</option><option>Projektledelse</option><option>Personaleledelse</option><option>Bachelorprojekt</option></optgroup>
+        <option>Andet</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="titel">Overskrift</label>
+      <input id="titel" maxlength="150" required placeholder="Fx: Fejl i formlen for effekt i trefase">
+    </div>
+
+    <div>
+      <label for="tekst">Beskrivelse<span class="hj" id="tekst-hj">Hvad er forkert, og hvad skal der stå i stedet? Kopier gerne den præcise sætning eller formel.</span></label>
+      <textarea id="tekst" maxlength="20000" required></textarea>
+    </div>
+
+    <div>
+      <label for="link">Link til filer (valgfrit)<span class="hj">Har du noter, billeder eller dokumenter, så del dem fx via Google Drive eller OneDrive og indsæt linket her.</span></label>
+      <input id="link" type="url" maxlength="500" placeholder="https://">
+    </div>
+
+    <p class="besked" id="besked" hidden></p>
+    <button class="knap" id="send" type="submit">Send forslag</button>
+  </form>
+
+  <h2>Dine forslag</h2>
+  <ul class="liste" id="mine"><li class="muted">Henter …</li></ul>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var STATUS = { afventer: "Venter", godkendt: "Godkendt", afvist: "Ikke med" };
+  var FAG = { el1: "Elektroteknik 1", el2: "Elektroteknik 2", term: "Grundlæggende termodynamik", stud: "Studiekompetence og metode",
+              forb: "Forbrændingsmotoranlæg", drift: "Driftsøkonomi", pa1: "Procesanalyse og automation 1" };
+
+  var p = new URLSearchParams(location.search);
+  var side = (p.get("side") || "").slice(0, 300);
+  if (!/^[\w\-./]+$/.test(side)) side = "";
+  if (side) {
+    $("#side-navn").textContent = (p.get("titel") || side).slice(0, 150);
+    $("#side-felt").hidden = false;
+    var m = side.match(/^noter\/([^/]+)\//);
+    if (m && FAG[m[1]]) $("#fag").value = FAG[m[1]];
+  }
+  $("#side-fjern").onclick = function () { side = ""; $("#side-felt").hidden = true; };
+  if (p.get("type") === "ny") document.querySelector('input[value="ny"]').checked = true;
+
+  function opdaterHjaelp() {
+    var ny = document.querySelector('input[name=type]:checked').value === "ny";
+    $("#tekst-hj").textContent = ny
+      ? "Hvad handler noten om, og hvad indeholder den? Du kan skrive selve noten direkte her, eller give et link nedenfor."
+      : "Hvad er forkert, og hvad skal der stå i stedet? Kopier gerne den præcise sætning eller formel.";
+    $("#titel").placeholder = ny ? "Fx: Noter til kedelanlæg, kapitel 4" : "Fx: Fejl i formlen for effekt i trefase";
+  }
+  document.querySelectorAll("input[name=type]").forEach(function (r) { r.onchange = opdaterHjaelp; });
+  opdaterHjaelp();
+
+  function besked(t, ok) { var b = $("#besked"); b.textContent = t; b.className = "besked " + (ok ? "ok" : "fejl"); b.hidden = !t; }
+
+  function start(auth) {
+    var k = auth.klient;
+    $("#send").disabled = false;
+    $("#form").onsubmit = function (e) {
+      e.preventDefault();
+      var link = $("#link").value.trim();
+      if (link && !/^https?:\/\//i.test(link)) return besked("Linket skal starte med https://", false);
+      $("#send").disabled = true; besked("");
+      k.from("forslag").insert({
+        type: document.querySelector("input[name=type]:checked").value,
+        fag: $("#fag").value || null,
+        side: side || null,
+        titel: $("#titel").value.trim(),
+        tekst: $("#tekst").value.trim(),
+        link: link || null,
+      }).then(function (r) {
+        $("#send").disabled = false;
+        if (r.error) return besked("Kunne ikke sende: " + r.error.message, false);
+        $("#titel").value = ""; $("#tekst").value = ""; $("#link").value = "";
+        besked("Tak! Dit forslag er sendt til Martin. Du kan følge det herunder.", true);
+        mine(k);
+      });
+    };
+    mine(k);
+  }
+
+  function mine(k) {
+    k.from("forslag").select("id,type,fag,titel,status,admin_svar,oprettet").order("oprettet", { ascending: false }).limit(50).then(function (r) {
+      if (r.error) { $("#mine").innerHTML = '<li class="muted">Forslag er ikke slået til endnu.</li>'; return; }
+      $("#mine").innerHTML = r.data.map(function (f) {
+        return '<li><div class="h"><b>' + esc(f.titel) + '</b><span class="status ' + f.status + '">' + STATUS[f.status] + "</span></div>" +
+          '<div class="m">' + (f.type === "ny" ? "Ny note" : "Rettelse") + (f.fag ? " · " + esc(f.fag) : "") + " · " + new Date(f.oprettet).toLocaleDateString("da-DK") + "</div>" +
+          (f.admin_svar ? '<p class="svar"><b>Martin:</b> ' + esc(f.admin_svar) + "</p>" : "") + "</li>";
+      }).join("") || '<li class="muted">Du har ikke sendt nogen forslag endnu.</li>';
+    });
+  }
+
+  if (window.mnAuth) start(window.mnAuth);
+  else document.addEventListener("mn-auth", function (e) { start(e.detail); });
+  setTimeout(function () { if (!window.mnAuth) { $("#mine").innerHTML = '<li class="muted">Log ind for at sende forslag.</li>'; $("#send").disabled = true; } }, 3000);
+})();
+</script>
+</body>
+</html>
