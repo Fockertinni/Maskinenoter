@@ -41,8 +41,12 @@
     return her.indexOf(ROD) === 0 ? her.slice(ROD.length) || "index.html" : location.pathname + location.search + location.hash;
   }
 
+  // Sider med data-log="nej" på script-tagget (fx admin.html) tæller ikke med i statistikken
+  var LOG = mig.getAttribute("data-log") !== "nej";
+
   var sidst = null;
   function log(klient, bruger) {
+    if (!LOG) return;
     var s = sti();
     if (s === sidst) return;          // samme side to gange i træk tæller kun én gang
     sidst = s;
