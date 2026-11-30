@@ -75,6 +75,8 @@
         window.addEventListener("hashchange", function () { log(klient, bruger); });
         klient.auth.onAuthStateChange(function (hændelse) { if (hændelse === "SIGNED_OUT") tilLogin(); });
         document.dispatchEvent(new CustomEvent("mn-auth", { detail: window.mnAuth }));
+        // Fællesskab (nyheder, kommentarer): slås fra på en side med data-faelles="nej"
+        if (mig.getAttribute("data-faelles") !== "nej") hent(ROD + "faelles/faelles.js").catch(function () {});
       });
     });
   }).catch(function (e) {
