@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="auth/vagt.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Brugere · Maskinenoter</title>
+<style>
+:root{--bg:#0a131c;--surface:#122130;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+header a{color:var(--muted)}
+h1{font-size:1.6rem;margin:0}
+h2{font-size:1.1rem;margin:2.2rem 0 .8rem}
+.tal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.tal div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.tal b{display:block;font-size:1.7rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.tal span{color:var(--muted);font-size:.88rem}
+.graf{display:flex;align-items:flex-end;gap:3px;height:120px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.graf i{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.graf i:hover{opacity:.75}
+.tabel{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;position:sticky;top:0;background:var(--surface)}
+tr:last-child td{border-bottom:0}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+td a{color:var(--fg)}
+.muted{color:var(--muted)}
+.fejl{color:var(--fejl);background:var(--surface);border:1px solid #6a2c26;border-radius:12px;padding:1rem}
+button{font:inherit;background:none;border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:.4rem .8rem;cursor:pointer}
+input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:.45rem .7rem;width:min(100%,280px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Brugere og aktivitet</h1>
+    <div><a href="index.html">Til forsiden</a> · <button type="button" id="logud">Log ud</button></div>
+  </header>
+
+  <p class="fejl" id="fejl" hidden></p>
+
+  <div id="indhold" hidden>
+    <div class="tal" id="tal"></div>
+
+    <h2>Visninger de sidste 30 dage</h2>
+    <div class="graf" id="graf" role="img" aria-label="Sidevisninger pr. dag"></div>
+
+    <h2>Brugere <span class="muted" id="antal"></span></h2>
+    <p><input type="search" id="sog" placeholder="Søg navn, e-mail, skole …" aria-label="Søg i brugere"> <button type="button" id="csv">Hent som CSV</button></p>
+    <div class="tabel"><table>
+      <thead><tr><th>Navn</th><th>E-mail</th><th>Skole</th><th>Sem.</th><th>Oprettet</th><th>Sidst set</th><th class="n">Visninger</th><th class="n">7 dage</th></tr></thead>
+      <tbody id="brugere"></tbody>
+    </table></div>
+
+    <h2>Mest læste sider (30 dage)</h2>
+    <div class="tabel"><table>
+      <thead><tr><th>Side</th><th class="n">Visninger</th><th class="n">Brugere</th></tr></thead>
+      <tbody id="sider"></tbody>
+    </table></div>
+
+    <h2>Seneste aktivitet</h2>
+    <div class="tabel"><table>
+      <thead><tr><th>Tid</th><th>Bruger</th><th>Side</th></tr></thead>
+      <tbody id="seneste"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var tid = function (t) { return t ? new Date(t).toLocaleString("da-DK", { dateStyle: "short", timeStyle: "short" }) : "–"; };
+  var dato = function (t) { return t ? new Date(t).toLocaleDateString("da-DK", { dateStyle: "short" }) : "–"; };
+  function fejl(t) { $("#fejl").textContent = t; $("#fejl").hidden = false; }
+
+  function start(auth) {
+    var k = auth.klient;
+    $("#logud").onclick = auth.logUd;
+    k.rpc("admin_overblik").then(function (r) {
+      if (r.error) return fejl("Kunne ikke hente tal: " + r.error.message + ". Er supabase/schema.sql kørt?");
+      var o = r.data && r.data[0];
+      if (!o) return fejl("Du er logget ind som " + auth.bruger.email + ", men er ikke admin. Se README-trinnet \"Gør dig selv til admin\".");
+      $("#indhold").hidden = false;
+      $("#tal").innerHTML = [
+        [o.brugere, "brugere i alt"], [o.nye_7d, "nye de sidste 7 dage"], [o.aktive_i_dag, "aktive i dag"],
+        [o.aktive_7d, "aktive de sidste 7 dage"], [o.visninger_i_dag, "visninger i dag"], [o.visninger_7d, "visninger de sidste 7 dage"],
+      ].map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
+      hentResten(k);
+    });
+  }
+
+  var alleBrugere = [];
+  function visBrugere() {
+    var q = $("#sog").value.trim().toLowerCase();
+    var liste = alleBrugere.filter(function (b) { return !q || [b.navn, b.email, b.skole, b.semester].join(" ").toLowerCase().indexOf(q) >= 0; });
+    $("#antal").textContent = "(" + liste.length + ")";
+    $("#brugere").innerHTML = liste.map(function (b) {
+      return "<tr><td>" + esc(b.navn) + "</td><td>" + esc(b.email) + "</td><td>" + esc(b.skole) + "</td><td>" + esc(b.semester) +
+        "</td><td>" + dato(b.oprettet) + "</td><td>" + tid(b.sidst_set) + "</td><td class=n>" + b.visninger + "</td><td class=n>" + b.visninger_7d + "</td></tr>";
+    }).join("") || '<tr><td colspan="8" class="muted">Ingen brugere endnu.</td></tr>';
+  }
+  $("#sog").oninput = visBrugere;
+  $("#csv").onclick = function () {
+    var felter = ["navn", "email", "skole", "semester", "oprettet", "sidst_set", "visninger", "visninger_7d"];
+    var csv = [felter.join(";")].concat(alleBrugere.map(function (b) {
+      return felter.map(function (f) { return '"' + String(b[f] == null ? "" : b[f]).replace(/"/g, '""') + '"'; }).join(";");
+    })).join("\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
+    a.download = "maskinenoter-brugere.csv"; a.click();
+  };
+
+  function hentResten(k) {
+    k.rpc("admin_brugere").then(function (r) { if (r.error) return fejl(r.error.message); alleBrugere = r.data; visBrugere(); });
+
+    k.rpc("admin_dage", { antal_dage: 30 }).then(function (r) {
+      if (r.error) return;
+      var pr = {}; r.data.forEach(function (d) { pr[d.dag] = d; });
+      var dage = [], maks = 1;
+      for (var i = 29; i >= 0; i--) {
+        var d = new Date(); d.setDate(d.getDate() - i);
+        var key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        var v = pr[key] || { visninger: 0, brugere: 0 };
+        dage.push({ dag: d, v: v }); maks = Math.max(maks, v.visninger);
+      }
+      $("#graf").innerHTML = dage.map(function (x) {
+        return '<i style="height:' + (100 * x.v.visninger / maks) + '%" title="' + x.dag.toLocaleDateString("da-DK") + ": " + x.v.visninger + " visninger, " + x.v.brugere + ' brugere"></i>';
+      }).join("");
+    });
+
+    k.rpc("admin_sider", { antal_dage: 30 }).then(function (r) {
+      if (r.error) return;
+      $("#sider").innerHTML = r.data.map(function (s) {
+        return '<tr><td><a href="' + esc(s.side) + '">' + esc(s.titel || s.side) + '</a> <span class="muted">' + esc(s.side) + "</span></td><td class=n>" + s.visninger + "</td><td class=n>" + s.brugere + "</td></tr>";
+      }).join("") || '<tr><td colspan="3" class="muted">Ingen visninger endnu.</td></tr>';
+    });
+
+    k.rpc("admin_seneste", { antal: 50 }).then(function (r) {
+      if (r.error) return;
+      $("#seneste").innerHTML = r.data.map(function (s) {
+        return "<tr><td>" + tid(s.tidspunkt) + "</td><td>" + esc(s.navn || s.email) + "</td><td>" + esc(s.titel) + ' <span class="muted">' + esc(s.sti) + "</span></td></tr>";
+      }).join("") || '<tr><td colspan="3" class="muted">Ingen aktivitet endnu.</td></tr>';
+    });
+  }
+
+  if (window.mnAuth) start(window.mnAuth);
+  else document.addEventListener("mn-auth", function (e) { start(e.detail); });
+  // Login ikke sat op endnu (config.js tom)
+  setTimeout(function () { if (!window.mnAuth && !(window.MN_AUTH && window.MN_AUTH.url)) fejl("Login er ikke sat op endnu. Udfyld auth/config.js (se README)."); }, 1500);
+})();
+</script>
+</body>
+</html>

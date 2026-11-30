@@ -2,6 +2,10 @@
 
 Mine noter og interaktive modeller fra maskinmesteruddannelsen. Siden er ren HTML, CSS og JavaScript uden build-trin, og den hostes på GitHub Pages på maskinenoter.dk (se `CNAME` og `.nojekyll`).
 
+## Login
+
+Alle sider kræver login (Supabase), så vi kan se hvem og hvor mange der bruger siden. Se [`supabase/README.md`](supabase/README.md) for opsætning og hvordan det virker. Nye HTML-sider skal have `<script src="(sti til roden)auth/vagt.js"></script>` som første linje i `<head>`.
+
 ## Sådan er siden bygget op
 
 - `index.html` er hele siden. Den skifter skærm via adressen:
