@@ -10,7 +10,7 @@ Siden kræver login, så vi kan se hvor mange og hvem der bruger noterne. Det er
 | `auth/vagt.js` | Står øverst i `<head>` på alle sider. Skjuler siden, tjekker login, sender til `login.html` hvis man ikke er logget ind, og gemmer hver sidevisning. |
 | `auth/supabase.js` | Supabase' JavaScript-bibliotek (v2.119.1, MIT-licens), lagt i repoet så siden ikke afhænger af et CDN. |
 | `login.html` | Log ind, opret profil (navn, e-mail, kode, skole, semester), glemt kode. |
-| `admin.html` | Kun for admin: antal brugere, aktive i dag og 7 dage, graf, brugerliste (kan hentes som CSV), mest læste sider, seneste aktivitet. |
+| `admin.html` | Kun for admin: overblik, sider pr. fag, brugere, quizstatistik, indbakke og ugerapport. Kræver `migrationer/01-overvaagning.sql` (se [migrationer/README.md](migrationer/README.md)). |
 | `supabase/schema.sql` | Tabellerne `profiler` og `sidevisninger`, adgangsregler og funktionerne bag `admin.html`. |
 
 Nye sider skal have `<script src="(sti til roden)auth/vagt.js"></script>` som første linje i `<head>`. Sider bygget af `noter/kilde/byg.py` får den automatisk fra skabelonerne.

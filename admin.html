@@ -6,71 +6,224 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<title>Brugere · Maskinenoter</title>
+<title>Admin · Maskinenoter</title>
 <style>
-:root{--bg:#0a131c;--surface:#122130;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;
+:root{--bg:#0a131c;--surface:#122130;--surface2:#0f1b28;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--blaa:#5ea2ff;--ok:#6fcf97;--fejl:#ff8a7a;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
 header a{color:var(--muted)}
 h1{font-size:1.6rem;margin:0}
 h2{font-size:1.1rem;margin:2.2rem 0 .8rem}
+h2 small,.muted{color:var(--muted);font-weight:400}
+.faner{display:flex;gap:.3rem;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 1.2rem;position:sticky;top:0;background:var(--bg);z-index:2;padding-top:.4rem}
+.faner button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:.55rem .8rem;color:var(--muted)}
+.faner button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent)}
+.faner .tael{display:inline-block;min-width:1.3em;padding:0 .35em;margin-left:.3em;border-radius:99px;background:var(--accent);color:#1b0f04;font-size:.78rem;font-weight:700;text-align:center}
 .tal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
 .tal div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
 .tal b{display:block;font-size:1.7rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .tal span{color:var(--muted);font-size:.88rem}
-.graf{display:flex;align-items:flex-end;gap:3px;height:120px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
-.graf i{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.graf{display:flex;align-items:flex-end;gap:3px;height:140px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.graf i{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
+.graf i.b{background:var(--blaa)}
 .graf i:hover{opacity:.75}
+.akse{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:.2rem .3rem 0}
 .tabel{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
-th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--muted);font-weight:500;position:sticky;top:0;background:var(--surface)}
+th,td{text-align:left;padding:.5rem .8rem;border-bottom:1px solid var(--line);white-space:nowrap}
+td.bred{white-space:normal;min-width:260px}
+th{color:var(--muted);font-weight:500;background:var(--surface)}
 tr:last-child td{border-bottom:0}
+tr.fag td{background:var(--surface2);font-weight:600}
 th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
 td a{color:var(--fg)}
-.muted{color:var(--muted)}
+td.nul{color:var(--fejl)}
+.bar{display:inline-block;height:.55em;background:var(--accent);border-radius:2px;vertical-align:middle;margin-right:.4em}
+.bar.r{background:var(--fejl)}
+.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
 .fejl{color:var(--fejl);background:var(--surface);border:1px solid #6a2c26;border-radius:12px;padding:1rem}
+.info{color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem}
 button{font:inherit;background:none;border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:.4rem .8rem;cursor:pointer}
-input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:.45rem .7rem;width:min(100%,280px)}
+button:hover{border-color:var(--muted)}
+.styr{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 .9rem}
+select,input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:.4rem .6rem}
+input[type=search]{width:min(100%,280px)}
+.kort{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem}
+.kort.loest{opacity:.6}
+.kort .top{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+.kort p{white-space:pre-wrap;margin:.6rem 0;overflow-wrap:anywhere}
+.kort .knapper{display:flex;gap:.4rem;flex-wrap:wrap}
+.maerke{display:inline-block;font-size:.78rem;font-weight:600;padding:.05rem .5rem;border-radius:99px;margin-right:.4rem;border:1px solid var(--line)}
+.maerke.fejl-t{color:var(--fejl);border-color:#6a2c26;background:none;padding:.05rem .5rem}
+.maerke.oenske-t{color:var(--blaa);border-color:#284a72}
+.maerke.ny{background:var(--accent);color:#1b0f04;border-color:var(--accent)}
+iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:12px;background:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Brugere og aktivitet</h1>
+    <h1>Admin</h1>
     <div><a href="index.html">Til forsiden</a> · <button type="button" id="logud">Log ud</button></div>
   </header>
 
   <p class="fejl" id="fejl" hidden></p>
 
   <div id="indhold" hidden>
-    <div class="tal" id="tal"></div>
+    <nav class="faner" role="tablist">
+      <button role="tab" data-fane="overblik">Overblik</button>
+      <button role="tab" data-fane="sider">Sider</button>
+      <button role="tab" data-fane="brugere">Brugere</button>
+      <button role="tab" data-fane="quiz">Quiz</button>
+      <button role="tab" data-fane="indbakke">Indbakke<span class="tael" id="nye-meldinger" hidden></span></button>
+      <button role="tab" data-fane="rapport">Ugerapport</button>
+    </nav>
+    <p class="info" id="mangler" hidden>Nogle af tallene mangler, fordi <code>supabase/migrationer/01-overvaagning.sql</code> ikke er kørt endnu. Se <code>supabase/README.md</code>.</p>
 
-    <h2>Visninger de sidste 30 dage</h2>
-    <div class="graf" id="graf" role="img" aria-label="Sidevisninger pr. dag"></div>
+    <!-- OVERBLIK -->
+    <section data-fane="overblik">
+      <div class="tal" id="tal"></div>
 
-    <h2>Brugere <span class="muted" id="antal"></span></h2>
-    <p><input type="search" id="sog" placeholder="Søg navn, e-mail, skole …" aria-label="Søg i brugere"> <button type="button" id="csv">Hent som CSV</button></p>
-    <div class="tabel"><table>
-      <thead><tr><th>Navn</th><th>E-mail</th><th>Skole</th><th>Sem.</th><th>Oprettet</th><th>Sidst set</th><th class="n">Visninger</th><th class="n">7 dage</th></tr></thead>
-      <tbody id="brugere"></tbody>
-    </table></div>
+      <h2>Pr. dag, sidste 30 dage <small id="graf-forklaring"></small></h2>
+      <div class="styr">
+        <select id="graf-maal" aria-label="Vis">
+          <option value="brugere">Aktive brugere</option>
+          <option value="visninger">Sidevisninger</option>
+          <option value="nye">Nye profiler</option>
+        </select>
+      </div>
+      <div class="graf" id="graf" role="img" aria-label="Aktivitet pr. dag"></div>
+      <div class="akse"><span id="graf-fra"></span><span id="graf-til"></span></div>
 
-    <h2>Mest læste sider (30 dage)</h2>
-    <div class="tabel"><table>
-      <thead><tr><th>Side</th><th class="n">Visninger</th><th class="n">Brugere</th></tr></thead>
-      <tbody id="sider"></tbody>
-    </table></div>
+      <h2>Kommer de igen?</h2>
+      <div class="tal" id="fasthold"></div>
 
-    <h2>Seneste aktivitet</h2>
-    <div class="tabel"><table>
-      <thead><tr><th>Tid</th><th>Bruger</th><th>Side</th></tr></thead>
-      <tbody id="seneste"></tbody>
-    </table></div>
+      <h2>Pr. uge <small>mandag til søndag, uden admins</small></h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Uge</th><th class="n">Aktive brugere</th><th class="n">Første uge</th><th class="n">Tilbagevendende</th><th class="n">Visninger</th></tr></thead>
+        <tbody id="uger"></tbody>
+      </table></div>
+
+      <h2>Kohorter <small>brugere oprettet samme uge, og hvor mange der var aktive 1 til 4 uger efter</small></h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Oprettet ugen fra</th><th class="n">Brugere</th><th class="n">Uge 1</th><th class="n">Uge 2</th><th class="n">Uge 3</th><th class="n">Uge 4</th></tr></thead>
+        <tbody id="kohorter"></tbody>
+      </table></div>
+
+      <div class="to">
+        <div>
+          <h2>Skoler</h2>
+          <div class="tabel"><table>
+            <thead><tr><th>Skole</th><th class="n">Brugere</th><th class="n">Aktive 7 d</th><th class="n">Aktive 30 d</th></tr></thead>
+            <tbody id="skoler"></tbody>
+          </table></div>
+        </div>
+        <div>
+          <h2>Semestre</h2>
+          <div class="tabel"><table>
+            <thead><tr><th>Semester</th><th class="n">Brugere</th><th class="n">Aktive 7 d</th><th class="n">Aktive 30 d</th></tr></thead>
+            <tbody id="semestre"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <h2>Skole × semester <small>antal brugere</small></h2>
+      <div class="tabel"><table id="kryds"></table></div>
+    </section>
+
+    <!-- SIDER -->
+    <section data-fane="sider" hidden>
+      <div class="styr">
+        <select id="s-dage" aria-label="Periode">
+          <option value="7">Sidste 7 dage</option><option value="30" selected>Sidste 30 dage</option>
+          <option value="90">Sidste 90 dage</option><option value="365">Sidste år</option>
+        </select>
+        <select id="s-sem" aria-label="Læst af semester">
+          <option value="">Læst af alle semestre</option>
+          <option>M1</option><option>M2</option><option>M3</option><option>M4</option><option>M5</option>
+          <option>M6</option><option>M7</option><option>M8</option><option>M9</option><option>Færdig</option><option>Andet</option>
+        </select>
+        <select id="s-fag" aria-label="Fag"><option value="">Alle fag</option></select>
+        <select id="s-sort" aria-label="Rækkefølge">
+          <option value="mest">Mest læste først</option><option value="mindst">Mindst læste først</option>
+        </select>
+      </div>
+      <p class="muted" id="s-note"></p>
+      <h2>Pr. fag</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Fag</th><th>Semester</th><th class="n">Sider</th><th class="n">Uden visninger</th><th class="n">Visninger</th></tr></thead>
+        <tbody id="fagsum"></tbody>
+      </table></div>
+      <h2>Alle sider</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Side</th><th class="n">Visninger</th><th class="n">Brugere</th><th>Sidst læst</th></tr></thead>
+        <tbody id="sider"></tbody>
+      </table></div>
+      <p><button type="button" id="s-alle" hidden></button></p>
+    </section>
+
+    <!-- BRUGERE -->
+    <section data-fane="brugere" hidden>
+      <h2 style="margin-top:0">Brugere <span class="muted" id="antal"></span></h2>
+      <p><input type="search" id="sog" placeholder="Søg navn, e-mail, skole …" aria-label="Søg i brugere"> <button type="button" id="csv">Hent som CSV</button></p>
+      <div class="tabel"><table>
+        <thead><tr><th>Navn</th><th>E-mail</th><th>Skole</th><th>Sem.</th><th>Oprettet</th><th>Sidst set</th><th class="n">Visninger</th><th class="n">7 dage</th></tr></thead>
+        <tbody id="brugere"></tbody>
+      </table></div>
+
+      <h2>Seneste aktivitet</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Tid</th><th>Bruger</th><th>Side</th></tr></thead>
+        <tbody id="seneste"></tbody>
+      </table></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section data-fane="quiz" hidden>
+      <p class="muted" style="margin-top:0">Spørgsmål, som mange svarer forkert på, peger på noter, der kan gøres tydeligere (eller et facit, der er forkert).</p>
+      <div class="styr">
+        <select id="q-fag" aria-label="Fag"><option value="">Alle fag</option></select>
+        <select id="q-min" aria-label="Mindst antal svar">
+          <option value="1">Mindst 1 svar</option><option value="3" selected>Mindst 3 svar</option>
+          <option value="5">Mindst 5 svar</option><option value="10">Mindst 10 svar</option>
+        </select>
+      </div>
+      <div class="tal" id="q-tal"></div>
+      <h2>Sværeste spørgsmål</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Spørgsmål</th><th>Emne</th><th class="n">Svar</th><th class="n">Brugere</th><th class="n">Forkert</th></tr></thead>
+        <tbody id="quiz"></tbody>
+      </table></div>
+      <h2>Pr. emne</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Emne</th><th class="n">Spørgsmål</th><th class="n">Svar</th><th class="n">Forkert</th></tr></thead>
+        <tbody id="quiz-emner"></tbody>
+      </table></div>
+    </section>
+
+    <!-- INDBAKKE -->
+    <section data-fane="indbakke" hidden>
+      <div class="styr">
+        <select id="i-status" aria-label="Status">
+          <option value="aaben" selected>Nye og sete</option><option value="ny">Kun nye</option>
+          <option value="loest">Løste</option><option value="">Alle</option>
+        </select>
+        <select id="i-type" aria-label="Type">
+          <option value="">Fejl og ønsker</option><option value="fejl">Kun fejl</option><option value="oenske">Kun ønsker</option>
+        </select>
+      </div>
+      <div id="indbakke"></div>
+    </section>
+
+    <!-- UGERAPPORT -->
+    <section data-fane="rapport" hidden>
+      <p class="muted" style="margin-top:0">Sådan ser mandagsmailen ud lige nu. Den sendes automatisk mandag morgen til alle admins, når <code>01b-ugerapport.sql</code> er kørt og Resend er sat op.</p>
+      <div class="styr"><button type="button" id="r-send">Send testmail nu</button><span class="muted" id="r-status"></span></div>
+      <iframe id="r-vis" title="Ugerapport" sandbox></iframe>
+    </section>
   </div>
 </div>
 
@@ -78,27 +231,197 @@ input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var tid = function (t) { return t ? new Date(t).toLocaleString("da-DK", { dateStyle: "short", timeStyle: "short" }) : "–"; };
   var dato = function (t) { return t ? new Date(t).toLocaleDateString("da-DK", { dateStyle: "short" }) : "–"; };
+  var pct = function (a, b) { return b ? Math.round(100 * a / b) + " %" : "–"; };
+  var tom = function (n, tekst) { return '<tr><td colspan="' + n + '" class="muted">' + tekst + "</td></tr>"; };
   function fejl(t) { $("#fejl").textContent = t; $("#fejl").hidden = false; }
+  function mangler(r) { if (r.error && /function|does not exist|schema cache/i.test(r.error.message)) { $("#mangler").hidden = false; return true; } return false; }
 
+  // Fag og semestre efter mappe. Nye fag: tilføj en linje her.
+  var FAG = [
+    ["noter/el1/", "Elektroteknik 1", "M4"],
+    ["noter/term/", "Grundlæggende termodynamik", "M4"],
+    ["noter/stud/", "Studiekompetence og metode", "M4"],
+    ["noter/el2/", "Elektroteknik 2", "M5"],
+    ["modeller/el2/", "Elektroteknik 2, lab", "M5"],
+    ["noter/pa1/", "Procesanalyse og automation 1", "M5"],
+    ["noter/forb/", "Forbrændingsmotoranlæg", "M5"],
+    ["noter/drift/", "Driftsøkonomi", "M5"],
+  ];
+  function fagFor(sti) {
+    for (var i = 0; i < FAG.length; i++) if (sti.indexOf(FAG[i][0]) === 0) return { id: FAG[i][0], navn: FAG[i][1], sem: FAG[i][2] };
+    var m = /^(noter|modeller)\/([^/]+)\//.exec(sti);
+    if (m) return { id: m[0], navn: m[2], sem: "?" };
+    return { id: "andet", navn: "Forside og andet", sem: "" };
+  }
+  var fagValg = FAG.map(function (f) { return '<option value="' + f[0] + '">' + esc(f[1]) + " (" + f[2] + ")</option>"; }).join("") + '<option value="andet">Forside og andet</option>';
+  $("#s-fag").insertAdjacentHTML("beforeend", fagValg);
+  $("#q-fag").insertAdjacentHTML("beforeend", fagValg);
+
+  // Faner (husk valget i adressen, fx admin.html#indbakke)
+  function visFane(navn) {
+    if (!$('.faner [data-fane="' + navn + '"]')) navn = "overblik";
+    $$(".faner button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.fane === navn)); });
+    $$("section[data-fane]").forEach(function (s) { s.hidden = s.dataset.fane !== navn; });
+    if (navn === "rapport") hentRapport();
+  }
+  $$(".faner button").forEach(function (b) { b.onclick = function () { history.replaceState(null, "", "#" + b.dataset.fane); visFane(b.dataset.fane); }; });
+  window.addEventListener("hashchange", function () { if (!$("#indhold").hidden) visFane(location.hash.slice(1)); });
+
+  var k;
   function start(auth) {
-    var k = auth.klient;
+    k = auth.klient;
     $("#logud").onclick = auth.logUd;
     k.rpc("admin_overblik").then(function (r) {
       if (r.error) return fejl("Kunne ikke hente tal: " + r.error.message + ". Er supabase/schema.sql kørt?");
       var o = r.data && r.data[0];
       if (!o) return fejl("Du er logget ind som " + auth.bruger.email + ", men er ikke admin. Se README-trinnet \"Gør dig selv til admin\".");
       $("#indhold").hidden = false;
+      visFane(location.hash.slice(1));
       $("#tal").innerHTML = [
         [o.brugere, "brugere i alt"], [o.nye_7d, "nye de sidste 7 dage"], [o.aktive_i_dag, "aktive i dag"],
         [o.aktive_7d, "aktive de sidste 7 dage"], [o.visninger_i_dag, "visninger i dag"], [o.visninger_7d, "visninger de sidste 7 dage"],
       ].map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
-      hentResten(k);
+      hentOverblik(); hentSider(); hentBrugere(); hentQuiz(); hentIndbakke();
     });
   }
 
+  // ---------- Overblik ----------
+  var dage = [];
+  function tegnGraf() {
+    var maal = $("#graf-maal").value, maks = 1;
+    dage.forEach(function (d) { maks = Math.max(maks, d[maal]); });
+    $("#graf").innerHTML = dage.map(function (d) {
+      var t = new Date(d.dag + "T12:00:00").toLocaleDateString("da-DK", { weekday: "short", day: "numeric", month: "short" });
+      return '<i class="' + (maal === "brugere" ? "b" : "") + '" style="height:' + (100 * d[maal] / maks) + '%" title="' + t + ": " +
+        d.brugere + " aktive, " + d.visninger + " visninger, " + d.nye + ' nye"></i>';
+    }).join("");
+    $("#graf-forklaring").textContent = "(højeste: " + maks + ", uden admins)";
+    if (dage.length) { $("#graf-fra").textContent = dato(dage[0].dag + "T12:00:00"); $("#graf-til").textContent = "i dag"; }
+  }
+  $("#graf-maal").onchange = tegnGraf;
+
+  function hentOverblik() {
+    k.rpc("admin_aktivitet", { antal_dage: 30 }).then(function (r) {
+      if (mangler(r) || r.error) return;
+      dage = r.data; tegnGraf();
+    });
+    k.rpc("admin_fastholdelse").then(function (r) {
+      if (mangler(r) || r.error || !r.data[0]) return;
+      var f = r.data[0];
+      $("#fasthold").innerHTML = [
+        [f.med_besoeg, "har læst mindst én side (af " + f.brugere + ")"],
+        [pct(f.flere_dage, f.med_besoeg), "kom igen en anden dag (" + f.flere_dage + ")"],
+        [pct(f.efter_7_dage, f.med_besoeg), "brugte siden mere end 7 dage efter de oprettede sig (" + f.efter_7_dage + ")"],
+        [f.aktive_14d, "aktive de sidste 14 dage"],
+        [f.gns_dage == null ? "–" : String(f.gns_dage).replace(".", ","), "aktive dage i gennemsnit pr. bruger"],
+      ].map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
+    });
+    k.rpc("admin_uger", { antal_uger: 12 }).then(function (r) {
+      if (mangler(r) || r.error) return;
+      $("#uger").innerHTML = r.data.slice().reverse().map(function (u) {
+        return "<tr><td>" + dato(u.uge + "T12:00:00") + "</td><td class=n>" + u.aktive + "</td><td class=n>" + u.foerste_gang +
+          "</td><td class=n>" + u.tilbagevendende + ' <span class="muted">' + pct(u.tilbagevendende, u.aktive) + "</span></td><td class=n>" + u.visninger + "</td></tr>";
+      }).join("") || tom(5, "Ingen aktivitet endnu.");
+    });
+    k.rpc("admin_kohorter", { antal_uger: 8 }).then(function (r) {
+      if (mangler(r) || r.error) return;
+      var c = function (v, n) { return v == null ? '<td class="n muted">–</td>' : "<td class=n>" + v + ' <span class="muted">' + pct(v, n) + "</span></td>"; };
+      $("#kohorter").innerHTML = r.data.map(function (h) {
+        return "<tr><td>" + dato(h.kohorte + "T12:00:00") + "</td><td class=n>" + h.brugere + "</td>" + c(h.uge1, h.brugere) + c(h.uge2, h.brugere) + c(h.uge3, h.brugere) + c(h.uge4, h.brugere) + "</tr>";
+      }).join("") || tom(6, "Ingen nye brugere de sidste 8 uger.");
+    });
+    k.rpc("admin_fordeling").then(function (r) {
+      if (mangler(r) || r.error) return;
+      function samlet(felt) {
+        var m = {};
+        r.data.forEach(function (x) { var s = m[x[felt]] || (m[x[felt]] = { navn: x[felt], brugere: 0, a7: 0, a30: 0 }); s.brugere += x.brugere; s.a7 += x.aktive_7d; s.a30 += x.aktive_30d; });
+        return Object.keys(m).map(function (n) { return m[n]; }).sort(function (a, b) { return b.brugere - a.brugere; });
+      }
+      function rk(liste) {
+        var maks = Math.max.apply(null, liste.map(function (x) { return x.brugere; }).concat(1));
+        return liste.map(function (x) {
+          return '<tr><td><span class="bar" style="width:' + Math.round(60 * x.brugere / maks) + 'px"></span>' + esc(x.navn) + "</td><td class=n>" + x.brugere + "</td><td class=n>" + x.a7 + "</td><td class=n>" + x.a30 + "</td></tr>";
+        }).join("") || tom(4, "Ingen brugere endnu.");
+      }
+      var skoler = samlet("skole"), sem = samlet("semester");
+      var semOrden = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "Færdig", "Andet", "Ikke oplyst"];
+      sem.sort(function (a, b) { return semOrden.indexOf(a.navn) - semOrden.indexOf(b.navn); });
+      $("#skoler").innerHTML = rk(skoler);
+      $("#semestre").innerHTML = rk(sem);
+      var pr = {}; r.data.forEach(function (x) { pr[x.skole + "|" + x.semester] = x.brugere; });
+      $("#kryds").innerHTML = "<thead><tr><th>Skole</th>" + sem.map(function (s) { return '<th class="n">' + esc(s.navn) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        skoler.map(function (s) {
+          return "<tr><td>" + esc(s.navn) + "</td>" + sem.map(function (m) { var v = pr[s.navn + "|" + m.navn]; return '<td class="n' + (v ? "" : " muted") + '">' + (v || "·") + "</td>"; }).join("") + "</tr>";
+        }).join("") + "</tbody>";
+    });
+  }
+
+  // ---------- Sider ----------
+  // Liste over alle sider hentes fra GitHub (repoet er offentligt), så sider uden visninger også kommer med.
+  var alleSiderLoefte = fetch("https://api.github.com/repos/fockertinni/maskinenoter/git/trees/main?recursive=1")
+    .then(function (r) { return r.ok ? r.json() : { tree: [] }; })
+    .then(function (j) {
+      return (j.tree || []).map(function (t) { return t.path; })
+        .filter(function (p) { return /^(noter|modeller)\/.+\.html$/.test(p) && p.indexOf("noter/kilde/") !== 0; });
+    })
+    .catch(function () { return []; });
+
+  var sideData = [], sideListe = [];
+  function hentSider() {
+    var p = { antal_dage: +$("#s-dage").value };
+    if ($("#s-sem").value) p.bruger_semester = $("#s-sem").value;
+    Promise.all([k.rpc("admin_sider_alle", p), alleSiderLoefte]).then(function (x) {
+      var r = x[0];
+      if (mangler(r)) return;
+      if (r.error) return fejl(r.error.message);
+      sideData = r.data; sideListe = x[1];
+      $("#s-note").textContent = sideListe.length ? "" : "Listen over alle sider kunne ikke hentes fra GitHub, så sider uden visninger mangler.";
+      visSider();
+    });
+  }
+  ["#s-dage", "#s-sem"].forEach(function (s) { $(s).onchange = hentSider; });
+  ["#s-fag", "#s-sort"].forEach(function (s) { $(s).onchange = function () { visAlle = false; visSider(); }; });
+  var visAlle = false;
+  $("#s-alle").onclick = function () { visAlle = !visAlle; visSider(); };
+
+  function visSider() {
+    var m = {};
+    sideListe.forEach(function (s) { m[s] = { side: s, titel: null, visninger: 0, brugere: 0, sidst: null }; });
+    sideData.forEach(function (s) { m[s.side] = s; });
+    var rows = Object.keys(m).map(function (s) { var x = m[s]; x.fag = fagFor(s); return x; });
+    // Pr. fag
+    var fs = {};
+    rows.forEach(function (x) {
+      var f = fs[x.fag.id] || (fs[x.fag.id] = { fag: x.fag, sider: 0, nul: 0, visninger: 0 });
+      f.sider++; f.visninger += x.visninger; if (!x.visninger) f.nul++;
+    });
+    var fl = Object.keys(fs).map(function (i) { return fs[i]; }).sort(function (a, b) { return b.visninger - a.visninger; });
+    var maks = Math.max.apply(null, fl.map(function (f) { return f.visninger; }).concat(1));
+    $("#fagsum").innerHTML = fl.map(function (f) {
+      return '<tr><td><span class="bar" style="width:' + Math.round(80 * f.visninger / maks) + 'px"></span>' + esc(f.fag.navn) + "</td><td>" + esc(f.fag.sem) + "</td><td class=n>" + f.sider +
+        '</td><td class="n' + (f.nul ? " nul" : "") + '">' + f.nul + "</td><td class=n>" + f.visninger + "</td></tr>";
+    }).join("") || tom(5, "Ingen data.");
+    // Alle sider
+    var valgt = $("#s-fag").value, mindst = $("#s-sort").value === "mindst";
+    rows = rows.filter(function (x) { return !valgt || x.fag.id === valgt; });
+    rows.sort(function (a, b) { return mindst ? a.visninger - b.visninger || a.side.localeCompare(b.side) : b.visninger - a.visninger; });
+    var maksS = Math.max.apply(null, rows.map(function (x) { return x.visninger; }).concat(1));
+    var GRAENSE = 50;
+    $("#s-alle").hidden = rows.length <= GRAENSE;
+    $("#s-alle").textContent = visAlle ? "Vis færre" : "Vis alle " + rows.length + " sider";
+    $("#sider").innerHTML = (visAlle ? rows : rows.slice(0, GRAENSE)).map(function (s) {
+      var navn = s.titel ? s.titel.replace(/ · Maskinenoter$/, "") : s.side.split("/").pop().replace(/\.html$/, "");
+      return '<tr><td class="bred"><a href="' + esc(s.side) + '">' + esc(navn) + '</a> <span class="muted">' + esc(s.side) + "</span></td>" +
+        '<td class="n' + (s.visninger ? "" : " nul") + '"><span class="bar" style="width:' + Math.round(60 * s.visninger / maksS) + 'px"></span>' + s.visninger +
+        "</td><td class=n>" + s.brugere + "</td><td>" + (s.sidst ? tid(s.sidst) : '<span class="muted">aldrig</span>') + "</td></tr>";
+    }).join("") || tom(4, "Ingen sider.");
+  }
+
+  // ---------- Brugere ----------
   var alleBrugere = [];
   function visBrugere() {
     var q = $("#sog").value.trim().toLowerCase();
@@ -107,7 +430,7 @@ input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border
     $("#brugere").innerHTML = liste.map(function (b) {
       return "<tr><td>" + esc(b.navn) + "</td><td>" + esc(b.email) + "</td><td>" + esc(b.skole) + "</td><td>" + esc(b.semester) +
         "</td><td>" + dato(b.oprettet) + "</td><td>" + tid(b.sidst_set) + "</td><td class=n>" + b.visninger + "</td><td class=n>" + b.visninger_7d + "</td></tr>";
-    }).join("") || '<tr><td colspan="8" class="muted">Ingen brugere endnu.</td></tr>';
+    }).join("") || tom(8, "Ingen brugere endnu.");
   }
   $("#sog").oninput = visBrugere;
   $("#csv").onclick = function () {
@@ -119,39 +442,114 @@ input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border
     a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
     a.download = "maskinenoter-brugere.csv"; a.click();
   };
-
-  function hentResten(k) {
+  function hentBrugere() {
     k.rpc("admin_brugere").then(function (r) { if (r.error) return fejl(r.error.message); alleBrugere = r.data; visBrugere(); });
-
-    k.rpc("admin_dage", { antal_dage: 30 }).then(function (r) {
-      if (r.error) return;
-      var pr = {}; r.data.forEach(function (d) { pr[d.dag] = d; });
-      var dage = [], maks = 1;
-      for (var i = 29; i >= 0; i--) {
-        var d = new Date(); d.setDate(d.getDate() - i);
-        var key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-        var v = pr[key] || { visninger: 0, brugere: 0 };
-        dage.push({ dag: d, v: v }); maks = Math.max(maks, v.visninger);
-      }
-      $("#graf").innerHTML = dage.map(function (x) {
-        return '<i style="height:' + (100 * x.v.visninger / maks) + '%" title="' + x.dag.toLocaleDateString("da-DK") + ": " + x.v.visninger + " visninger, " + x.v.brugere + ' brugere"></i>';
-      }).join("");
-    });
-
-    k.rpc("admin_sider", { antal_dage: 30 }).then(function (r) {
-      if (r.error) return;
-      $("#sider").innerHTML = r.data.map(function (s) {
-        return '<tr><td><a href="' + esc(s.side) + '">' + esc(s.titel || s.side) + '</a> <span class="muted">' + esc(s.side) + "</span></td><td class=n>" + s.visninger + "</td><td class=n>" + s.brugere + "</td></tr>";
-      }).join("") || '<tr><td colspan="3" class="muted">Ingen visninger endnu.</td></tr>';
-    });
-
     k.rpc("admin_seneste", { antal: 50 }).then(function (r) {
       if (r.error) return;
       $("#seneste").innerHTML = r.data.map(function (s) {
         return "<tr><td>" + tid(s.tidspunkt) + "</td><td>" + esc(s.navn || s.email) + "</td><td>" + esc(s.titel) + ' <span class="muted">' + esc(s.sti) + "</span></td></tr>";
-      }).join("") || '<tr><td colspan="3" class="muted">Ingen aktivitet endnu.</td></tr>';
+      }).join("") || tom(3, "Ingen aktivitet endnu.");
     });
   }
+
+  // ---------- Quiz ----------
+  var quizData = [];
+  function hentQuiz() {
+    k.rpc("admin_quiz", { antal_dage: 365 }).then(function (r) {
+      if (mangler(r)) return;
+      if (r.error) return fejl(r.error.message);
+      quizData = r.data; visQuiz();
+    });
+  }
+  ["#q-fag", "#q-min"].forEach(function (s) { $(s).onchange = visQuiz; });
+  function visQuiz() {
+    var valgt = $("#q-fag").value, min = +$("#q-min").value;
+    var alle = quizData.filter(function (q) { return !valgt || fagFor(q.sti).id === valgt; });
+    var svar = 0, forkerte = 0;
+    alle.forEach(function (q) { svar += q.svar; forkerte += q.forkerte; });
+    $("#q-tal").innerHTML = [[svar, "besvarede spørgsmål"], [pct(forkerte, svar), "forkerte svar i alt"], [alle.length, "forskellige spørgsmål"]]
+      .map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
+    var liste = alle.filter(function (q) { return q.svar >= min; })
+      .sort(function (a, b) { return b.forkerte / b.svar - a.forkerte / a.svar || b.svar - a.svar; });
+    $("#quiz").innerHTML = liste.slice(0, 100).map(function (q) {
+      var andel = q.forkerte / q.svar, f = fagFor(q.sti);
+      return '<tr><td class="bred">' + esc(q.spoergsmaal || "Spørgsmål " + (q.nr + 1)) + ' <span class="muted">nr. ' + (q.nr + 1) + '</span></td><td><a href="' + esc(q.sti) + '?vis=quiz">' +
+        esc(q.sti.split("/").pop().replace(/\.html$/, "")) + '</a> <span class="muted">' + esc(f.navn) + "</span></td><td class=n>" + q.svar + "</td><td class=n>" + q.brugere +
+        '</td><td class=n><span class="bar r" style="width:' + Math.round(60 * andel) + 'px"></span>' + Math.round(100 * andel) + " %</td></tr>";
+    }).join("") || tom(5, quizData.length ? "Ingen spørgsmål med så mange svar endnu." : "Ingen quizsvar endnu. De kommer, når quizsiderne gemmer svar på profilen.");
+    var em = {};
+    alle.forEach(function (q) { var e = em[q.sti] || (em[q.sti] = { sti: q.sti, spg: 0, svar: 0, forkerte: 0 }); e.spg++; e.svar += q.svar; e.forkerte += q.forkerte; });
+    $("#quiz-emner").innerHTML = Object.keys(em).map(function (s) { return em[s]; })
+      .sort(function (a, b) { return b.forkerte / b.svar - a.forkerte / a.svar; })
+      .map(function (e) {
+        return '<tr><td><a href="' + esc(e.sti) + '?vis=quiz">' + esc(e.sti) + '</a> <span class="muted">' + esc(fagFor(e.sti).navn) + "</span></td><td class=n>" + e.spg +
+          "</td><td class=n>" + e.svar + "</td><td class=n>" + pct(e.forkerte, e.svar) + "</td></tr>";
+      }).join("") || tom(4, "Ingen quizsvar endnu.");
+  }
+
+  // ---------- Indbakke ----------
+  var meldinger = [];
+  var STATUS = { ny: "Ny", set: "Set", loest: "Løst" };
+  function hentIndbakke() {
+    k.rpc("admin_fejlmeldinger", { antal: 500 }).then(function (r) {
+      if (mangler(r)) return;
+      if (r.error) return fejl(r.error.message);
+      meldinger = r.data; visIndbakke();
+    });
+  }
+  ["#i-status", "#i-type"].forEach(function (s) { $(s).onchange = visIndbakke; });
+  function visIndbakke() {
+    var nye = meldinger.filter(function (m) { return m.status === "ny"; }).length;
+    $("#nye-meldinger").textContent = nye; $("#nye-meldinger").hidden = !nye;
+    var st = $("#i-status").value, ty = $("#i-type").value;
+    var liste = meldinger.filter(function (m) {
+      return (!ty || m.type === ty) && (st === "" || (st === "aaben" ? m.status !== "loest" : m.status === st));
+    });
+    $("#indbakke").innerHTML = liste.map(function (m) {
+      var knap = function (s, t) { return m.status === s ? "" : '<button type="button" data-id="' + m.id + '" data-status="' + s + '">' + t + "</button>"; };
+      var side = m.sti ? ' på <a href="' + esc(m.sti) + '">' + esc((m.titel || m.sti).replace(/ · Maskinenoter$/, "")) + "</a>" : "";
+      return '<div class="kort' + (m.status === "loest" ? " loest" : "") + '"><div class="top"><span>' +
+        '<span class="maerke ' + (m.type === "oenske" ? "oenske-t" : "fejl-t") + '">' + (m.type === "oenske" ? "Ønske" : "Fejl") + "</span>" +
+        (m.status === "ny" ? '<span class="maerke ny">Ny</span>' : '<span class="maerke">' + STATUS[m.status] + "</span>") + side + "</span>" +
+        "<span>" + tid(m.oprettet) + "</span></div><p>" + esc(m.tekst) + '</p><div class="top"><span>' +
+        esc(m.navn || "Ukendt") + (m.email ? ' · <a href="mailto:' + esc(m.email) + '">' + esc(m.email) + "</a>" : "") +
+        (m.skole ? " · " + esc(m.skole) : "") + (m.semester ? " · " + esc(m.semester) : "") +
+        '</span><span class="knapper">' + knap("set", "Markér som set") + knap("loest", "Løst") + knap("ny", "Markér som ny") + "</span></div></div>";
+    }).join("") || '<p class="info">' + (meldinger.length ? "Ingen meldinger her." : "Ingen fejlmeldinger eller ønsker endnu. De kommer fra \"Fandt du en fejl?\"-knappen på siderne.") + "</p>";
+  }
+  $("#indbakke").onclick = function (e) {
+    var b = e.target.closest("button[data-id]");
+    if (!b) return;
+    b.disabled = true;
+    k.rpc("admin_saet_status", { melding_id: +b.dataset.id, ny_status: b.dataset.status }).then(function (r) {
+      if (r.error) { b.disabled = false; return fejl(r.error.message); }
+      meldinger.forEach(function (m) { if (m.id === +b.dataset.id) m.status = b.dataset.status; });
+      visIndbakke();
+    });
+  };
+
+  // ---------- Ugerapport ----------
+  var rapportHentet = false;
+  function hentRapport() {
+    if (rapportHentet || !k) return;
+    rapportHentet = true;
+    k.rpc("admin_ugerapport").then(function (r) {
+      if (r.error) {
+        $("#r-send").disabled = true;
+        $("#r-status").textContent = /function|does not exist|schema cache/i.test(r.error.message)
+          ? "Kør supabase/migrationer/01b-ugerapport.sql for at slå ugerapporten til." : r.error.message;
+        return;
+      }
+      $("#r-vis").srcdoc = (r.data && r.data.html) || "";
+    });
+  }
+  $("#r-send").onclick = function () {
+    var b = $("#r-send"); b.disabled = true; $("#r-status").textContent = "Sender …";
+    k.rpc("admin_send_ugerapport").then(function (r) {
+      b.disabled = false;
+      $("#r-status").textContent = r.error ? "Fejl: " + r.error.message : "Sendt til Resend. Tjek din indbakke om et øjeblik (og spam).";
+    });
+  };
 
   if (window.mnAuth) start(window.mnAuth);
   else document.addEventListener("mn-auth", function (e) { start(e.detail); });
