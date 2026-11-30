@@ -106,3 +106,11 @@ Skabelonen `noter/kilde/skabelon.html` har den allerede.
 - Se alt, også det skjulte: åbn `https://maskinenoter.dk/?gennemse`. Browseren husker det, til du trykker "Slå fra" eller åbner `?gennemse=nej`.
 
 Bemærk: de skjulte filer ligger stadig på serveren, så den der kender den præcise adresse, kan åbne dem. De er bare ikke linket fra siden.
+
+## Studieværktøjer (søg, fremskridt, favoritter, eksamenstilstand, flashcards, app)
+
+- `studie/studie.js` hentes automatisk af `auth/vagt.js` på alle sider. Den giver studiebaren nederst til højre (søg, gem som favorit, markér som læst, "Fandt du en fejl?", lyst/mørkt, Min side), søgningen (tast `/`), "Fortsæt hvor du slap", favoritter og fremskridt på forsiden, og den gemmer quizsvar på profilen.
+- Sider i `studie/`: `mine.html` (Min side), `oev.html` (eksamenstilstand på tid, `?fag=el2&kun=fejl`), `kort.html` (flashcards), `formelsamling.html` (samlet formelsamling til print/PDF, `?fag=el2` eller `?fag=alle`).
+- `studie/data/*.json` (søgeindeks, quizbank, flashcards, formler, fag) bygges af `python3 studie/byg.py` (kræver `pip install beautifulsoup4`). Den køres automatisk til sidst i `noter/kilde/byg.py`. Ændres PA1-sider, labs eller fag i `index.html` på anden vis, så kør den bagefter.
+- Appen: `manifest.webmanifest`, `sw.js` (nettet først, gemt kopi offline) og ikoner i `studie/ikon/`.
+- Database: `supabase/migrationer/02-studie.sql` (tabellerne `laest`, `favoritter`, `quizstatus`, `studiedata`). Fejlknappen skriver i `fejlmeldinger` og quizzerne i `quizsvar`, som laves af `01-overvaagning.sql`.

@@ -1,0 +1,63 @@
+/* Fælles stil for studiesiderne (Min side, eksamenstilstand, flashcards, formelsamling). Lyst og mørkt tema. */
+:root {
+  --bg: #f5f5f7; --surface: #ffffff; --fg: #1d1d1f; --muted: #5e6670; --line: #d9d9de; --hover: #ececf0;
+  --accent: #c4621a; --on-accent: #fff; --ok: #1f8a48; --ok-bg: #e6f4ea; --bad: #c4362c; --bad-bg: #fbe9e7; --key: #fff6d6; --key-line: #e7c44a;
+  --bar: rgba(245,245,247,.85); --soft: #f6efe8;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #0a131c; --surface: #122130; --fg: #eef2f6; --muted: #9aa7b4; --line: #23354a; --hover: #182a3c;
+  --accent: #f08a35; --on-accent: #1a0e04; --ok: #5cc884; --ok-bg: #15301f; --bad: #ff7b6e; --bad-bg: #3a1a17; --key: #2e2913; --key-line: #8a7424;
+  --bar: rgba(10,19,28,.8); --soft: #1a2a38; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.28); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid #5ea2ff; outline-offset: 2px; border-radius: 6px; }
+.bar { position: sticky; top: 0; z-index: 20; background: var(--bar); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+.bar .in { max-width: 920px; margin: 0 auto; padding: 0 16px; min-height: 52px; display: flex; align-items: center; gap: 12px; }
+.bar .tilbage { text-decoration: none; font-weight: 600; white-space: nowrap; }
+.bar .tilbage:hover { text-decoration: underline; }
+.bar .hoejre { margin-left: auto; display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+main { max-width: 920px; margin: 0 auto; padding: clamp(1.6rem, 4vw, 2.8rem) 16px 6rem; }
+.kicker { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: .3rem 0 0; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+h2 { margin: 2.4rem 0 .8rem; font-size: 1.35rem; letter-spacing: -.02em; }
+h3 { margin: 1.4rem 0 .4rem; font-size: 1.08rem; }
+.intro { margin: .7rem 0 0; color: var(--muted); font-size: 1.1rem; max-width: 62ch; }
+.kort { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 1.1rem 1.2rem; }
+.gitter { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.knap { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 .95rem/1 var(--sans); padding: .72rem 1.1rem; border-radius: 11px; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; text-decoration: none; }
+.knap:disabled { opacity: .45; cursor: default; }
+.knap.stille { background: var(--hover); color: var(--fg); }
+.knap.ok { background: var(--ok); color: #fff; }
+.knap.bad { background: var(--bad); color: #fff; }
+.knapper { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+label.felt { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
+select, input[type="number"], input[type="text"], input:not([type]) { font: 1rem var(--sans); padding: .62rem .8rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); min-width: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 11px; background: var(--hover); gap: 2px; }
+.seg button { font: 600 .9rem/1 var(--sans); color: var(--muted); background: none; border: 0; padding: .55rem .8rem; border-radius: 8px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.mut { color: var(--muted); }
+.lille { font-size: .88rem; }
+.barre { height: 8px; border-radius: 99px; background: var(--hover); overflow: hidden; }
+.barre i { display: block; height: 100%; background: var(--ok); border-radius: 99px; min-width: 2px; }
+.barre.bad i { background: var(--bad); }
+.barre.mid i { background: #d9a400; }
+pre.formel { font: .9rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .85rem 1.05rem; margin: .8rem 0; overflow-x: auto; white-space: pre; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips label { display: inline-flex; align-items: center; gap: 6px; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 999px; font-size: .88rem; cursor: pointer; background: var(--surface); }
+.chips input { accent-color: var(--accent); }
+.tom { padding: 1.4rem; text-align: center; color: var(--muted); }
+@media (max-width: 560px) { body { font-size: 16px; } pre.formel { font-size: .8rem; } }
+@media print {
+  .bar, .ikke-print { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .kort { box-shadow: none; border-color: #bbb; }
+}

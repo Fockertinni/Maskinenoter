@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="../auth/vagt.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Formelsamling · Maskinenoter</title>
+<link rel="stylesheet" href="../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
+<link rel="stylesheet" href="studie.css">
+<style>
+.top { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: end; margin-top: 1.4rem; }
+.indhold { columns: 2 220px; column-gap: 2rem; margin: 1.4rem 0 0; padding: 0; list-style: none; font-size: .95rem; }
+.indhold li { break-inside: avoid; padding: .15rem 0; }
+.indhold a { text-decoration: none; }
+.indhold a:hover { text-decoration: underline; }
+.fag-h { margin-top: 2.6rem; padding-bottom: .4rem; border-bottom: 2px solid var(--accent); }
+.emne { margin-top: 1.8rem; }
+.emne h2 { margin: 0 0 .2rem; font-size: 1.25rem; }
+.emne h2 a { font-size: .8rem; font-weight: 600; margin-left: .5rem; text-decoration: none; }
+.emne h3 { margin: 1rem 0 .3rem; font-size: 1rem; color: var(--muted); }
+.emne table { margin: .6rem 0; }
+.emne .tbl { overflow-x: auto; }
+@media print {
+  @page { margin: 14mm 12mm; }
+  body { font-size: 10.5pt; }
+  main { padding: 0; max-width: none; }
+  h1 { font-size: 20pt; }
+  .intro, .top, .indhold-wrap { display: none !important; }
+  .fag-h { break-before: page; margin-top: 0; }
+  .fag-h:first-of-type { break-before: avoid; }
+  .emne { break-inside: auto; margin-top: 10pt; }
+  .emne h2 { font-size: 12.5pt; break-after: avoid; }
+  .emne h2 a { display: none; }
+  .emne h3 { font-size: 10pt; color: #333; break-after: avoid; margin: 6pt 0 2pt; }
+  pre.formel { background: #f4f4f4 !important; color: #000; border-left-color: #888; font-size: 8.8pt; padding: 5pt 8pt; margin: 3pt 0 6pt; break-inside: avoid; white-space: pre-wrap; }
+  table { font-size: 9pt; }
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="tilbage" href="../index.html">‹ Maskinenoter</a>
+  <div class="hoejre"><button class="knap" id="print" style="padding:.5rem .9rem">Print / gem som PDF</button></div>
+</div></header>
+<main>
+  <p class="kicker">Samlet formelsamling</p>
+  <h1 id="h1">Formelsamling</h1>
+  <p class="intro">Formlerne fra alle emner i faget samlet ét sted. Tryk <b>Print / gem som PDF</b> og vælg “Gem som PDF” som printer for at få en fil.</p>
+  <div class="top">
+    <label class="felt">Fag <select id="fag"></select></label>
+  </div>
+  <div class="indhold-wrap"><ul class="indhold" id="indhold"></ul></div>
+  <div id="formler"><p class="tom">Henter formler…</p></div>
+</main>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let F = {}, FAG = {};
+  function klar(fn) { if (window.mnStudie) fn(); else document.addEventListener("mn-studie", fn); }
+  klar(() => {
+    const S = window.mnStudie;
+    Promise.all([S.hentJson("formler.json"), S.hentJson("fag.json")]).then(([f, fg]) => {
+      F = f; FAG = fg;
+      const fl = Object.keys(F).sort((a, b) => (FAG[a] ? FAG[a].sem : 0) - (FAG[b] ? FAG[b].sem : 0));
+      $("fag").innerHTML = fl.map(x => `<option value="${x}">${esc(FAG[x] ? FAG[x].navn : x)}</option>`).join("") + `<option value="alle">Alle fag</option>`;
+      const v = q.get("fag"); if (F[v] || v === "alle") $("fag").value = v;
+      tegn();
+    }, () => { $("formler").innerHTML = '<p class="tom">Formlerne kunne ikke hentes. Er du offline?</p>'; });
+  });
+  function tegn() {
+    const v = $("fag").value, fagListe = v === "alle" ? [...$("fag").options].map(o => o.value).filter(x => x !== "alle") : [v];
+    const navn = v === "alle" ? "alle fag" : (FAG[v] ? FAG[v].navn : v);
+    $("h1").textContent = "Formelsamling · " + (v === "alle" ? "Alle fag" : navn);
+    document.title = "Formelsamling " + navn + " · Maskinenoter";
+    const u = new URL(location.href); u.searchParams.set("fag", v); history.replaceState(null, "", u);
+    let n = 0;
+    $("indhold").innerHTML = fagListe.map(f => (fagListe.length > 1 ? `<li><b>${esc(FAG[f] ? FAG[f].navn : f)}</b></li>` : "") +
+      F[f].map(e => `<li><a href="#e${n++}">${esc(e.e)}</a></li>`).join("")).join("");
+    n = 0;
+    $("formler").innerHTML = fagListe.map(f => (fagListe.length > 1 ? `<h2 class="fag-h">${esc(FAG[f] ? FAG[f].navn : f)}</h2>` : "") +
+      F[f].map(e => `<section class="emne" id="e${n++}"><h2>${esc(e.e)}<a href="../${esc(e.u)}?vis=formler">Åbn emnet ›</a></h2>${e.html}</section>`).join("")).join("");
+    $("formler").querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "tbl"; t.before(w); w.append(t); });
+  }
+  $("fag").addEventListener("change", tegn);
+  $("print").addEventListener("click", () => window.print());
+})();
+</script>
+</body>
+</html>

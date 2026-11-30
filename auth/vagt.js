@@ -10,6 +10,11 @@
   var ROD = mig.src.replace(/auth\/vagt\.js(\?.*)?$/, "");   // sidens rod, fx https://maskinenoter.dk/
   var STIL_ID = "mn-skjul";
 
+  // Studieværktøjer (søg, favoritter, læst, fejlknap, tema, app): studie/studie.js
+  var studie = document.createElement("script");
+  studie.src = ROD + "studie/studie.js";
+  document.head.appendChild(studie);
+
   // Skjul siden med det samme (før noget tegnes)
   var stil = document.createElement("style");
   stil.id = STIL_ID;
@@ -61,6 +66,7 @@
       var klient = window.supabase.createClient(cfg.url, cfg.anonKey);
       return klient.auth.getSession().then(function (r) {
         var session = r.data && r.data.session;
+        if (!session && !navigator.onLine) { clearTimeout(nød); vis(); return; }  // offline (installeret app): vis den gemte side
         if (!session) { tilLogin(); return; }
         clearTimeout(nød);
         var bruger = session.user;

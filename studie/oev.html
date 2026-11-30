@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="../auth/vagt.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Eksamenstilstand · Maskinenoter</title>
+<link rel="stylesheet" href="../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
+<link rel="stylesheet" href="studie.css">
+<style>
+.opsaet { display: grid; gap: 1.2rem; margin-top: 1.6rem; }
+.raekke { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: end; }
+.ur { font-weight: 700; font-size: 1.05rem; padding: .3rem .7rem; border-radius: 999px; background: var(--hover); color: var(--fg); }
+.ur.lav { background: var(--bad-bg); color: var(--bad); }
+.spm { margin-top: 1.4rem; }
+.spm .nr { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.spm .tekst { margin: .35rem 0 1rem; font-weight: 600; font-size: 1.12rem; }
+.valg { display: grid; gap: 8px; }
+.valg button { text-align: left; font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .95rem; cursor: pointer; }
+.valg button:hover { border-color: var(--accent); }
+.valg button[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.tal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tal input { font: 1.05rem var(--mono); width: 12rem; }
+.prikker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.4rem; }
+.prikker button { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 600 .8rem/1 var(--sans); cursor: pointer; }
+.prikker button.svaret { background: var(--hover); color: var(--fg); }
+.prikker button.nu { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.prikker button.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--fg); }
+.prikker button.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--fg); }
+.nav { display: flex; gap: 8px; margin-top: 1.4rem; flex-wrap: wrap; }
+.nav .aflever { margin-left: auto; }
+.resultat .stort { font-size: clamp(2.6rem, 8vw, 4rem); font-weight: 750; letter-spacing: -.04em; line-height: 1; }
+.gennem { display: grid; gap: 10px; margin-top: 1rem; }
+.gennem .g { padding: .9rem 1rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.gennem .g.ok { border-left: 4px solid var(--ok); }
+.gennem .g.bad { border-left: 4px solid var(--bad); }
+.gennem .g .q { font-weight: 600; }
+.gennem .g .s { margin-top: .4rem; font-size: .94rem; }
+.gennem .g .f { margin-top: .4rem; font-size: .92rem; color: var(--muted); }
+.emnetab td:last-child, .emnetab th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="tilbage" id="tilbage" href="../index.html">‹ Maskinenoter</a>
+  <div class="hoejre"><span id="taeller"></span><span class="ur" id="ur" hidden></span></div>
+</div></header>
+<main>
+  <p class="kicker">Eksamenstilstand</p>
+  <h1 id="h1">Prøv dig selv på tid</h1>
+
+  <section id="s-opsaet">
+    <p class="intro">Tilfældige spørgsmål på tværs af et helt fag. Du får først svarene, når du afleverer, ligesom til eksamen.</p>
+    <div class="opsaet kort">
+      <div class="raekke">
+        <label class="felt">Fag <select id="fag"></select></label>
+        <label class="felt">Antal spørgsmål <select id="antal"><option>10</option><option selected>20</option><option>30</option><option value="999">Alle</option></select></label>
+        <label class="felt">Tid <select id="tid"><option value="10">10 min</option><option value="20" selected>20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="0">Uden tid</option></select></label>
+      </div>
+      <div>
+        <div class="seg" role="group" aria-label="Hvilke spørgsmål" id="hvilke">
+          <button type="button" data-k="alle" aria-pressed="true">Alle spørgsmål</button>
+          <button type="button" data-k="fejl" aria-pressed="false">Kun dem jeg har svaret forkert på</button>
+        </div>
+        <p class="mut lille" id="fejlinfo" style="margin:.5rem 0 0"></p>
+      </div>
+      <div>
+        <p style="margin:0 0 .5rem;font-weight:600;font-size:.92rem">Emner <button type="button" class="knap stille" id="alleEmner" style="padding:.3rem .6rem;font-size:.8rem;margin-left:.4rem">Vælg alle/ingen</button></p>
+        <div class="chips" id="emner"></div>
+      </div>
+      <div class="knapper"><button class="knap" id="start">Start prøven</button><span class="mut lille" id="startinfo"></span></div>
+    </div>
+    <div id="historik"></div>
+  </section>
+
+  <section id="s-proeve" hidden>
+    <div class="spm kort">
+      <div class="nr" id="nr"></div>
+      <div class="tekst" id="tekst"></div>
+      <div id="svarfelt"></div>
+    </div>
+    <div class="nav">
+      <button class="knap stille" id="forrige">‹ Forrige</button>
+      <button class="knap stille" id="naeste">Næste ›</button>
+      <button class="knap aflever" id="aflever">Aflever</button>
+    </div>
+    <div class="prikker" id="prikker" aria-label="Spørgsmål"></div>
+  </section>
+
+  <section id="s-resultat" class="resultat" hidden></section>
+</main>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  let S, QUIZ = {}, FAG = {}, fejlSet = new Set(), proever = [];
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ren = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); };
+  const tolk = s => { s = String(s).replace(/[\s ]/g, "").replace("−", "-");
+    if (!/^-?[\d.,]+$/.test(s)) return [];
+    if (s.includes(",")) return [parseFloat(s.replace(/\./g, "").replace(",", "."))];
+    if ((s.match(/\./g) || []).length > 1) return [parseFloat(s.replace(/\./g, ""))];
+    const ud = [parseFloat(s)]; if (/^-?\d+\.\d{3}$/.test(s)) ud.push(parseFloat(s.replace(".", ""))); return ud; };
+  const fmt = x => Number(x).toLocaleString("da-DK", { maximumFractionDigits: 4 });
+  const id = x => x.u + "#" + x.n;
+  const bland = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let hvilke = q.get("kun") === "fejl" ? "fejl" : "alle";
+
+  function klar(fn) { if (window.mnStudie) fn(); else document.addEventListener("mn-studie", fn); }
+  klar(() => {
+    S = window.mnStudie;
+    Promise.all([S.hentJson("quiz.json"), S.hentJson("fag.json")]).then(([qz, fg]) => {
+      QUIZ = qz; FAG = fg;
+      const fagListe = Object.keys(QUIZ).sort((a, b) => (FAG[b] ? FAG[b].sem : 0) - (FAG[a] ? FAG[a].sem : 0));
+      $("fag").innerHTML = fagListe.map(f => `<option value="${f}">${esc(FAG[f] ? FAG[f].navn : f)}</option>`).join("");
+      const valgt = q.get("fag") || S.lsGet("mn-s-oevfag", "");
+      if (QUIZ[valgt]) $("fag").value = valgt;
+      lokalFejl(); tegnOpsaet();
+      hentFejlFraProfil();
+    }, () => { $("s-opsaet").innerHTML = '<p class="tom">Spørgsmålene kunne ikke hentes. Er du offline?</p>'; });
+  });
+
+  /* ---------- hvilke spørgsmål har man svaret forkert på ---------- */
+  function noegleTilU(k) { const m = k.match(/^mn-([a-z0-9]+)-([a-z0-9-]+)$/); return m ? `noter/${m[1]}/${m[2]}.html` : null; }
+  function fraQuizData(u, data) {
+    if (!u || !data || data.vurd) return;
+    Object.keys(data).forEach(n => {
+      const g = data[n]; if (!g) return;
+      const faerdig = g.valgt != null || g.ok || g.forsog >= 2 || g.opgivet;
+      if (!faerdig) return;
+      if (g.ok) fejlSet.delete(u + "#" + n); else fejlSet.add(u + "#" + n);
+    });
+  }
+  function lokalFejl() {
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), u = noegleTilU(k); if (u && !/\/quiz\.html$/.test(u)) fraQuizData(u, JSON.parse(localStorage.getItem(k))); } } catch (e) {}
+    const oev = S.lsGet("mn-s-oevfejl", {}); Object.keys(oev).forEach(k => { if (oev[k]) fejlSet.add(k); else fejlSet.delete(k); });
+    proever = S.lsGet("mn-s-proever", []);
+  }
+  function hentFejlFraProfil() {
+    S.medAuth(a => {
+      Promise.all([
+        a.klient.from("quizstatus").select("noegle,sti,data"),
+        a.klient.from("studiedata").select("noegle,data").in("noegle", ["oevfejl", "proever"]),
+      ]).then(([r1, r2]) => {
+        if (!r1.error) r1.data.forEach(r => { const u = noegleTilU(r.noegle); if (u && !/\/quiz\.html$/.test(u)) fraQuizData(u, r.data); });
+        if (!r2.error) r2.data.forEach(r => {
+          if (r.noegle === "oevfejl") { Object.keys(r.data || {}).forEach(k => { if (r.data[k]) fejlSet.add(k); else fejlSet.delete(k); }); S.lsSet("mn-s-oevfejl", r.data); }
+          if (r.noegle === "proever" && Array.isArray(r.data) && r.data.length >= proever.length) { proever = r.data; S.lsSet("mn-s-proever", proever); }
+        });
+        if (!$("s-opsaet").hidden) tegnOpsaet();
+      });
+    });
+  }
+
+  /* ---------- opsætning ---------- */
+  function puljeFor(fag) {
+    const valgte = new Set([...document.querySelectorAll("#emner input:checked")].map(i => i.value));
+    return (QUIZ[fag] || []).filter(x => valgte.has(x.u) && (hvilke === "alle" || fejlSet.has(id(x))));
+  }
+  function tegnEmner() {
+    const fag = $("fag").value, set = new Map();
+    (QUIZ[fag] || []).forEach(x => { if (!set.has(x.u)) set.set(x.u, { e: x.e, n: 0, f: 0 }); const s = set.get(x.u); s.n++; if (fejlSet.has(id(x))) s.f++; });
+    $("emner").innerHTML = [...set].map(([u, s]) => `<label><input type="checkbox" value="${esc(u)}" checked> ${esc(s.e)} <span class="mut">(${hvilke === "fejl" ? s.f : s.n})</span></label>`).join("");
+  }
+  function tegnInfo() {
+    const fag = $("fag").value, p = puljeFor(fag), alleFejl = (QUIZ[fag] || []).filter(x => fejlSet.has(id(x))).length;
+    $("fejlinfo").textContent = alleFejl ? `Du har ${alleFejl} spørgsmål i ${FAG[fag] ? FAG[fag].navn : fag}, som du sidst svarede forkert på.` : "Du har ikke svaret forkert på nogen spørgsmål i faget endnu (eller ikke taget quizzerne).";
+    const n = Math.min(+$("antal").value, p.length);
+    $("startinfo").textContent = p.length ? `${n} af ${p.length} mulige spørgsmål` : "Ingen spørgsmål at vælge mellem.";
+    $("start").disabled = !p.length;
+    document.querySelectorAll("#hvilke button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === hvilke));
+  }
+  function tegnOpsaet() {
+    $("s-opsaet").hidden = false; $("s-proeve").hidden = $("s-resultat").hidden = true; $("ur").hidden = true; $("taeller").textContent = "";
+    $("h1").textContent = "Prøv dig selv på tid";
+    tegnEmner(); tegnInfo(); tegnHistorik();
+  }
+  function tegnHistorik() {
+    const fag = $("fag").value, l = proever.filter(p => p.fag === fag).slice(-8).reverse();
+    $("historik").innerHTML = l.length ? `<h2>Dine seneste prøver i ${esc(FAG[fag] ? FAG[fag].navn : fag)}</h2><div class="kort"><table><tr><th>Dato</th><th>Spørgsmål</th><th>Tid</th><th>Rigtige</th></tr>${l.map(p =>
+      `<tr><td>${new Date(p.t).toLocaleDateString("da-DK", { day: "numeric", month: "short" })}</td><td>${p.antal}${p.kun === "fejl" ? " (fejl)" : ""}</td><td>${Math.round(p.sek / 60)} min</td><td><b>${Math.round(100 * p.rigtige / p.antal)} %</b> · ${p.rigtige}/${p.antal}</td></tr>`).join("")}</table></div>` : "";
+  }
+  $("fag").addEventListener("change", () => { S.lsSet("mn-s-oevfag", $("fag").value); tegnEmner(); tegnInfo(); tegnHistorik(); });
+  $("antal").addEventListener("change", tegnInfo);
+  $("emner").addEventListener("change", tegnInfo);
+  $("alleEmner").addEventListener("click", () => { const ib = [...document.querySelectorAll("#emner input")], alle = ib.every(i => i.checked); ib.forEach(i => i.checked = !alle); tegnInfo(); });
+  $("hvilke").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; hvilke = b.dataset.k; tegnEmner(); tegnInfo(); });
+
+  /* ---------- selve prøven ---------- */
+  let P = null, urTimer = null;
+  $("start").addEventListener("click", () => {
+    const fag = $("fag").value, pulje = bland(puljeFor(fag)), n = Math.min(+$("antal").value, pulje.length);
+    if (!n) return;
+    P = { fag, spm: pulje.slice(0, n), svar: [], pos: 0, start: Date.now(), min: +$("tid").value, kun: hvilke };
+    $("s-opsaet").hidden = true; $("s-proeve").hidden = false;
+    $("h1").textContent = FAG[fag] ? FAG[fag].navn : fag;
+    if (P.min) { $("ur").hidden = false; urTimer = setInterval(tik, 500); tik(); }
+    tegnSpm(); window.scrollTo(0, 0);
+  });
+  function tik() {
+    const rest = Math.max(0, P.min * 60 - (Date.now() - P.start) / 1000), m = Math.floor(rest / 60), s = Math.floor(rest % 60);
+    $("ur").textContent = `${m}:${String(s).padStart(2, "0")}`;
+    $("ur").classList.toggle("lav", rest < 60);
+    if (rest <= 0) { aflever(true); }
+  }
+  const besvaret = i => { const v = P.svar[i]; return v && (v.valg != null || (v.tal != null && v.tal !== "")); };
+  function tegnSpm() {
+    const i = P.pos, s = P.spm[i], v = P.svar[i] || {};
+    $("nr").textContent = `Spørgsmål ${i + 1} af ${P.spm.length} · ${s.e}`;
+    $("tekst").innerHTML = s.q;
+    if (s.valg) {
+      $("svarfelt").innerHTML = `<div class="valg">${s.valg.map((t, j) => `<button type="button" data-j="${j}" aria-pressed="${v.valg === j}">${t}</button>`).join("")}</div>`;
+    } else {
+      $("svarfelt").innerHTML = `<div class="tal"><input inputmode="decimal" aria-label="Dit svar" placeholder="Dit svar" value="${esc(v.tal || "")}"> <span class="mut">${s.enhed || ""}</span></div><p class="mut lille" style="margin:.6rem 0 0">Komma og punktum virker begge.</p>`;
+      const inp = $("svarfelt").querySelector("input");
+      inp.addEventListener("input", () => { P.svar[i] = { tal: inp.value }; tegnPrikker(); });
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") flyt(1); });
+      if (matchMedia("(pointer:fine)").matches) inp.focus();
+    }
+    $("taeller").textContent = `${P.svar.filter((x, k) => besvaret(k)).length}/${P.spm.length} besvaret`;
+    $("forrige").disabled = i === 0; $("naeste").disabled = i === P.spm.length - 1;
+    afleverKlar = false; $("aflever").textContent = "Aflever";
+    tegnPrikker();
+  }
+  $("svarfelt").addEventListener("click", e => {
+    const b = e.target.closest("button[data-j]"); if (!b) return;
+    P.svar[P.pos] = { valg: +b.dataset.j };
+    $("svarfelt").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    tegnPrikker(); $("taeller").textContent = `${P.svar.filter((x, k) => besvaret(k)).length}/${P.spm.length} besvaret`;
+  });
+  function tegnPrikker() {
+    $("prikker").innerHTML = P.spm.map((s, k) => `<button type="button" data-k="${k}" class="${besvaret(k) ? "svaret" : ""} ${k === P.pos ? "nu" : ""}" aria-label="Spørgsmål ${k + 1}${besvaret(k) ? ", besvaret" : ""}">${k + 1}</button>`).join("");
+  }
+  $("prikker").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; P.pos = +b.dataset.k; tegnSpm(); });
+  function flyt(d) { const n = P.pos + d; if (n >= 0 && n < P.spm.length) { P.pos = n; tegnSpm(); } }
+  $("forrige").addEventListener("click", () => flyt(-1));
+  $("naeste").addEventListener("click", () => flyt(1));
+  let afleverKlar = false;
+  $("aflever").addEventListener("click", () => {
+    const mangler = P.spm.length - P.spm.filter((s, k) => besvaret(k)).length;
+    if (mangler && !afleverKlar) { afleverKlar = true; $("aflever").textContent = `${mangler} ubesvarede. Aflever alligevel?`; return; }
+    aflever(false);
+  });
+  document.addEventListener("keydown", e => {
+    if ($("s-proeve").hidden || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight") flyt(1); if (e.key === "ArrowLeft") flyt(-1);
+    const s = P && P.spm[P.pos]; if (s && s.valg && /^[1-9]$/.test(e.key) && +e.key <= s.valg.length) { const b = $("svarfelt").querySelectorAll("button")[+e.key - 1]; if (b) b.click(); }
+  });
+  addEventListener("beforeunload", e => { if (P && !P.slut && !$("s-proeve").hidden) { e.preventDefault(); e.returnValue = ""; } });
+
+  function rigtig(s, v) {
+    if (!v) return false;
+    if (s.valg) return v.valg === s.rigtig;
+    const xs = tolk(v.tal || ""); return xs.length > 0 && xs.some(x => !isNaN(x) && Math.abs(x - s.tal) <= Math.max(s.tol || 0, Math.abs(s.tal) * 1e-9));
+  }
+  function aflever(tidenUde) {
+    if (P.slut) return;
+    clearInterval(urTimer); P.slut = Date.now();
+    const sek = Math.round((P.slut - P.start) / 1000);
+    const res = P.spm.map((s, i) => ({ s, v: P.svar[i], ok: rigtig(s, P.svar[i]), svaret: besvaret(i) }));
+    const r = res.filter(x => x.ok).length, n = res.length, pct = Math.round(100 * r / n);
+    // gem: fejl-listen, prøvehistorik og quizsvar (til Martins statistik)
+    const oev = S.lsGet("mn-s-oevfejl", {});
+    res.forEach(x => { if (x.svaret) oev[id(x.s)] = !x.ok; });
+    S.lsSet("mn-s-oevfejl", oev);
+    proever.push({ fag: P.fag, antal: n, rigtige: r, sek, t: Date.now(), kun: P.kun });
+    proever = proever.slice(-100); S.lsSet("mn-s-proever", proever);
+    S.medAuth(a => {
+      const k = a.klient, nu = new Date().toISOString();
+      k.from("studiedata").upsert([{ bruger_id: a.bruger.id, noegle: "oevfejl", data: oev, opdateret: nu }, { bruger_id: a.bruger.id, noegle: "proever", data: proever, opdateret: nu }], { onConflict: "bruger_id,noegle" }).then(() => {});
+      const raekker = res.filter(x => x.svaret).map(x => ({ sti: x.s.u, nr: x.s.n, spoergsmaal: ren(x.s.q).slice(0, 300), rigtigt: x.ok, forsoeg: 1 }));
+      if (raekker.length) k.from("quizsvar").insert(raekker).then(() => {});
+    });
+    res.forEach(x => { if (x.svaret) { if (x.ok) fejlSet.delete(id(x.s)); else fejlSet.add(id(x.s)); } });
+
+    // pr. emne
+    const emner = new Map();
+    res.forEach(x => { if (!emner.has(x.s.e)) emner.set(x.s.e, { r: 0, n: 0, u: x.s.u }); const e = emner.get(x.s.e); e.n++; if (x.ok) e.r++; });
+    const forkerte = res.filter(x => !x.ok).length;
+    $("s-proeve").hidden = true; $("ur").hidden = true; $("taeller").textContent = "";
+    $("s-resultat").hidden = false;
+    $("s-resultat").innerHTML = `
+      <div class="kort" style="margin-top:1.4rem">
+        ${tidenUde ? '<p class="mut" style="margin:0 0 .6rem"><b>Tiden er gået.</b> Prøven blev afleveret automatisk.</p>' : ""}
+        <div class="stort">${pct} %</div>
+        <p style="margin:.5rem 0 0">${r} af ${n} rigtige på ${Math.floor(sek / 60)} min ${sek % 60} s.
+        ${pct >= 80 ? "Flot. Du er godt klædt på til dette." : pct >= 50 ? "Godt på vej. Øv de emner, der halter herunder." : "Der er noget at tage fat på. Start med de svageste emner herunder."}</p>
+        <div class="knapper" style="margin-top:1rem">
+          ${forkerte ? `<button class="knap" id="igenFejl">Øv de ${forkerte} forkerte igen</button>` : ""}
+          <button class="knap stille" id="ny">Ny prøve</button>
+        </div>
+      </div>
+      <h2>Pr. emne</h2>
+      <div class="kort"><table class="emnetab"><tr><th>Emne</th><th></th><th>Rigtige</th></tr>${[...emner].sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n).map(([e, x]) => {
+        const p = Math.round(100 * x.r / x.n);
+        return `<tr><td><a href="../${esc(x.u)}?vis=noter">${esc(e)}</a></td><td style="width:35%"><div class="barre ${p < 50 ? "bad" : p < 80 ? "mid" : ""}"><i style="width:${p}%"></i></div></td><td>${x.r}/${x.n}</td></tr>`; }).join("")}</table></div>
+      <h2>Gennemgang</h2>
+      <div class="gennem">${res.map((x, i) => {
+        const s = x.s, v = x.v || {};
+        const dit = !x.svaret ? "<em>Ikke besvaret</em>" : s.valg ? s.valg[v.valg] : esc(v.tal) + " " + (s.enhed || "");
+        const facit = s.valg ? s.valg[s.rigtig] : fmt(s.tal) + " " + (s.enhed || "");
+        return `<div class="g ${x.ok ? "ok" : "bad"}"><div class="mut lille">${i + 1} · ${esc(s.e)}</div><div class="q">${s.q}</div>
+          <div class="s">${x.ok ? "<b>Rigtigt:</b> " + dit : "<b>Dit svar:</b> " + dit + "<br><b>Rigtigt svar:</b> " + facit}</div>
+          ${s.losning && !x.ok ? `<div class="f">${s.losning}</div>` : ""}${s.f ? `<div class="f">${s.f}</div>` : ""}</div>`; }).join("")}</div>`;
+    const ig = $("igenFejl");
+    if (ig) ig.addEventListener("click", () => {
+      hvilke = "fejl"; const ids = new Set(res.filter(x => !x.ok).map(x => x.s.u));
+      tegnOpsaet(); document.querySelectorAll("#emner input").forEach(i => i.checked = ids.has(i.value)); tegnInfo(); window.scrollTo(0, 0);
+    });
+    $("ny").addEventListener("click", () => { tegnOpsaet(); window.scrollTo(0, 0); });
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+</body>
+</html>
