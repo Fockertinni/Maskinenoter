@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Log ind · Maskinenoter</title>
+<style>
+:root{--bg:#0a131c;--surface:#122130;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;--ok:#6fd08c;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(90% 70% at 70% 0%,#14283b,var(--bg) 70%) fixed var(--bg);color:var(--fg);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  display:grid;place-items:center;padding:24px 16px;min-height:100vh}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.kort{width:100%;max-width:420px}
+.mark{display:flex;align-items:center;gap:.55rem;font-weight:600;letter-spacing:.01em;margin-bottom:1.6rem;color:var(--fg);text-decoration:none}
+.mark svg{width:26px;height:26px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 .4rem;font-weight:650}
+.under{color:var(--muted);margin:0 0 1.5rem}
+.faner{display:flex;gap:.3rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:1.4rem}
+.faner button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.95rem;padding:.55rem .4rem;border-radius:9px;cursor:pointer}
+.faner button[aria-selected=true]{background:#1d3247;color:var(--fg);font-weight:600}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-size:.92rem;color:var(--muted)}
+input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--focus)}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+button.knap{font:inherit;font-weight:600;border:0;border-radius:10px;padding:.8rem 1rem;background:var(--accent);color:#1a0d02;cursor:pointer;margin-top:.3rem}
+button.knap:disabled{opacity:.6;cursor:default}
+.link{background:none;border:0;color:var(--muted);font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;padding:0;justify-self:start}
+.besked{margin:0;padding:.7rem .85rem;border-radius:10px;font-size:.94rem;border:1px solid var(--line);background:var(--surface)}
+.besked.fejl{border-color:#6a2c26;color:var(--fejl)}
+.besked.ok{border-color:#245a36;color:var(--ok)}
+.fod{color:var(--muted);font-size:.85rem;margin-top:1.6rem}
+@media (max-width:380px){.to{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="kort">
+  <a class="mark" href="index.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="#f08a35"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Maskinenoter</a>
+  <h1 id="overskrift">Log ind</h1>
+  <p class="under" id="underoverskrift">Noterne er gratis for alle maskinmesterstuderende. Du skal bare have en profil.</p>
+
+  <div class="faner" role="tablist" id="faner">
+    <button type="button" role="tab" data-fane="ind" aria-selected="true">Log ind</button>
+    <button type="button" role="tab" data-fane="opret" aria-selected="false">Opret profil</button>
+  </div>
+
+  <p class="besked" id="besked" role="status" hidden></p>
+
+  <!-- Log ind -->
+  <form id="f-ind" data-fane="ind">
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <label>Adgangskode<input type="password" name="kode" autocomplete="current-password" required></label>
+    <button class="knap" type="submit">Log ind</button>
+    <button class="link" type="button" id="glemt">Glemt adgangskode?</button>
+  </form>
+
+  <!-- Opret profil -->
+  <form id="f-opret" data-fane="opret" hidden>
+    <label>Navn<input name="navn" autocomplete="name" required maxlength="80"></label>
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <label>Adgangskode (mindst 8 tegn)<input type="password" name="kode" autocomplete="new-password" minlength="8" required></label>
+    <div class="to">
+      <label>Skole
+        <select name="skole" required>
+          <option value="" disabled selected>Vælg</option>
+          <option>Aarhus Maskinmesterskole</option>
+          <option>Fredericia Maskinmesterskole</option>
+          <option>Maskinmesterskolen København</option>
+          <option>MARTEC (Frederikshavn)</option>
+          <option>SIMAC (Svendborg)</option>
+          <option>Anden</option>
+        </select>
+      </label>
+      <label>Semester
+        <select name="semester" required>
+          <option value="" disabled selected>Vælg</option>
+          <option>M1</option><option>M2</option><option>M3</option><option>M4</option><option>M5</option>
+          <option>M6</option><option>M7</option><option>M8</option><option>M9</option><option>Færdig</option><option>Andet</option>
+        </select>
+      </label>
+    </div>
+    <button class="knap" type="submit">Opret profil</button>
+  </form>
+
+  <!-- Glemt kode -->
+  <form id="f-glemt" data-fane="glemt" hidden>
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <button class="knap" type="submit">Send link til ny kode</button>
+    <button class="link" type="button" data-til="ind">Tilbage til log ind</button>
+  </form>
+
+  <!-- Ny kode (efter klik på link i mail) -->
+  <form id="f-nykode" data-fane="nykode" hidden>
+    <label>Ny adgangskode (mindst 8 tegn)<input type="password" name="kode" autocomplete="new-password" minlength="8" required></label>
+    <button class="knap" type="submit">Gem ny kode</button>
+  </form>
+
+  <p class="fod">Vi gemmer dit navn, din skole og hvilke sider du besøger, så vi kan se hvordan noterne bliver brugt. Intet bliver delt med andre.</p>
+</main>
+
+<script src="auth/config.js"></script>
+<script src="auth/supabase.js"></script>
+<script>
+(function () {
+  "use strict";
+  var cfg = window.MN_AUTH || {};
+  var params = new URLSearchParams(location.search);
+  // Kun adresser på samme side må bruges som "tilbage til"
+  var til = params.get("til");
+  try { var u = til ? new URL(til, location.href) : null; til = (u && u.origin === location.origin) ? u.href : null; } catch (e) { til = null; }
+  if (!til || /login\.html/.test(til)) til = new URL("index.html", location.href).href;
+
+  var $ = function (s) { return document.querySelector(s); };
+  var besked = $("#besked");
+  function sig(tekst, type) { besked.textContent = tekst; besked.className = "besked" + (type ? " " + type : ""); besked.hidden = !tekst; }
+
+  var TITLER = {
+    ind:    ["Log ind", "Noterne er gratis for alle maskinmesterstuderende. Du skal bare have en profil."],
+    opret:  ["Opret profil", "Det tager et halvt minut. Så har du adgang til alle noter, modeller og quizzer."],
+    glemt:  ["Glemt adgangskode", "Skriv din e-mail, så sender vi et link, hvor du kan vælge en ny kode."],
+    nykode: ["Vælg ny adgangskode", "Skriv din nye kode herunder."],
+  };
+  function fane(navn) {
+    document.querySelectorAll("form[data-fane]").forEach(function (f) { f.hidden = f.dataset.fane !== navn; });
+    document.querySelectorAll("#faner button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.fane === navn)); });
+    $("#faner").hidden = (navn === "glemt" || navn === "nykode");
+    $("#overskrift").textContent = TITLER[navn][0];
+    $("#underoverskrift").textContent = TITLER[navn][1];
+    sig("");
+    var første = document.querySelector('form[data-fane="' + navn + '"] input');
+    if (første) første.focus();
+  }
+  document.querySelectorAll("#faner button").forEach(function (b) { b.onclick = function () { fane(b.dataset.fane); }; });
+  $("#glemt").onclick = function () { fane("glemt"); };
+  document.querySelectorAll("[data-til]").forEach(function (b) { b.onclick = function () { fane(b.dataset.til); }; });
+  if (params.get("fane") === "opret") fane("opret");
+
+  if (!cfg.url || !cfg.anonKey) {
+    sig("Login er ikke sat op endnu. Siden kan bruges uden login.", "ok");
+    document.querySelectorAll("form button").forEach(function (b) { b.disabled = true; });
+    return;
+  }
+
+  var klient = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+  var DANSK = {
+    "Invalid login credentials": "Forkert e-mail eller adgangskode.",
+    "Email not confirmed": "Du skal først bekræfte din e-mail. Tjek din indbakke (og spam).",
+    "User already registered": "Der findes allerede en profil med den e-mail. Prøv at logge ind.",
+    "Password should be at least 8 characters.": "Adgangskoden skal være mindst 8 tegn.",
+    "Unable to validate email address: invalid format": "E-mailen ser forkert ud.",
+  };
+  function oversæt(fejl) {
+    var m = (fejl && fejl.message) || String(fejl);
+    if (DANSK[m]) return DANSK[m];
+    if (/rate limit|too many/i.test(m)) return "For mange forsøg lige nu. Vent et par minutter og prøv igen.";
+    if (/password/i.test(m) && /least|short|weak/i.test(m)) return "Adgangskoden er for svag. Brug mindst 8 tegn.";
+    return "Noget gik galt: " + m;
+  }
+  function travl(form, ja) { form.querySelectorAll("button").forEach(function (b) { b.disabled = ja; }); }
+
+  // Er man allerede logget ind, går man direkte videre
+  var gendanner = params.get("nykode") === "1" || /type=recovery/.test(location.hash);
+  klient.auth.onAuthStateChange(function (h) { if (h === "PASSWORD_RECOVERY") { gendanner = true; fane("nykode"); } });
+  if (gendanner) fane("nykode");
+  else klient.auth.getSession().then(function (r) { if (r.data.session) location.replace(til); });
+
+  $("#f-ind").onsubmit = function (e) {
+    e.preventDefault(); var f = e.target; travl(f, true); sig("Logger ind …");
+    klient.auth.signInWithPassword({ email: f.email.value.trim(), password: f.kode.value }).then(function (r) {
+      travl(f, false);
+      if (r.error) return sig(oversæt(r.error), "fejl");
+      location.replace(til);
+    });
+  };
+
+  $("#f-opret").onsubmit = function (e) {
+    e.preventDefault(); var f = e.target; travl(f, true); sig("Opretter profil …");
+    klient.auth.signUp({
+      email: f.email.value.trim(), password: f.kode.value,
+      options: {
+        data: { navn: f.navn.value.trim(), skole: f.skole.value, semester: f.semester.value },
+        emailRedirectTo: new URL("login.html?til=" + encodeURIComponent(til), location.href).href,
+      },
+    }).then(function (r) {
+      travl(f, false);
+      if (r.error) return sig(oversæt(r.error), "fejl");
+      if (r.data.session) return location.replace(til);           // "Confirm email" er slået fra
+      // Supabase svarer uden fejl, hvis e-mailen allerede findes (for ikke at afsløre brugere)
+      if (r.data.user && r.data.user.identities && r.data.user.identities.length === 0)
+        return sig("Der findes allerede en profil med den e-mail. Prøv at logge ind.", "fejl");
+      sig("Profilen er oprettet. Tjek din e-mail og klik på linket for at bekræfte, så er du inde.", "ok");
+    });
+  };
+
+  $("#f-glemt").onsubmit = function (e) {
+    e.preventDefault(); var f = e.target; travl(f, true); sig("Sender …");
+    klient.auth.resetPasswordForEmail(f.email.value.trim(), { redirectTo: new URL("login.html?nykode=1", location.href).href }).then(function (r) {
+      travl(f, false);
+      if (r.error) return sig(oversæt(r.error), "fejl");
+      sig("Hvis e-mailen har en profil, har vi sendt et link. Tjek også spam.", "ok");
+    });
+  };
+
+  $("#f-nykode").onsubmit = function (e) {
+    e.preventDefault(); var f = e.target; travl(f, true); sig("Gemmer …");
+    klient.auth.updateUser({ password: f.kode.value }).then(function (r) {
+      travl(f, false);
+      if (r.error) return sig(oversæt(r.error), "fejl");
+      sig("Din nye kode er gemt. Du sendes videre …", "ok");
+      setTimeout(function () { location.replace(new URL("index.html", location.href).href); }, 1200);
+    });
+  };
+})();
+</script>
+</body>
+</html>

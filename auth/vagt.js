@@ -1,0 +1,80 @@
+/* Maskinenoter: login-vagt.
+   Ligger øverst i <head> på alle sider: <script src="(sti)/auth/vagt.js"></script>
+   1. Skjuler siden, indtil vi ved om du er logget ind.
+   2. Ikke logget ind -> sendes til login.html (og tilbage bagefter).
+   3. Logget ind -> siden vises, og visningen gemmes i tabellen sidevisninger.
+   Formålet er at se hvem der bruger siden. Filerne er stadig offentlige på GitHub. */
+(function () {
+  "use strict";
+  var mig = document.currentScript;
+  var ROD = mig.src.replace(/auth\/vagt\.js(\?.*)?$/, "");   // sidens rod, fx https://maskinenoter.dk/
+  var STIL_ID = "mn-skjul";
+
+  // Skjul siden med det samme (før noget tegnes)
+  var stil = document.createElement("style");
+  stil.id = STIL_ID;
+  stil.textContent = "html{visibility:hidden!important;background:#0a131c}";
+  document.head.appendChild(stil);
+  function vis() { var s = document.getElementById(STIL_ID); if (s) s.remove(); }
+
+  // Nødudgang: hvis noget hænger (fx ingen net til Supabase), vises siden efter 8 s
+  var nød = setTimeout(vis, 8000);
+
+  function hent(src) {
+    return new Promise(function (ok, fejl) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = ok; s.onerror = fejl;
+      document.head.appendChild(s);
+    });
+  }
+
+  var påVej = false;
+  function tilLogin() {
+    if (påVej) return;
+    påVej = true;
+    location.replace(ROD + "login.html?til=" + encodeURIComponent(location.href));
+  }
+
+  // Sti relativt til sidens rod, fx "noter/el2/trefaset.html?vis=quiz#m5"
+  function sti() {
+    var her = location.href;
+    return her.indexOf(ROD) === 0 ? her.slice(ROD.length) || "index.html" : location.pathname + location.search + location.hash;
+  }
+
+  var sidst = null;
+  function log(klient, bruger) {
+    var s = sti();
+    if (s === sidst) return;          // samme side to gange i træk tæller kun én gang
+    sidst = s;
+    klient.from("sidevisninger").insert({ bruger_id: bruger.id, sti: s.slice(0, 500), titel: (document.title || "").slice(0, 200) })
+      .then(function (r) { if (r.error) console.warn("Maskinenoter: kunne ikke gemme sidevisning", r.error.message); });
+  }
+
+  hent(ROD + "auth/config.js").then(function () {
+    var cfg = window.MN_AUTH || {};
+    if (!cfg.url || !cfg.anonKey) { clearTimeout(nød); vis(); return; }  // login ikke sat op endnu
+    return (window.supabase ? Promise.resolve() : hent(ROD + "auth/supabase.js")).then(function () {
+      var klient = window.supabase.createClient(cfg.url, cfg.anonKey);
+      return klient.auth.getSession().then(function (r) {
+        var session = r.data && r.data.session;
+        if (!session) { tilLogin(); return; }
+        clearTimeout(nød);
+        var bruger = session.user;
+        window.mnAuth = {
+          klient: klient,
+          bruger: bruger,
+          navn: (bruger.user_metadata && bruger.user_metadata.navn) || bruger.email,
+          logUd: function () { return klient.auth.signOut().then(tilLogin); },
+        };
+        vis();
+        log(klient, bruger);
+        window.addEventListener("hashchange", function () { log(klient, bruger); });
+        klient.auth.onAuthStateChange(function (hændelse) { if (hændelse === "SIGNED_OUT") tilLogin(); });
+        document.dispatchEvent(new CustomEvent("mn-auth", { detail: window.mnAuth }));
+      });
+    });
+  }).catch(function (e) {
+    console.warn("Maskinenoter: login kunne ikke indlæses", e);
+    clearTimeout(nød); vis();
+  });
+})();
