@@ -778,7 +778,7 @@ LAB.reset=()=>{S.f.run=false;S.f.loc=true;S.f.ref=1500;S.f.ex=0;};
 function setLoad(frac){const save=S.on,ck=S.checking;S.on=true;S.checking=true;try{const target=frac*MN8;const n=S.f.ref,w=n*PI/30;TPC=null;const Rl=rLoad();if(!isFinite(Rl)||!w)return;const Tel=Math.max(0,target);S.f.ex=clamp(Math.sqrt(Tel*(SM.Ra+Rl)/(SM.kmax**2*w)),0,1);}finally{S.on=save;S.checking=ck;TPC=null;}}
 
 /* ---------- aktiviteter ---------- */
-const W_ALL=[['S.L1','FO.L1'],['S.L2','FO.L2'],['S.L3','FO.L3'],['S.PE','FO.PE'],['FO.U','M.U'],['FO.V','M.V'],['FO.W','M.W'],['FO.PE2','M.PE'],['T.A1','D.R1'],['T.A2','D.R2'],['D.R2','D.R3'],['M.PE','T.PE'],['T.PE','D.PE'],['CA.V1','S.L1'],['CA.N','S.N']];
+const W_ALL=[['S.L1','FO.L1'],['S.L2','FO.L2'],['S.L3','FO.L3'],['S.PE','FO.PE'],['FO.U','M.U'],['FO.V','M.V'],['FO.W','M.W'],['FO.PE2','M.PE'],['T.A1','D.R1'],['D.R1','D.R2'],['T.A2','D.Rn'],['M.PE','T.PE'],['T.PE','D.PE'],['CA.V1','S.L1'],['CA.N','S.N']];
 const go=(n,fr)=>{S.f.loc=true;S.f.run=true;S.f.ref=n;S.f.zero=SM.Pdc/(n*PI/30);setLoad(fr);};
 LAB.acts={
  1:{name:'1 · Tomgang',desc:'Forbind frekvensomformeren til nettet og til reluktansmotoren (Harting-stik), og momentbænken til modstandskassen. Local, sætpunkt 1500 o/min, Start. Mål U<sub>f</sub>, I<sub>n,RMS</sub>, P, Q og cos φ før frekvensomformeren. Flyt tangen og mål I<sub>RMS</sub> efter frekvensomformeren i tomgang.',wires:W_ALL,vals(){S.f.ref=1500;S.f.ex=0;},test(){go(1500,0);}},
@@ -789,7 +789,8 @@ LAB.acts={
 /* ---------- tjek ---------- */
 LAB.checks=function(tp){const out=[];const ok=(t,c)=>out.push([t,!!c]);
   ok('Frekvensomformer på L1, L2, L3 og PE',inOK(tp));ok('Motor på frekvensomformerens U, V, W (Harting-stik)',outOK(tp));ok('Motorens PE til frekvensomformerens PE',tp.eff('M.PE')==='PE');
-  ok('Modstandskassen på momentbænkens A1–A2',tp.same('T.A1','D.R1')&&tp.same('T.A2','D.R2')&&tp.same('D.R2','D.R3')||tp.same('T.A1','D.R2')&&tp.same('T.A2','D.R1')&&tp.same('D.R2','D.R3'));
+  {const dR=['D.R1','D.R2','D.R3'],par2=(x,y)=>!tp.same(x,y)&&dR.filter(r=>tp.same(r,x)).length===2&&tp.same('D.Rn',y)&&!dR.some(r=>tp.same(r,y));
+  ok('Modstandskassen på momentbænkens A1–A2: to modstande parallelt (fx R1+R2) på A1, Rn på A2',par2('T.A1','T.A2')||par2('T.A2','T.A1'));}
   ok('Momentbænk og modstandskasse jordet',tp.eff('T.PE')==='PE'&&tp.eff('D.PE')==='PE');ok('Power-analysator: spænding på L1 og N før frekvensomformeren',tp.dir('CA.V1')==='L1'&&tp.dir('CA.N')==='N');
   return out;};
 
