@@ -235,6 +235,19 @@
       if (o && o.forslag_afventer > 0) a.textContent = "Fællesskab (" + o.forslag_afventer + ")";
       if (o) a.title = o.forslag_afventer + " forslag venter, " + o.kommentarer_7d + " kommentarer de sidste 7 dage";
     });
+    // Undervisning (undervisere og dokumenter der venter). Vises kun, når migrationen er kørt.
+    k.rpc("admin_undervisning_nyt").then(function (r) {
+      if (r.error || document.getElementById("mnf-undervisning")) return;
+      var o = (r.data && r.data[0]) || {};
+      var n = (o.undervisere_afventer || 0) + (o.dokumenter_afventer || 0);
+      var u = document.createElement("a");
+      u.id = "mnf-undervisning";
+      u.href = ROD + "admin-undervisning.html";
+      u.textContent = "Undervisning" + (n ? " (" + n + ")" : "");
+      u.title = (o.undervisere_afventer || 0) + " undervisere og " + (o.dokumenter_afventer || 0) + " dokumenter venter";
+      if (a.parentNode && a.parentNode.id === "konto") a.insertAdjacentElement("afterend", u);
+      else a.parentNode.insertBefore(document.createTextNode(" · "), a.nextSibling), a.parentNode.insertBefore(u, a.nextSibling.nextSibling);
+    });
   }
 
   if (window.mnAuth) start(window.mnAuth);

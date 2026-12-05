@@ -5,6 +5,7 @@
 | Fil | Hvad den gør |
 | --- | --- |
 | `2026-11-30-faellesskab.sql` | Kommentarer under emnerne, forslag til noter og rettelser, nyheder. Kun admin kan godkende forslag, slette andres kommentarer og skrive nyheder. |
+| `2026-12-05-undervisere.sql` | Underviserprofiler, upload af dokumenter (Supabase Storage) og godkendelse. Kun admin kan godkende undervisere og publicere dokumenter. |
 | `2026-12-05-maskinmester-botten.sql` | Maskinmester-botten: dagligt loft og forbrugslog. Se `bot/GUIDE.md` for hele opsætningen. |
 
 ## Fællesskab (2026-11-30-faellesskab.sql)
@@ -15,3 +16,12 @@
 - **Admin**: `admin-faelles.html` (linket "Fællesskab" ved siden af "Brugere" på forsiden og på admin.html). Godkend/afvis forslag med et svar, kopier forslaget til Kalle, lav en nyhed ud fra det, slet kommentarer, skriv og skjul nyheder.
 
 Koden ligger i `faelles/faelles.js`, som `auth/vagt.js` henter efter login. En side kan slå det fra med `data-faelles="nej"` på vagt.js-tagget. Er migrationen ikke kørt, vises intet af det.
+
+## Undervisere (2026-12-05-undervisere.sql)
+
+- **Opret profil som underviser**: på `login.html` vælger man "Studerende" eller "Underviser". Undervisere skriver hvilke fag de har i stedet for semester. Send gerne dine lærere linket `https://maskinenoter.dk/login.html?rolle=underviser`, så er "Underviser" valgt på forhånd.
+- **Godkendelse**: en ny underviser står som "venter", til du godkender dem på `admin-undervisning.html` under fanen *Undervisere*. Ingen kan gøre sig selv til underviser. En bruger med en almindelig profil kan bede om underviseradgang på `underviser.html`.
+- **Upload**: godkendte undervisere uploader på `underviser.html` (højst 50 MB pr. fil: PDF, Office, billeder, zip). Filerne ligger i en **privat** Storage-mappe, `undervisning`, og kun underviseren selv og admin kan åbne dem.
+- **Publicér**: på `admin-undervisning.html` under *Dokumenter* åbner du filen, retter titel/fag/semester/beskrivelse og trykker **Publicér**. Først da kan alle indloggede hente den på `materiale.html`. "Lav nyhed" udfylder en nyhed med link til materialet.
+- **Forsiden**: godkendte undervisere får et "Upload"-link øverst til højre. Studerende får et "Materiale"-link, så snart der er publiceret noget. Admin får linket "Undervisning (n)" med antal ting, der venter.
+- Studerende kan ikke se underviserens profil. Navnet, der vises ved materialet, gemmes på dokumentet, og du kan rette det.
