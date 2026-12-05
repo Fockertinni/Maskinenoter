@@ -59,6 +59,6 @@ Botten læser `bot/kontekst/<fag>.md`. Filerne bygges automatisk, når noterne b
 
 ## Teknik (til Kalle)
 
-- `bot/bot.js` hentes af `auth/vagt.js` efter login. Den vises på `noter/<fag>/`, `modeller/el2/` og forsiden (her vælges faget i panelet, forvalgt ud fra `#m5-el2` osv.). Slå fra på en side med `data-bot="nej"` på vagt.js-tagget.
+- `bot/bot.js` hentes af `auth/vagt.js` efter login. Den vises på `noter/<fag>/`, `modeller/el2/` og på forsiden, når man har klikket ind på et fag (`#m5-el2` osv.). Slå fra på en side med `data-bot="nej"` på vagt.js-tagget.
 - `supabase/functions/maskinmester-botten/index.ts`: tjekker login, kalder `bot_status()` (loft), henter noterne, spørger Claude med prompt caching, logger i `bot_forbrug` med service role.
 - Valgfrie secrets: `BOT_MODEL` (standard `claude-haiku-5-5`), `MN_SIDE_URL` (standard `https://maskinenoter.dk`).
