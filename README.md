@@ -106,3 +106,12 @@ Skabelonen `noter/kilde/skabelon.html` har den allerede.
 - Se alt, også det skjulte: åbn `https://maskinenoter.dk/?gennemse`. Browseren husker det, til du trykker "Slå fra" eller åbner `?gennemse=nej`.
 
 Bemærk: de skjulte filer ligger stadig på serveren, så den der kender den præcise adresse, kan åbne dem. De er bare ikke linket fra siden.
+
+## Eksamensforberedelse (#m5-eksamen)
+
+Knappen "Eksamensforberedelse" på semestersiden trækker tilfældigt (uden gentagelser, gemt i browseren) for de fag, der har `traek:` i index.html:
+
+- Forbrændingsmotoranlæg: et af de 30 prøvespørgsmål til eksamen 2026. Listen `noter/forb/eksamen2026-spm.json` bygges af `noter/kilde/byg.py`.
+- Elektroteknik 2: en af labøvelserne 1-8 (emner med `el2Lab`).
+- Driftsøkonomi: et af 10 øve-eksamenssæt med facit. Rettes i `noter/kilde/eksamenssaet_drift.py`, kør den for at lave `noter/drift/eksamenssaet.json`.
+- PA1: en af 10 PLC-opgaver i samme form som eksamen 2024. Rettes i `noter/kilde/eksamenssaet_pa1.py` → `noter/pa1/eksamensopgaver.json`.

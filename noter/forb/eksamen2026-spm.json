@@ -1,0 +1,826 @@
+[
+ {
+  "nr": "1",
+  "titel": "Motorprincipper",
+  "spm": [
+   {
+    "nr": "1.1",
+    "q": "Beskriv forbrændingsmotorers arbejdsprincipper (Diesel/Otto, To-takt/firtakt)"
+   },
+   {
+    "nr": "1.2",
+    "q": "Beskriv sekvenserne (kompression, tænding, forbrænding og udstødning) for Diesel/Otto, To-takt/firtakt motoren"
+   },
+   {
+    "nr": "1.3",
+    "q": "Beskriv temperaturstigning og trykstigning igennem takterne og vurder betydningen for motorens effektivitet"
+   },
+   {
+    "nr": "1.4",
+    "q": "Beskriv energiomdannelse fra kemisk energi i brændstoffet til et mekanisk arbejde i form af rotationsbevægelse på krumtapakslen"
+   },
+   {
+    "nr": "1.5",
+    "q": "En motors slagvolumen er 1 m³ og dens kompressionsforhold (epsilon) er 11. Beregn motorens kompressionsvolumen og cylindervolumen"
+   }
+  ]
+ },
+ {
+  "nr": "2",
+  "titel": "Flydende brændstof",
+  "spm": [
+   {
+    "nr": "2.1",
+    "q": "Forklar begrebet nedre brændværdi og beskriv hvordan det kan anvendes i forbrændingsmotorer"
+   },
+   {
+    "nr": "2.2",
+    "q": "Forklar formlen hi = hn = 1200·H + 337·C − 126·O + 93·S − 25·F"
+   },
+   {
+    "nr": "2.3",
+    "q": "Forklar hvad indholdet af vanadium hhv. cat-fines har af betydning for motorens drift, og herunder hvordan disse søges fjernet"
+   },
+   {
+    "nr": "2.4",
+    "q": "En brændolie har ved 38 grader Celcius en densitet på 991,0 kg/m³. Beregn om denne olie vil leve op til kravene til RMG380 iht. specifikationen"
+   },
+   {
+    "nr": "2.5",
+    "q": "Olien har en viskositet på 310 cSt ved 50 °C. Undersøg i vedstående diagram den laveste temperatur olien kan pumpes ved"
+   },
+   {
+    "nr": "2.6",
+    "q": "Forklar begrebet cetantal, og angiv hvad det har betydning for i motorens forbrænding"
+   }
+  ]
+ },
+ {
+  "nr": "3",
+  "titel": "Gasformige brændstoffer",
+  "spm": [
+   {
+    "nr": "3.1",
+    "q": "Beskriv ud fra Figur 1 princippet for hhv. Otto, Dual fuel og Gas-diesel"
+   },
+   {
+    "nr": "3.2",
+    "q": "Beskriv fordele og ulemper ved at nogle gasmotorer kræver pilot-olie for at fungere"
+   },
+   {
+    "nr": "3.3",
+    "q": "Sammenlign anvendelsen af hhv. naturgas (CH₄) og ammoniak (NH₃) i relation til opbevaring, energitæthed (kJ/kg), arbejdsmiljø og -sikkerhed og skadelig udstødsgas"
+   },
+   {
+    "nr": "3.4",
+    "q": "Beskriv ved beregning hvor stort rumfanget af flydende metan skal være, hvis det skal have samme energimængde som en kubikmeter HFO"
+   },
+   {
+    "nr": "3.5",
+    "q": "Beskriv forskellen på et brændstofs øvre og nedre brændværdi og hvorfor den øvre brændværdi kan være interessant for brændstoffer uden svovl"
+   }
+  ]
+ },
+ {
+  "nr": "4",
+  "titel": "Smøreolie",
+  "spm": [
+   {
+    "nr": "4.1",
+    "q": "Beskriv smøreprincipper for en totakts- og firetakts dieselmotor"
+   },
+   {
+    "nr": "4.2",
+    "q": "Beskriv hvilke funktioner smøreolien har i en totakts dieselmotor"
+   },
+   {
+    "nr": "4.3",
+    "q": "Beskriv krav til olier, filtrering og centrifugering og tilsætning af additiver"
+   },
+   {
+    "nr": "4.4",
+    "q": "Beskriv hvilke fysiske parametre, der er med til at definere begrebet viskositet og påvirke viskositetens størrelse"
+   },
+   {
+    "nr": "4.5",
+    "q": "I et leje udvikles 30 kW ved friktion. Olien tilgår med 45 °C, varmefylde 2 kJ/(kg·°C), massefylde 890 kg/m³, og der strømmer 10 tons olie pr. time. Beregn oliens temperatur ved afgang"
+   }
+  ]
+ },
+ {
+  "nr": "5",
+  "titel": "Luftforbrug",
+  "spm": [
+   {
+    "nr": "5.1",
+    "q": "Beskriv metoden til beregning af luftforbrug ved afbrænding af brændstof (Lmin)"
+   },
+   {
+    "nr": "5.2",
+    "q": "Redegør for metoder til omregning af luftmasse til volumen"
+   },
+   {
+    "nr": "5.3",
+    "q": "Redegør for begrebet luftoverskud, dets betydning og metoder til måling og efterfølgende beregning af luftoverskud"
+   },
+   {
+    "nr": "5.4",
+    "q": "Det støkiometriske luftforbrug er 14 kg luft/kg brændstof. Efter forbrændingen er 28 kg luft i overskud i udstødningsgassen. Beregn luftoverskudskoefficienten og mængden af udstødningsgas pr. kg brændstof"
+   }
+  ]
+ },
+ {
+  "nr": "6",
+  "titel": "Firetakts dieselmotoren",
+  "spm": [
+   {
+    "nr": "6.1",
+    "q": "Navngiv de mest gængse hovedkomponenter i 4-takts dieselmotoren, samt angiv deres hovedfunktion"
+   },
+   {
+    "nr": "6.2",
+    "q": "Beskriv stempelringenes funktion i en 4-takts dieselmotor"
+   },
+   {
+    "nr": "6.3",
+    "q": "Beskriv de forhold der adskiller trunk- og krydshovedmotor"
+   },
+   {
+    "nr": "6.4",
+    "q": "En 6-cylindret 4-takt trunkdieselmotor har slaglængde 0,6 m, boring 0,2 m og stempelmiddelhastighed 7 m/s. Beskriv hvordan du kan beregne kamakslens omdrejningshastighed"
+   }
+  ]
+ },
+ {
+  "nr": "7",
+  "titel": "To-takts dieselmotoren",
+  "spm": [
+   {
+    "nr": "7.1",
+    "q": "Beskriv ud fra figuren navn og formål med komponenterne 3, 5 og 11 på to-takts dieselmotoren"
+   },
+   {
+    "nr": "7.2",
+    "q": "Beskriv hvordan og hvornår udstødsventilen åbner og lukker"
+   },
+   {
+    "nr": "7.3",
+    "q": "Beskriv systemsmøreoliens vej til og fra lejer og stempelkrone"
+   },
+   {
+    "nr": "7.4",
+    "q": "Beskriv to-takts dieselmotorens behov for hjælpeblæsere ved igangsætning"
+   },
+   {
+    "nr": "7.5",
+    "q": "Forklar betydningen af ladeluftkøleren for motorens driftsparametre og beskriv hvad der sker med luften, når den passerer igennem dieselmotorens luftsystem"
+   },
+   {
+    "nr": "7.6",
+    "q": "Beskriv stempelringenes funktion i en to-takts dieselmotor"
+   }
+  ]
+ },
+ {
+  "nr": "8",
+  "titel": "Motorens indicerede ydelse",
+  "spm": [
+   {
+    "nr": "8.1",
+    "q": "Hvilke konkrete varmetab opstår ved omdannelsen af brændstoffets tilførte kemiske effekt til indiceret effekt?"
+   },
+   {
+    "nr": "8.2",
+    "q": "Hvilke faktorer påvirker motorens indicerede effekt?"
+   },
+   {
+    "nr": "8.3",
+    "q": "Beskriv hvorfor man har indført begrebet indiceret middeltryk, i stedet for direkte at anvende det varierende cylindertryk til at beregne og beskrive motorens indicerede ydelse"
+   },
+   {
+    "nr": "8.4",
+    "q": "Hvad er forskellen på beregningen af den indicerede effekt for henholdsvis en firetaktsmotor og en totaktsmotor ud fra det indicerede middeltryk? Forklar også årsagen til denne forskel"
+   },
+   {
+    "nr": "8.5",
+    "q": "En 12-cylindret 2-takt dieselmotor: diameter 900 mm, slaglængde 2560 mm, 90 o/min, fjederskala 0,4 mm/bar, pV-diagram areal 380 mm² og længde 65 mm. Beregn og forklar (A) det indicerede middeltryk i bar og (B) den indicerede effekt i kW"
+   }
+  ]
+ },
+ {
+  "nr": "9",
+  "titel": "Dieselmotorens effektive ydelse",
+  "spm": [
+   {
+    "nr": "9.1",
+    "q": "Redegør for de mulige mekaniske tab, der opstår under dieselmotorens drift og beskriv årsagen til tabene opstår"
+   },
+   {
+    "nr": "9.2",
+    "q": "Beskriv hvordan dieselmotorens belastningsgrad kan defineres ud fra motorens aktuelle bremseeffekt og MCR"
+   },
+   {
+    "nr": "9.3",
+    "q": "Redegør for, hvilke fysiske størrelser symbolerne i Figur 1 repræsenterer. Forklar deres indbyrdes sammenhæng og årsagen til denne sammenhæng"
+   },
+   {
+    "nr": "9.4",
+    "q": "Dieselmotoren på Figur 2 er en femcylindret totakts dieselmotor ved 57,7 o/min. Beregn motorens bremseeffekt ved brug af drejningsmomentet og effektive middeltryk på grundlag af simulatorens skærmbillede"
+   },
+   {
+    "nr": "9.5",
+    "q": "Beregn også belastningsgraden for motoren på Figur 2"
+   }
+  ]
+ },
+ {
+  "nr": "10",
+  "titel": "Motorens teoretiske kredsproces",
+  "spm": [
+   {
+    "nr": "10.1",
+    "q": "Forklar og benævn de fem delprocesser, der indgår i Seiliger-processen"
+   },
+   {
+    "nr": "10.2",
+    "q": "Angiv hvor på figuren temperaturen er hhv. højest og lavest"
+   },
+   {
+    "nr": "10.3",
+    "q": "Aflæs skyllelufttrykket og forklar hvad der vil ske med punkt 1–5, hvis dette tryk øges med 10 % (og alle andre parametre fastholdes)"
+   },
+   {
+    "nr": "10.4",
+    "q": "Beregn kompressionsforholdet med baggrund i figuren og forklar hvordan du har gjort"
+   },
+   {
+    "nr": "10.5",
+    "q": "Gør rede for tilførsel og bortledning af varme og arbejde under hver delproces"
+   },
+   {
+    "nr": "10.6",
+    "q": "Forklar ud fra udtrykket ηt,0 = 1 − (t5 − t1)·(t3 − t2) / (κ·(t4 − t3)) hvordan du kan opnå en høj termisk virkningsgrad"
+   },
+   {
+    "nr": "10.7",
+    "q": "Beskriv de to størrelser som den termiske virkningsgrad angiver forholdet imellem"
+   }
+  ]
+ },
+ {
+  "nr": "11",
+  "titel": "Forbrændingsprocessen i dieselmotoren",
+  "spm": [
+   {
+    "nr": "11.1",
+    "q": "Beskriv forbrændingsprocessen i cylinderen"
+   },
+   {
+    "nr": "11.2",
+    "q": "Beskriv brændstoffets opvarmning-fordampning-antændelse, tændingsforsinkelsen, opblanding af ilt og fuel, forstøvningens betydning"
+   },
+   {
+    "nr": "11.3",
+    "q": "Beskriv forbrændingsprocessen på forsat diagram"
+   },
+   {
+    "nr": "11.4",
+    "q": "Hvordan ændres pV-diagrammet og forsat-diagrammet ved dellast set i forhold til fuldlast?"
+   },
+   {
+    "nr": "11.5",
+    "q": "Indikatordiagrammet fra én cylinder i en totakts dieselmotor har et areal svarende til 1940 kJ. Motoren har 10 cylindre og 97 o/min. Bestem den indicerede effekt i kW og beskriv beregningsmetoden"
+   }
+  ]
+ },
+ {
+  "nr": "12",
+  "titel": "Energifordeling 1",
+  "spm": [
+   {
+    "nr": "12.1",
+    "q": "Beskriv hvilke termiske effekter (termiske tab), der ikke anvendes til at give en kraft på motorens stempel"
+   },
+   {
+    "nr": "12.2",
+    "q": "Beskriv hvordan disse effekter har indflydelse på motorens termiske virkningsgrad og hvorfor de er nødvendige for motoren"
+   },
+   {
+    "nr": "12.3",
+    "q": "Beskriv hvilke størrelser, der skal kendes eller måles, når effekterne skal bestemmes/beregnes, og hvordan de indgår i beregningen"
+   },
+   {
+    "nr": "12.4",
+    "q": "Beskriv hvad figurerne viser om energifordeling i motoren og hvordan de kan anvendes i en driftssituation"
+   }
+  ]
+ },
+ {
+  "nr": "13",
+  "titel": "Energifordeling 2",
+  "spm": [
+   {
+    "nr": "13.1",
+    "q": "Beskriv hvilke effekter (mekaniske tab) der ikke anvendes til at give hovedakslen et drejningsmoment"
+   },
+   {
+    "nr": "13.2",
+    "q": "Beskriv hvordan disse effekter har indflydelse på motorens mekaniske virkningsgrad og hvorfor de er nødvendige i motoren"
+   },
+   {
+    "nr": "13.3",
+    "q": "Beskriv hvilke størrelser der skal kendes eller måles, når effekterne skal bestemmes/beregnes, og hvordan de indgår i beregningen"
+   },
+   {
+    "nr": "13.4",
+    "q": "Beskriv hvorfor der skal fjernes varmeenergi i smøreoliekøleren og hvordan varmeenergien fjernes"
+   },
+   {
+    "nr": "13.5",
+    "q": "Vurder på baggrund af figurerne om energitabet i smøreolien er termiske eller mekaniske tab"
+   },
+   {
+    "nr": "13.6",
+    "q": "Beskriv hvordan du praktisk kan beregne den effekt som smøreolien fjerner fra stemplet i cylinder 3"
+   }
+  ]
+ },
+ {
+  "nr": "14",
+  "titel": "Brændstofsystem",
+  "spm": [
+   {
+    "nr": "14.1",
+    "q": "Beskriv brændstofsystemets opbygning og komponenternes funktion"
+   },
+   {
+    "nr": "14.2",
+    "q": "Beskriv hvordan viskositeten kan reguleres og forklar vigtigheden af korrekt viskositet af brændolien til brændstofpumperne"
+   },
+   {
+    "nr": "14.3",
+    "q": "Forklar hvordan skift af brændstoftype foregår"
+   },
+   {
+    "nr": "14.4",
+    "q": "En brændstofpumpe indsprøjter 100 g dieselolie (890 kg/m³) pr. pumpeslag. Der skiftes til heavy fuel (950 kg/m³). Hvor mange gram heavy fuel indsprøjtes pr. pumpeslag, når pumpens index ikke ændres?"
+   }
+  ]
+ },
+ {
+  "nr": "15",
+  "titel": "Smøreoliesystemer",
+  "spm": [
+   {
+    "nr": "15.1",
+    "q": "Redegør for ulemperne ved, at smøreolien har henholdsvis for lav og for høj viskositet"
+   },
+   {
+    "nr": "15.2",
+    "q": "Beskriv med udgangspunkt i figuren, hvordan smøreolien fordeles i forskellige strømme efter tilførslen til krydshovedet, og hvilke motordele de enkelte strømme smører eller køler"
+   },
+   {
+    "nr": "15.3",
+    "q": "Brug figuren og bestem den specifikke cylinderoliedosering ved et svovlindhold på 1 %, 2 % og 3 %. Beregn derefter motorens cylinderolieforbrug pr. minut ved 40.000 kW"
+   },
+   {
+    "nr": "15.4",
+    "q": "Hvor mange separate smøreoliesystemer findes der i simulatoren?"
+   },
+   {
+    "nr": "15.5",
+    "q": "Redegør for smøreoliens strømningsvej i hvert af de separate smøreoliesystemer, og forklar hovedkomponenternes funktion"
+   },
+   {
+    "nr": "15.6",
+    "q": "Beregn, hvor stor en procentdel af den samlede systemsmøreolie der anvendes til stempelkøling"
+   }
+  ]
+ },
+ {
+  "nr": "16",
+  "titel": "Centrifuger og rensning",
+  "spm": [
+   {
+    "nr": "16.1",
+    "q": "Beskriv ved hjælp af Figur 1, hvordan centrifuger separerer stoffer der er blandet med olie"
+   },
+   {
+    "nr": "16.2",
+    "q": "Beskriv hvilke fysiske parametre der har indflydelse på effektiviteten af separationen og hvorfor de har en betydning"
+   },
+   {
+    "nr": "16.3",
+    "q": "Beskriv forskellen på Figur 2 og Figur 3, hvorfor der er to typer og hvordan de kan anvendes i oliesystemer"
+   },
+   {
+    "nr": "16.4",
+    "q": "Vurder om den nedre brændværdi af en heavy fuel olie, der centrifugeres, ændres, og hvis den gør, hvordan og hvorfor"
+   },
+   {
+    "nr": "16.5",
+    "q": "Beskriv hvorfor HF-olien på simulatorbilledet af HFO-separatoren har en temperaturindstilling på 98 °C, og hvordan denne temperatur opretholdes under drift"
+   }
+  ]
+ },
+ {
+  "nr": "17",
+  "titel": "Kølevandssystemer og varmeveksling",
+  "spm": [
+   {
+    "nr": "17.1",
+    "q": "Beskriv vejen af vandet igennem HTFW-systemet, og vis hvilke pumper der er aktive"
+   },
+   {
+    "nr": "17.2",
+    "q": "Hvilken pumpetype vil du forvente er anvendt som \"HTFW Pumps\", og hvorfor bruger man disse typer?"
+   },
+   {
+    "nr": "17.3",
+    "q": "Forklar hvad der vil ske i systemet, hvis lavere last på motoren får temperaturen af afgangsvandet til at falde"
+   },
+   {
+    "nr": "17.4",
+    "q": "Hvilket system fjerner varme fra FW Coolers 1?"
+   },
+   {
+    "nr": "17.5",
+    "q": "Beregn den effekt der overføres i FW Cooler 1 og FW Cooler 2"
+   },
+   {
+    "nr": "17.6",
+    "q": "Forklar hvorfor nogen af kølerne er rørvarmevekslere og andre er pladevarmevekslere"
+   },
+   {
+    "nr": "17.7",
+    "q": "Forklar hvorfor der ofte findes både et HT og et LT ferskvandskølesystem i forbindelse med dieselmotorer"
+   },
+   {
+    "nr": "17.8",
+    "q": "Angiv hvorfor man bør være opmærksom på kvaliteten af ferskvandskølevandet, og angiv hvilke ioner der er uheldige at have i vandet"
+   }
+  ]
+ },
+ {
+  "nr": "18",
+  "titel": "Turboladning",
+  "spm": [
+   {
+    "nr": "18.1",
+    "q": "Beskriv hvorfor turboladning anvendes til dieselmotordrift, og beskriv ved brug af Figur 1 luftens og røggassens strømning og tilstandsændringer igennem motoren"
+   },
+   {
+    "nr": "18.2",
+    "q": "Beskriv ved anvendelse af Figur 2, hvilke muligheder der er for at tilpasse motorens luftforbrug ved forskellige belastninger og belastningsændringer"
+   },
+   {
+    "nr": "18.3",
+    "q": "Beskriv hvilke fejl der kan opstå omkring en turbolader og hvordan disse fejl kan afhjælpes"
+   },
+   {
+    "nr": "18.4",
+    "q": "Beskriv hvilke fysiske størrelser du skal anvende for at beregne effekter og virkningsgrader på turboladeren"
+   },
+   {
+    "nr": "18.5",
+    "q": "Beskriv hvad Figur 3 viser, og hvordan den kan anvendes"
+   }
+  ]
+ },
+ {
+  "nr": "19",
+  "titel": "Emissioner",
+  "spm": [
+   {
+    "nr": "19.1",
+    "q": "Forklar, hvordan kulmonoxid (CO), kuldioxid (CO₂), svovloxider (SOₓ), kvælstofoxider (NOₓ), partikler (PM) og lattergas (N₂O) dannes under forbrændingen i en dieselmotor"
+   },
+   {
+    "nr": "19.2",
+    "q": "Hvilke primære metoder kan anvendes til at reducere de skadelige stoffer fra udstødningsgassen?"
+   },
+   {
+    "nr": "19.3",
+    "q": "Forklar detaljeret, hvordan udstødningsgasrecirkulation (EGR) og selektiv katalytisk reduktion (SCR) fungerer"
+   },
+   {
+    "nr": "19.4",
+    "q": "Hvilke alternative brændstoffer til motorer mener du kan reducere udledningen af disse forurenende stoffer? Begrund dit svar"
+   },
+   {
+    "nr": "19.5",
+    "q": "Et brændstof indeholder 85 % C, 12 % H, 2 % S og 1 % fugt (masseprocent). (a) Hvor meget SO₂ og (b) hvor meget CO₂ dannes ved fuldstændig forbrænding af ét kg brændstof?"
+   },
+   {
+    "nr": "19.6",
+    "q": "Beskriv hvordan man fjerner svovl fra røggassen. Brug eventuelt figur 8.9"
+   }
+  ]
+ },
+ {
+  "nr": "20",
+  "titel": "Dampsystemer",
+  "spm": [
+   {
+    "nr": "20.1",
+    "q": "Beskriv vandets og dampens vej igennem dampanlægget på Figur 1"
+   },
+   {
+    "nr": "20.2",
+    "q": "Beskriv hvordan du praktisk kan beregne røggastabet fra en oliefyret hjælpekedel"
+   },
+   {
+    "nr": "20.3",
+    "q": "Beskriv hvorfor der ofte placeres en udstødskedel i et forbrændingsmotoranlæg, og giv eksempler på hvad udstødskedlen kan anvendes til"
+   },
+   {
+    "nr": "20.4",
+    "q": "Beskriv hvordan du praktisk kan beregne kedelvirkningsgraden på en udstødskedel (Figur 2)"
+   },
+   {
+    "nr": "20.5",
+    "q": "Beskriv hvilke muligheder der findes til at regulere en udstødskedel"
+   }
+  ]
+ },
+ {
+  "nr": "21",
+  "titel": "Hydraulik: ventiler og cylindre",
+  "spm": [
+   {
+    "nr": "21.1",
+    "q": "Figur 1 viser en processkitse af et simpelt hydraulikanlæg. Beskriv de enkelte komponenter og deres funktion i processen"
+   },
+   {
+    "nr": "21.2",
+    "q": "Figur 2 viser et symbol for en retningsventil. Fortæl hvordan retningsventilers funktion kan beskrives, og hvordan de kan aktiveres"
+   },
+   {
+    "nr": "21.3",
+    "q": "Beskriv hvordan trykbegrænsningsventilen på Figur 1 indgår i anlægget, og beskriv hvilken effekt der afsættes i den"
+   },
+   {
+    "nr": "21.4",
+    "q": "Beskriv med udgangspunkt i Figur 3 hvordan en hydraulisk cylinder virker, og giv nogle eksempler på hvor de anvendes i praksis"
+   },
+   {
+    "nr": "21.5",
+    "q": "Beskriv hvordan du kan beregne stemplets kraft, hastighed og nødvendig volumenstrøm"
+   },
+   {
+    "nr": "21.6",
+    "q": "Beskriv hvordan den mekanisk/hydrauliske virkningsgrad og den volumetriske virkningsgrad beregnes, og hvad de udtrykker"
+   }
+  ]
+ },
+ {
+  "nr": "22",
+  "titel": "Trykventiler, mængderegulering og retningsventiler",
+  "spm": [
+   {
+    "nr": "22.1",
+    "q": "Beskriv anvendelsen af trykventiler i hydrauliksystemer"
+   },
+   {
+    "nr": "22.2",
+    "q": "Beskriv virkemåde og regulering af trykventiler"
+   },
+   {
+    "nr": "22.3",
+    "q": "Beskriv funktionsprincip og anvendelse af mængdereguleringsventiler"
+   },
+   {
+    "nr": "22.4",
+    "q": "Beskriv funktionsprincip og anvendelse af retningsventiler"
+   },
+   {
+    "nr": "22.5",
+    "q": "I et hydraulikrør med indvendigt areal 0,008 m² reducerer en reduktionsventil trykket fra 500 bar til 480 bar. Olien strømmer med 1 m/s før ventilen. Beregn den effekt olien afsætter i ventilen i kW"
+   }
+  ]
+ },
+ {
+  "nr": "23",
+  "titel": "Hydraulikpumper",
+  "spm": [
+   {
+    "nr": "23.1",
+    "q": "Beskriv betydningen af at en hydraulikpumpe er en fortrængningspumpe/deplacementspumpe"
+   },
+   {
+    "nr": "23.2",
+    "q": "Beskriv hvordan du kan bestemme den volumetriske virkningsgrad ved forskellige tryk ved brug af Fig. 9.17 (datablad fra en Denison hydraulikpumpe)"
+   },
+   {
+    "nr": "23.3",
+    "q": "Beskriv hvordan du kan bestemme den hydrauliske effekt og den tilførte effekt ved forskellige tryk ved brug af Fig. 9.17"
+   },
+   {
+    "nr": "23.4",
+    "q": "Beskriv ved brug af Figur 3 og Figur 4 hvordan et hydraulikanlæg med load sensing (LS) fungerer, og hvordan det påvirker pumpens tilførte effekt"
+   }
+  ]
+ },
+ {
+  "nr": "24",
+  "titel": "Hydraulikmotorer",
+  "spm": [
+   {
+    "nr": "24.1",
+    "q": "Beskriv hvad der kendetegner en hydraulisk deplacementsmotor (Fig. 1)"
+   },
+   {
+    "nr": "24.2",
+    "q": "Beskriv hvordan hydraulikmotoren kan reguleres"
+   },
+   {
+    "nr": "24.3",
+    "q": "Hvilke parametre beskriver den volumetriske virkningsgrad for en hydraulikmotor, og hvordan opstår de fysiske størrelser, der beskriver den? Brug Figur 2"
+   },
+   {
+    "nr": "24.4",
+    "q": "Forklar hvordan et muslingediagram for en hydraulikmotor anvendes (Figur 3)"
+   },
+   {
+    "nr": "24.5",
+    "q": "Hvis motoren kører med 250 o/min ved et tryk på 80 bar, hvilke parametre kan aflæses og beregnes?"
+   },
+   {
+    "nr": "24.6",
+    "q": "Beskriv ud fra diagrammet Fig. 10.3, hvordan den volumetriske virkningsgrad for motoren kan bestemmes/beregnes"
+   }
+  ]
+ },
+ {
+  "nr": "25",
+  "titel": "Omdrejningshastighedsregulering af dieselmotorer",
+  "spm": [
+   {
+    "nr": "25.1",
+    "q": "Beskriv reguleringsprincip generelt og for dieselmotorer. Tag udgangspunkt i Figur 1 og 2"
+   },
+   {
+    "nr": "25.2",
+    "q": "Beskriv begrebet statik (Figur 3)"
+   },
+   {
+    "nr": "25.3",
+    "q": "En dieselmotor driver en generator, der er parallelkoblet på et elnet. Motoren tilfører generatoren 1800 kW ved et effektivt middeltryk på 18 bar. Brændstoftilførslen reduceres, så belastningen falder til 1500 kW. Beregn det effektive middeltryk"
+   }
+  ]
+ },
+ {
+  "nr": "26",
+  "titel": "Common rail i dieselmotor",
+  "spm": [
+   {
+    "nr": "26.1",
+    "q": "Forklar, hvad et common rail-system er, og hvordan det fungerer i en dieselmotor"
+   },
+   {
+    "nr": "26.2",
+    "q": "Hvilke fordele har motorens common rail-system?"
+   },
+   {
+    "nr": "26.3",
+    "q": "Beskriv brændstoffets vej gennem brændstofsystemet i en motor med common rail-system"
+   },
+   {
+    "nr": "26.4",
+    "q": "Forklar forskellen mellem et common rail-system og et traditionelt mekanisk styret indsprøjtningssystem"
+   },
+   {
+    "nr": "26.5",
+    "q": "Hvilke sensorsignaler bruger et common rail-system til at styre brændstofindsprøjtningen, og hvilken funktion har hvert af disse signaler?"
+   },
+   {
+    "nr": "26.6",
+    "q": "Betyder et højere railtryk i et common rail-system altid bedre?"
+   }
+  ]
+ },
+ {
+  "nr": "27",
+  "titel": "Starteluftsystem og motorstart",
+  "spm": [
+   {
+    "nr": "27.1",
+    "q": "Aflæs lufttrykket i alle startluftbeholdere"
+   },
+   {
+    "nr": "27.2",
+    "q": "Kontrollér ud fra figuren om motoren er klar til start"
+   },
+   {
+    "nr": "27.3",
+    "q": "Hvad er formålet med håndpumpen (hand pump) omtrent midt på figuren?"
+   },
+   {
+    "nr": "27.4",
+    "q": "Forklar hvorfor der er drænledninger (Drain) forskellige steder i systemet, og aflæs om der er flow i nogen af drænene"
+   },
+   {
+    "nr": "27.5",
+    "q": "Forklar princippet for start af en 5L90MC hovedmotor. Brug Figur 2"
+   },
+   {
+    "nr": "27.6",
+    "q": "Forklar hvorfor der er tilførsel af luft fra to separate systemer til startluftventilerne"
+   },
+   {
+    "nr": "27.7",
+    "q": "Forklar hvordan sekvens og varighed af tilførslen af startluft til de forskellige cylindre styres, og angiv navnet på den styrende komponent"
+   },
+   {
+    "nr": "27.8",
+    "q": "Forklar sammenhængen mellem manøvresystemet (Figur 2) og starteluftsystemet (Figur 1)"
+   }
+  ]
+ },
+ {
+  "nr": "28",
+  "titel": "DTU-dieselmotor",
+  "spm": [
+   {
+    "nr": "28.1",
+    "q": "Beskriv definitionen af et brændstofs flammepunkt"
+   },
+   {
+    "nr": "28.2",
+    "q": "Forklar, hvordan PME-apparatet (Pensky-Martens lukket kop) bruges til at bestemme GTL-brændstoffets flammepunkt"
+   },
+   {
+    "nr": "28.3",
+    "q": "Forklar, hvilke driftsparametre der skal kontrolleres på motorens operationspanel før start, og hvorfor"
+   },
+   {
+    "nr": "28.4",
+    "q": "Forklar ud fra figuren, hvilke motorkomponenter der køles af generatorsættets HT- og LT-kreds, og beskriv kølevandets strømning gennem begge kredse"
+   },
+   {
+    "nr": "28.5",
+    "q": "Beskriv fordele og ulemper ved at måle motorparametre med generatorsættets sensorbaserede målesystem sammenlignet med en mekanisk indikator"
+   }
+  ]
+ },
+ {
+  "nr": "29",
+  "titel": "Simulatorøvelse C",
+  "spm": [
+   {
+    "nr": "29.1",
+    "q": "Beskriv hvordan du praktisk kan beregne effekt, der fjernes fra motorens smøreolie (hvilke formler og værdier på figuren)"
+   },
+   {
+    "nr": "29.2",
+    "q": "Beskriv hvordan motorens køling af cylindre praktisk kan beregnes (hvilke formler og værdier på figuren)"
+   },
+   {
+    "nr": "29.3",
+    "q": "Beskriv hvordan motorens køling af skylleluft praktisk kan beregnes (hvilke formler og værdier på figuren)"
+   },
+   {
+    "nr": "29.4",
+    "q": "Beskriv hvordan du praktisk kan beregne røggastabet (hvilke formler og værdier på figuren)"
+   },
+   {
+    "nr": "29.5",
+    "q": "Beskriv hvordan du praktisk kan beregne udstrålingstabet fra motoren"
+   },
+   {
+    "nr": "29.6",
+    "q": "Skitser et Sankeydiagram for hjælpemotorsystemet på figuren"
+   },
+   {
+    "nr": "29.7",
+    "q": "Vis hvordan du vil beregne hjælpemotorens totale virkningsgrad (økonomiske virkningsgrad)"
+   }
+  ]
+ },
+ {
+  "nr": "30",
+  "titel": "Brændstofpumpe og -ventil",
+  "spm": [
+   {
+    "nr": "30.1",
+    "q": "Beskriv brændstofpumpens opbygning, virkemåde og regulering af brændstofmængde. Brug figurerne 2 og 3"
+   },
+   {
+    "nr": "30.2",
+    "q": "Forklar hvordan brændstofpumpen kan regulere indsprøjtningstidspunktet. Brug Figur 1"
+   },
+   {
+    "nr": "30.3",
+    "q": "Beskriv brændstofventilens arbejdsprincip. Brug Figur 4"
+   },
+   {
+    "nr": "30.4",
+    "q": "Beskriv årsager til at overskydende brændstof ledes tilbage til servicetanken"
+   },
+   {
+    "nr": "30.5",
+    "q": "En 4-takt 6-cylindret dieselmotor får 1 g brændstof pr. indsprøjtning pr. cylinder. Krumtapakslen roterer med 720 o/min, og det indicerede middeltryk er 22 bar. Bestem motorens brændstofforbrug i kg/s, og beskriv fremgangsmåden"
+   }
+  ]
+ }
+]

@@ -147,6 +147,9 @@ def main():
             if "Kort" in d:
                 grupper = kort(d["Kort"], meta["id"])
                 (UD / fag / f"{meta['id']}.html").write_text(kortside(fag, meta, grupper), encoding="utf-8")
+                # kun spørgsmålene (uden svar) til eksamenstrækket på forsiden (#m5-eksamen)
+                spm = [{"nr": g["nr"], "titel": g["titel"], "spm": [{"nr": k["nr"], "q": k["q"]} for k in g["kort"]]} for g in grupper]
+                (UD / fag / f"{meta['id']}-spm.json").write_text(json.dumps(spm, ensure_ascii=False, indent=1), encoding="utf-8")
                 n = sum(len(g["kort"]) for g in grupper)
                 emner.append({k: meta.get(k) for k in ("id", "navn", "ikon", "intro")} | {"kort": n, "quiz": 0, "formler": False})
                 print(f"{fag}/{meta['id']}: {n} kort")
