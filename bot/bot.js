@@ -1,6 +1,7 @@
 /* Maskinenoter: Maskinmester-botten.
    Hentes automatisk af auth/vagt.js, når man er logget ind.
-   Viser en knap "Spørg botten" nederst til højre på alle fagsider (noter/<fag>/ og modeller/el2/).
+   Viser en knap "Spørg botten" nederst til højre på alle fagsider (noter/<fag>/ og modeller/el2/)
+   og på forsiden (index.html), når man har klikket ind på et fag (#m5-el2, #m5-el2-trefaset osv.).
    Spørgsmålet sendes til Supabase Edge Function'en "maskinmester-botten", som spørger Claude
    ud fra fagets noter (bot/kontekst/<fag>.md). API-nøglen ligger kun i Supabase.
    En side kan slå botten fra med data-bot="nej" på vagt.js-tagget. */
@@ -18,14 +19,21 @@
     el1: "Elektroteknik 1", term: "Termodynamik", stud: "Studiekompetence",
     el2: "Elektroteknik 2", pa1: "Procesanalyse og automation 1", forb: "Forbrændingsmotoranlæg", drift: "Driftsøkonomi",
   };
+  var FORSIDE = STI === "" || STI === "index.html";
   var m = STI.match(/^noter\/([a-z0-9]+)\//);
   var fag = m ? m[1] : (/^modeller\/el2\//.test(STI) ? "el2" : null);
-  if (!fag || !FAG[fag]) return;
+  // Forsiden: faget læses af adressen (#m5-el2). Uden fag i adressen er knappen skjult.
+  function fagFraHash() {
+    var h = decodeURIComponent(location.hash.slice(1)).split("-");
+    return /^m\d$/.test(h[0]) && FAG[h[1]] ? h[1] : null;
+  }
+  if (FORSIDE) fag = fagFraHash();
+  else if (!fag || !FAG[fag]) return;
 
-  var NOEGLE = "mn-bot-" + fag;
+  function NOEGLE() { return "mn-bot-" + fag; }
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  function gemt() { try { return JSON.parse(sessionStorage.getItem(NOEGLE)) || []; } catch (e) { return []; } }
-  function gem(h) { try { sessionStorage.setItem(NOEGLE, JSON.stringify(h.slice(-30))); } catch (e) {} }
+  function gemt() { try { return JSON.parse(sessionStorage.getItem(NOEGLE())) || []; } catch (e) { return []; } }
+  function gem(h) { try { sessionStorage.setItem(NOEGLE(), JSON.stringify(h.slice(-30))); } catch (e) {} }
 
   // Lille, sikker markdown: fed, kursiv, `kode`, links til sider på Maskinenoter.dk og https, lister og afsnit
   function inline(t) {
@@ -126,7 +134,7 @@
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>' +
         "Spørg botten</button>" +
       '<section class="mnb-panel" role="dialog" aria-label="Maskinmester-botten" hidden>' +
-        '<div class="mnb-top"><div class="mnb-titel"><b>Maskinmester-botten</b><small>Svarer ud fra noterne til ' + esc(FAG[fag]) + "</small></div>" +
+        '<div class="mnb-top"><div class="mnb-titel"><b>Maskinmester-botten</b><small data-undertitel></small></div>' +
           '<button type="button" class="mnb-ikon" data-ny title="Start en ny samtale">Ny samtale</button>' +
           '<button type="button" class="mnb-ikon" data-luk aria-label="Luk">✕</button></div>' +
         '<div class="mnb-log" aria-live="polite"></div>' +
@@ -169,6 +177,20 @@
       historik.forEach(function (h) { boble(h.rolle, h.tekst); });
       log.scrollTop = log.scrollHeight;
     }
+
+    var undertitel = rod.querySelector("[data-undertitel]");
+    // Vis knappen kun når der er et fag (på forsiden skifter det, når man klikker rundt)
+    function skiftFag(nyt) {
+      if (!FAG[nyt]) { fag = null; panel.hidden = true; knap.hidden = true; return; }
+      if (nyt !== fag) {
+        fag = nyt; historik = gemt();
+        undertitel.textContent = "Svarer ud fra noterne til " + FAG[fag];
+        if (!panel.hidden) tegn();
+      }
+      if (panel.hidden) knap.hidden = false;
+    }
+    var start0 = fag; fag = null; skiftFag(start0);
+    if (FORSIDE) window.addEventListener("hashchange", function () { if (!venter) skiftFag(fagFraHash()); });
 
     function aabn() {
       panel.hidden = false; knap.hidden = true;
