@@ -142,6 +142,8 @@ a.quiet:hover { color: var(--fg); background: var(--hover); }
   .konto { padding: .25rem; } .konto span { display: none; }
   .har-konto .topbar .wrap { padding-right: 100px; }
   .har-konto.er-admin .topbar .wrap { padding-right: 180px; }
+  .har-konto.har-materiale .topbar .wrap { padding-right: 190px; }
+  .har-konto.er-admin.har-materiale .topbar .wrap { padding-right: 270px; }
 }
 </style>
 </head>
@@ -175,7 +177,7 @@ a.quiet:hover { color: var(--fg); background: var(--hover); }
   </header>
   <main class="wrap screen" id="screen"></main>
 </div>
-<div class="konto" id="konto" hidden><span id="konto-navn"></span><a id="konto-admin" href="admin.html" hidden>Brugere</a><button type="button" id="konto-ud">Log ud</button></div>
+<div class="konto" id="konto" hidden><span id="konto-navn"></span><a id="konto-materiale" href="materiale.html" hidden>Materiale</a><a id="konto-admin" href="admin.html" hidden>Brugere</a><button type="button" id="konto-ud">Log ud</button></div>
 <a class="gennemse" id="gennemse" href="?gennemse=nej" hidden>Gennemsyn: du ser også skjult indhold · Slå fra</a>
 
 <script>
@@ -875,6 +877,15 @@ rute();
     document.getElementById("konto").hidden = false;
     document.body.classList.add("har-konto");
     a.klient.rpc("er_admin").then(function (r) { if (r.data === true) { document.getElementById("konto-admin").hidden = false; document.body.classList.add("er-admin"); } });
+    // Materiale fra undervisere: "Upload" for godkendte undervisere, ellers "Materiale" når der er noget at hente
+    var m = document.getElementById("konto-materiale");
+    function visMateriale(tekst, href) { m.textContent = tekst; m.href = href; m.hidden = false; document.body.classList.add("har-materiale"); }
+    a.klient.rpc("er_underviser").then(function (r) {
+      if (r.data === true) return visMateriale("Upload", "underviser.html");
+      a.klient.from("dokumenter").select("id", { count: "exact", head: true }).eq("status", "publiceret").then(function (t) {
+        if (!t.error && t.count > 0) visMateriale("Materiale", "materiale.html");
+      });
+    });
   }
   if (window.mnAuth) vis(window.mnAuth); else document.addEventListener("mn-auth", function (e) { vis(e.detail); });
 })();
