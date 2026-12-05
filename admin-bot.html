@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="auth/vagt.js" data-log="nej" data-faelles="nej" data-bot="nej"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Maskinmester-botten · Maskinenoter</title>
+<style>
+:root{--bg:#0a131c;--surface:#122130;--hover:#182a3c;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;--ok:#6fd08c;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+header a{color:var(--muted)}
+h1{font-size:1.6rem;margin:0}
+.faner{display:flex;gap:.3rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 1.4rem;overflow-x:auto}
+.faner button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;padding:.55rem .8rem;border-radius:9px;cursor:pointer;white-space:nowrap}
+.faner button[aria-selected=true]{background:#1d3247;color:var(--fg);font-weight:600}
+.faner b{display:inline-block;min-width:1.4em;margin-left:.3rem;padding:0 .35rem;border-radius:999px;background:var(--accent);color:#0a131c;font-size:.8rem}
+.linje{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem;color:var(--muted)}
+.kort{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.9rem}
+.kort .h{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;flex-wrap:wrap}
+.kort h3{margin:0;font-size:1.05rem}
+.m{color:var(--muted);font-size:.88rem}
+.tekst{white-space:pre-wrap;overflow-wrap:anywhere;margin:.7rem 0 0;max-height:16rem;overflow:auto;background:var(--hover);border-radius:10px;padding:.7rem .8rem;font-size:.95rem}
+.handl{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+button,.btn{font:inherit;font-size:.92rem;background:none;border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:.4rem .8rem;cursor:pointer;text-decoration:none}
+button:hover{background:var(--hover)}
+button.ok{border-color:#2b6b41;color:var(--ok)}
+button.nej{border-color:#6a2c26;color:var(--fejl)}
+button.primaer{background:var(--accent);border-color:var(--accent);color:#0a131c;font-weight:650}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;width:100%}
+textarea{min-height:4rem;resize:vertical}
+label{display:block;font-size:.9rem;font-weight:600;margin:.7rem 0 .25rem}
+.status{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.1rem .55rem;white-space:nowrap}
+.status.afventer{background:#4a3417;color:#f6c27d}.status.godkendt{background:#1e4a2e;color:var(--ok)}.status.afvist{background:#4a2420;color:var(--fejl)}
+.svar-k{margin:.6rem 0 0 1rem;padding-left:.8rem;border-left:2px solid var(--line)}
+.fejl{color:var(--fejl);background:var(--surface);border:1px solid #6a2c26;border-radius:12px;padding:1rem}
+.tom{color:var(--muted);padding:1rem 0}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+@media (max-width:560px){.to{grid-template-columns:1fr}}
+.hjaelp{color:var(--muted);font-size:.9rem;max-width:70ch}
+.tal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-bottom:1.2rem}
+.tal div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem}
+.tal b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.tal span{color:var(--muted);font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tabel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.4rem .6rem;overflow-x:auto;margin-bottom:1.2rem}
+h2{font-size:1.15rem;margin:1.6rem 0 .6rem}
+details summary{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Maskinmester-botten</h1>
+    <div><a href="admin.html">Brugere</a> · <a href="admin-faelles.html">Fællesskab</a> · <a href="index.html">Til forsiden</a></div>
+  </header>
+
+  <p class="fejl" id="fejl" hidden></p>
+
+  <div id="indhold" hidden>
+    <div class="tal" id="tal"></div>
+
+    <form class="kort" id="ind">
+      <h3>Indstillinger</h3>
+      <p class="hjaelp" style="margin:.3rem 0 0">Lofterne nulstilles ved midnat dansk tid. Du selv (admin) tæller ikke med og har intet loft.</p>
+      <div class="to">
+        <div><label for="i-bruger">Spørgsmål pr. bruger pr. dag</label><input id="i-bruger" type="number" min="0" max="1000" required></div>
+        <div><label for="i-alt">Spørgsmål i alt pr. dag (alle brugere)</label><input id="i-alt" type="number" min="0" max="100000" required></div>
+      </div>
+      <label style="font-weight:400;display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="i-til" style="width:auto"> Botten er slået til</label>
+      <div class="handl"><button class="primaer" type="submit">Gem</button><span class="m" id="i-besked"></span></div>
+    </form>
+
+    <h2>Pr. dag (30 dage)</h2>
+    <div class="tabel"><table id="dage"></table></div>
+
+    <h2>Pr. bruger (30 dage)</h2>
+    <div class="tabel"><table id="brugere"></table></div>
+
+    <h2>Seneste spørgsmål</h2>
+    <div id="seneste"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var tid = function (t) { return t ? new Date(t).toLocaleString("da-DK", { dateStyle: "short", timeStyle: "short" }) : "–"; };
+  var KURS = 6.9; // ca. kroner pr. dollar, kun til visning
+  var kr = function (usd) { var v = Number(usd || 0) * KURS; return v < 10 ? v.toFixed(2).replace(".", ",") + " kr." : Math.round(v) + " kr."; };
+  var FAG = { el1: "EL1", term: "Termo", stud: "Studie", el2: "EL2", pa1: "PA1", forb: "Forb.", drift: "Drift" };
+  function fejl(t) { $("#fejl").textContent = t; $("#fejl").hidden = !t; }
+  var k;
+
+  function start(auth) {
+    k = auth.klient;
+    k.rpc("er_admin").then(function (r) {
+      if (r.data !== true) return fejl("Du er logget ind som " + auth.bruger.email + ", men er ikke admin.");
+      k.from("bot_indstillinger").select("*").eq("id", 1).maybeSingle().then(function (t) {
+        if (t.error || !t.data) return fejl("Tabellerne til botten findes ikke endnu. Kør supabase/migrationer/2026-12-05-maskinmester-botten.sql i Supabase" + (t.error ? " (" + t.error.message + ")." : "."));
+        $("#indhold").hidden = false;
+        $("#i-bruger").value = t.data.loft_pr_bruger;
+        $("#i-alt").value = t.data.loft_i_alt;
+        $("#i-til").checked = t.data.slaaet_til;
+        hentDage(); hentBrugere(); hentSeneste();
+      });
+    });
+  }
+
+  $("#ind").addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("#i-besked").textContent = "Gemmer …";
+    k.from("bot_indstillinger").update({
+      loft_pr_bruger: Number($("#i-bruger").value), loft_i_alt: Number($("#i-alt").value),
+      slaaet_til: $("#i-til").checked, rettet: new Date().toISOString(),
+    }).eq("id", 1).select().then(function (r) {
+      $("#i-besked").textContent = r.error || !r.data || !r.data.length ? "Kunne ikke gemme" + (r.error ? ": " + r.error.message : "") : "Gemt";
+    });
+  });
+
+  function hentDage() {
+    k.rpc("admin_bot_dage", { antal_dage: 30 }).then(function (r) {
+      var d = r.data || [];
+      var sum = function (f) { return d.reduce(function (a, x) { return a + Number(x[f] || 0); }, 0); };
+      var idag = d[0] && d[0].dag === new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" }) ? d[0] : null;
+      $("#tal").innerHTML =
+        "<div><b>" + (idag ? idag.spoergsmaal : 0) + "</b><span>spørgsmål i dag</span></div>" +
+        "<div><b>" + sum("spoergsmaal") + "</b><span>spørgsmål, 30 dage</span></div>" +
+        "<div><b>" + kr(sum("pris_usd")) + "</b><span>pris, 30 dage (ca.)</span></div>" +
+        "<div><b>" + kr(idag ? idag.pris_usd : 0) + "</b><span>pris i dag (ca.)</span></div>";
+      $("#dage").innerHTML = "<tr><th>Dag</th><th class=n>Spørgsmål</th><th class=n>Brugere</th><th class=n>Fejl</th><th class=n>Pris</th></tr>" +
+        (d.length ? d.map(function (x) {
+          return "<tr><td>" + esc(x.dag) + "</td><td class=n>" + x.spoergsmaal + "</td><td class=n>" + x.brugere + "</td><td class=n>" + x.fejl + "</td><td class=n>" + kr(x.pris_usd) + "</td></tr>";
+        }).join("") : "<tr><td colspan=5 class=tom>Ingen spørgsmål endnu.</td></tr>");
+    });
+  }
+
+  function hentBrugere() {
+    k.rpc("admin_bot_brugere", { antal_dage: 30 }).then(function (r) {
+      var d = r.data || [];
+      $("#brugere").innerHTML = "<tr><th>Bruger</th><th class=n>Spørgsmål</th><th class=n>Pris</th><th class=n>Seneste</th></tr>" +
+        (d.length ? d.map(function (x) {
+          return "<tr><td>" + esc(x.navn || x.email) + (x.navn ? ' <span class="m">' + esc(x.email) + "</span>" : "") + "</td><td class=n>" + x.spoergsmaal + "</td><td class=n>" + kr(x.pris_usd) + "</td><td class=n>" + tid(x.seneste) + "</td></tr>";
+        }).join("") : "<tr><td colspan=4 class=tom>Ingen endnu.</td></tr>");
+    });
+  }
+
+  function hentSeneste() {
+    k.rpc("admin_bot_seneste", { antal: 50 }).then(function (r) {
+      var d = r.data || [];
+      $("#seneste").innerHTML = d.length ? d.map(function (x) {
+        return '<div class="kort"><div class="h"><h3>' + esc(x.spoergsmaal) + '</h3><span class="m">' + esc(FAG[x.fag] || x.fag) + "</span></div>" +
+          '<div class="m">' + esc(x.navn) + " · " + tid(x.tidspunkt) + (x.sti ? ' · <a href="' + esc(x.sti) + '">' + esc(x.sti) + "</a>" : "") +
+          " · " + x.input_tokens + "+" + x.cache_laest + " ind / " + x.output_tokens + " ud · " + kr(x.pris_usd) + (x.varighed_ms ? " · " + (x.varighed_ms / 1000).toFixed(1).replace(".", ",") + " s" : "") + "</div>" +
+          (x.fejl ? '<p class="fejl" style="margin:.6rem 0 0;padding:.5rem .7rem">Fejl: ' + esc(x.fejl) + "</p>" : "<details><summary class=m>Se svaret</summary><div class=tekst>" + esc(x.svar) + "</div></details>") +
+          "</div>";
+      }).join("") : '<p class="tom">Ingen spørgsmål endnu.</p>';
+    });
+  }
+
+  if (window.mnAuth) start(window.mnAuth);
+  else document.addEventListener("mn-auth", function (e) { start(e.detail); });
+  setTimeout(function () { if (!window.mnAuth && !(window.MN_AUTH && window.MN_AUTH.url)) fejl("Login er ikke sat op endnu. Udfyld auth/config.js."); }, 1500);
+})();
+</script>
+</body>
+</html>

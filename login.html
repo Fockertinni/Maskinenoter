@@ -35,6 +35,14 @@ button.knap:disabled{opacity:.6;cursor:default}
 .besked.fejl{border-color:#6a2c26;color:var(--fejl)}
 .besked.ok{border-color:#245a36;color:var(--ok)}
 .fod{color:var(--muted);font-size:.85rem;margin-top:1.6rem}
+.rolle{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;border:0;padding:0;margin:0}
+.rolle legend{font-size:.92rem;color:var(--muted);padding:0;margin-bottom:.3rem}
+.rolle label{display:flex;gap:.5rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;cursor:pointer;color:var(--fg);font-weight:600}
+.rolle label:has(input:checked){border-color:var(--accent)}
+.rolle input{width:auto;margin:.2rem 0 0;accent-color:var(--accent)}
+.rolle small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.note{margin:0;font-size:.85rem;color:var(--muted)}
+.to:has(#semester-felt[hidden]){grid-template-columns:1fr}
 @media (max-width:380px){.to{grid-template-columns:1fr}}
 </style>
 </head>
@@ -61,6 +69,11 @@ button.knap:disabled{opacity:.6;cursor:default}
 
   <!-- Opret profil -->
   <form id="f-opret" data-fane="opret" hidden>
+    <fieldset class="rolle">
+      <legend>Jeg er</legend>
+      <label><input type="radio" name="rolle" value="studerende" checked><span>Studerende<small>Læs noter, modeller og quizzer</small></span></label>
+      <label><input type="radio" name="rolle" value="underviser"><span>Underviser<small>Del materiale med de studerende</small></span></label>
+    </fieldset>
     <label>Navn<input name="navn" autocomplete="name" required maxlength="80"></label>
     <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
     <label>Adgangskode (mindst 8 tegn)<input type="password" name="kode" autocomplete="new-password" minlength="8" required></label>
@@ -76,7 +89,7 @@ button.knap:disabled{opacity:.6;cursor:default}
           <option>Anden</option>
         </select>
       </label>
-      <label>Semester
+      <label id="semester-felt">Semester
         <select name="semester" required>
           <option value="" disabled selected>Vælg</option>
           <option>M1</option><option>M2</option><option>M3</option><option>M4</option><option>M5</option>
@@ -84,6 +97,8 @@ button.knap:disabled{opacity:.6;cursor:default}
         </select>
       </label>
     </div>
+    <label id="fag-felt" hidden>Hvilke fag underviser du i?<input name="underviser_info" maxlength="300" placeholder="Fx Elektroteknik 2 og Driftsøkonomi"></label>
+    <p class="note" id="underviser-note" hidden>Martin godkender alle underviserprofiler, før man kan uploade. Indtil da kan du bruge siden ligesom de studerende.</p>
     <button class="knap" type="submit">Opret profil</button>
   </form>
 
@@ -140,6 +155,18 @@ button.knap:disabled{opacity:.6;cursor:default}
   document.querySelectorAll("[data-til]").forEach(function (b) { b.onclick = function () { fane(b.dataset.til); }; });
   if (params.get("fane") === "opret") fane("opret");
 
+  // Studerende eller underviser: undervisere vælger ikke semester, men skriver hvilke fag de har
+  var fOpret = $("#f-opret");
+  function rolle() {
+    var u = fOpret.rolle.value === "underviser";
+    $("#semester-felt").hidden = u; fOpret.semester.required = !u;
+    $("#fag-felt").hidden = !u; fOpret.underviser_info.required = u;
+    $("#underviser-note").hidden = !u;
+  }
+  fOpret.querySelectorAll("input[name=rolle]").forEach(function (r) { r.onchange = rolle; });
+  if (params.get("rolle") === "underviser") { fOpret.rolle.value = "underviser"; fane("opret"); }
+  rolle();
+
   if (!cfg.url || !cfg.anonKey) {
     sig("Login er ikke sat op endnu. Siden kan bruges uden login.", "ok");
     document.querySelectorAll("form button").forEach(function (b) { b.disabled = true; });
@@ -181,16 +208,21 @@ button.knap:disabled{opacity:.6;cursor:default}
 
   $("#f-opret").onsubmit = function (e) {
     e.preventDefault(); var f = e.target; travl(f, true); sig("Opretter profil …");
+    var underviser = f.rolle.value === "underviser";
+    var data = { navn: f.navn.value.trim(), skole: f.skole.value, semester: underviser ? "Underviser" : f.semester.value };
+    if (underviser) { data.rolle = "underviser"; data.underviser_info = f.underviser_info.value.trim(); }
+    // Undervisere sendes til underviser.html, hvor de kan se om de er godkendt
+    var videre = underviser ? new URL("underviser.html", location.href).href : til;
     klient.auth.signUp({
       email: f.email.value.trim(), password: f.kode.value,
       options: {
-        data: { navn: f.navn.value.trim(), skole: f.skole.value, semester: f.semester.value },
-        emailRedirectTo: new URL("login.html?til=" + encodeURIComponent(til), location.href).href,
+        data: data,
+        emailRedirectTo: new URL("login.html?til=" + encodeURIComponent(videre), location.href).href,
       },
     }).then(function (r) {
       travl(f, false);
       if (r.error) return sig(oversæt(r.error), "fejl");
-      if (r.data.session) return location.replace(til);           // "Confirm email" er slået fra
+      if (r.data.session) return location.replace(videre);        // "Confirm email" er slået fra
       // Supabase svarer uden fejl, hvis e-mailen allerede findes (for ikke at afsløre brugere)
       if (r.data.user && r.data.user.identities && r.data.user.identities.length === 0)
         return sig("Der findes allerede en profil med den e-mail. Prøv at logge ind.", "fejl");

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="auth/vagt.js" data-log="nej" data-faelles="nej"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Fællesskab · Maskinenoter</title>
+<style>
+:root{--bg:#0a131c;--surface:#122130;--hover:#182a3c;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;--ok:#6fd08c;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+header a{color:var(--muted)}
+h1{font-size:1.6rem;margin:0}
+.faner{display:flex;gap:.3rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 1.4rem;overflow-x:auto}
+.faner button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;padding:.55rem .8rem;border-radius:9px;cursor:pointer;white-space:nowrap}
+.faner button[aria-selected=true]{background:#1d3247;color:var(--fg);font-weight:600}
+.faner b{display:inline-block;min-width:1.4em;margin-left:.3rem;padding:0 .35rem;border-radius:999px;background:var(--accent);color:#0a131c;font-size:.8rem}
+.linje{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem;color:var(--muted)}
+.kort{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.9rem}
+.kort .h{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;flex-wrap:wrap}
+.kort h3{margin:0;font-size:1.05rem}
+.m{color:var(--muted);font-size:.88rem}
+.tekst{white-space:pre-wrap;overflow-wrap:anywhere;margin:.7rem 0 0;max-height:16rem;overflow:auto;background:var(--hover);border-radius:10px;padding:.7rem .8rem;font-size:.95rem}
+.handl{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+button,.btn{font:inherit;font-size:.92rem;background:none;border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:.4rem .8rem;cursor:pointer;text-decoration:none}
+button:hover{background:var(--hover)}
+button.ok{border-color:#2b6b41;color:var(--ok)}
+button.nej{border-color:#6a2c26;color:var(--fejl)}
+button.primaer{background:var(--accent);border-color:var(--accent);color:#0a131c;font-weight:650}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;width:100%}
+textarea{min-height:4rem;resize:vertical}
+label{display:block;font-size:.9rem;font-weight:600;margin:.7rem 0 .25rem}
+.status{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.1rem .55rem;white-space:nowrap}
+.status.afventer{background:#4a3417;color:#f6c27d}.status.godkendt{background:#1e4a2e;color:var(--ok)}.status.afvist{background:#4a2420;color:var(--fejl)}
+.svar-k{margin:.6rem 0 0 1rem;padding-left:.8rem;border-left:2px solid var(--line)}
+.fejl{color:var(--fejl);background:var(--surface);border:1px solid #6a2c26;border-radius:12px;padding:1rem}
+.tom{color:var(--muted);padding:1rem 0}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+@media (max-width:560px){.to{grid-template-columns:1fr}}
+.hjaelp{color:var(--muted);font-size:.9rem;max-width:70ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Fællesskab</h1>
+    <div><a href="admin.html">Brugere</a> · <a href="admin-undervisning.html">Undervisning</a> · <a href="index.html">Til forsiden</a></div>
+  </header>
+
+  <p class="fejl" id="fejl" hidden></p>
+
+  <div id="indhold" hidden>
+    <div class="faner" role="tablist">
+      <button role="tab" data-fane="forslag" aria-selected="true">Forslag<b id="n-forslag" hidden></b></button>
+      <button role="tab" data-fane="kommentarer">Kommentarer</button>
+      <button role="tab" data-fane="nyheder">Nyheder</button>
+    </div>
+
+    <!-- Forslag -->
+    <section id="fane-forslag">
+      <div class="linje">
+        <label for="f-filter" style="margin:0">Vis</label>
+        <select id="f-filter" style="width:auto"><option value="afventer">Venter på dig</option><option value="godkendt">Godkendte</option><option value="afvist">Afviste</option><option value="">Alle</option></select>
+      </div>
+      <p class="hjaelp">Godkend betyder at forslaget er taget med. Selve siden ændres ikke automatisk: tryk "Kopiér til Kalle" og send teksten, så lægger Kalle det ind. Dit svar kan brugeren se på siden "Foreslå".</p>
+      <div id="forslag"></div>
+    </section>
+
+    <!-- Kommentarer -->
+    <section id="fane-kommentarer" hidden>
+      <div class="linje"><label style="margin:0;font-weight:400;display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="k-ubesvaret" style="width:auto"> Kun spørgsmål du ikke har svaret på</label></div>
+      <div id="kommentarer"></div>
+    </section>
+
+    <!-- Nyheder -->
+    <section id="fane-nyheder" hidden>
+      <form class="kort" id="n-form">
+        <h3>Ny nyhed</h3>
+        <p class="hjaelp" style="margin:.3rem 0 0">Vises som en lille boks nederst på siderne, indtil brugeren lukker den. Kun den nyeste nyhed brugeren ikke har set, vises.</p>
+        <label for="n-titel">Overskrift</label><input id="n-titel" maxlength="120" required placeholder="Fx: Nye noter til Forbrændingsmotoranlæg">
+        <label for="n-tekst">Tekst (valgfri)</label><textarea id="n-tekst" maxlength="500" placeholder="En eller to sætninger"></textarea>
+        <div class="to">
+          <div><label for="n-link">Link (valgfrit)</label><input id="n-link" maxlength="500" placeholder="noter/forb/turbo.html eller index.html#m5-forb"></div>
+          <div><label for="n-til">Vis indtil (valgfrit)</label><input id="n-til" type="date"></div>
+        </div>
+        <div class="handl"><button class="primaer" type="submit">Udgiv nyhed</button><span class="m" id="n-besked"></span></div>
+      </form>
+      <div id="nyheder"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var tid = function (t) { return t ? new Date(t).toLocaleString("da-DK", { dateStyle: "short", timeStyle: "short" }) : "–"; };
+  var sikkerLink = function (l) { return /^https?:\/\//i.test(l || "") ? l : ""; };
+  var sti = function (s) { return /^[\w\-./]+$/.test(s || "") && !/^\/\//.test(s) ? s : "#"; };
+  var STATUS = { afventer: "Venter", godkendt: "Godkendt", afvist: "Afvist" };
+  function fejl(t) { $("#fejl").textContent = t; $("#fejl").hidden = !t; }
+  var k;
+
+  // Faner
+  document.querySelectorAll(".faner button").forEach(function (b) {
+    b.onclick = function () { fane(b.dataset.fane); };
+  });
+  function fane(navn) {
+    document.querySelectorAll(".faner button").forEach(function (x) { x.setAttribute("aria-selected", x.dataset.fane === navn); });
+    ["forslag", "kommentarer", "nyheder"].forEach(function (n) { $("#fane-" + n).hidden = n !== navn; });
+    try { history.replaceState(null, "", "#" + navn); } catch (e) {}
+  }
+
+  function start(auth) {
+    k = auth.klient;
+    k.rpc("er_admin").then(function (r) {
+      if (r.data !== true) return fejl("Du er logget ind som " + auth.bruger.email + ", men er ikke admin.");
+      k.from("forslag").select("id", { count: "exact", head: true }).then(function (t) {
+        if (t.error) return fejl("Tabellerne til fællesskab findes ikke endnu. Kør supabase/migrationer/2026-11-30-faellesskab.sql i Supabase (" + t.error.message + ").");
+        $("#indhold").hidden = false;
+        var h = location.hash.slice(1); if (["forslag", "kommentarer", "nyheder"].indexOf(h) >= 0) fane(h);
+        // Udfyld en ny nyhed fra en anden admin-side (fx "Lav nyhed" på admin-undervisning.html)
+        var p = new URLSearchParams(location.search);
+        if (p.get("nyhed")) {
+          $("#n-titel").value = p.get("nyhed").slice(0, 120); $("#n-tekst").value = (p.get("tekst") || "").slice(0, 500); $("#n-link").value = (p.get("link") || "").slice(0, 500);
+          fane("nyheder"); $("#n-titel").focus();
+        }
+        hentForslag(); hentKommentarer(); hentNyheder();
+      });
+    });
+  }
+
+  // ---------- Forslag ----------
+  $("#f-filter").onchange = hentForslag;
+  function hentForslag() {
+    var filter = $("#f-filter").value;
+    var q = k.from("forslag").select("*, profiler(navn,email,skole,semester)").order("oprettet", { ascending: false }).limit(200);
+    if (filter) q = q.eq("status", filter);
+    q.then(function (r) {
+      if (r.error) return fejl(r.error.message);
+      $("#forslag").innerHTML = "";
+      if (!r.data.length) $("#forslag").innerHTML = '<p class="tom">Ingen forslag her.</p>';
+      r.data.forEach(function (f) { $("#forslag").appendChild(forslagKort(f)); });
+    });
+    k.from("forslag").select("id", { count: "exact", head: true }).eq("status", "afventer").then(function (r) {
+      $("#n-forslag").textContent = r.count || ""; $("#n-forslag").hidden = !r.count;
+    });
+  }
+
+  function forslagKort(f) {
+    var p = f.profiler || {};
+    var el = document.createElement("article");
+    el.className = "kort";
+    var link = sikkerLink(f.link);
+    el.innerHTML =
+      '<div class="h"><h3>' + esc(f.titel) + '</h3><span class="status ' + f.status + '">' + STATUS[f.status] + "</span></div>" +
+      '<div class="m">' + (f.type === "ny" ? "Ny note" : "Rettelse") + (f.fag ? " · " + esc(f.fag) : "") +
+        " · fra " + esc(p.navn || "ukendt") + (p.email ? " (" + esc(p.email) + ")" : "") + (p.skole ? ", " + esc(p.skole) : "") + (p.semester ? " " + esc(p.semester) : "") +
+        " · " + tid(f.oprettet) + "</div>" +
+      (f.side ? '<div class="m">Side: <a href="' + esc(sti(f.side)) + '">' + esc(f.side) + "</a></div>" : "") +
+      '<div class="tekst">' + esc(f.tekst) + "</div>" +
+      (link ? '<div class="m" style="margin-top:.5rem">Filer: <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(link) + "</a></div>" : "") +
+      (f.link && !link ? '<div class="m" style="margin-top:.5rem">Link (ikke åbnet, ukendt type): ' + esc(f.link) + "</div>" : "") +
+      '<label for="svar-' + f.id + '">Svar til brugeren (valgfrit)</label><textarea id="svar-' + f.id + '" maxlength="2000"></textarea>' +
+      '<div class="handl">' +
+        '<button class="ok" data-g="godkendt">Godkend</button><button class="nej" data-g="afvist">Afvis</button>' +
+        '<button data-g="afventer">Sæt til venter</button>' +
+        '<button data-kopi>Kopiér til Kalle</button><button data-nyhed>Lav nyhed</button><button class="nej" data-slet>Slet</button>' +
+        '<span class="m" data-besked></span></div>';
+    var svar = $("textarea", el);
+    svar.value = f.admin_svar || "";
+    var besked = function (t) { $("[data-besked]", el).textContent = t; };
+    $("[data-g=" + f.status + "]", el).hidden = true;
+    el.querySelectorAll("[data-g]").forEach(function (b) {
+      b.onclick = function () {
+        b.disabled = true;
+        k.from("forslag").update({ status: b.dataset.g, admin_svar: svar.value.trim() || null, behandlet: b.dataset.g === "afventer" ? null : new Date().toISOString() })
+          .eq("id", f.id).then(function (r) { b.disabled = false; if (r.error) return besked("Fejl: " + r.error.message); hentForslag(); });
+      };
+    });
+    $("[data-kopi]", el).onclick = function () {
+      var t = "Kalle, læg dette forslag ind på Maskinenoter:\n\n" + (f.type === "ny" ? "Ny note" : "Rettelse") + ": " + f.titel +
+        (f.fag ? "\nFag: " + f.fag : "") + (f.side ? "\nSide: " + f.side : "") + (f.link ? "\nFiler: " + f.link : "") + "\nFra: " + (p.navn || "ukendt") + "\n\n" + f.tekst;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { besked("Kopieret."); }, function () { window.prompt("Kopiér teksten:", t); });
+    };
+    $("[data-nyhed]", el).onclick = function () {
+      $("#n-titel").value = (f.type === "ny" ? "Ny note: " : "Rettet: ") + f.titel;
+      $("#n-tekst").value = p.navn ? "Tak til " + p.navn + " for forslaget." : "";
+      $("#n-link").value = f.side || "";
+      fane("nyheder"); $("#n-titel").focus();
+    };
+    var slet = $("[data-slet]", el);
+    slet.onclick = function () {
+      if (slet.dataset.sikker !== "ja") { slet.dataset.sikker = "ja"; slet.textContent = "Tryk igen for at slette"; return; }
+      k.from("forslag").delete().eq("id", f.id).then(function (r) { if (r.error) return besked("Fejl: " + r.error.message); hentForslag(); });
+    };
+    return el;
+  }
+
+  // ---------- Kommentarer ----------
+  $("#k-ubesvaret").onchange = hentKommentarer;
+  function hentKommentarer() {
+    k.from("kommentarer").select("*").order("oprettet", { ascending: false }).limit(300).then(function (r) {
+      if (r.error) return fejl(r.error.message);
+      var alle = r.data;
+      var svar = {};
+      alle.forEach(function (c) { if (c.svar_til) (svar[c.svar_til] = svar[c.svar_til] || []).push(c); });
+      var top = alle.filter(function (c) { return !c.svar_til; });
+      if ($("#k-ubesvaret").checked) top = top.filter(function (c) { return !c.fra_admin && !(svar[c.id] || []).some(function (s) { return s.fra_admin; }); });
+      // Svar hvis spørgsmål er ældre end de 300 nyeste, vises alene
+      var vist = {}; top.forEach(function (c) { vist[c.id] = 1; });
+      var løse = $("#k-ubesvaret").checked ? [] : alle.filter(function (c) { return c.svar_til && !vist[c.svar_til] && !alle.some(function (x) { return x.id === c.svar_til; }); });
+      var box = $("#kommentarer");
+      box.innerHTML = "";
+      if (!top.length && !løse.length) box.innerHTML = '<p class="tom">Ingen kommentarer her.</p>';
+      top.concat(løse).forEach(function (c) {
+        var el = document.createElement("article");
+        el.className = "kort";
+        el.appendChild(kommentar(c, true));
+        (svar[c.id] || []).slice().reverse().forEach(function (s) { var d = kommentar(s, false); d.className = "svar-k"; el.appendChild(d); });
+        box.appendChild(el);
+      });
+    });
+  }
+  function kommentar(c, medSide) {
+    var d = document.createElement("div");
+    d.innerHTML = '<div class="m"><b style="color:var(--fg)">' + esc(c.navn) + "</b>" + (c.fra_admin ? " (dig)" : "") + " · " + tid(c.oprettet) +
+      (medSide ? ' · <a href="' + esc(sti(c.side)) + '#kommentarer">' + esc(c.side) + "</a>" : "") + (c.svar_til && medSide ? " · svar" : "") + "</div>" +
+      '<div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.2rem">' + esc(c.tekst) + "</div>" +
+      '<div class="handl" style="margin-top:.4rem">' + (medSide ? '<a class="btn" href="' + esc(sti(c.side)) + '#kommentarer">Svar på siden</a>' : "") + '<button class="nej">Slet</button></div>';
+    var slet = $("button.nej", d);
+    slet.onclick = function () {
+      if (slet.dataset.sikker !== "ja") { slet.dataset.sikker = "ja"; slet.textContent = c.svar_til ? "Tryk igen" : "Tryk igen (sletter også svarene)"; return; }
+      k.from("kommentarer").delete().eq("id", c.id).then(function (r) { if (r.error) return fejl(r.error.message); hentKommentarer(); });
+    };
+    return d;
+  }
+
+  // ---------- Nyheder ----------
+  $("#n-form").onsubmit = function (e) {
+    e.preventDefault();
+    var link = $("#n-link").value.trim();
+    if (link && /^[a-z]+:/i.test(link) && !/^https?:\/\//i.test(link)) { $("#n-besked").textContent = "Linket skal være en sti på siden eller starte med https://"; return; }
+    k.from("nyheder").insert({ titel: $("#n-titel").value.trim(), tekst: $("#n-tekst").value.trim() || null, link: link || null, vis_til: $("#n-til").value || null })
+      .then(function (r) {
+        if (r.error) { $("#n-besked").textContent = "Fejl: " + r.error.message; return; }
+        $("#n-form").reset(); $("#n-besked").textContent = "Udgivet.";
+        hentNyheder();
+      });
+  };
+  function hentNyheder() {
+    k.from("nyheder").select("*").order("oprettet", { ascending: false }).limit(100).then(function (r) {
+      if (r.error) return fejl(r.error.message);
+      var box = $("#nyheder");
+      box.innerHTML = r.data.length ? "" : '<p class="tom">Ingen nyheder endnu.</p>';
+      var idag = new Date().toISOString().slice(0, 10);
+      r.data.forEach(function (n) {
+        var udløbet = n.vis_til && n.vis_til < idag;
+        var el = document.createElement("article");
+        el.className = "kort";
+        el.innerHTML = '<div class="h"><h3>' + esc(n.titel) + '</h3><span class="status ' + (n.aktiv && !udløbet ? "godkendt" : "afvist") + '">' + (n.aktiv ? (udløbet ? "Udløbet" : "Vises") : "Skjult") + "</span></div>" +
+          (n.tekst ? "<p style='margin:.4rem 0 0'>" + esc(n.tekst) + "</p>" : "") +
+          '<div class="m">' + tid(n.oprettet) + (n.link ? " · " + esc(n.link) : "") + (n.vis_til ? " · vises til " + new Date(n.vis_til).toLocaleDateString("da-DK") : "") + "</div>" +
+          '<div class="handl"><button data-skift>' + (n.aktiv ? "Skjul" : "Vis igen") + '</button><button class="nej" data-slet>Slet</button></div>';
+        $("[data-skift]", el).onclick = function () { k.from("nyheder").update({ aktiv: !n.aktiv }).eq("id", n.id).then(hentNyheder); };
+        var slet = $("[data-slet]", el);
+        slet.onclick = function () {
+          if (slet.dataset.sikker !== "ja") { slet.dataset.sikker = "ja"; slet.textContent = "Tryk igen for at slette"; return; }
+          k.from("nyheder").delete().eq("id", n.id).then(hentNyheder);
+        };
+        box.appendChild(el);
+      });
+    });
+  }
+
+  if (window.mnAuth) start(window.mnAuth);
+  else document.addEventListener("mn-auth", function (e) { start(e.detail); });
+  setTimeout(function () { if (!window.mnAuth && !(window.MN_AUTH && window.MN_AUTH.url)) fejl("Login er ikke sat op endnu. Udfyld auth/config.js."); }, 1500);
+})();
+</script>
+</body>
+</html>
