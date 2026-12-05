@@ -5,6 +5,7 @@
 | Fil | Hvad den gør |
 | --- | --- |
 | `2026-11-30-faellesskab.sql` | Kommentarer under emnerne, forslag til noter og rettelser, nyheder. Kun admin kan godkende forslag, slette andres kommentarer og skrive nyheder. |
+| `2026-12-05-maskinmester-botten.sql` | Maskinmester-botten: dagligt loft og forbrugslog. Se `bot/GUIDE.md` for hele opsætningen. |
 
 ## Fællesskab (2026-11-30-faellesskab.sql)
 
