@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="auth/vagt.js" data-log="nej" data-faelles="nej"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Undervisning · Maskinenoter</title>
+<style>
+:root{--bg:#0a131c;--surface:#122130;--hover:#182a3c;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;--ok:#6fd08c;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+header a{color:var(--muted)}
+h1{font-size:1.6rem;margin:0}
+.faner{display:flex;gap:.3rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 1.4rem;overflow-x:auto}
+.faner button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;padding:.55rem .8rem;border-radius:9px;cursor:pointer;white-space:nowrap}
+.faner button[aria-selected=true]{background:#1d3247;color:var(--fg);font-weight:600}
+.faner b{display:inline-block;min-width:1.4em;margin-left:.3rem;padding:0 .35rem;border-radius:999px;background:var(--accent);color:#0a131c;font-size:.8rem}
+.linje{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem;color:var(--muted)}
+.kort{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.9rem}
+.kort .h{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;flex-wrap:wrap}
+.kort h3{margin:0;font-size:1.05rem}
+.m{color:var(--muted);font-size:.88rem}
+.tekst{white-space:pre-wrap;overflow-wrap:anywhere;margin:.7rem 0 0;max-height:16rem;overflow:auto;background:var(--hover);border-radius:10px;padding:.7rem .8rem;font-size:.95rem}
+.handl{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+button,.btn{font:inherit;font-size:.92rem;background:none;border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:.4rem .8rem;cursor:pointer;text-decoration:none}
+button:hover{background:var(--hover)}
+button.ok{border-color:#2b6b41;color:var(--ok)}
+button.nej{border-color:#6a2c26;color:var(--fejl)}
+button.primaer{background:var(--accent);border-color:var(--accent);color:#0a131c;font-weight:650}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;width:100%}
+textarea{min-height:4rem;resize:vertical}
+label{display:block;font-size:.9rem;font-weight:600;margin:.7rem 0 .25rem}
+.status{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.1rem .55rem;white-space:nowrap}
+.status.afventer{background:#4a3417;color:#f6c27d}.status.godkendt{background:#1e4a2e;color:var(--ok)}.status.afvist{background:#4a2420;color:var(--fejl)}
+.svar-k{margin:.6rem 0 0 1rem;padding-left:.8rem;border-left:2px solid var(--line)}
+.fejl{color:var(--fejl);background:var(--surface);border:1px solid #6a2c26;border-radius:12px;padding:1rem}
+.tom{color:var(--muted);padding:1rem 0}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+@media (max-width:560px){.to{grid-template-columns:1fr}}
+.hjaelp{color:var(--muted);font-size:.9rem;max-width:70ch}
+.status.publiceret{background:#1e4a2e;color:var(--ok)}
+.status.ingen{background:#2b3a4c;color:#cfd9e3}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Undervisning</h1>
+    <div><a href="admin.html">Brugere</a> · <a href="admin-faelles.html">Fællesskab</a> · <a href="materiale.html">Se som studerende</a> · <a href="index.html">Til forsiden</a></div>
+  </header>
+
+  <p class="fejl" id="fejl" hidden></p>
+
+  <div id="indhold" hidden>
+    <div class="faner" role="tablist">
+      <button role="tab" data-fane="dokumenter" aria-selected="true">Dokumenter<b id="n-dok" hidden></b></button>
+      <button role="tab" data-fane="undervisere">Undervisere<b id="n-und" hidden></b></button>
+    </div>
+
+    <section id="fane-dokumenter">
+      <div class="linje">
+        <label for="d-filter" style="margin:0">Vis</label>
+        <select id="d-filter" style="width:auto"><option value="afventer">Venter på dig</option><option value="publiceret">Publiceret</option><option value="afvist">Afviste</option><option value="">Alle</option></select>
+      </div>
+      <p class="hjaelp">Åbn filen og ret titel, fag og beskrivelse, hvis det trænger. Tryk "Publicér", så kan alle indloggede hente den på <a href="materiale.html">Materiale fra undervisere</a>. Dit svar kan underviseren se på sin upload-side.</p>
+      <div id="dokumenter"></div>
+    </section>
+
+    <section id="fane-undervisere" hidden>
+      <div class="linje">
+        <label for="u-filter" style="margin:0">Vis</label>
+        <select id="u-filter" style="width:auto"><option value="afventer">Venter på dig</option><option value="godkendt">Godkendte</option><option value="afvist">Afviste</option><option value="">Alle</option></select>
+      </div>
+      <p class="hjaelp">Kun godkendte undervisere kan uploade. Tjek at det er en rigtig underviser (navn, e-mail og fag), før du godkender. Undervisere oprettes på <code>login.html?rolle=underviser</code>, som du kan sende til dine lærere.</p>
+      <div id="undervisere"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var tid = function (t) { return t ? new Date(t).toLocaleString("da-DK", { dateStyle: "short", timeStyle: "short" }) : "–"; };
+  function mb(n) { return n == null ? "" : n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " kB" : (n / 1048576).toFixed(1).replace(".", ",") + " MB"; }
+  var DSTATUS = { afventer: "Venter", publiceret: "Publiceret", afvist: "Afvist" };
+  var USTATUS = { afventer: "Venter", godkendt: "Godkendt", afvist: "Afvist" };
+  var BUCKET = "undervisning";
+  function fejl(t) { $("#fejl").textContent = t; $("#fejl").hidden = !t; }
+  var k;
+
+  document.querySelectorAll(".faner button").forEach(function (b) { b.onclick = function () { fane(b.dataset.fane); }; });
+  function fane(navn) {
+    document.querySelectorAll(".faner button").forEach(function (x) { x.setAttribute("aria-selected", x.dataset.fane === navn); });
+    ["dokumenter", "undervisere"].forEach(function (n) { $("#fane-" + n).hidden = n !== navn; });
+    try { history.replaceState(null, "", "#" + navn); } catch (e) {}
+  }
+
+  function start(auth) {
+    k = auth.klient;
+    k.rpc("er_admin").then(function (r) {
+      if (r.data !== true) return fejl("Du er logget ind som " + auth.bruger.email + ", men er ikke admin.");
+      k.from("dokumenter").select("id", { count: "exact", head: true }).then(function (t) {
+        if (t.error) return fejl("Tabellerne til undervisning findes ikke endnu. Kør supabase/migrationer/2026-12-05-undervisere.sql i Supabase (" + t.error.message + ").");
+        $("#indhold").hidden = false;
+        var h = location.hash.slice(1); if (h === "undervisere") fane(h);
+        hentDokumenter(); hentUndervisere();
+      });
+    });
+  }
+
+  function tal() {
+    k.rpc("admin_undervisning_nyt").then(function (r) {
+      var o = (r.data && r.data[0]) || {};
+      $("#n-dok").textContent = o.dokumenter_afventer || ""; $("#n-dok").hidden = !o.dokumenter_afventer;
+      $("#n-und").textContent = o.undervisere_afventer || ""; $("#n-und").hidden = !o.undervisere_afventer;
+      if (!o.dokumenter_afventer && o.undervisere_afventer && !location.hash) fane("undervisere");
+    });
+  }
+
+  // ---------- Dokumenter ----------
+  $("#d-filter").onchange = hentDokumenter;
+  function hentDokumenter() {
+    var filter = $("#d-filter").value;
+    var q = k.from("dokumenter").select("*, profiler(navn,email,skole,underviser_info)").order("oprettet", { ascending: false }).limit(300);
+    if (filter) q = q.eq("status", filter);
+    q.then(function (r) {
+      if (r.error) return fejl(r.error.message);
+      var box = $("#dokumenter");
+      box.innerHTML = r.data.length ? "" : '<p class="tom">Ingen dokumenter her.</p>';
+      r.data.forEach(function (d) { box.appendChild(dokKort(d)); });
+    });
+    tal();
+  }
+
+  function dokKort(d) {
+    var p = d.profiler || {};
+    var el = document.createElement("article");
+    el.className = "kort";
+    var id = "d" + d.id + "-";
+    el.innerHTML =
+      '<div class="h"><h3>' + esc(d.titel) + '</h3><span class="status ' + d.status + '">' + DSTATUS[d.status] + "</span></div>" +
+      '<div class="m">' + esc(d.fil_navn) + " · " + mb(d.stoerrelse) + " · uploadet " + tid(d.oprettet) + " af " + esc(p.navn || d.navn || "ukendt") +
+        (p.email ? " (" + esc(p.email) + ")" : "") + (p.underviser_info ? " · " + esc(p.underviser_info) : "") + "</div>" +
+      '<div class="handl"><button data-aabn>Åbn filen</button><button data-hent>Hent</button></div>' +
+      '<label for="' + id + 'titel">Titel</label><input id="' + id + 'titel" maxlength="150">' +
+      '<div class="to"><div><label for="' + id + 'fag">Fag</label><input id="' + id + 'fag" maxlength="80"></div>' +
+        '<div><label for="' + id + 'sem">Semester</label><input id="' + id + 'sem" maxlength="20" placeholder="Fx M5"></div></div>' +
+      '<label for="' + id + 'navn">Underviser (vises for de studerende)</label><input id="' + id + 'navn" maxlength="120">' +
+      '<label for="' + id + 'besk">Beskrivelse</label><textarea id="' + id + 'besk" maxlength="2000"></textarea>' +
+      '<label for="' + id + 'svar">Svar til underviseren (valgfrit)</label><textarea id="' + id + 'svar" maxlength="2000"></textarea>' +
+      '<div class="handl">' +
+        '<button class="ok" data-g="publiceret">Publicér</button><button class="nej" data-g="afvist">Afvis</button>' +
+        '<button data-g="afventer">Sæt til venter</button><button data-gem>Gem ændringer</button>' +
+        '<button data-nyhed>Lav nyhed</button><button class="nej" data-slet>Slet</button>' +
+        '<span class="m" data-besked></span></div>';
+    var f = function (n) { return $("#" + id + n, el); };
+    f("titel").value = d.titel || ""; f("fag").value = d.fag || ""; f("sem").value = d.semester || "";
+    f("navn").value = d.navn || p.navn || ""; f("besk").value = d.beskrivelse || ""; f("svar").value = d.admin_svar || "";
+    var besked = function (t) { $("[data-besked]", el).textContent = t; };
+    $("[data-g=" + d.status + "]", el).hidden = true;
+
+    function link(download, åbn) {
+      k.storage.from(BUCKET).createSignedUrl(d.fil_sti, 600, download ? { download: d.fil_navn } : undefined).then(function (s) {
+        if (s.error || !s.data) return besked("Kunne ikke hente filen: " + ((s.error && s.error.message) || ""));
+        if (åbn) window.open(s.data.signedUrl, "_blank", "noopener"); else location.href = s.data.signedUrl;
+      });
+    }
+    $("[data-aabn]", el).onclick = function () { link(false, true); };
+    $("[data-hent]", el).onclick = function () { link(true, false); };
+
+    function felter() {
+      return { titel: f("titel").value.trim() || d.titel, fag: f("fag").value.trim() || null, semester: f("sem").value.trim() || null,
+               navn: f("navn").value.trim() || null, beskrivelse: f("besk").value.trim() || null, admin_svar: f("svar").value.trim() || null };
+    }
+    el.querySelectorAll("[data-g]").forEach(function (b) {
+      b.onclick = function () {
+        var v = felter(); v.status = b.dataset.g; v.behandlet = b.dataset.g === "afventer" ? null : new Date().toISOString();
+        b.disabled = true;
+        k.from("dokumenter").update(v).eq("id", d.id).then(function (r) { b.disabled = false; if (r.error) return besked("Fejl: " + r.error.message); hentDokumenter(); });
+      };
+    });
+    $("[data-gem]", el).onclick = function () {
+      k.from("dokumenter").update(felter()).eq("id", d.id).then(function (r) { besked(r.error ? "Fejl: " + r.error.message : "Gemt."); });
+    };
+    $("[data-nyhed]", el).onclick = function () {
+      var v = felter();
+      var t = "Nyt materiale" + (v.fag ? " i " + v.fag : "") + ": " + v.titel;
+      var tekst = (v.navn ? "Delt af " + v.navn + "." : "");
+      location.href = "admin-faelles.html?nyhed=" + encodeURIComponent(t.slice(0, 120)) + "&tekst=" + encodeURIComponent(tekst) +
+        "&link=" + encodeURIComponent("materiale.html" + (v.fag ? "?fag=" + encodeURIComponent(v.fag) : "")) + "#nyheder";
+    };
+    var slet = $("[data-slet]", el);
+    slet.onclick = function () {
+      if (slet.dataset.sikker !== "ja") { slet.dataset.sikker = "ja"; slet.textContent = "Tryk igen (sletter også filen)"; return; }
+      k.storage.from(BUCKET).remove([d.fil_sti]).then(function () {
+        return k.from("dokumenter").delete().eq("id", d.id);
+      }).then(function (r) { if (r && r.error) return besked("Fejl: " + r.error.message); hentDokumenter(); });
+    };
+    return el;
+  }
+
+  // ---------- Undervisere ----------
+  $("#u-filter").onchange = hentUndervisere;
+  function hentUndervisere() {
+    var filter = $("#u-filter").value;
+    var q = k.from("profiler").select("id,navn,email,skole,underviser,underviser_info,underviser_behandlet,oprettet").order("oprettet", { ascending: false }).limit(300);
+    q = filter ? q.eq("underviser", filter) : q.not("underviser", "is", null);
+    q.then(function (r) {
+      if (r.error) return fejl(r.error.message);
+      var box = $("#undervisere");
+      box.innerHTML = r.data.length ? "" : '<p class="tom">Ingen undervisere her.</p>';
+      r.data.forEach(function (u) {
+        var el = document.createElement("article");
+        el.className = "kort";
+        el.innerHTML = '<div class="h"><h3>' + esc(u.navn || "Uden navn") + '</h3><span class="status ' + (u.underviser === "godkendt" ? "publiceret" : u.underviser) + '">' + USTATUS[u.underviser] + "</span></div>" +
+          '<div class="m">' + esc(u.email) + (u.skole ? " · " + esc(u.skole) : "") + " · oprettet " + tid(u.oprettet) +
+            (u.underviser_behandlet ? " · behandlet " + tid(u.underviser_behandlet) : "") + "</div>" +
+          (u.underviser_info ? '<div class="tekst">' + esc(u.underviser_info) + "</div>" : "") +
+          '<div class="handl"><button class="ok" data-s="godkendt">Godkend som underviser</button><button class="nej" data-s="afvist">Afvis</button>' +
+          '<button data-s="">Gør til studerende</button><span class="m" data-besked></span></div>';
+        $('[data-s="' + u.underviser + '"]', el) && ($('[data-s="' + u.underviser + '"]', el).hidden = true);
+        el.querySelectorAll("[data-s]").forEach(function (b) {
+          b.onclick = function () {
+            b.disabled = true;
+            k.rpc("admin_saet_underviser", { bruger: u.id, ny_status: b.dataset.s || null }).then(function (r) {
+              b.disabled = false;
+              if (r.error) return ($("[data-besked]", el).textContent = "Fejl: " + r.error.message);
+              hentUndervisere(); tal();
+            });
+          };
+        });
+        box.appendChild(el);
+      });
+    });
+  }
+
+  if (window.mnAuth) start(window.mnAuth);
+  else document.addEventListener("mn-auth", function (e) { start(e.detail); });
+  setTimeout(function () { if (!window.mnAuth && !(window.MN_AUTH && window.MN_AUTH.url)) fejl("Login er ikke sat op endnu. Udfyld auth/config.js."); }, 1500);
+})();
+</script>
+</body>
+</html>

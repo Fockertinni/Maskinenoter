@@ -7,6 +7,8 @@
 | `01-overvaagning.sql` | Tabellerne `quizsvar` og `fejlmeldinger` plus statistikken bag fanerne på `admin.html` (sider pr. fag, aktive pr. dag og uge, fastholdelse, kohorter, skole og semester, quiz, indbakke). |
 | `01b-ugerapport.sql` | Ugentlig mail til admin mandag morgen via Resend. Kræver en Resend-nøgle først, se herunder. |
 | `2026-11-30-faellesskab.sql` | Kommentarer under emnerne, forslag til noter og rettelser, nyheder. Kun admin kan godkende forslag, slette andres kommentarer og skrive nyheder. |
+| `2026-12-05-undervisere.sql` | Underviserprofiler, upload af dokumenter (Supabase Storage) og godkendelse. Kun admin kan godkende undervisere og publicere dokumenter. |
+| `2026-12-05-maskinmester-botten.sql` | Maskinmester-botten: dagligt loft og forbrugslog. Se `bot/GUIDE.md` for hele opsætningen. |
 
 ## Fællesskab (2026-11-30-faellesskab.sql)
 
@@ -48,3 +50,12 @@ Mailen sendes fra databasen med [Resend](https://resend.com) (gratis op til 3.00
 Mailen sendes mandag kl. 7 (kl. 8 om sommeren). Slå den fra med `select cron.unschedule('maskinenoter-ugerapport');`.
 
 Valgfrit: verificér `maskinenoter.dk` under **Domains** i Resend (tre DNS-poster hos Simply), og gem afsenderen med `select vault.create_secret('Maskinenoter <rapport@maskinenoter.dk>', 'rapport_afsender');`. Så kan mailen også gå til andre admins.
+
+## Undervisere (2026-12-05-undervisere.sql)
+
+- **Opret profil som underviser**: på `login.html` vælger man "Studerende" eller "Underviser". Undervisere skriver hvilke fag de har i stedet for semester. Send gerne dine lærere linket `https://maskinenoter.dk/login.html?rolle=underviser`, så er "Underviser" valgt på forhånd.
+- **Godkendelse**: en ny underviser står som "venter", til du godkender dem på `admin-undervisning.html` under fanen *Undervisere*. Ingen kan gøre sig selv til underviser. En bruger med en almindelig profil kan bede om underviseradgang på `underviser.html`.
+- **Upload**: godkendte undervisere uploader på `underviser.html` (højst 50 MB pr. fil: PDF, Office, billeder, zip). Filerne ligger i en **privat** Storage-mappe, `undervisning`, og kun underviseren selv og admin kan åbne dem.
+- **Publicér**: på `admin-undervisning.html` under *Dokumenter* åbner du filen, retter titel/fag/semester/beskrivelse og trykker **Publicér**. Først da kan alle indloggede hente den på `materiale.html`. "Lav nyhed" udfylder en nyhed med link til materialet.
+- **Forsiden**: godkendte undervisere får et "Upload"-link øverst til højre. Studerende får et "Materiale"-link, så snart der er publiceret noget. Admin får linket "Undervisning (n)" med antal ting, der venter.
+- Studerende kan ikke se underviserens profil. Navnet, der vises ved materialet, gemmes på dokumentet, og du kan rette det.

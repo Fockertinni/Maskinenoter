@@ -173,3 +173,6 @@ def hash_(s):
 
 if __name__ == "__main__":
     main()
+    # Maskinmester-bottens viden (bot/kontekst/<fag>.md) bygges ud fra de samme kilder
+    import runpy
+    runpy.run_path(str(Path(__file__).resolve().parent.parent.parent / "bot" / "byg.py"), run_name="__main__")
