@@ -90,6 +90,38 @@ a.tile:hover { transform: translateY(-3px); background: var(--hover); box-shadow
 a.quiet:hover { color: var(--fg); background: var(--hover); }
 .quiet svg { width: 18px; height: 18px; }
 .quiet em { font-style: normal; font-size: .78rem; padding: .1rem .5rem; border-radius: 999px; background: var(--hover); }
+.knapper { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.knapper .quiet { margin-top: 0; }
+a.quiet.eks { color: var(--fg); border-color: var(--accent); }
+.traek { margin-top: 2rem; max-width: 760px; padding: 1.6rem 1.6rem 1.4rem; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: no-preference) { .traek.ny { animation: in .35s ease both; } }
+.traek .lille { margin: 0; color: var(--muted); font-size: .9rem; letter-spacing: .02em; }
+.traek h2 { margin: .35rem 0 0; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.15; letter-spacing: -.02em; }
+.traek > ol { margin: 1.1rem 0 0; padding-left: 0; list-style: none; display: grid; gap: .65rem; }
+.traek > ol > li { display: grid; grid-template-columns: 3.1rem 1fr; gap: .4rem; font-size: 1.05rem; line-height: 1.45; }
+.traek > ol > li b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.traek p.tekst { margin: .9rem 0 0; color: var(--muted); font-size: 1.08rem; line-height: 1.5; }
+.traek .links { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.traek .links a, .traek .links button { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--fg); font: 500 .95rem/1.2 var(--sans, inherit); text-decoration: none; cursor: pointer; }
+.traek .links a:hover, .traek .links button:hover { background: var(--hover); }
+.traek .links .hoved { background: var(--accent); border-color: var(--accent); color: #1a0e04; font-weight: 600; }
+.traek .links .hoved:hover { background: var(--accent); filter: brightness(1.08); }
+.traek .links svg { width: 17px; height: 17px; }
+.traek .opg { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.55; }
+.traek .opg h3 { margin: 0 0 .6rem; font-size: 1.15rem; display: flex; gap: .6rem; align-items: baseline; justify-content: space-between; }
+.traek .opg h3 span { color: var(--muted); font-size: .9rem; font-weight: 500; }
+.traek .opg p { margin: .5rem 0; }
+.traek .opg table { border-collapse: collapse; margin: .6rem 0; font-size: .92rem; display: block; overflow-x: auto; }
+.traek .opg th, .traek .opg td { border: 1px solid var(--line); padding: .35rem .6rem; text-align: left; white-space: nowrap; }
+.traek .opg th { background: var(--hover); font-weight: 600; }
+.traek .opg ul, .traek .opg ol.spm { padding-left: 1.3rem; margin: .5rem 0; display: block; }
+.traek .opg ol.spm li, .traek .opg ul li { display: list-item; margin: .25rem 0; }
+.traek .opg ol.spm { margin-top: .9rem; }
+.traek details { margin-top: .9rem; border: 1px dashed var(--line); border-radius: 12px; padding: .55rem .9rem; }
+.traek details summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.traek details ul { color: var(--muted); }
+@media print { .shiphead, .sship, .back, .traek .links, .traek .status, .intro, .screen > h1 { display: none !important; } .traek { border: 0; box-shadow: none; padding: 0; } #app.side .screen { padding-left: 0; } }
+.traek .status { margin: 1.1rem 0 0; color: var(--muted); font-size: .85rem; }
 .back { display: inline-block; margin-top: 2rem; color: var(--accent); text-decoration: none; font-weight: 500; }
 .back:hover { text-decoration: underline; }
 
@@ -354,6 +386,7 @@ const SEMESTRE = [
           dele: { eksamen: "noter/stud/maaling-eksamen.html", ...emne("stud", "maaling") } } ] } ] },
   { n: 5, quiz: null, fag: [
     { id: "el2", navn: "Elektroteknik 2", ikon: "el", quiz: "noter/el2/quiz.html",
+      traek: { type: "lab", tekst: "Træk en tilfældig af de 8 labøvelser, ligesom til eksamen. Forklar forsøget, teorien bag og dine resultater." },
       laeringsmaal: "https://www.teknikaqms.dk/showpage.php?pageid=485818",
       emner: [
         { id: "faget", navn: "Faget, laboratoriet og rapporter", ikon: "sikkerhed",
@@ -394,6 +427,8 @@ const SEMESTRE = [
           dele: { formler: "noter/el2/formelsamling.html?vis=formler" } },
       ] },
     { id: "pa1", navn: "Procesanalyse og automation 1", ikon: "auto", quiz: null,
+      traek: { type: "saet", data: "noter/pa1/eksamensopgaver.json", hvad: "opgave",
+               tekst: "Træk en tilfældig af 10 øve-eksamensopgaver i samme form som eksamen 2024: én PLC-opgave på 4 timer, hver med sin egen case." },
       laeringsmaal: "https://www.teknikaqms.dk/showpage.php?pageid=485841",
       emner: [
         { id: "plc", navn: "PLC og Studio 5000", ikon: "plc",
@@ -416,6 +451,8 @@ const SEMESTRE = [
           dele: pa1("sikkerhed") },
       ] },
     { id: "forb", navn: "Forbrændingsmotoranlæg", ikon: "motoranlaeg", quiz: "noter/forb/quiz.html",
+      traek: { type: "spm", data: "noter/forb/eksamen2026-spm.json", svar: "noter/forb/eksamen2026.html",
+               tekst: "Træk et tilfældigt af de 30 prøvespørgsmål til eksamen 2026. Forbered dig, svar højt, og se så svarene." },
       laeringsmaal: "https://www.teknikaqms.dk/showpage.php?pageid=485875",
       emner: [
         { id: "opbygning", navn: "Motoropbygning og stempelringe", ikon: "stempel",
@@ -462,6 +499,8 @@ const SEMESTRE = [
           dele: { kort: "noter/forb/eksamen2026.html" } },
       ] },
     { id: "drift", navn: "Driftsøkonomi", ikon: "oekonomi", quiz: "noter/drift/quiz.html",
+      traek: { type: "saet", data: "noter/drift/eksamenssaet.json", hvad: "sæt",
+               tekst: "Træk et tilfældigt af 10 øve-eksamenssæt: 4 opgaver på 4 timer, vægtet 15 / 35 / 15 / 35 %, som du løser i Excel." },
       laeringsmaal: "https://www.teknikaqms.dk/showpage.php?pageid=485877",
       emner: [
         { id: "regnskab", navn: "Virksomheden og årsregnskabet", ikon: "regnskab",
@@ -818,8 +857,101 @@ function semesterSide(s) {
   visApp(`M${s.n}`, `
     <h1>${s.n}. semester</h1>
     <div class="tiles">${s.fag.map(f => tile({ href: harIndhold(f) ? `#m${s.n}-${f.id}` : null, navn: f.navn, ikon: f.ikon, c: farve(f.ikon) })).join("")}</div>
-    ${s.n >= 4 ? quizKnap(`#m${s.n}-quiz`, `Quiz for hele ${s.n}. semester`, !!s.quiz) : ""}`,
+    <div class="knapper">
+      ${s.n >= 4 ? quizKnap(`#m${s.n}-quiz`, `Quiz for hele ${s.n}. semester`, !!s.quiz) : ""}
+      ${s.fag.some(f => f.traek) ? `<a class="quiet eks" href="#m${s.n}-eksamen">${svg("eksamen")}Eksamensforberedelse</a>` : ""}
+    </div>`,
     [[`M${s.n}`]]);
+}
+/* Eksamensforberedelse: vælg et fag og træk et tilfældigt eksamensspørgsmål eller en labøvelse.
+   Trækket er uden tilbagelægning: alle spørgsmål kommer én gang, før de kan komme igen (gemt i browseren). */
+function eksamenSide(s) {
+  visApp(`Eksamensforberedelse · M${s.n}`, `
+    <h1>Eksamensforberedelse</h1>
+    <p class="intro">Vælg et fag, og træk et tilfældigt eksamensspørgsmål, en labøvelse eller et helt øve-eksamenssæt.</p>
+    <div class="tiles">${s.fag.map(f => tile({ href: f.traek ? `#m${s.n}-eksamen-${f.id}` : null, navn: f.navn, ikon: f.ikon, c: farve(f.ikon) })).join("")}</div>
+    <a class="back" href="#m${s.n}">‹ Tilbage til ${s.n}. semester</a>`,
+    [[`M${s.n}`, `m${s.n}`], ["Eksamensforberedelse"]]);
+}
+const spmCache = {};
+function traekMuligheder(f) {
+  if (f.traek.type === "lab")
+    return Promise.resolve(f.emner.filter(e => e.dele && e.dele.simulation).map(e => {
+      const n = +(e.dele.simulation.match(/lab(\d+)/) || [])[1];
+      return { id: String(n), e, n };
+    }));
+  const url = f.traek.data;
+  if (!spmCache[url]) spmCache[url] = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(g => g.map(x => ({ id: String(x.nr), g: x })))
+    .catch(e => { delete spmCache[url]; throw e; });
+  return spmCache[url];
+}
+function traekEn(f, liste, s) {
+  const nogle = `mn-traek-m${s.n}-${f.id}`, ids = liste.map(x => x.id);
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(nogle)) || {}; } catch (e) {}
+  let rest = (st.rest || []).filter(id => ids.includes(id));
+  if (!rest.length) rest = ids.filter(id => id !== st.sidst);   // ny runde, men aldrig samme spørgsmål to gange i træk
+  if (!rest.length) rest = ids.slice();
+  const id = rest[Math.floor(Math.random() * rest.length)];
+  rest = rest.filter(x => x !== id);
+  try { localStorage.setItem(nogle, JSON.stringify({ rest, sidst: id })); } catch (e) {}
+  return { valgt: liste.find(x => x.id === id), tilbage: rest.length };
+}
+function traekSide(s, f) {
+  const fra = `m${s.n}-eksamen-${f.id}`;
+  const erLab = f.traek.type === "lab";
+  visApp(`Eksamensforberedelse · ${f.navn}`, `
+    <h1>${esc(f.navn)}</h1>
+    <p class="intro">${esc(f.traek.tekst)}</p>
+    <div id="traek" class="traek"><p class="lille">Trækker…</p></div>
+    <a class="back" href="#m${s.n}-eksamen">‹ Vælg et andet fag</a>`,
+    [[`M${s.n}`, `m${s.n}`], ["Eksamensforberedelse", `m${s.n}-eksamen`], [f.navn]], "side");
+  const boks = $("#traek");
+  const link = (url, e, navn) => url + (url.includes("?") ? "&" : "?") + `fra=${fra}&navn=${encodeURIComponent(e.navn)}&del=${encodeURIComponent(navn)}`;
+  traekMuligheder(f).then(liste => {
+    const tegn = () => {
+      const { valgt, tilbage } = traekEn(f, liste, s);
+      const igen = `<button type="button" class="hoved" id="traek-igen">${svg("kort")}Træk ${erLab ? "en ny labøvelse" : f.traek.hvad === "sæt" ? "et nyt sæt" : f.traek.hvad === "opgave" ? "en ny opgave" : "et nyt spørgsmål"}</button>`;
+      const status = `<p class="status">${tilbage ? `${tilbage} af ${liste.length} mangler i denne runde.` : `Du har været alle ${liste.length} igennem. Næste træk starter en ny runde.`}</p>`;
+      if (erLab) {
+        const e = valgt.e, d = e.dele;
+        const dele = [["eksamen", "Eksamensside"], ["simulation", "Labøvelse"], ["noter", "Noter"], ["forstaaelse", "Forståelse"], ["formler", "Formler"]]
+          .filter(([k]) => d[k]).map(([k, navn]) => `<a href="${link(d[k], e, navn)}">${svg(k)}${navn}</a>`).join("");
+        boks.innerHTML = `
+          <p class="lille">Du har trukket</p>
+          <h2>Labøvelse ${valgt.n} · ${esc(e.navn)}</h2>
+          ${e.intro ? `<p class="tekst">${esc(e.intro.replace(/\s*Labøvelse \d+\.$/, ""))}</p>` : ""}
+          <div class="links">${igen}${dele}</div>${status}`;
+      } else if (f.traek.type === "saet") {
+        const g = valgt.g, flere = g.opgaver.length > 1;
+        boks.innerHTML = `
+          <p class="lille">Du har trukket ${f.traek.hvad} ${esc(g.nr)} af ${liste.length} · ${esc(g.tid)}</p>
+          <h2>${esc(g.titel)}</h2>
+          <p class="tekst">${esc(g.intro)}</p>
+          <div class="links">${igen}<button type="button" id="traek-print">${svg("noter")}Udskriv</button></div>
+          ${g.opgaver.map(o => `
+            <section class="opg">
+              ${flere ? `<h3>Opgave ${o.nr} · ${esc(o.emne)} <span>${o.vaegt} %</span></h3>` : ""}
+              ${o.tekst}
+              <ol class="spm" ${flere ? 'type="a"' : ""}>${o.spm.map(q => `<li>${q}</li>`).join("")}</ol>
+              <details><summary>Vis løsningsskitse</summary><ul>${o.facit.map(x => `<li>${x}</li>`).join("")}</ul></details>
+            </section>`).join("")}
+          ${status}`;
+        $("#traek-print").addEventListener("click", () => window.print());
+      } else {
+        const g = valgt.g;
+        boks.innerHTML = `
+          <p class="lille">Du har trukket spørgsmål ${esc(g.nr)} af ${liste.length}</p>
+          <h2>${esc(g.titel)}</h2>
+          <ol>${g.spm.map(k => `<li><b>${esc(k.nr)}</b><span>${k.q}</span></li>`).join("")}</ol>
+          <div class="links">${igen}<a href="${f.traek.svar}#${encodeURIComponent(g.spm[0].nr)}">${svg("kort")}Se svarene</a></div>${status}`;
+      }
+      boks.classList.remove("ny"); void boks.offsetWidth; boks.classList.add("ny");
+      $("#traek-igen").addEventListener("click", tegn);
+    };
+    tegn();
+  }).catch(() => { boks.innerHTML = `<p class="lille">Spørgsmålene kunne ikke hentes. Prøv at genindlæse siden.</p>`; });
 }
 function fagSide(s, f) {
   visApp(f.navn, `
@@ -857,6 +989,10 @@ function rute() {
   if (!s) return forside();
   if (!fagId) return semesterSide(s);
   if (fagId === "quiz") return quizSide(s, null);
+  if (fagId === "eksamen") {
+    const tf = emneId && s.fag.find(x => x.id === emneId && x.traek);
+    return tf ? traekSide(s, tf) : eksamenSide(s);
+  }
   const f = s.fag.find(x => x.id === fagId);
   if (!f) return semesterSide(s);
   if (!emneId) return harIndhold(f) ? fagSide(s, f) : semesterSide(s);

@@ -1,0 +1,356 @@
+[
+ {
+  "nr": "1",
+  "titel": "DC-kredse",
+  "spm": [
+   {
+    "nr": "1.1",
+    "q": "Forklar beregningen af et givent DC-kredsløb med batteri"
+   },
+   {
+    "nr": "1.2",
+    "q": "Resistanser i serie eller parallel"
+   },
+   {
+    "nr": "1.3",
+    "q": "Kirchhoffs love"
+   },
+   {
+    "nr": "1.4",
+    "q": "Spændings- og strømdeling"
+   },
+   {
+    "nr": "1.5",
+    "q": "Superposition"
+   },
+   {
+    "nr": "1.6",
+    "q": "Thevenin"
+   },
+   {
+    "nr": "1.7",
+    "q": "Potentialdiagram"
+   },
+   {
+    "nr": "1.8",
+    "q": "Batterier og elementer"
+   }
+  ]
+ },
+ {
+  "nr": "2",
+  "titel": "AC-kredse",
+  "spm": [
+   {
+    "nr": "2.1",
+    "q": "Tegn og forklar ækvivalentskemaet for en serie- eller parallelkreds"
+   },
+   {
+    "nr": "2.2",
+    "q": "Impedanser i serie eller parallel"
+   },
+   {
+    "nr": "2.3",
+    "q": "Kirchhoffs love i AC"
+   },
+   {
+    "nr": "2.4",
+    "q": "Thevenin i AC"
+   },
+   {
+    "nr": "2.5",
+    "q": "Strøm-spændingsvektordiagrammer"
+   }
+  ]
+ },
+ {
+  "nr": "3",
+  "titel": "Kondensatoren",
+  "spm": [
+   {
+    "nr": "3.1",
+    "q": "Skitser et strøm-spændingsdiagram ud fra fasekompensering"
+   },
+   {
+    "nr": "3.2",
+    "q": "Kondensatoren som komponent"
+   },
+   {
+    "nr": "3.3",
+    "q": "Elektrisk felt, elektrisk flux og kapacitans"
+   },
+   {
+    "nr": "3.4",
+    "q": "Kondensatorer i serie og parallel (C og X_C)"
+   },
+   {
+    "nr": "3.5",
+    "q": "Op- og afladning"
+   },
+   {
+    "nr": "3.6",
+    "q": "X_C i kabler og luftledninger"
+   },
+   {
+    "nr": "3.7",
+    "q": "Fasekompensering"
+   }
+  ]
+ },
+ {
+  "nr": "4",
+  "titel": "Magnetisme",
+  "spm": [
+   {
+    "nr": "4.1",
+    "q": "Forklar beregningen af reluktans og fluxtæthed i en oplyst magnetisk kreds"
+   },
+   {
+    "nr": "4.2",
+    "q": "Magnetisk flux og fluxtæthed"
+   },
+   {
+    "nr": "4.3",
+    "q": "Jerntab"
+   },
+   {
+    "nr": "4.4",
+    "q": "Magnetiske kredsløb med og uden luftgab"
+   },
+   {
+    "nr": "4.5",
+    "q": "AC-spole med jernkerne"
+   }
+  ]
+ },
+ {
+  "nr": "5",
+  "titel": "Parallelforbundne seriekredse og serieforbindelse med parallelkredse",
+  "spm": [
+   {
+    "nr": "5.1",
+    "q": "Tegn strøm-spændingsdiagrammet"
+   },
+   {
+    "nr": "5.2",
+    "q": "AC-kredse med R, X_L og X_C"
+   },
+   {
+    "nr": "5.3",
+    "q": "Strøm-spændingsvektordiagrammer"
+   },
+   {
+    "nr": "5.4",
+    "q": "Beregning af blandet forbindelse"
+   }
+  ]
+ },
+ {
+  "nr": "6",
+  "titel": "3-faset symmetrisk belastning",
+  "spm": [
+   {
+    "nr": "6.1",
+    "q": "Forklar beregningen af fase- og netlederstrømme for to symmetriske belastninger"
+   },
+   {
+    "nr": "6.2",
+    "q": "Wattmetermetoder (1, 2 og 3 wattmetre)"
+   },
+   {
+    "nr": "6.3",
+    "q": "Strøm-spændingsvektordiagrammer"
+   },
+   {
+    "nr": "6.4",
+    "q": "Fasekompensering"
+   }
+  ]
+ },
+ {
+  "nr": "7",
+  "titel": "Stjerne-trekant transformation og Y-forbundet belastning uden nul",
+  "spm": [
+   {
+    "nr": "7.1",
+    "q": "Vis beregningen af stjernepunktets forskydning"
+   },
+   {
+    "nr": "7.2",
+    "q": "Y-D transformation"
+   },
+   {
+    "nr": "7.3",
+    "q": "Strøm-spændingsvektordiagrammer"
+   }
+  ]
+ },
+ {
+  "nr": "8",
+  "titel": "Usymmetrisk belastning af 3-faset net med nul",
+  "spm": [
+   {
+    "nr": "8.1",
+    "q": "Benyt Kirchhoffs strømlov på beregnede og oplyste fasestrømme"
+   },
+   {
+    "nr": "8.2",
+    "q": "1-, 2- og 3-fasede belastninger"
+   },
+   {
+    "nr": "8.3",
+    "q": "Strøm-spændingsdiagrammer og knudepunktsligninger"
+   }
+  ]
+ },
+ {
+  "nr": "9",
+  "titel": "Magnetisk felt og håndregler",
+  "spm": [
+   {
+    "nr": "9.1",
+    "q": "Forklar felt-, strøm- og kraftretninger med håndregler i et givent eksempel"
+   },
+   {
+    "nr": "9.2",
+    "q": "Spoleregel, generatorregel og motorregel"
+   },
+   {
+    "nr": "9.3",
+    "q": "Proptrækkerreglen"
+   },
+   {
+    "nr": "9.4",
+    "q": "Lenz' lov"
+   },
+   {
+    "nr": "9.5",
+    "q": "Induktion"
+   },
+   {
+    "nr": "9.6",
+    "q": "Selvinduktion"
+   },
+   {
+    "nr": "9.7",
+    "q": "Ind- og udkobling af spoler"
+   }
+  ]
+ },
+ {
+  "nr": "10",
+  "titel": "DC-motoren",
+  "spm": [
+   {
+    "nr": "10.1",
+    "q": "Opstil DC-motorens spændingsligning med oplyst data"
+   },
+   {
+    "nr": "10.2",
+    "q": "Opbygning"
+   },
+   {
+    "nr": "10.3",
+    "q": "Kommutering og ankerreaktion"
+   },
+   {
+    "nr": "10.4",
+    "q": "Serie-, shunt- og permanentmagnetmotor"
+   },
+   {
+    "nr": "10.5",
+    "q": "Tab, virkningsgrad og EMK"
+   }
+  ]
+ },
+ {
+  "nr": "11",
+  "titel": "Ledere, strømvarmetab, effekt, arbejde og energi",
+  "spm": [
+   {
+    "nr": "11.1",
+    "q": "Beregn afsat effekt og energi i en leder ud fra oplyst data"
+   },
+   {
+    "nr": "11.2",
+    "q": "Lederens resistans (resistivitet, ledertemperatur, strømtæthed)"
+   },
+   {
+    "nr": "11.3",
+    "q": "Strømvarmetab"
+   },
+   {
+    "nr": "11.4",
+    "q": "Moment og vinkelhastighed"
+   },
+   {
+    "nr": "11.5",
+    "q": "Effekt, arbejde, energi og virkningsgrad"
+   },
+   {
+    "nr": "11.6",
+    "q": "Elektromotorisk kraft og ladningsmængder"
+   },
+   {
+    "nr": "11.7",
+    "q": "Akkumulator: kapacitet, virkningsgrad, indre modstand og klemspænding"
+   }
+  ]
+ },
+ {
+  "nr": "12",
+  "titel": "Halvledere, dioder, lysdioder og solceller",
+  "spm": [
+   {
+    "nr": "12.1",
+    "q": "Opstil beregningen af virkningsgrad ud fra oplyste data"
+   },
+   {
+    "nr": "12.2",
+    "q": "Forklar formålet med en friløbsdiode i forhold til et DC-relæ"
+   },
+   {
+    "nr": "12.3",
+    "q": "PN-overgang og det elektriske felt"
+   },
+   {
+    "nr": "12.4",
+    "q": "Dioden, LED og fotodiode"
+   },
+   {
+    "nr": "12.5",
+    "q": "Solcellens ækvivalentmodel"
+   },
+   {
+    "nr": "12.6",
+    "q": "Solindstråling, pyranometer, Air Mass, STC og NOCT"
+   },
+   {
+    "nr": "12.7",
+    "q": "IV-kurve, R-optimal og P_m"
+   }
+  ]
+ },
+ {
+  "nr": "13",
+  "titel": "Vekselspænding, strøm og effekter (enfaset)",
+  "spm": [
+   {
+    "nr": "13.1",
+    "q": "Opstil beregningen af aktiv effekt"
+   },
+   {
+    "nr": "13.2",
+    "q": "Fremstilling af vekselspænding"
+   },
+   {
+    "nr": "13.3",
+    "q": "Middelværdi, effektivværdi, peak-værdi og formfaktor"
+   },
+   {
+    "nr": "13.4",
+    "q": "Effekt: S, P, Q, I_W og I_WL"
+   }
+  ]
+ }
+]
