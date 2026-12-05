@@ -935,6 +935,7 @@ function traekSide(s, f) {
               ${flere ? `<h3>Opgave ${o.nr} · ${esc(o.emne)} <span>${o.vaegt} %</span></h3>` : ""}
               ${o.tekst}
               <ol class="spm" ${flere ? 'type="a"' : ""}>${o.spm.map(q => `<li>${q}</li>`).join("")}</ol>
+              ${o.efter ? `<p>${esc(o.efter)}</p>` : ""}
               <details><summary>Vis løsningsskitse</summary><ul>${o.facit.map(x => `<li>${x}</li>`).join("")}</ul></details>
             </section>`).join("")}
           ${status}`;
