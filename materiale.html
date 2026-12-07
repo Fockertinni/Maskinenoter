@@ -93,9 +93,10 @@ h2{margin:2rem 0 .8rem}
         alle = r.data;
         var fag = []; alle.forEach(function (d) { var f = d.fag || "Andet"; if (fag.indexOf(f) < 0) fag.push(f); });
         fag.sort(function (a, b) { return a.localeCompare(b, "da"); });
-        $("#fag").innerHTML = '<option value="">Alle fag</option>' + fag.map(function (f) { return "<option>" + esc(f) + "</option>"; }).join("");
         var p = new URLSearchParams(location.search).get("fag");
-        if (p && fag.indexOf(p) >= 0) $("#fag").value = p;
+        if (p && fag.indexOf(p) < 0) { fag.push(p); fag.sort(function (a, b) { return a.localeCompare(b, "da"); }); }
+        $("#fag").innerHTML = '<option value="">Alle fag</option>' + fag.map(function (f) { return "<option>" + esc(f) + "</option>"; }).join("");
+        if (p) $("#fag").value = p;
         tegn();
       });
     k.rpc("er_underviser").then(function (r) { if (r.data === true) $("#til-underviser").textContent = "Upload materiale"; });
@@ -108,8 +109,8 @@ h2{margin:2rem 0 .8rem}
       return !q || ((d.titel || "") + " " + (d.beskrivelse || "") + " " + (d.navn || "") + " " + (d.fil_navn || "")).toLowerCase().indexOf(q) >= 0;
     });
     var box = $("#liste");
-    if (!alle.length) { box.innerHTML = '<p class="muted">Der er ikke delt noget materiale endnu.</p>'; return; }
-    if (!vis.length) { box.innerHTML = '<p class="muted">Intet passer til søgningen.</p>'; return; }
+    if (!alle.length) { box.innerHTML = '<p class="muted">Der er ikke delt ' + (fv ? "materiale i " + esc(fv) : "noget materiale") + ' endnu.</p>'; return; }
+    if (!vis.length) { box.innerHTML = '<p class="muted">' + (fv && !q ? "Der er ikke delt materiale i " + esc(fv) + " endnu." : "Intet passer til søgningen.") + '</p>'; return; }
     var grupper = {};
     vis.forEach(function (d) { var f = d.fag || "Andet"; (grupper[f] = grupper[f] || []).push(d); });
     box.innerHTML = "";

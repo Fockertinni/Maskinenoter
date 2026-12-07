@@ -77,6 +77,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .meta { margin: .6rem 0 0; color: var(--muted); font-size: 1rem; display: flex; gap: .9rem; flex-wrap: wrap; }
 .meta a { color: var(--accent); text-decoration: none; }
 .meta a:hover { text-decoration: underline; }
+.fagtop { align-items: center; gap: .6rem 1.1rem; }
+.meta a.matknap { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--fg); font-size: .95rem; font-weight: 600; transition: background .2s ease; }
+.meta a.matknap:hover { text-decoration: none; background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.matknap svg { width: 18px; height: 18px; color: var(--accent); }
 .intro { margin: 1.1rem 0 0; max-width: 56ch; font-size: 1.2rem; line-height: 1.5; color: var(--muted); }
 .tiles { margin-top: clamp(2rem, 5vw, 3rem); display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 16px; }
 .tile { display: grid; justify-items: center; align-content: start; gap: .85rem; padding: 1.6rem 1rem 1.35rem; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); text-decoration: none; color: var(--fg); text-align: center; transition: transform .2s ease, box-shadow .2s ease; }
@@ -957,7 +961,10 @@ function traekSide(s, f) {
 function fagSide(s, f) {
   visApp(f.navn, `
     <h1>${esc(f.navn)}</h1>
-    ${f.laeringsmaal ? `<p class="meta"><a href="${f.laeringsmaal}" target="_blank" rel="noopener">Læringsmål ↗</a></p>` : ""}
+    <div class="meta fagtop">
+      ${f.laeringsmaal ? `<a href="${f.laeringsmaal}" target="_blank" rel="noopener">Læringsmål ↗</a>` : ""}
+      <a class="matknap" href="materiale.html?fag=${encodeURIComponent(f.navn)}">${svg("noter")}Materiale fra undervisere</a>
+    </div>
     <div class="tiles">${f.emner.map(e => tile({ href: delAntal(e) ? `#m${s.n}-${f.id}-${e.id}` : null, navn: e.navn, ikon: e.ikon, c: farve(f.ikon) })).join("")}</div>
     ${quizKnap(`#m${s.n}-${f.id}-quiz`, `Quiz for hele ${f.navn}`, !!f.quiz)}`,
     [[`M${s.n}`, `m${s.n}`], [f.navn]], "side");
