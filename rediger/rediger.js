@@ -53,7 +53,7 @@
   }
 
   // ---------- Hjælpere ----------
-  var UI_SEL = ".mnr-ui,#mnb,.mnb-aabn,.mnb-panel,.mnf-ny,.mnf-k,#mnf-admin,#mn-skjul,script,style,noscript,template";
+  var UI_SEL = ".mnr-ui,#mnb,.mnb-aabn,.mnb-panel,.mnf-ny,.mnf-k,#mnf-admin,#mn-skjul,script,style,noscript,template,math-field,.ML__keyboard,.ML__popover,.ui-menu-container,[class^=\"ML__\"]";
   function erUI(el) { return !el || el.nodeType !== 1 || !!el.closest(UI_SEL); }
   function tæller(el) { return !erUI(el) && !(el.hasAttribute && el.hasAttribute("data-mnr-ny")); }
 
@@ -172,9 +172,11 @@
       // 3) Slettede bokse
       minRækker("skjul").forEach(function (r) {
         var el = findEl(r.noegle, (r.indhold || {}).foer) ||
-                 (function () { var e = findSti(r.noegle); return e && e.classList.contains("mnr-skjult") ? e : null; })();
+                 (function () { var e = findSti(r.noegle); return e && (e.classList.contains("mnr-skjult") || e.classList.contains("mnr-kunadmin")) ? e : null; })();
         if (!el) { ikkeFundet.push(r); return; }
-        el.classList.add("mnr-skjult");
+        var ka = !!(r.indhold && r.indhold.kunAdmin);
+        el.classList.toggle("mnr-kunadmin", ka);
+        el.classList.toggle("mnr-skjult", !ka);
       });
       if (admin) opdaterPanel();
     } finally {
@@ -191,6 +193,7 @@
     if (tag.toLowerCase() === "a") el.setAttribute("href", sikkerHref(i.href || "#"));
     el.innerHTML = rens(i.html || "");
     el.setAttribute("data-mnr-ny", r.noegle);
+    if (i.kunAdmin) el.classList.add("mnr-kunadmin");
     return el;
   }
 
@@ -221,7 +224,11 @@
   // Slettede bokse skjules for alle (admin ser dem svagt i redigering)
   var grund = document.createElement("style");
   grund.className = "mnr-ui";
-  grund.textContent = "body:not(.mnr-red) .mnr-skjult{display:none!important}";
+  grund.textContent = "body:not(.mnr-red) .mnr-skjult{display:none!important}" +
+    "body:not(.mnr-admin) .mnr-kunadmin{display:none!important}" +
+    ".mn-formel{text-transform:none;letter-spacing:normal;font-weight:400;font-style:normal}" +
+    ".mn-formel math{font-size:1.18em;font-family:'STIX Two Math','Cambria Math','Latin Modern Math',math}" +
+    "div.mn-formel{margin:.6em 0;text-align:center;overflow-x:auto}";
   (document.head || document.documentElement).appendChild(grund);
 
   var tabelOk = false;
@@ -283,6 +290,7 @@
   }
 
   function lavAdmin() {
+    document.body.classList.add("mnr-admin");
     var css = document.createElement("style");
     css.className = "mnr-ui";
     css.textContent = [
@@ -291,6 +299,7 @@
       ".mnr-knap .mnr-info{font-weight:500;font-size:13px;color:#9fb0c0}",
       ".mnr-knap .mnr-info a{color:#f2b84b;cursor:pointer;text-decoration:underline}",
       "body.mnr-red .mnr-skjult{opacity:.35;outline:2px dashed #e5534b!important;outline-offset:2px}",
+      "body.mnr-admin .mnr-kunadmin{outline:2px dashed #a78bfa!important;outline-offset:3px}",
       "body.mnr-red .mnr-hover{outline:2px dashed #f2b84b!important;outline-offset:3px;cursor:pointer}",
       "body.mnr-red .mnr-valgt{outline:2px solid #f2b84b!important;outline-offset:3px}",
       "body.mnr-red [data-mnr-ny]{box-shadow:0 0 0 1px rgba(242,184,75,.45)}",
@@ -306,6 +315,17 @@
       ".mnr-panel h4{margin:.1rem 0 .5rem;font-size:15px}.mnr-panel li{margin:.35rem 0}.mnr-panel button{font:inherit;font-size:12px;border:0;border-radius:6px;padding:.2rem .5rem;margin-left:.4rem;cursor:pointer;background:#5a2326;color:#ffd7d5}",
       ".mnr-besked{position:fixed;left:50%;transform:translateX(-50%);top:16px;z-index:2100;background:#1f6f43;color:#fff;border-radius:10px;padding:.55rem 1rem;font:600 14px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:calc(100vw - 32px)}",
       ".mnr-besked.mnr-fejl{background:#8a2a2a}",
+      ".mnr-formel-bag{position:fixed;inset:0;z-index:2200;background:rgba(5,10,16,.55);display:grid;place-items:start center;padding-top:12vh}",
+      ".mnr-formel-vindue{width:min(640px,calc(100vw - 24px));background:#16222e;color:#e6edf3;border:1px solid #2d3e50;border-radius:14px;padding:1rem 1.1rem;font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 14px 48px rgba(0,0,0,.55)}",
+      ".mnr-formel-vindue h4{margin:0 0 .3rem;font-size:16px}.mnr-hjaelp{color:#9fb0c0;margin:0 0 .6rem;font-size:13px}",
+      ".mnr-genveje{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:.6rem}",
+      ".mnr-genveje button,.mnr-knapper button,.mnr-tastatur{font:inherit;border:0;border-radius:7px;padding:.35rem .55rem;min-width:2.2rem;cursor:pointer;background:#22313f;color:#e6edf3}",
+      ".mnr-genveje button:hover{background:#2d4052}",
+      ".mnr-felt{display:flex;gap:6px;align-items:stretch}",
+      ".mnr-felt math-field{flex:1;font-size:26px;padding:.5rem .7rem;border-radius:10px;background:#fff;color:#0a131c;border:2px solid #4ea1ff;min-height:3.2rem}",
+      ".mnr-blok{display:block;margin:.7rem 0;color:#c8d3dd}",
+      ".mnr-knapper{display:flex;gap:6px}.mnr-knapper .mnr-hoved{background:#f2b84b;color:#0a131c}.mnr-knapper .mnr-slet{background:#5a2326;color:#ffd7d5;margin-left:auto}",
+      "body.mnr-red [contenteditable=true] .mn-formel{cursor:pointer;outline:1px dashed #4ea1ff;border-radius:4px}",
       "@media print{.mnr-ui,.mnr-knap,.mnr-vaerk{display:none!important}}"
     ].join("\n");
     document.head.appendChild(css);
@@ -333,7 +353,14 @@
     ["click", "submit", "auxclick"].forEach(function (type) {
       document.addEventListener(type, function (e) {
         if (!redigerer || erUI(e.target)) return;
-        if (aktiv && aktiv.contains(e.target)) { if (type === "click") e.preventDefault(); return; }
+        if (aktiv && aktiv.contains(e.target)) {
+          if (type === "click") {
+            e.preventDefault();
+            var f = e.target.closest(".mn-formel");
+            if (f) formel(f);
+          }
+          return;
+        }
         e.preventDefault(); e.stopPropagation();
         if (aktiv) return;   // gem eller annullér først
         if (type === "click") vælg(blok(e.target));
@@ -341,6 +368,7 @@
     });
     document.addEventListener("keydown", function (e) {
       if (!redigerer) return;
+      if (erUI(e.target)) return;   // formelvinduet styrer selv sine taster
       if (e.key === "Escape") { if (aktiv) annuller(); else vælg(null); }
       if (aktiv && (e.ctrlKey || e.metaKey) && e.key === "Enter") gem();
     }, true);
@@ -418,6 +446,7 @@
     var skjult = el.classList.contains("mnr-skjult");
     if (aktiv) {
       knap1("Gem", gem, "mnr-hoved");
+      knap1("∑ Formel", function () { formel(null); }).addEventListener("mousedown", function (e) { e.preventDefault(); });
       knap1("Annullér", annuller);
       var s = document.createElement("span"); s.textContent = "Ctrl+Enter gemmer · Esc annullerer"; værktøj.appendChild(s);
     } else if (skjult) {
@@ -428,6 +457,8 @@
       knap1("+ Ny boks efter", nyEfter);
       var større = størreBlok(el);
       if (større) knap1("⤢ Større boks", function () { vælg(større); });
+      var ka = el.classList.contains("mnr-kunadmin");
+      knap1(ka ? "🔓 Vis for alle" : "🔒 Skjul for andre end admin", function () { kunAdmin(!ka); });
       knap1(erNy ? "🗑 Slet den nye boks" : "🗑 Slet boks", slet, "mnr-slet");
       if (!erNy && find1(nøgle, "tekst")) knap1("↺ Nulstil til original", nulstil);
     }
@@ -476,6 +507,7 @@
     aktiv = el;
     førRet = { html: el.innerHTML, foer: fpEl(el) };
     el.setAttribute("contenteditable", "true");
+    låsFormler(el);
     el.addEventListener("paste", indsætTekst);
     el.focus();
     knapper();
@@ -615,6 +647,7 @@
         gemRække({ side: side(), noegle: noegleFor(el), type: "skjul", indhold: { foer: fpEl(el), tekst: tekstAf(el).slice(0, 120) } })
           .then(function (r) {
             if (!r) return;
+            el.classList.remove("mnr-kunadmin");
             el.classList.add("mnr-skjult");
             besked("Boksen er slettet for alle. Du kan gendanne den, mens du redigerer.");
             vælg(el); opdaterPanel();
@@ -624,6 +657,26 @@
     knap1("Nej", knapper);
     placer();
   }
+  // Kun admin kan se boksen (en kladde, eller noget der ikke skal vises endnu)
+  function kunAdmin(til) {
+    var el = valgt, p;
+    if (el.hasAttribute("data-mnr-ny")) {
+      var r = find1(el.getAttribute("data-mnr-ny"), "ny");
+      if (!r) return;
+      p = gemRække({ side: side(), noegle: r.noegle, type: "ny", indhold: Object.assign({}, r.indhold, { kunAdmin: til }) });
+    } else {
+      var eks = find1(noegleFor(el), "skjul");
+      p = til ? gemRække({ side: side(), noegle: noegleFor(el), type: "skjul", indhold: { foer: fpEl(el), tekst: tekstAf(el).slice(0, 120), kunAdmin: true } })
+              : eks ? sletRække(eks) : Promise.resolve(true);
+    }
+    p.then(function (ok) {
+      if (!ok) return;
+      el.classList.toggle("mnr-kunadmin", til);
+      besked(til ? "Boksen er nu skjult for alle andre end admin (lilla stiplet kant)." : "Boksen vises nu for alle.");
+      vælg(el); opdaterPanel();
+    });
+  }
+
   function gendan() {
     var el = valgt, r = find1(noegleFor(el), "skjul");
     var færdig = function () { el.classList.remove("mnr-skjult"); besked("Boksen er gendannet."); vælg(el); opdaterPanel(); };
@@ -643,6 +696,143 @@
         besked("Den oprindelige tekst er tilbage.");
         vælg(el); opdaterPanel();
       } else location.reload();
+    });
+  }
+
+  // =====================================================================
+  //  FORMLER (som WordMat): skriv formlen pænt i en formel-editor (MathLive).
+  //  Formlen gemmes som MathML, som alle browsere selv viser, med LaTeX i
+  //  data-latex, så den kan rettes igen. MathLive hentes kun for admin.
+  // =====================================================================
+  function låsFormler(el) { el.querySelectorAll(".mn-formel").forEach(function (f) { f.setAttribute("contenteditable", "false"); }); }
+
+  var mathlive = null;
+  function hentMathLive() {
+    if (mathlive) return mathlive;
+    mathlive = new Promise(function (ok, fejl) {
+      if (window.MathLive) return ok(window.MathLive);
+      var s = document.createElement("script");
+      s.src = ROD + "rediger/mathlive/mathlive.min.js";
+      s.onload = function () {
+        var ML = window.MathLive;
+        ML.MathfieldElement.fontsDirectory = ROD + "rediger/mathlive/fonts";
+        ML.MathfieldElement.soundsDirectory = null;
+        ML.MathfieldElement.decimalSeparator = ",";
+        ok(ML);
+      };
+      s.onerror = function () { mathlive = null; fejl(new Error("MathLive kunne ikke hentes")); };
+      document.head.appendChild(s);
+    });
+    return mathlive;
+  }
+
+  var GENVEJE = [
+    ["a/b", "\\frac{#@}{#?}", "Brøk"], ["x²", "#@^{#?}", "Potens"], ["xₙ", "#@_{#?}", "Indeks"],
+    ["√", "\\sqrt{#0}", "Kvadratrod"], ["ⁿ√", "\\sqrt[#?]{#0}", "n'te rod"], ["·", "\\cdot", "Gange"],
+    ["√3", "\\sqrt{3}", "√3"], ["±", "\\pm", "Plus/minus"], ["≈", "\\approx", "Cirka"], ["≠", "\\ne", "Forskellig fra"],
+    ["≤", "\\le", "Mindre end eller lig"], ["≥", "\\ge", "Større end eller lig"], ["°", "^{\\circ}", "Grader"],
+    ["φ", "\\varphi", "phi"], ["Δ", "\\Delta", "Delta"], ["ω", "\\omega", "omega"], ["π", "\\pi", "pi"],
+    ["η", "\\eta", "eta"], ["Ω", "\\Omega", "Ohm"], ["μ", "\\mu", "my"], ["α", "\\alpha", "alfa"],
+    ["cos", "\\cos(#0)", "cos"], ["sin", "\\sin(#0)", "sin"], ["tan", "\\tan(#0)", "tan"], ["ln", "\\ln(#0)", "ln"],
+    ["Σ", "\\sum_{#?}^{#?}", "Sum"], ["∫", "\\int_{#?}^{#?}", "Integral"], ["( )", "\\left(#0\\right)", "Parentes"],
+    ["→", "\\rightarrow", "Pil"], ["⃗", "\\vec{#0}", "Vektor"], ["x̄", "\\overline{#0}", "Streg over"]
+  ];
+
+  function formel(eksisterende) {
+    if (!aktiv) return;
+    var mål = aktiv;
+    var sel = window.getSelection();
+    var gemtRange = sel.rangeCount && mål.contains(sel.getRangeAt(0).commonAncestorContainer) ? sel.getRangeAt(0).cloneRange() : null;
+
+    var bag = document.createElement("div");
+    bag.className = "mnr-ui mnr-formel-bag";
+    bag.innerHTML =
+      '<div class="mnr-formel-vindue" role="dialog" aria-label="Formel">' +
+      '<h4>' + (eksisterende ? "Ret formel" : "Indsæt formel") + '</h4>' +
+      '<p class="mnr-hjaelp">Skriv som i WordMat: <b>/</b> giver brøk, <b>^</b> potens, <b>_</b> indeks, <b>sqrt</b> kvadratrod, <b>*</b> gangeprik. Piletasterne flytter rundt.</p>' +
+      '<div class="mnr-genveje"></div>' +
+      '<div class="mnr-felt"><span class="mnr-hjaelp">Henter formel-editoren…</span></div>' +
+      '<label class="mnr-blok"><input type="checkbox"> Formlen på sin egen linje (centreret)</label>' +
+      '<div class="mnr-knapper"><button type="button" class="mnr-hoved">Indsæt</button><button type="button">Annullér</button>' +
+      (eksisterende ? '<button type="button" class="mnr-slet">Fjern formlen</button>' : "") + '</div></div>';
+    document.body.appendChild(bag);
+    var boks = bag.querySelector("input[type=checkbox]");
+    boks.checked = !!(eksisterende && eksisterende.tagName === "DIV");
+    var [indsæt, annul, fjern] = bag.querySelectorAll(".mnr-knapper button");
+    var mf = null;
+
+    function luk() {
+      bag.remove();
+      if (window.mathVirtualKeyboard) try { window.mathVirtualKeyboard.hide(); } catch (e) {}
+      mål.focus();
+      if (gemtRange) { sel.removeAllRanges(); sel.addRange(gemtRange); }
+    }
+    annul.addEventListener("click", luk);
+    bag.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); luk(); } });
+    if (fjern) fjern.addEventListener("click", function () { eksisterende.remove(); luk(); });
+
+    indsæt.addEventListener("click", function () {
+      if (!mf) return;
+      var latex = mf.getValue("latex").trim();
+      if (!latex) { luk(); return; }
+      var blok = boks.checked;
+      var ny = document.createElement(blok ? "div" : "span");
+      ny.className = "mn-formel";
+      ny.setAttribute("data-latex", latex);
+      ny.setAttribute("contenteditable", "false");
+      ny.innerHTML = '<math xmlns="http://www.w3.org/1998/Math/MathML" display="' + (blok ? "block" : "inline") + '">' +
+        window.MathLive.convertLatexToMathMl(latex) + "</math>";
+      bag.remove();
+      if (window.mathVirtualKeyboard) try { window.mathVirtualKeyboard.hide(); } catch (e) {}
+      if (eksisterende) { eksisterende.replaceWith(ny); }
+      else {
+        var r = gemtRange;
+        if (!r) { r = document.createRange(); r.selectNodeContents(mål); r.collapse(false); }
+        r.deleteContents();
+        r.insertNode(ny);
+        if (!blok) ny.after(document.createTextNode(" "));
+        r.setStartAfter(ny.nextSibling || ny); r.collapse(true);
+        gemtRange = r;
+      }
+      mål.focus();
+      if (gemtRange) { sel.removeAllRanges(); sel.addRange(gemtRange); }
+      besked("Formlen er sat ind. Husk at trykke Gem.");
+    });
+
+    hentMathLive().then(function (ML) {
+      mf = new ML.MathfieldElement();
+      mf.mathVirtualKeyboardPolicy = "manual";
+      mf.style.background = "#fff"; mf.style.color = "#0a131c";
+      mf.style.setProperty("--caret-color", "#0a131c");
+      mf.smartFence = true;
+      mf.smartSuperscript = true;
+      mf.value = eksisterende ? eksisterende.getAttribute("data-latex") || "" : "";
+      var felt = bag.querySelector(".mnr-felt");
+      felt.innerHTML = "";
+      felt.appendChild(mf);
+      var tastatur = document.createElement("button");
+      tastatur.type = "button"; tastatur.className = "mnr-tastatur"; tastatur.textContent = "⌨";
+      tastatur.title = "Vis/skjul formeltastatur";
+      tastatur.addEventListener("click", function () {
+        mf.focus();
+        var vk = window.mathVirtualKeyboard;
+        if (vk) vk.visible ? vk.hide() : vk.show();
+      });
+      felt.appendChild(tastatur);
+      var g = bag.querySelector(".mnr-genveje");
+      GENVEJE.forEach(function (x) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = x[0]; b.title = x[2];
+        b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+        b.addEventListener("click", function () { mf.executeCommand(["insert", x[1], { selectionMode: "placeholder" }]); mf.focus(); });
+        g.appendChild(b);
+      });
+      mf.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey || !e.shiftKey)) { e.preventDefault(); indsæt.click(); }
+      });
+      setTimeout(function () { mf.focus(); }, 30);
+    }).catch(function () {
+      bag.querySelector(".mnr-felt").innerHTML = '<span class="mnr-hjaelp">Formel-editoren kunne ikke hentes. Prøv at genindlæse siden.</span>';
     });
   }
 })();

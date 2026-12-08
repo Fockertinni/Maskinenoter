@@ -39,6 +39,8 @@ Koden ligger i `faelles/faelles.js`, som `auth/vagt.js` henter efter login. En s
 
 - **Hvor**: som admin står knappen **✎ Rediger side** nederst i midten på alle sider. Andre brugere ser den ikke, og databasen afviser deres ændringer (RLS).
 - **Brug**: tryk *Rediger side*, og klik på en boks (en flise, en overskrift, et afsnit, en liste). Værktøjslinjen giver: *Ret tekst* (skriv direkte, Ctrl+Enter gemmer, Esc annullerer), *Link* (på fliser), *+ Ny boks efter* (samme udseende som den valgte), *Større boks* (vælg boksen udenom), *Slet boks* og *Nulstil til original*. Tryk *Færdig* for at se siden som alle andre.
+- **Formler (som WordMat)**: mens du retter en tekst, giver knappen *∑ Formel* en formel-editor. Skriv `/` for brøk, `^` for potens, `_` for indeks og `sqrt` for kvadratrod, eller brug knapperne. Formlen gemmes som MathML, som browseren selv viser. Klik på en formel, mens du retter teksten, for at ændre den. Editoren (MathLive, MIT-licens) ligger i `rediger/mathlive/` og hentes kun for admin.
+- **Skjul for andre end admin**: boksen vises kun for admins (lilla stiplet kant). Godt til kladder. Teksten ligger stadig i de offentlige filer, så det er ikke en rigtig hemmelighed.
 - **Slettede bokse** skjules for alle. Mens du redigerer, ses de svagt med rød stiplet kant, og de kan gendannes.
 - **Gemmes** i tabellen `side_rettelser`, én række pr. ændring. Filerne på GitHub ændres ikke. Ændres en side senere, så den rettede boks ikke kan findes, bruges ændringen ikke, og den står under "ikke fundet" i redigeringen.
 - Koden ligger i `rediger/rediger.js`, som `auth/vagt.js` henter efter login. En side kan slå det fra med `data-rediger="nej"` på vagt.js-tagget.
