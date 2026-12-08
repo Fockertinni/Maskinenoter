@@ -340,7 +340,7 @@ body:not(.guided) #guideWrap{display:none}
         <h3>Momentbænk <small>Terco MV1040</small></h3>
         <div class="ctl"><label for="c8E">Felt (MIN–MAX)</label><input type="range" id="c8E" min="0" max="1" step="0.005" value="0"><output id="c8EO"></output></div>
         <div class="btnrow" id="c8Load"><button data-f="0">Tomgang</button><button data-f="0.3333">1/3</button><button data-f="0.6667">2/3</button><button data-f="1">1/1</button></div>
-        <div class="btnrow" style="margin-top:6px"><button id="c8Zero">ZERO (kalibrér i tomgang)</button></div>
+        <div class="btnrow" style="margin-top:6px"><button id="c8ExMin">Felt → MIN</button><button id="c8Zero">ZERO (kalibrér i tomgang)</button></div>
         <div class="readout" id="c8Read"></div>
       </div>
       <div class="card">
@@ -758,12 +758,12 @@ LAB.solve=function(){const tp=topo();const R={fault:null};R.fault=shortCheck(tp,
   if(S.on&&!R.fault&&R.running&&R.op.Im>SM.IN*1.6)R.fault=`Frekvensomformeren udløste på overstrøm (motorstrøm ${fmt(R.op.Im,1)} A). Lasten er for stor.`;
   return R;};
 LAB.onPower=on=>{if(!on)S.f.run=false;};
-LAB.reset=()=>{S.f.run=false;S.f.loc=true;S.f.ref=1500;S.f.ex=0;};
-function setLoad(frac){const save=S.on,ck=S.checking;S.on=true;S.checking=true;try{const target=frac*MN8;const n=S.f.ref,w=n*PI/30;TPC=null;const Rl=rLoad();if(!isFinite(Rl)||!w)return;const Tel=Math.max(0,target);S.f.ex=clamp(Math.sqrt(Tel*(SM.Ra+Rl)/(SM.kmax**2*w)),0,1);}finally{S.on=save;S.checking=ck;TPC=null;}}
+LAB.reset=()=>{S.f.run=false;S.f.loc=true;S.f.ref=1500;S.f.ex=0;S.f.zero=0;S.f.zeroN=null;};
+function setLoad(frac){if(!(frac>0)){S.f.ex=0;return;}const save=S.on,ck=S.checking;S.on=true;S.checking=true;try{const target=frac*MN8;const n=S.f.ref,w=n*PI/30;TPC=null;const Rl=rLoad();if(!isFinite(Rl)||!w)return;const Tel=Math.max(0,target);S.f.ex=clamp(Math.sqrt(Tel*(SM.Ra+Rl)/(SM.kmax**2*w)),0,1);}finally{S.on=save;S.checking=ck;TPC=null;}}
 
 /* ---------- aktiviteter ---------- */
 const W_ALL=[['S.L1','FO.L1'],['S.L2','FO.L2'],['S.L3','FO.L3'],['S.PE','FO.PE'],['FO.U','M.U'],['FO.V','M.V'],['FO.W','M.W'],['FO.PE2','M.PE'],['T.A1','D.R1'],['D.R1','D.R2'],['T.A2','D.Rn'],['M.PE','T.PE'],['T.PE','D.PE'],['CA.V1','S.L1'],['CA.N','S.N']];
-const go=(n,fr)=>{S.f.loc=true;S.f.run=true;S.f.ref=n;S.f.zero=SM.Pdc/(n*PI/30);setLoad(fr);};
+const go=(n,fr)=>{S.f.loc=true;S.f.run=true;S.f.ref=n;S.f.zero=SM.Pdc/(n*PI/30);S.f.zeroN=n;setLoad(fr);};
 LAB.acts={
  1:{name:'1 · Tomgang',desc:'Forbind frekvensomformeren til nettet og til reluktansmotoren (Harting-stik), og momentbænken til modstandskassen. Local, sætpunkt 1500 o/min, Start. Mål U<sub>f</sub>, I<sub>n,RMS</sub>, P, Q og cos φ før frekvensomformeren. Flyt tangen og mål I<sub>RMS</sub> efter frekvensomformeren i tomgang.',wires:W_ALL,vals(){S.f.ref=1500;S.f.ex=0;},test(){go(1500,0);}},
  2:{name:'2 · Last 0–1/1',desc:'Belast med tomgang, 1/3, 2/3 og 1/1 af M<sub>N</sub> (felt på momentbænken). Mål S, P, Q, Q<sub>D</sub>, n og THD<sub>i</sub> før frekvensomformeren. Beregn η for frekvensomformer, motor og samlet.',wires:W_ALL,vals(){S.f.ref=1500;},test(){go(1500,1);}},
@@ -796,6 +796,7 @@ LAB.warnings=function(R,tp){const W=[];if(!S.on&&!S.trip)W.push(['','Spændingen
   if(S.on&&!S.f.loc)W.push(['','Frekvensomformeren står i Remote. Tryk Loc/Rem og vælg Local.']);
   if(S.on&&R.in&&R.out&&!S.f.run)W.push(['','Tryk Start på frekvensomformerens panel.']);
   if(R.running&&Math.abs(S.f.zero)<0.01)W.push(['','Momentet er ikke kalibreret til 0 i tomgang (ZERO).']);
+  else if(R.running&&S.f.zeroN!=null&&S.f.zeroN!==S.f.ref)W.push(['',`Momentet blev kalibreret ved ${fmt(S.f.zeroN,0)} o/min. Friktionsmomentet ændrer sig med hastigheden, så kør i tomgang og tryk ZERO igen.`]);
   if(R.running&&R.T>MN8*1.15)W.push(['bad',`Moment ${fmt(R.T,1)} Nm over M<sub>N</sub>.`]);
   if(R.running&&R.op&&R.op.Im>SM.IN*1.05)W.push(['bad',`Motorstrøm ${fmt(R.op.Im,2)} A over I<sub>N</sub> ≈ 3,6 A (estimat).`]);
   if(S.f.clamp==='efter')W.push(['','Tangen sidder efter frekvensomformeren. Effektmålingen der er ikke meningsfuld med denne opkobling (PWM-spænding). P, Q og THD måles før.']);
@@ -859,12 +860,13 @@ LAB.drawBench=function(g,R){const on=S.on,f=S.f,o=R.op;bordtavle(g,16,16,on,S.tr
 LAB.ctl=function(n,a,ev){const d=ev&&ev.shiftKey?10:1;const f=S.f;
   if(n==='fo'){const k=a[0];if(k==='loc')f.loc=!f.loc;if(k==='start'){if(!f.loc){toast('Panelet står i Remote. Tryk Loc/Rem og vælg Local.');return;}if(!S.on){toast('Tænd først.');return;}f.run=true;}if(k==='stop')f.run=false;if(k==='up')f.ref=clamp(f.ref+10*d,0,1800);if(k==='dn')f.ref=clamp(f.ref-10*d,0,1800);}
   if(n==='ex')f.ex=clamp(Math.round((f.ex+0.05*(ev&&ev.shiftKey?-1:1))*100)/100,0,1);
-  if(n==='zero'){if(!S.on){toast('Tænd og kør i tomgang før ZERO.');return;}TPC=null;const R=LAB.solve();f.zero=R.Tsh;toast(f.ex>0.02?'Kalibreret med feltet tændt. Kalibrér i tomgang.':'Momentet er kalibreret til 0 Nm i tomgang.');}
+  if(n==='zero'){if(!S.on){toast('Tænd og kør i tomgang før ZERO.');return;}TPC=null;const R=LAB.solve();if(!R.running){toast('Motoren kører ikke. Start frekvensomformeren og kør i tomgang før ZERO.');return;}if(f.ex>0.005){toast('Feltet er ikke på MIN, så lastmomentet ville blive nulstillet væk. Skru feltet ned på MIN (Felt → MIN) og tryk ZERO igen.');return;}f.zero=R.Tsh;f.zeroN=f.ref;toast('Momentet er kalibreret til 0 Nm i tomgang.');}
+  if(n==='exmin')f.ex=0;
   if(n==='pg')f.page=a[0];if(n==='clampw')f.clamp=f.clamp==='før'?'efter':'før';if(n==='Dsw')S.dsw[+a[0]][+a[1]]=!S.dsw[+a[0]][+a[1]];syncUI();};
 function syncUI(){const f=S.f;$('#c8R').value=f.ref;$('#c8RO').textContent=fmt(f.ref,0)+' o/min';$('#c8E').value=f.ex;$('#c8EO').textContent=fmt(f.ex*100,0)+' %';$$('#c8Cl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===f.clamp));$('#c8Run').textContent=f.run?'Stop':'Start';$('#c8Loc').textContent=f.loc?'Local':'Remote';}
 LAB.initUI=function(){$('#c8R').addEventListener('input',e=>{S.f.ref=+e.target.value;syncUI();update();});$('#c8E').addEventListener('input',e=>{S.f.ex=+e.target.value;syncUI();update();});
   $$('#c8Load button').forEach(b=>b.addEventListener('click',()=>{setLoad(+b.dataset.f);syncUI();update();}));$$('#c8Cl button').forEach(b=>b.addEventListener('click',()=>{S.f.clamp=b.dataset.c;syncUI();update();}));
-  $('#c8Run').addEventListener('click',()=>{LAB.ctl('fo',[S.f.run?'stop':'start'],{});update();});$('#c8Loc').addEventListener('click',()=>{LAB.ctl('fo',['loc'],{});update();});$('#c8Zero').addEventListener('click',()=>{LAB.ctl('zero',[],{});update();});
+  $('#c8Run').addEventListener('click',()=>{LAB.ctl('fo',[S.f.run?'stop':'start'],{});update();});$('#c8Loc').addEventListener('click',()=>{LAB.ctl('fo',['loc'],{});update();});$('#c8Zero').addEventListener('click',()=>{LAB.ctl('zero',[],{});update();});$('#c8ExMin').addEventListener('click',()=>{LAB.ctl('exmin',[],{});update();});
   $$('#c8Sp button').forEach(b=>b.addEventListener('click',()=>{S.f.ref=+b.dataset.n;syncUI();update();}));syncUI();};
 LAB.renderSide=R=>{syncUI();const o=R.op;$('#c8Read').innerHTML=o?`<div><span>M/M<sub>N</sub></span>${fmt(R.T/MN8*100,0)} %</div><div><span>P₁</span>${fmt(o.Pin,0)} W</div><div><span>THD<sub>i</sub></span>${fmt(o.thd*100,0)} %</div><div><span>η</span>${fmt(o.Pin?R.T*R.n*PI/30/o.Pin*100:0,1)} %</div>`:'';};
 LAB.boot=()=>{go(1500,1);};
