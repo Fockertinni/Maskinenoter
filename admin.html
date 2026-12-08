@@ -2,6 +2,7 @@
 <html lang="da">
 <head>
 <script src="auth/vagt.js" data-log="nej"></script>
+<script src="auth/slet-bruger.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -35,6 +36,7 @@ td a{color:var(--fg)}
 .muted{color:var(--muted)}
 .fejl{color:var(--fejl);background:var(--surface);border:1px solid #6a2c26;border-radius:12px;padding:1rem}
 button{font:inherit;background:none;border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:.4rem .8rem;cursor:pointer}
+button.nej{border-color:#6a2c26;color:var(--fejl);padding:.2rem .6rem;font-size:.85rem}
 input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:.45rem .7rem;width:min(100%,280px)}
 </style>
 </head>
@@ -56,7 +58,7 @@ input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border
     <h2>Brugere <span class="muted" id="antal"></span></h2>
     <p><input type="search" id="sog" placeholder="Søg navn, e-mail, skole …" aria-label="Søg i brugere"> <button type="button" id="csv">Hent som CSV</button></p>
     <div class="tabel"><table>
-      <thead><tr><th>Navn</th><th>E-mail</th><th>Skole</th><th>Sem.</th><th>Oprettet</th><th>Sidst set</th><th class="n">Visninger</th><th class="n">7 dage</th></tr></thead>
+      <thead><tr><th>Navn</th><th>E-mail</th><th>Skole</th><th>Sem.</th><th>Oprettet</th><th>Sidst set</th><th class="n">Visninger</th><th class="n">7 dage</th><th></th></tr></thead>
       <tbody id="brugere"></tbody>
     </table></div>
 
@@ -83,8 +85,10 @@ input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border
   var dato = function (t) { return t ? new Date(t).toLocaleDateString("da-DK", { dateStyle: "short" }) : "–"; };
   function fejl(t) { $("#fejl").textContent = t; $("#fejl").hidden = false; }
 
+  var klient = null, mig = null;
   function start(auth) {
-    var k = auth.klient;
+    var k = klient = auth.klient;
+    mig = auth.bruger && auth.bruger.id;
     $("#logud").onclick = auth.logUd;
     k.rpc("admin_overblik").then(function (r) {
       if (r.error) return fejl("Kunne ikke hente tal: " + r.error.message + ". Er supabase/schema.sql kørt?");
@@ -106,9 +110,16 @@ input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border
     $("#antal").textContent = "(" + liste.length + ")";
     $("#brugere").innerHTML = liste.map(function (b) {
       return "<tr><td>" + esc(b.navn) + "</td><td>" + esc(b.email) + "</td><td>" + esc(b.skole) + "</td><td>" + esc(b.semester) +
-        "</td><td>" + dato(b.oprettet) + "</td><td>" + tid(b.sidst_set) + "</td><td class=n>" + b.visninger + "</td><td class=n>" + b.visninger_7d + "</td></tr>";
-    }).join("") || '<tr><td colspan="8" class="muted">Ingen brugere endnu.</td></tr>';
+        "</td><td>" + dato(b.oprettet) + "</td><td>" + tid(b.sidst_set) + "</td><td class=n>" + b.visninger + "</td><td class=n>" + b.visninger_7d + "</td><td>" +
+        (b.id === mig ? "" : '<button type="button" class="nej" data-slet="' + esc(b.id) + '">Slet</button>') + "</td></tr>";
+    }).join("") || '<tr><td colspan="9" class="muted">Ingen brugere endnu.</td></tr>';
   }
+  $("#brugere").onclick = function (e) {
+    var knap = e.target.closest("[data-slet]");
+    if (!knap || !window.mnSletBruger) return;
+    var b = alleBrugere.filter(function (x) { return x.id === knap.dataset.slet; })[0];
+    if (b) window.mnSletBruger(klient, b, function () { hentResten(klient); });
+  };
   $("#sog").oninput = visBrugere;
   $("#csv").onclick = function () {
     var felter = ["navn", "email", "skole", "semester", "oprettet", "sidst_set", "visninger", "visninger_7d"];

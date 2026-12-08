@@ -2,6 +2,7 @@
 <html lang="da">
 <head>
 <script src="auth/vagt.js" data-log="nej" data-faelles="nej"></script>
+<script src="auth/slet-bruger.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -105,8 +106,10 @@ label{display:block;font-size:.9rem;font-weight:600;margin:.7rem 0 .25rem}
     try { history.replaceState(null, "", "#" + navn); } catch (e) {}
   }
 
+  var mig = null;
   function start(auth) {
     k = auth.klient;
+    mig = auth.bruger && auth.bruger.id;
     k.rpc("er_admin").then(function (r) {
       if (r.data !== true) return fejl("Du er logget ind som " + auth.bruger.email + ", men er ikke admin.");
       k.from("dokumenter").select("id", { count: "exact", head: true }).then(function (t) {
@@ -227,7 +230,8 @@ label{display:block;font-size:.9rem;font-weight:600;margin:.7rem 0 .25rem}
             (u.underviser_behandlet ? " · behandlet " + tid(u.underviser_behandlet) : "") + "</div>" +
           (u.underviser_info ? '<div class="tekst">' + esc(u.underviser_info) + "</div>" : "") +
           '<div class="handl"><button class="ok" data-s="godkendt">Godkend som underviser</button><button class="nej" data-s="afvist">Afvis</button>' +
-          '<button data-s="">Gør til studerende</button><span class="m" data-besked></span></div>';
+          '<button data-s="">Gør til studerende</button>' +
+          (u.id === mig ? "" : '<button class="nej" data-sletprofil>Slet profil</button>') + '<span class="m" data-besked></span></div>';
         $('[data-s="' + u.underviser + '"]', el) && ($('[data-s="' + u.underviser + '"]', el).hidden = true);
         el.querySelectorAll("[data-s]").forEach(function (b) {
           b.onclick = function () {
@@ -239,6 +243,11 @@ label{display:block;font-size:.9rem;font-weight:600;margin:.7rem 0 .25rem}
             });
           };
         });
+        var sp = $("[data-sletprofil]", el);
+        if (sp) sp.onclick = function () {
+          if (!window.mnSletBruger) return;
+          window.mnSletBruger(k, u, function () { hentUndervisere(); hentDokumenter(); tal(); });
+        };
         box.appendChild(el);
       });
     });

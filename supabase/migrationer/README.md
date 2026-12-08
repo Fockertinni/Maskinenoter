@@ -7,6 +7,7 @@
 | `2026-11-30-faellesskab.sql` | Kommentarer under emnerne, forslag til noter og rettelser, nyheder. Kun admin kan godkende forslag, slette andres kommentarer og skrive nyheder. |
 | `2026-12-05-undervisere.sql` | Underviserprofiler, upload af dokumenter (Supabase Storage) og godkendelse. Kun admin kan godkende undervisere og publicere dokumenter. |
 | `2026-12-05-maskinmester-botten.sql` | Maskinmester-botten: dagligt loft og forbrugslog. Se `bot/GUIDE.md` for hele opsætningen. |
+| `2026-12-07-slet-brugere.sql` | Admin kan slette brugerprofiler (studerende og undervisere) med alt tilhørende. |
 
 ## Fællesskab (2026-11-30-faellesskab.sql)
 
@@ -25,3 +26,10 @@ Koden ligger i `faelles/faelles.js`, som `auth/vagt.js` henter efter login. En s
 - **Publicér**: på `admin-undervisning.html` under *Dokumenter* åbner du filen, retter titel/fag/semester/beskrivelse og trykker **Publicér**. Først da kan alle indloggede hente den på `materiale.html`. "Lav nyhed" udfylder en nyhed med link til materialet.
 - **Forsiden**: godkendte undervisere får et "Upload"-link øverst til højre. Studerende får et "Materiale"-link, så snart der er publiceret noget. Admin får linket "Undervisning (n)" med antal ting, der venter.
 - Studerende kan ikke se underviserens profil. Navnet, der vises ved materialet, gemmes på dokumentet, og du kan rette det.
+
+## Slet brugere (2026-12-07-slet-brugere.sql)
+
+- **Hvor**: knappen "Slet" ud for hver bruger på `admin.html`, og "Slet profil" på hver underviser på `admin-undervisning.html` (fanen *Undervisere*).
+- **Bekræftelse**: et vindue viser hvad der slettes (kommentarer, forslag, dokumenter, filer, sidevisninger). Du skal skrive brugerens e-mail, før knappen virker.
+- **Hvad der slettes**: login (auth.users), profilen og alt med on delete cascade: sidevisninger, kommentarer og svar på dem, forslag, dokumenter, quizsvar, fejlmeldinger og botforbrug. Underviserens filer i Storage-mappen `undervisning` slettes af siden lige før.
+- Du kan ikke slette dig selv eller en anden admin herfra. Det kan ikke fortrydes.
