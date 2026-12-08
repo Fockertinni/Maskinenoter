@@ -43,6 +43,10 @@ a { color: inherit; }
 .mark svg { width: 24px; height: 24px; }
 .hero h1 { align-self: end; margin: 0 0 2.25rem; font-weight: 700; font-size: clamp(3rem, 8.5vw, 7rem); line-height: .95; letter-spacing: -.045em; }
 .hero h1 span { display: block; color: var(--hero-muted); font-weight: 500; font-size: .28em; letter-spacing: -.01em; margin-top: .9rem; }
+/* Skjult tekst: samme farve som baggrunden (gennemsigtig), synlig først når den markeres */
+.hero h1 .skjult { color: transparent; margin: 0 0 .5rem; font-weight: 600; font-size: .32em; letter-spacing: -.01em; }
+.hero h1 .skjult::selection { color: #0a131c; background: var(--accent); }
+.hero h1 .skjult::-moz-selection { color: #0a131c; background: var(--accent); }
 .sembar-label { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--hero-muted); margin: 0 0 .7rem; }
 .sembar { display: inline-flex; gap: 6px; padding: 6px; border-radius: 20px; background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); flex-wrap: wrap; max-width: 100%; }
 .sembar a { position: relative; display: grid; place-items: center; width: 58px; height: 52px; border-radius: 14px; text-decoration: none; color: var(--hero-fg); font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; transition: background .2s; }
@@ -191,7 +195,7 @@ a.quiet.eks { color: var(--fg); border-color: var(--accent); }
     <div class="ship" id="ship" aria-hidden="true"></div>
     <div class="wrap">
       <a class="mark" href="#start" aria-label="Maskinenoter forside"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="#f08a35"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Maskinenoter</a>
-      <h1>Maskinenoter<span>Maskinmesteruddannelsen</span></h1>
+      <h1><span class="skjult" aria-hidden="true">JesterMaxxing</span>Maskinenoter<span>Maskinmesteruddannelsen</span></h1>
       <div>
         <p class="sembar-label" id="sembar-label">Semester</p>
         <nav class="sembar" id="sembar" aria-labelledby="sembar-label"></nav>
