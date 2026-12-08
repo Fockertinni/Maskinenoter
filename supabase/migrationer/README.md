@@ -8,6 +8,7 @@
 | `2026-12-05-undervisere.sql` | Underviserprofiler, upload af dokumenter (Supabase Storage) og godkendelse. Kun admin kan godkende undervisere og publicere dokumenter. |
 | `2026-12-05-maskinmester-botten.sql` | Maskinmester-botten: dagligt loft og forbrugslog. Se `bot/GUIDE.md` for hele opsætningen. |
 | `2026-12-07-slet-brugere.sql` | Admin kan slette brugerprofiler (studerende og undervisere) med alt tilhørende. |
+| `2026-12-08-rediger-side.sql` | Admin retter tekster, sletter bokse og opretter nye bokse direkte på siderne. Alle ser ændringerne. |
 
 ## Fællesskab (2026-11-30-faellesskab.sql)
 
@@ -33,3 +34,11 @@ Koden ligger i `faelles/faelles.js`, som `auth/vagt.js` henter efter login. En s
 - **Bekræftelse**: et vindue viser hvad der slettes (kommentarer, forslag, dokumenter, filer, sidevisninger). Du skal skrive brugerens e-mail, før knappen virker.
 - **Hvad der slettes**: login (auth.users), profilen og alt med on delete cascade: sidevisninger, kommentarer og svar på dem, forslag, dokumenter, quizsvar, fejlmeldinger og botforbrug. Underviserens filer i Storage-mappen `undervisning` slettes af siden lige før.
 - Du kan ikke slette dig selv eller en anden admin herfra. Det kan ikke fortrydes.
+
+## Rediger siden (2026-12-08-rediger-side.sql)
+
+- **Hvor**: som admin står knappen **✎ Rediger side** nederst i midten på alle sider. Andre brugere ser den ikke, og databasen afviser deres ændringer (RLS).
+- **Brug**: tryk *Rediger side*, og klik på en boks (en flise, en overskrift, et afsnit, en liste). Værktøjslinjen giver: *Ret tekst* (skriv direkte, Ctrl+Enter gemmer, Esc annullerer), *Link* (på fliser), *+ Ny boks efter* (samme udseende som den valgte), *Større boks* (vælg boksen udenom), *Slet boks* og *Nulstil til original*. Tryk *Færdig* for at se siden som alle andre.
+- **Slettede bokse** skjules for alle. Mens du redigerer, ses de svagt med rød stiplet kant, og de kan gendannes.
+- **Gemmes** i tabellen `side_rettelser`, én række pr. ændring. Filerne på GitHub ændres ikke. Ændres en side senere, så den rettede boks ikke kan findes, bruges ændringen ikke, og den står under "ikke fundet" i redigeringen.
+- Koden ligger i `rediger/rediger.js`, som `auth/vagt.js` henter efter login. En side kan slå det fra med `data-rediger="nej"` på vagt.js-tagget.

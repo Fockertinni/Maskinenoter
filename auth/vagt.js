@@ -70,7 +70,11 @@
           navn: (bruger.user_metadata && bruger.user_metadata.navn) || bruger.email,
           logUd: function () { return klient.auth.signOut().then(tilLogin); },
         };
-        vis();
+        // Admins rettelser af tekster og bokse (rediger/rediger.js) lægges på, før siden vises.
+        // Højst 1,5 s ventetid. Slås fra med data-rediger="nej".
+        var rettelser = mig.getAttribute("data-rediger") === "nej" ? Promise.resolve()
+          : hent(ROD + "rediger/rediger.js").then(function () { return window.mnRediger && window.mnRediger.klar; });
+        Promise.race([rettelser.catch(function () {}), new Promise(function (ok) { setTimeout(ok, 1500); })]).then(vis);
         log(klient, bruger);
         window.addEventListener("hashchange", function () { log(klient, bruger); });
         klient.auth.onAuthStateChange(function (hændelse) { if (hændelse === "SIGNED_OUT") tilLogin(); });
