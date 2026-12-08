@@ -834,7 +834,7 @@ LAB.drawBench=function(g,R){const on=S.on,f=S.f,o=R.op;bordtavle(g,16,16,on,S.tr
     label(g,x0+24,y0+36,'TERCO MV1040',{'font-size':16});txt(g,x0+160,y0+34,'momentbænk med DC-generator',{'font-size':10.5,'font-weight':700,fill:'#17140c'});
     const gauge=(cx0,lab,val)=>{sv('rect',{x:cx0-80,y:y0+48,width:160,height:100,rx:3,fill:'#1b1414'},g);txt(g,cx0,y0+68,lab,{'text-anchor':'middle','font-size':10,fill:'#eee','font-weight':700});seg7(g,cx0-56,y0+78,112,42,val,'#ff3a2a','#1b1414',22);};
     gauge(x0+110,'TORQUE Nm',on?fmt(noisy(R.T),2):'0,00');gauge(x0+310,'RPM',on?fmt(noisy(R.n,0.0005),0):'0');
-    txt(g,x0+40,y0+180,'EXCITATION',{'font-size':9,'font-weight':700,fill:'#17140c'});knobG(g,x0+70,y0+212,18,-130+260*f.ex,'#161616','ex');btnG(g,x0+120,y0+196,58,30,'#ddd','ZERO','zero');
+    txt(g,x0+40,y0+180,'EXCITATION',{'font-size':9,'font-weight':700,fill:'#17140c'});knobG(g,x0+70,y0+212,18,-130+260*f.ex,'#161616','ex');btnG(g,x0+120,y0+196,58,30,'#ddd','ZERO','zero');btnG(g,x0+40,y0+242,60,28,'#e33','RESET','exmin');txt(g,x0+70,y0+282,'felt → MIN',{'text-anchor':'middle','font-size':8.5,fill:'#17140c'});
     seg7(g,x0+204,y0+190,72,30,on&&R.running?fmt(R.IF,2):'0,00','#ff3a2a','#2a0b07',16);txt(g,x0+240,y0+184,'I_F',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#17140c'});
     txt(g,x0+300,y0+214,`R_last = ${isFinite(R.Rl)?fmt(R.Rl,1)+' Ω':'åben'}`,{'font-size':10.5,'font-family':F_MONO,fill:'#17140c'});}
   {const x0=16,y0=336;sv('rect',{x:x0,y:y0,width:760,height:206,rx:8,fill:'#dfe3e6',stroke:'#b9c0c4'},g);
@@ -861,7 +861,7 @@ LAB.ctl=function(n,a,ev){const d=ev&&ev.shiftKey?10:1;const f=S.f;
   if(n==='fo'){const k=a[0];if(k==='loc')f.loc=!f.loc;if(k==='start'){if(!f.loc){toast('Panelet står i Remote. Tryk Loc/Rem og vælg Local.');return;}if(!S.on){toast('Tænd først.');return;}f.run=true;}if(k==='stop')f.run=false;if(k==='up')f.ref=clamp(f.ref+10*d,0,1800);if(k==='dn')f.ref=clamp(f.ref-10*d,0,1800);}
   if(n==='ex')f.ex=clamp(Math.round((f.ex+0.05*(ev&&ev.shiftKey?-1:1))*100)/100,0,1);
   if(n==='zero'){if(!S.on){toast('Tænd og kør i tomgang før ZERO.');return;}TPC=null;const R=LAB.solve();if(!R.running){toast('Motoren kører ikke. Start frekvensomformeren og kør i tomgang før ZERO.');return;}if(f.ex>0.005){toast('Feltet er ikke på MIN, så lastmomentet ville blive nulstillet væk. Skru feltet ned på MIN (Felt → MIN) og tryk ZERO igen.');return;}f.zero=R.Tsh;f.zeroN=f.ref;toast('Momentet er kalibreret til 0 Nm i tomgang.');}
-  if(n==='exmin')f.ex=0;
+  if(n==='exmin'){f.ex=0;toast('Feltet er sat til MIN (0 %).');}
   if(n==='pg')f.page=a[0];if(n==='clampw')f.clamp=f.clamp==='før'?'efter':'før';if(n==='Dsw')S.dsw[+a[0]][+a[1]]=!S.dsw[+a[0]][+a[1]];syncUI();};
 function syncUI(){const f=S.f;$('#c8R').value=f.ref;$('#c8RO').textContent=fmt(f.ref,0)+' o/min';$('#c8E').value=f.ex;$('#c8EO').textContent=fmt(f.ex*100,0)+' %';$$('#c8Cl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===f.clamp));$('#c8Run').textContent=f.run?'Stop':'Start';$('#c8Loc').textContent=f.loc?'Local':'Remote';}
 LAB.initUI=function(){$('#c8R').addEventListener('input',e=>{S.f.ref=+e.target.value;syncUI();update();});$('#c8E').addEventListener('input',e=>{S.f.ex=+e.target.value;syncUI();update();});
