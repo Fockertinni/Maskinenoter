@@ -38,7 +38,8 @@
    "ikon": "indhylning",
    "intro": "Hvilken kombination af anlæg, eller egen produktion mod indkøb, giver de laveste totale omkostninger ved en given mængde?",
    "quiz": 6,
-   "formler": true
+   "formler": true,
+   "eksamen": false
   },
   {
    "id": "kapacitet",
