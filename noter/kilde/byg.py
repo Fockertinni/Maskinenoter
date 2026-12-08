@@ -158,8 +158,10 @@ def main():
             for q in qs: q["emne"] = meta["navn"]
             (UD / fag / f"{meta['id']}.html").write_text(
                 side(fag, meta, md(d.get("Noter", "")), md(d.get("Formler", "")), qs), encoding="utf-8")
-            emner.append({k: meta.get(k) for k in ("id", "navn", "ikon", "intro")} | {"quiz": len(qs), "formler": bool(d.get("Formler", "").strip())})
-            samlet += qs
+            emner.append({k: meta.get(k) for k in ("id", "navn", "ikon", "intro")} | {"quiz": len(qs), "formler": bool(d.get("Formler", "").strip())}
+                          | ({"eksamen": False} if meta.get("eksamen", "").lower() == "nej" else {}))
+            # eksamen: nej = ikke eksamensstof, så emnets spørgsmål kommer ikke med i den samlede quiz
+            if meta.get("eksamen", "").lower() != "nej": samlet += qs
             print(f"{fag}/{meta['id']}: {len(qs)} spørgsmål")
         # samlet quiz for hele faget: blandet rækkefølge (interleaving), fast blanding så den er ens hver gang
         blandet = sorted(samlet, key=lambda q: hash_(q["q"]))

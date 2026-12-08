@@ -342,26 +342,27 @@ SAET = [
     # (firma til hver opgave, opgavetyper)
     ("NORDSKIB", [("prisopt", "NORDSKIB A/S", "en patenteret skrueaksel-tætning", False), ("budget", "NORDSKIB A/S"),
                   ("finansiering", "NORDSKIB A/S", "et nyt værksted"), ("investering", "NORDSKIB A/S", "et varmegenvindingsanlæg")]),
-    ("HAVNEKRAFT", [("indhylning", "HAVNEKRAFT ApS", "en løsning til landstrøm i havnen"), ("kapacitet", "HAVNEKRAFT ApS"),
+    ("HAVNEKRAFT", [("prisopt", "HAVNEKRAFT ApS", "landstrøm til krydstogtskibe", False), ("kapacitet", "HAVNEKRAFT ApS"),
                     ("elasticitet", "HAVNEKRAFT ApS", "landstrøm pr. anløb"), ("tco", "HAVNEKRAFT ApS", "en ny køleanlægskompressor", "Standard", "Frekvensstyret")]),
     ("MARIPUMP", [("prisopt", "MARIPUMP A/S", "en ballastvandspumpe", True), ("budget", "MARIPUMP A/S"),
                   ("elasticitet", "MARIPUMP A/S", "serviceaftaler"), ("investering", "MARIPUMP A/S", "en CNC-drejebænk")]),
-    ("BØLGE", [("indhylning", "BØLGE Composite A/S", "en hærdeovn"), ("budget", "BØLGE Composite A/S"),
+    ("BØLGE", [("elasticitet", "BØLGE Composite A/S", "kompositpaneler til skibsdæk"), ("budget", "BØLGE Composite A/S"),
                ("finansiering", "BØLGE Composite A/S", "en ny formhal"), ("tco", "BØLGE Composite A/S", "en trykluftkompressor", "Fast hastighed", "VSD")]),
     ("KEDELSERVICE", [("elasticitet", "KEDELSERVICE ApS", "kedelinspektioner"), ("budget", "KEDELSERVICE ApS"),
                       ("finansiering", "KEDELSERVICE ApS", "en servicevogn med udstyr"), ("investering", "KEDELSERVICE ApS", "et nyt røggastestudstyr og en ny kedel")]),
     ("FJORDFÆRGEN", [("prisopt", "FJORDFÆRGEN A/S", "overfarter for lastbiler", False), ("kapacitet", "FJORDFÆRGEN A/S"),
                      ("finansiering", "FJORDFÆRGEN A/S", "en batteripakke"), ("tco", "FJORDFÆRGEN A/S", "nye fremdrivningsmotorer", "Diesel", "Hybrid")]),
-    ("VINDSERVICE", [("indhylning", "VINDSERVICE Nord A/S", "en løsning til gearolieskift"), ("budget", "VINDSERVICE Nord A/S"),
+    ("VINDSERVICE", [("prisopt", "VINDSERVICE Nord A/S", "et overvågningssystem til gearkasser", False), ("budget", "VINDSERVICE Nord A/S"),
                      ("elasticitet", "VINDSERVICE Nord A/S", "timeprisen for servicebesøg"), ("investering", "VINDSERVICE Nord A/S", "et nyt servicefartøj")]),
     ("SEPARATOR", [("prisopt", "SEPARATOR Teknik A/S", "en oliecentrifuge", True), ("kapacitet", "SEPARATOR Teknik A/S"),
-                   ("indhylning", "SEPARATOR Teknik A/S", "en svejsemetode"), ("investering", "SEPARATOR Teknik A/S", "en robotsvejsecelle")]),
+                   ("elasticitet", "SEPARATOR Teknik A/S", "serviceeftersyn af centrifuger"), ("investering", "SEPARATOR Teknik A/S", "en robotsvejsecelle")]),
     ("FORSYNING", [("elasticitet", "Forsyning Syd A/S", "fjernvarme til erhverv"), ("budget", "Forsyning Syd A/S"),
                    ("finansiering", "Forsyning Syd A/S", "en varmepumpe"), ("tco", "Forsyning Syd A/S", "en cirkulationspumpe til fjernvarmen", "IE2-motor", "IE5-motor")]),
     ("REDERIET", [("prisopt", "REDERIET Østersø A/S", "befragtning af en specialbygget kranpram", False), ("kapacitet", "REDERIET Østersø A/S"),
-                  ("indhylning", "REDERIET Østersø A/S", "en løsning til spildevandsrensning om bord"), ("investering", "REDERIET Østersø A/S", "en scrubber")]),
+                  ("finansiering", "REDERIET Østersø A/S", "en ny kranpram"), ("investering", "REDERIET Østersø A/S", "en scrubber")]),
 ]
 
+# indhylning bruges ikke i sættene: indhyllingskurver er ikke eksamensstof (Martin, 8. dec 2026)
 FN = dict(prisopt=prisopt, elasticitet=elasticitet, indhylning=indhylning, kapacitet=kapacitet,
           budget=budget, investering=investering, tco=tco, finansiering=finansiering)
 VAEGT = [15, 35, 15, 35]

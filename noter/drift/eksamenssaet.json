@@ -94,25 +94,25 @@
   "opgaver": [
    {
     "nr": 1,
-    "emne": "Indhyllingskurver",
-    "tekst": "<p>HAVNEKRAFT ApS skal vælge en løsning til landstrøm i havnen. Der er tre alternativer med disse årlige omkostninger:</p><table><thead><tr><th>Alternativ</th><th>Faste omk. pr. år</th><th>Variable omk. pr. enhed</th></tr></thead><tbody><tr><td>A</td><td>400.000 kr.</td><td>400 kr.</td></tr><tr><td>B</td><td>700.000 kr.</td><td>340 kr.</td></tr><tr><td>C</td><td>950.000 kr.</td><td>280 kr.</td></tr></tbody></table>",
+    "emne": "Prisoptimering",
+    "tekst": "<p>HAVNEKRAFT ApS er eneproducent af landstrøm til krydstogtskibe og har et monopol på hjemmemarkedet. Afsætningsfunktionen er p = 740 − 0,050·x, hvor p er prisen i kr. og x er antal stk. pr. år. De variable enhedsomkostninger er 240 kr. pr. stk. og er proportionale. De faste omkostninger er 1.200.000 kr. pr. år, og kapaciteten er 4.000 stk. pr. år.</p>",
     "spm": [
-     "Opstil totalomkostningsfunktionerne og tegn indhyllingskurven (punktdiagram med lige linjer).",
-     "Beregn skæringspunkterne, og angiv hvilket alternativ der er billigst i hvert interval.",
-     "Nævn to ikke-økonomiske forhold, der kan påvirke valget."
+     "Beregn den optimale afsætning og pris, og vis det grafisk med afsætningsfunktion, DOMS og DOMK.",
+     "Beregn dækningsbidrag og resultat ved optimum.",
+     "Forklar forskellen på fuldkommen og ufuldkommen konkurrence, og hvilken form HAVNEKRAFT ApS står i."
     ],
     "facit": [
-     "TO = KO + VE·x for hvert alternativ: TO_A = 400.000 + 400·x, TO_B = 700.000 + 340·x, TO_C = 950.000 + 280·x.",
-     "Alle skæringer (x = ΔKO/ΔVE): A/B: x = 5.000; A/C: x = 4.583; B/C: x = 4.167.",
-     "Indhyllingskurven: A fra 0 til 4.583, C over 4.583 enheder pr. år. Det udeladte alternativ er aldrig billigst.",
-     "Fx driftssikkerhed, service og reservedele, miljø/CO₂, arbejdsmiljø, fleksibilitet og afhængighed af én leverandør."
+     "DOMS = 740 − 0,100·x = DOMK = 240 giver x = 5.000 stk.",
+     "Kapaciteten er 4.000 stk., så den er knap: x = 4.000 stk. og p = 540,00 kr.",
+     "DB = (540,00 − 240) · 4.000 = 1.200.000 kr. Resultat = DB − KO = 0 kr.",
+     "Monopol = ufuldkommen konkurrence: virksomheden fastsætter selv prisen og møder en faldende afsætningskurve. Ved fuldkommen konkurrence er prisen givet af markedet (pristager), og DOMS = pris."
     ],
     "vaegt": 15
    },
    {
     "nr": 2,
     "emne": "Kapacitetsstyring",
-    "tekst": "<p>HAVNEKRAFT ApS producerer tre produkter, der alle skal gennem samme maskine. Maskinen har 8.000 timer til rådighed pr. år.</p><table><thead><tr><th>Produkt</th><th>Salgspris</th><th>VE</th><th>Maskintimer pr. stk.</th><th>Maks. afsætning</th></tr></thead><tbody><tr><td>Alfa</td><td>450 kr.</td><td>300 kr.</td><td>1,50</td><td>2.000 stk.</td></tr><tr><td>Beta</td><td>500 kr.</td><td>300 kr.</td><td>0,50</td><td>5.000 stk.</td></tr><tr><td>Gamma</td><td>400 kr.</td><td>200 kr.</td><td>2,00</td><td>3.000 stk.</td></tr></tbody></table><p>De faste omkostninger er 1.000.000 kr. pr. år.</p>",
+    "tekst": "<p>HAVNEKRAFT ApS producerer tre produkter, der alle skal gennem samme maskine. Maskinen har 3.200 timer til rådighed pr. år.</p><table><thead><tr><th>Produkt</th><th>Salgspris</th><th>VE</th><th>Maskintimer pr. stk.</th><th>Maks. afsætning</th></tr></thead><tbody><tr><td>Alfa</td><td>800 kr.</td><td>400 kr.</td><td>0,75</td><td>2.000 stk.</td></tr><tr><td>Beta</td><td>650 kr.</td><td>500 kr.</td><td>0,75</td><td>3.000 stk.</td></tr><tr><td>Gamma</td><td>600 kr.</td><td>200 kr.</td><td>0,50</td><td>3.000 stk.</td></tr></tbody></table><p>De faste omkostninger er 1.000.000 kr. pr. år.</p>",
     "spm": [
      "Vis at maskinkapaciteten er en knap faktor.",
      "Beregn DB pr. stk. og DB pr. maskintime, og opstil den optimale produktionsplan.",
@@ -121,11 +121,11 @@
      "Forklar hvorfor man ikke bare prioriterer efter DB pr. stk."
     ],
     "facit": [
-     "Behov ved maks. afsætning = 11.500 timer > 8.000 timer, så maskinen er knap.",
-     "DB/time: Beta 400,00 kr., Alfa 100,00 kr., Gamma 100,00 kr. Rækkefølge: Beta, Alfa, Gamma.",
-     "Plan: Beta 5.000 stk., Alfa 2.000 stk., Gamma 1.250 stk.",
-     "Samlet DB = 1.550.000 kr. Resultat = 550.000 kr.",
-     "Den sidste time bruges på Gamma med 100,00 kr. pr. time, så 200 ekstra timer er højst værd ca. 20.000 kr. (forudsat at der er afsætning nok).",
+     "Behov ved maks. afsætning = 5.250 timer > 3.200 timer, så maskinen er knap.",
+     "DB/time: Gamma 800,00 kr., Alfa 533,33 kr., Beta 200,00 kr. Rækkefølge: Gamma, Alfa, Beta.",
+     "Plan: Gamma 3.000 stk., Alfa 2.000 stk., Beta 266 stk.",
+     "Samlet DB = 2.039.900 kr. Resultat = 1.039.900 kr.",
+     "Den sidste time bruges på Beta med 200,00 kr. pr. time, så 200 ekstra timer er højst værd ca. 40.000 kr. (forudsat at der er afsætning nok).",
      "Det er DB pr. enhed af den knappe faktor, der skal maksimeres. Et produkt med højt DB pr. stk. kan bruge så mange timer, at det giver mindre i alt."
     ],
     "vaegt": 35
@@ -133,16 +133,16 @@
    {
     "nr": 3,
     "emne": "Elasticitet",
-    "tekst": "<p>HAVNEKRAFT ApS har ændret prisen på landstrøm pr. anløb fra 800 kr. til 720 kr. Afsætningen ændrede sig samtidig fra 20.000 til 24.000 stk. pr. år. Andre forhold er uændrede.</p>",
+    "tekst": "<p>HAVNEKRAFT ApS har ændret prisen på landstrøm pr. anløb fra 1.200 kr. til 1.260 kr. Afsætningen ændrede sig samtidig fra 8.000 til 7.680 stk. pr. år. Andre forhold er uændrede.</p>",
     "spm": [
      "Beregn priselasticiteten, og forklar om efterspørgslen er elastisk eller uelastisk.",
      "Beregn omsætningen før og efter, og forklar sammenhængen med elasticiteten.",
      "Hvorfor laver man en følsomhedsberegning, når man bygger på en anslået elasticitet?"
     ],
     "facit": [
-     "e_p = (ΔX/X) / (ΔP/P) = (4.000/20.000) / (−80,00/800) = −2,00.",
-     "|e| > 1: elastisk. Afsætningen reagerer mere end prisen.",
-     "Omsætning før 16.000.000 kr., efter 17.280.000 kr. (ændring 1.280.000 kr.). Elastisk: pris og omsætning bevæger sig modsat.",
+     "e_p = (ΔX/X) / (ΔP/P) = (−320/8.000) / (60,00/1.200) = −0,80.",
+     "|e| < 1: uelastisk. Afsætningen reagerer mindre end prisen.",
+     "Omsætning før 9.600.000 kr., efter 9.676.800 kr. (ændring 76.800 kr.). Uelastisk: pris og omsætning bevæger sig samme vej.",
      "Følsomhedsberegning viser, hvor meget resultatet ændrer sig, hvis forudsætningen (her elasticiteten) er forkert, og om beslutningen holder."
     ],
     "vaegt": 15
@@ -150,7 +150,7 @@
    {
     "nr": 4,
     "emne": "TCO",
-    "tekst": "<p>HAVNEKRAFT ApS skal købe en ny køleanlægskompressor og vil vælge ud fra Total Cost of Ownership (TCO). Kalkulationsrenten er 6 % p.a., og el koster 1,20 kr. pr. kWh.</p><table><thead><tr><th></th><th>Standard</th><th>Frekvensstyret</th></tr></thead><tbody><tr><td>Anskaffelse</td><td>400.000 kr.</td><td>900.000 kr.</td></tr><tr><td>Elforbrug pr. år</td><td>220.000 kWh</td><td>120.000 kWh</td></tr><tr><td>Vedligehold pr. år</td><td>20.000 kr.</td><td>35.000 kr.</td></tr><tr><td>Levetid</td><td>8 år</td><td>15 år</td></tr><tr><td>Scrapværdi</td><td>40.000 kr.</td><td>90.000 kr.</td></tr></tbody></table>",
+    "tekst": "<p>HAVNEKRAFT ApS skal købe en ny køleanlægskompressor og vil vælge ud fra Total Cost of Ownership (TCO). Kalkulationsrenten er 8 % p.a., og el koster 1,50 kr. pr. kWh.</p><table><thead><tr><th></th><th>Standard</th><th>Frekvensstyret</th></tr></thead><tbody><tr><td>Anskaffelse</td><td>600.000 kr.</td><td>1.000.000 kr.</td></tr><tr><td>Elforbrug pr. år</td><td>180.000 kWh</td><td>100.000 kWh</td></tr><tr><td>Vedligehold pr. år</td><td>20.000 kr.</td><td>35.000 kr.</td></tr><tr><td>Levetid</td><td>10 år</td><td>15 år</td></tr><tr><td>Scrapværdi</td><td>60.000 kr.</td><td>100.000 kr.</td></tr></tbody></table>",
     "spm": [
      "Forklar hvad TCO er, og hvorfor man ikke bare vælger den billigste i indkøb.",
      "Levetiderne er forskellige. Beregn derfor de årlige omkostninger (kapitaltjeneste + drift) for begge alternativer.",
@@ -160,10 +160,10 @@
     ],
     "facit": [
      "TCO = alle omkostninger i hele levetiden: anskaffelse, energi, vedligehold, nedetid og bortskaffelse/scrap. Den billigste i indkøb er ofte dyrest i drift.",
-     "Standard: kapitaltjeneste 60.373 kr. + drift 284.000 kr. = 344.373 kr. pr. år.",
-     "Frekvensstyret: kapitaltjeneste 88.800 kr. + drift 179.000 kr. = 267.800 kr. pr. år.",
-     "Vælg Frekvensstyret, som er 76.573 kr. billigere pr. år.",
-     "Lige dyre ved elpris = 0,43 kr. pr. kWh (sæt forskellen = 0 og løs for elprisen, fx med Målsøgning).",
+     "Standard: kapitaltjeneste 85.276 kr. + drift 290.000 kr. = 375.276 kr. pr. år.",
+     "Frekvensstyret: kapitaltjeneste 113.147 kr. + drift 185.000 kr. = 298.147 kr. pr. år.",
+     "Vælg Frekvensstyret, som er 77.129 kr. billigere pr. år.",
+     "Lige dyre ved elpris = 0,54 kr. pr. kWh (sæt forskellen = 0 og løs for elprisen, fx med Målsøgning).",
      "Fx CO₂-udledning, støj, driftssikkerhed, leverandørens service, reservedele og fremtidige afgifter på energi."
     ],
     "vaegt": 35
@@ -266,25 +266,25 @@
   "opgaver": [
    {
     "nr": 1,
-    "emne": "Indhyllingskurver",
-    "tekst": "<p>BØLGE Composite A/S skal vælge en hærdeovn. Der er tre alternativer med disse årlige omkostninger:</p><table><thead><tr><th>Alternativ</th><th>Faste omk. pr. år</th><th>Variable omk. pr. enhed</th></tr></thead><tbody><tr><td>A</td><td>300.000 kr.</td><td>300 kr.</td></tr><tr><td>B</td><td>700.000 kr.</td><td>200 kr.</td></tr><tr><td>C</td><td>1.100.000 kr.</td><td>100 kr.</td></tr></tbody></table>",
+    "emne": "Elasticitet",
+    "tekst": "<p>BØLGE Composite A/S har ændret prisen på kompositpaneler til skibsdæk fra 1.200 kr. til 1.080 kr. Afsætningen ændrede sig samtidig fra 10.000 til 11.500 stk. pr. år. Andre forhold er uændrede.</p>",
     "spm": [
-     "Opstil totalomkostningsfunktionerne og tegn indhyllingskurven (punktdiagram med lige linjer).",
-     "Beregn skæringspunkterne, og angiv hvilket alternativ der er billigst i hvert interval.",
-     "Nævn to ikke-økonomiske forhold, der kan påvirke valget."
+     "Beregn priselasticiteten, og forklar om efterspørgslen er elastisk eller uelastisk.",
+     "Beregn omsætningen før og efter, og forklar sammenhængen med elasticiteten.",
+     "Hvorfor laver man en følsomhedsberegning, når man bygger på en anslået elasticitet?"
     ],
     "facit": [
-     "TO = KO + VE·x for hvert alternativ: TO_A = 300.000 + 300·x, TO_B = 700.000 + 200·x, TO_C = 1.100.000 + 100·x.",
-     "Alle skæringer (x = ΔKO/ΔVE): A/B: x = 4.000; A/C: x = 4.000; B/C: x = 4.000.",
-     "Indhyllingskurven: A fra 0 til 4.000, B over 4.000 enheder pr. år. Det udeladte alternativ er aldrig billigst.",
-     "Fx driftssikkerhed, service og reservedele, miljø/CO₂, arbejdsmiljø, fleksibilitet og afhængighed af én leverandør."
+     "e_p = (ΔX/X) / (ΔP/P) = (1.500/10.000) / (−120,00/1.200) = −1,50.",
+     "|e| > 1: elastisk. Afsætningen reagerer mere end prisen.",
+     "Omsætning før 12.000.000 kr., efter 12.420.000 kr. (ændring 420.000 kr.). Elastisk: pris og omsætning bevæger sig modsat.",
+     "Følsomhedsberegning viser, hvor meget resultatet ændrer sig, hvis forudsætningen (her elasticiteten) er forkert, og om beslutningen holder."
     ],
     "vaegt": 15
    },
    {
     "nr": 2,
     "emne": "Budget",
-    "tekst": "<p>BØLGE Composite A/S skal lægge budget for næste år. Primobalancen er:</p><table><thead><tr><th>Aktiver</th><th>kr.</th><th>Passiver</th><th>kr.</th></tr></thead><tbody><tr><td>Anlæg</td><td>8.000.000</td><td>Egenkapital</td><td>7.120.000</td></tr><tr><td>Varelager</td><td>1.760.000</td><td>Langfristet gæld</td><td>4.000.000</td></tr><tr><td>Debitorer</td><td>1.800.000</td><td>Kreditorer</td><td>1.240.000</td></tr><tr><td>Likvid beholdning</td><td>800.000</td><td></td><td></td></tr><tr><td><b>I alt</b></td><td><b>12.360.000</b></td><td><b>I alt</b></td><td><b>12.360.000</b></td></tr></tbody></table><p>Forudsætninger for året:</p><ul><li>Omsætning 24.000.000 kr., dækningsgrad 35 %.</li><li>Kontante faste omkostninger 6.000.000 kr. Afskrivninger 1.000.000 kr.</li><li>Kunderne får 30 dages kredit. Leverandørerne giver 30 dages kredit.</li><li>Lageromsætningshastigheden er 8 (lager ultimo = vareforbrug / 8).</li><li>Den langfristede gæld forrentes med 5 % af primogælden, og der afdrages 400.000 kr.</li><li>Der investeres 1.000.000 kr. i nyt anlæg og udbetales 500.000 kr. i udbytte.</li><li>Underskud på likviditeten dækkes af en kassekredit. Der ses bort fra moms og skat. Regn med 360 dage.</li></ul>",
+    "tekst": "<p>BØLGE Composite A/S skal lægge budget for næste år. Primobalancen er:</p><table><thead><tr><th>Aktiver</th><th>kr.</th><th>Passiver</th><th>kr.</th></tr></thead><tbody><tr><td>Anlæg</td><td>8.000.000</td><td>Egenkapital</td><td>9.850.000</td></tr><tr><td>Varelager</td><td>1.860.000</td><td>Langfristet gæld</td><td>4.000.000</td></tr><tr><td>Debitorer</td><td>4.500.000</td><td>Kreditorer</td><td>1.310.000</td></tr><tr><td>Likvid beholdning</td><td>800.000</td><td></td><td></td></tr><tr><td><b>I alt</b></td><td><b>15.160.000</b></td><td><b>I alt</b></td><td><b>15.160.000</b></td></tr></tbody></table><p>Forudsætninger for året:</p><ul><li>Omsætning 30.000.000 kr., dækningsgrad 45 %.</li><li>Kontante faste omkostninger 6.600.000 kr. Afskrivninger 1.000.000 kr.</li><li>Kunderne får 60 dages kredit. Leverandørerne giver 30 dages kredit.</li><li>Lageromsætningshastigheden er 8 (lager ultimo = vareforbrug / 8).</li><li>Den langfristede gæld forrentes med 5 % af primogælden, og der afdrages 400.000 kr.</li><li>Der investeres 1.000.000 kr. i nyt anlæg og udbetales 500.000 kr. i udbytte.</li><li>Underskud på likviditeten dækkes af en kassekredit. Der ses bort fra moms og skat. Regn med 360 dage.</li></ul>",
     "spm": [
      "Opstil resultatbudgettet.",
      "Opstil likviditetsbudgettet.",
@@ -293,12 +293,12 @@
      "Hvad er formålet med budgetkontrol, og hvad betyder det at virksomheden er i den aktive eller passive budgetfase?"
     ],
     "facit": [
-     "Resultat: DB 8.400.000 kr. − KO 6.000.000 kr. − afskr. 1.000.000 kr. = RFR 1.400.000 kr. Renter 200.000 kr. Resultat 1.200.000 kr.",
-     "Lager ult. 1.950.000 kr., varekøb 15.790.000 kr., debitorer ult. 2.000.000 kr., kreditorer ult. 1.315.833 kr.",
-     "Indbetalinger fra kunder 23.800.000 kr. Udbetalinger til leverandører 15.714.167 kr.",
-     "Likvid ultimo = 785.833 kr.",
-     "Balance ultimo: aktiver = passiver = 12.735.833 kr. Egenkapital ultimo 7.820.000 kr.",
-     "Overskudsgrad 5,8 %, AOH 1,88, afkastningsgrad 11,0 %.",
+     "Resultat: DB 13.500.000 kr. − KO 6.600.000 kr. − afskr. 1.000.000 kr. = RFR 5.900.000 kr. Renter 200.000 kr. Resultat 5.700.000 kr.",
+     "Lager ult. 2.062.500 kr., varekøb 16.702.500 kr., debitorer ult. 5.000.000 kr., kreditorer ult. 1.391.875 kr.",
+     "Indbetalinger fra kunder 29.500.000 kr. Udbetalinger til leverandører 16.620.625 kr.",
+     "Likvid ultimo = 4.979.375 kr.",
+     "Balance ultimo: aktiver = passiver = 20.041.875 kr. Egenkapital ultimo 15.050.000 kr.",
+     "Overskudsgrad 19,7 %, AOH 1,50, afkastningsgrad 29,4 %.",
      "Budgetkontrol sammenligner realiseret med budget, finder afvigelser og årsager, så man kan handle. Passiv fase: man fremskriver ud fra kendte forudsætninger. Aktiv fase: man ændrer handlinger for at nå et bedre resultat (fx hvis likviditeten ikke slår til)."
     ],
     "vaegt": 35
@@ -524,18 +524,18 @@
   "opgaver": [
    {
     "nr": 1,
-    "emne": "Indhyllingskurver",
-    "tekst": "<p>VINDSERVICE Nord A/S skal vælge en løsning til gearolieskift. Der er tre alternativer med disse årlige omkostninger:</p><table><thead><tr><th>Alternativ</th><th>Faste omk. pr. år</th><th>Variable omk. pr. enhed</th></tr></thead><tbody><tr><td>A</td><td>200.000 kr.</td><td>400 kr.</td></tr><tr><td>B</td><td>450.000 kr.</td><td>320 kr.</td></tr><tr><td>C</td><td>850.000 kr.</td><td>220 kr.</td></tr></tbody></table>",
+    "emne": "Prisoptimering",
+    "tekst": "<p>VINDSERVICE Nord A/S er eneproducent af et overvågningssystem til gearkasser og har et monopol på hjemmemarkedet. Afsætningsfunktionen er p = 720 − 0,025·x, hvor p er prisen i kr. og x er antal stk. pr. år. De variable enhedsomkostninger er 120 kr. pr. stk. og er proportionale. De faste omkostninger er 1.200.000 kr. pr. år, og kapaciteten er 9.600 stk. pr. år.</p>",
     "spm": [
-     "Opstil totalomkostningsfunktionerne og tegn indhyllingskurven (punktdiagram med lige linjer).",
-     "Beregn skæringspunkterne, og angiv hvilket alternativ der er billigst i hvert interval.",
-     "Nævn to ikke-økonomiske forhold, der kan påvirke valget."
+     "Beregn den optimale afsætning og pris, og vis det grafisk med afsætningsfunktion, DOMS og DOMK.",
+     "Beregn dækningsbidrag og resultat ved optimum.",
+     "Forklar forskellen på fuldkommen og ufuldkommen konkurrence, og hvilken form VINDSERVICE Nord A/S står i."
     ],
     "facit": [
-     "TO = KO + VE·x for hvert alternativ: TO_A = 200.000 + 400·x, TO_B = 450.000 + 320·x, TO_C = 850.000 + 220·x.",
-     "Alle skæringer (x = ΔKO/ΔVE): A/B: x = 3.125; A/C: x = 3.611; B/C: x = 4.000.",
-     "Indhyllingskurven: A fra 0 til 3.125, B fra 3.125 til 4.000, C over 4.000 enheder pr. år.",
-     "Fx driftssikkerhed, service og reservedele, miljø/CO₂, arbejdsmiljø, fleksibilitet og afhængighed af én leverandør."
+     "DOMS = 720 − 0,050·x = DOMK = 120 giver x = 12.000 stk.",
+     "Kapaciteten er 9.600 stk., så den er knap: x = 9.600 stk. og p = 480,00 kr.",
+     "DB = (480,00 − 120) · 9.600 = 3.456.000 kr. Resultat = DB − KO = 2.256.000 kr.",
+     "Monopol = ufuldkommen konkurrence: virksomheden fastsætter selv prisen og møder en faldende afsætningskurve. Ved fuldkommen konkurrence er prisen givet af markedet (pristager), og DOMS = pris."
     ],
     "vaegt": 15
    },
@@ -650,39 +650,39 @@
    },
    {
     "nr": 3,
-    "emne": "Indhyllingskurver",
-    "tekst": "<p>SEPARATOR Teknik A/S skal vælge en svejsemetode. Der er tre alternativer med disse årlige omkostninger:</p><table><thead><tr><th>Alternativ</th><th>Faste omk. pr. år</th><th>Variable omk. pr. enhed</th></tr></thead><tbody><tr><td>A</td><td>400.000 kr.</td><td>300 kr.</td></tr><tr><td>B</td><td>650.000 kr.</td><td>220 kr.</td></tr><tr><td>C</td><td>950.000 kr.</td><td>160 kr.</td></tr></tbody></table>",
+    "emne": "Elasticitet",
+    "tekst": "<p>SEPARATOR Teknik A/S har ændret prisen på serviceeftersyn af centrifuger fra 400 kr. til 368 kr. Afsætningen ændrede sig samtidig fra 20.000 til 23.200 stk. pr. år. Andre forhold er uændrede.</p>",
     "spm": [
-     "Opstil totalomkostningsfunktionerne og tegn indhyllingskurven (punktdiagram med lige linjer).",
-     "Beregn skæringspunkterne, og angiv hvilket alternativ der er billigst i hvert interval.",
-     "Nævn to ikke-økonomiske forhold, der kan påvirke valget."
+     "Beregn priselasticiteten, og forklar om efterspørgslen er elastisk eller uelastisk.",
+     "Beregn omsætningen før og efter, og forklar sammenhængen med elasticiteten.",
+     "Hvorfor laver man en følsomhedsberegning, når man bygger på en anslået elasticitet?"
     ],
     "facit": [
-     "TO = KO + VE·x for hvert alternativ: TO_A = 400.000 + 300·x, TO_B = 650.000 + 220·x, TO_C = 950.000 + 160·x.",
-     "Alle skæringer (x = ΔKO/ΔVE): A/B: x = 3.125; A/C: x = 3.929; B/C: x = 5.000.",
-     "Indhyllingskurven: A fra 0 til 3.125, B fra 3.125 til 5.000, C over 5.000 enheder pr. år.",
-     "Fx driftssikkerhed, service og reservedele, miljø/CO₂, arbejdsmiljø, fleksibilitet og afhængighed af én leverandør."
+     "e_p = (ΔX/X) / (ΔP/P) = (3.200/20.000) / (−32,00/400) = −2,00.",
+     "|e| > 1: elastisk. Afsætningen reagerer mere end prisen.",
+     "Omsætning før 8.000.000 kr., efter 8.537.600 kr. (ændring 537.600 kr.). Elastisk: pris og omsætning bevæger sig modsat.",
+     "Følsomhedsberegning viser, hvor meget resultatet ændrer sig, hvis forudsætningen (her elasticiteten) er forkert, og om beslutningen holder."
     ],
     "vaegt": 15
    },
    {
     "nr": 4,
     "emne": "Investering",
-    "tekst": "<p>SEPARATOR Teknik A/S overvejer at investere i en robotsvejsecelle. Anskaffelsessummen er 1.800.000 kr., levetiden 10 år og scrapværdien 0 kr. Investeringen giver en årlig nettobesparelse på 230.000 kr., betalt ved årets udgang. Kalkulationsrenten er 7 % p.a.</p>",
+    "tekst": "<p>SEPARATOR Teknik A/S overvejer at investere i en robotsvejsecelle. Anskaffelsessummen er 1.200.000 kr., levetiden 6 år og scrapværdien 0 kr. Investeringen giver en årlig nettobesparelse på 280.000 kr., betalt ved årets udgang. Kalkulationsrenten er 7 % p.a.</p>",
     "spm": [
      "Opstil betalingsrækken og beregn kapitalværdien. Er investeringen lønsom?",
      "Beregn den interne rente.",
      "Beregn den årlige kapitaltjeneste og den årlige merindtjening.",
      "Find den kritiske værdi for den årlige besparelse (Målsøgning).",
-     "Kalkulationsrenten er nominel. Med en forventet inflation på 3 %, hvad er realrenten? Hvad bør indgå, når kalkulationsrenten fastsættes?",
+     "Kalkulationsrenten er nominel. Med en forventet inflation på 2 %, hvad er realrenten? Hvad bør indgå, når kalkulationsrenten fastsættes?",
      "Hvilke ikke-økonomiske forhold kan påvirke beslutningen?"
     ],
     "facit": [
-     "KV = −1.800.000 + 230.000·(1−1,07^−10)/0,07 + 0·1,07^−10 = −184.576 kr. Ikke lønsom, fordi KV < 0.",
-     "IA = 4,72 % (under kalkulationsrenten på 7 %).",
-     "Kapitaltjeneste = 256.280 kr. pr. år. Merindtjening = 230.000 − 256.280 = −26.280 kr. pr. år.",
-     "Kritisk besparelse (KV = 0) = kapitaltjenesten = 256.280 kr. pr. år.",
-     "i_r = (0,07 − 0,03) / (1 + 0,03) = 3,88 %. Kalkulationsrenten bør afspejle lånerenten / alternativt afkast, risikotillæg og eventuelt inflation.",
+     "KV = −1.200.000 + 280.000·(1−1,07^−6)/0,07 + 0·1,07^−6 = 134.631 kr. Lønsom, fordi KV > 0.",
+     "IA = 10,55 % (over kalkulationsrenten på 7 %).",
+     "Kapitaltjeneste = 251.755 kr. pr. år. Merindtjening = 280.000 − 251.755 = 28.245 kr. pr. år.",
+     "Kritisk besparelse (KV = 0) = kapitaltjenesten = 251.755 kr. pr. år.",
+     "i_r = (0,07 − 0,02) / (1 + 0,02) = 4,90 %. Kalkulationsrenten bør afspejle lånerenten / alternativt afkast, risikotillæg og eventuelt inflation.",
      "Fx arbejdsmiljø, miljø og CO₂ (ESG), driftssikkerhed, image, lovkrav og teknologisk forældelse."
     ],
     "vaegt": 35
@@ -821,18 +821,19 @@
    },
    {
     "nr": 3,
-    "emne": "Indhyllingskurver",
-    "tekst": "<p>REDERIET Østersø A/S skal vælge en løsning til spildevandsrensning om bord. Der er tre alternativer med disse årlige omkostninger:</p><table><thead><tr><th>Alternativ</th><th>Faste omk. pr. år</th><th>Variable omk. pr. enhed</th></tr></thead><tbody><tr><td>A</td><td>200.000 kr.</td><td>300 kr.</td></tr><tr><td>B</td><td>600.000 kr.</td><td>200 kr.</td></tr><tr><td>C</td><td>1.000.000 kr.</td><td>100 kr.</td></tr></tbody></table>",
+    "emne": "Finansiering",
+    "tekst": "<p>REDERIET Østersø A/S skal bruge et provenu på 1.000.000 kr. til en ny kranpram. Banken tilbyder et annuitetslån med en nominel rente på 6 % p.a., 10 årlige terminer og kurs 96,0. De faste låneomkostninger er 25.000 kr., og de lægges oven i lånet.</p>",
     "spm": [
-     "Opstil totalomkostningsfunktionerne og tegn indhyllingskurven (punktdiagram med lige linjer).",
-     "Beregn skæringspunkterne, og angiv hvilket alternativ der er billigst i hvert interval.",
-     "Nævn to ikke-økonomiske forhold, der kan påvirke valget."
+     "Beregn lånets hovedstol.",
+     "Beregn den årlige ydelse, og opstil en amortisationsplan for de første to år.",
+     "Beregn den effektive rente før skat (RENTE).",
+     "Forklar forskellen på egen- og fremmedfinansiering, og nævn en fordel og en ulempe ved hver."
     ],
     "facit": [
-     "TO = KO + VE·x for hvert alternativ: TO_A = 200.000 + 300·x, TO_B = 600.000 + 200·x, TO_C = 1.000.000 + 100·x.",
-     "Alle skæringer (x = ΔKO/ΔVE): A/B: x = 4.000; A/C: x = 4.000; B/C: x = 4.000.",
-     "Indhyllingskurven: A fra 0 til 4.000, B over 4.000 enheder pr. år. Det udeladte alternativ er aldrig billigst.",
-     "Fx driftssikkerhed, service og reservedele, miljø/CO₂, arbejdsmiljø, fleksibilitet og afhængighed af én leverandør."
+     "Hovedstol = (1.000.000 + 25.000) / 0,960 = 1.067.708 kr.",
+     "Ydelse = 145.067 kr. pr. år. År 1: rente 64.063 kr., afdrag 81.005 kr., restgæld 986.703 kr. År 2: rente 59.202 kr., afdrag 85.865 kr., restgæld 900.838 kr.",
+     "Effektiv rente = RENTE(10; −145.067; 1.000.000) = 7,41 %. Den er højere end den nominelle pga. kurstab og omkostninger.",
+     "Egenfinansiering: ingen renter og afhængighed, men binder egen likviditet. Fremmedfinansiering: bevarer likviditet og kan give gearing, men koster renter og øger risikoen."
     ],
     "vaegt": 15
    },

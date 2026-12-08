@@ -42,7 +42,7 @@ Formålet med faget er, at du kan træffe økonomiske beslutninger som maskinmes
 | Optimum (avanceret) | Data → **Problemløser** | Solver | Maks. DB med kapacitetsbetingelse |
 
 > **Gode vaner til eksamen**
-> Lav ét inputområde med forudsætningerne og referér til cellerne. Skriv aldrig tal direkte i formlerne, så kan følsomhedsanalyser laves på sekunder. Angiv enhed (kr., 1.000 kr., stk.) i hver tabel. Skriv en kort konklusion med ord under hver beregning ("Investeringen er lønsom, da KV > 0"). Tegn indhyllingskurver som punktdiagram med lige linjer. Husk sunk costs: udviklings- og reklameomkostninger, der allerede er afholdt, skal **ikke** med.
+> Lav ét inputområde med forudsætningerne og referér til cellerne. Skriv aldrig tal direkte i formlerne, så kan følsomhedsanalyser laves på sekunder. Angiv enhed (kr., 1.000 kr., stk.) i hver tabel. Skriv en kort konklusion med ord under hver beregning ("Investeringen er lønsom, da KV > 0"). Husk sunk costs: udviklings- og reklameomkostninger, der allerede er afholdt, skal **ikke** med.
 
 ## Gamle eksamensopgaver efter emne
 
@@ -50,11 +50,12 @@ Formålet med faget er, at du kan træffe økonomiske beslutninger som maskinmes
 |---|---|
 | **Elasticitet** (kap. 3) | E2018-1 Maskinfabrikken · E2017-1 ALFA–BRAVO · APPLE–ORANGE · AMARTY–GERDONS |
 | **Prisoptimering, matematisk** (kap. 6) | F2019-4 NEVADA/VOLA · F2018-2 TRANS/CARRY · F2017-2 BRUMLE · E2017-2 CHARLIE · E2016-1 ARGO · **E2025-1 SEALMAX** |
-| **Indhyllingskurver** | F2019-3 SMART · E2019-2 GOVAN · F2018-4 Android · E2018-3 MULTITASK · F2017-1 Aksel · E2017-4 Ekko · E2016-2 ARGO |
 | **Kapacitetsstyring** (kap. 7) | F2019-2 Furniture · E2019-5 KOMPLET · F2018-3 Egnima · E2018-2 COPENHAGEN CW · F2017-3 TANGO/DANSEN · E2017-3 DELTA · E2016-3 GAMMA |
 | **Budget** (kap. 8) | F2019-1 Samhandel · E2019-1 PRODUKTER · F2018-5 Motor · E2018-4 PACO · F2017-4 Krumtappen · E2017-5 FOXTROT · E2016-5 DONE · **E2025-2 MARITEC** |
 | **Investering og TCO** (kap. 9) | F2019-5 SAILOR/GENTO · E2019-3 ENERGA (varmeveksler) · F2018-1 Helse · E2018-5 TACE/TERMA · E2017-6 GOLF · E2016-4 DAMGÅRD · **E2025-3 kedel · E2025-4 TCO bil** |
 | **Finansiering** (kap. 10) | F2019-6 SAILOR · E2019-4 SERVICE |
+
+Indhyllingskurver er **ikke eksamensstof**, så de gamle opgaver om dem (fx SMART, GOVAN, MULTITASK) kan springes over.
 
 **Rækkefølge (interleaving):** Lav én opgave fra hver række på skift i stedet for alle budgetopgaver i træk. Start med E2025 som prøveeksamen på 4 timer, og tag tid.
 
@@ -98,11 +99,6 @@ e_p = (ΔX/X) / (ΔP/P)    e_i = (ΔX/X) / (ΔI/I)    e_k = (ΔX_B/X_B) / (ΔP_A
 DOMS = a – 2b·x        DOMS = DOMK = VE
 x* = (a – VE) / (2b)   p* = (a + VE) / 2
 Eksport ved knap kapacitet: DOMS_hjemme = p_eksport – transport
-```
-
-### Indhyllingskurve
-```
-TO = KO + VE·x         skæring: x = ΔKO / ΔVE
 ```
 
 ### Kapacitet

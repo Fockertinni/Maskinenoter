@@ -1,12 +1,16 @@
 id: indhylning
 navn: Indhyllingskurver
 ikon: indhylning
+eksamen: nej
 intro: Hvilken kombination af anlæg, eller egen produktion mod indkøb, giver de laveste totale omkostninger ved en given mængde?
 ---
 # Noter
 
+> **Ikke eksamensstof**
+> Indhyllingskurver kommer ikke til eksamen. Siden er kun med som baggrund og er taget ud af eksamenssiden, den samlede quiz og øve-eksamenssættene.
+
 > **Pensum**
-> Undervisningsnote (pdf) · Eksamensvægt: mellem · Tegnes i Excel til eksamen
+> Undervisningsnote (pdf)
 
 Indhyllingskurven er den nederste "kant" af alle totalomkostningskurverne. Den viser for hver mængde, hvilket anlæg (eller hvilken kombination) der er billigst.
 
