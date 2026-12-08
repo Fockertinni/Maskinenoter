@@ -228,7 +228,8 @@
     "body:not(.mnr-admin) .mnr-kunadmin{display:none!important}" +
     ".mn-formel{text-transform:none;letter-spacing:normal;font-weight:400;font-style:normal}" +
     ".mn-formel math{font-size:1.18em;font-family:'STIX Two Math','Cambria Math','Latin Modern Math',math}" +
-    "div.mn-formel{margin:.6em 0;text-align:center;overflow-x:auto}";
+    "div.mn-formel{margin:.35em 0;text-align:center;overflow:visible;max-width:100%}" +
+    "div.mn-formel math{display:block;overflow:visible}";
   (document.head || document.documentElement).appendChild(grund);
 
   var tabelOk = false;
@@ -508,6 +509,7 @@
     førRet = { html: el.innerHTML, foer: fpEl(el) };
     el.setAttribute("contenteditable", "true");
     låsFormler(el);
+    sidsteRange = null;
     el.addEventListener("paste", indsætTekst);
     el.focus();
     knapper();
@@ -704,6 +706,17 @@
   //  Formlen gemmes som MathML, som alle browsere selv viser, med LaTeX i
   //  data-latex, så den kan rettes igen. MathLive hentes kun for admin.
   // =====================================================================
+  // Hvor markøren sidst stod i teksten, der rettes (et klik på værktøjslinjen må ikke flytte den)
+  var sidsteRange = null, frys = 0;
+  document.addEventListener("selectionchange", function () {
+    if (!aktiv || Date.now() < frys) return;
+    var sel = window.getSelection();
+    if (sel.rangeCount && aktiv.contains(sel.getRangeAt(0).commonAncestorContainer)) sidsteRange = sel.getRangeAt(0).cloneRange();
+  });
+  document.addEventListener("mousedown", function (e) {
+    if (aktiv && e.target.closest && e.target.closest(".mnr-vaerk,.mnr-formel-bag")) frys = Date.now() + 400;
+  }, true);
+
   function låsFormler(el) { el.querySelectorAll(".mn-formel").forEach(function (f) { f.setAttribute("contenteditable", "false"); }); }
 
   var mathlive = null;
@@ -738,11 +751,17 @@
     ["→", "\\rightarrow", "Pil"], ["⃗", "\\vec{#0}", "Vektor"], ["x̄", "\\overline{#0}", "Streg over"]
   ];
 
+  // Råt ^ (den døde ^-tast på dansk tastatur kan give et tegn i stedet for en potens) laves om til en rigtig potens
+  function retLatex(l) {
+    return String(l || "").replace(/\\char\s*"5E\s*|\\textasciicircum\s*(\{\})?|\\\^\{\}|\\mathrm\{\^\}/g, "^");
+  }
+
   function formel(eksisterende) {
     if (!aktiv) return;
     var mål = aktiv;
     var sel = window.getSelection();
-    var gemtRange = sel.rangeCount && mål.contains(sel.getRangeAt(0).commonAncestorContainer) ? sel.getRangeAt(0).cloneRange() : null;
+    var gemtRange = sidsteRange && mål.contains(sidsteRange.commonAncestorContainer) ? sidsteRange.cloneRange()
+      : sel.rangeCount && mål.contains(sel.getRangeAt(0).commonAncestorContainer) ? sel.getRangeAt(0).cloneRange() : null;
 
     var bag = document.createElement("div");
     bag.className = "mnr-ui mnr-formel-bag";
@@ -773,15 +792,20 @@
 
     indsæt.addEventListener("click", function () {
       if (!mf) return;
-      var latex = mf.getValue("latex").trim();
+      var latex = retLatex(mf.getValue("latex")).trim();
       if (!latex) { luk(); return; }
       var blok = boks.checked;
       var ny = document.createElement(blok ? "div" : "span");
       ny.className = "mn-formel";
       ny.setAttribute("data-latex", latex);
       ny.setAttribute("contenteditable", "false");
-      ny.innerHTML = '<math xmlns="http://www.w3.org/1998/Math/MathML" display="' + (blok ? "block" : "inline") + '">' +
-        window.MathLive.convertLatexToMathMl(latex) + "</math>";
+      var mml = window.MathLive.convertLatexToMathMl(latex);
+      // Står der stadig et råt ^ eller _ (fx fra en død tast på dansk tastatur), så læs formlen igen som tekst
+      if (/>\s*[\^_]\s*</.test(mml)) {
+        try { latex = window.MathLive.convertAsciiMathToLatex(mf.getValue("ascii-math")); mml = window.MathLive.convertLatexToMathMl(latex); } catch (e) {}
+        ny.setAttribute("data-latex", latex);
+      }
+      ny.innerHTML = '<math xmlns="http://www.w3.org/1998/Math/MathML" display="' + (blok ? "block" : "inline") + '">' + mml + "</math>";
       bag.remove();
       if (window.mathVirtualKeyboard) try { window.mathVirtualKeyboard.hide(); } catch (e) {}
       if (eksisterende) { eksisterende.replaceWith(ny); }
@@ -791,9 +815,10 @@
         r.deleteContents();
         r.insertNode(ny);
         if (!blok) ny.after(document.createTextNode(" "));
-        r.setStartAfter(ny.nextSibling || ny); r.collapse(true);
+        r = document.createRange(); r.setStartAfter(blok ? ny : (ny.nextSibling || ny)); r.collapse(true);
         gemtRange = r;
       }
+      sidsteRange = gemtRange ? gemtRange.cloneRange() : null;
       mål.focus();
       if (gemtRange) { sel.removeAllRanges(); sel.addRange(gemtRange); }
       besked("Formlen er sat ind. Husk at trykke Gem.");
@@ -826,6 +851,10 @@
         b.addEventListener("mousedown", function (e) { e.preventDefault(); });
         b.addEventListener("click", function () { mf.executeCommand(["insert", x[1], { selectionMode: "placeholder" }]); mf.focus(); });
         g.appendChild(b);
+      });
+      mf.addEventListener("input", function () {
+        var l = mf.getValue("latex"), r = retLatex(l);
+        if (r !== l) { mf.value = r; mf.position = mf.lastOffset; }
       });
       mf.addEventListener("keydown", function (e) {
         if (e.key === "Enter" && (e.ctrlKey || e.metaKey || !e.shiftKey)) { e.preventDefault(); indsæt.click(); }
