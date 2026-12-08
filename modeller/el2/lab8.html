@@ -780,17 +780,17 @@ LAB.checks=function(tp){const out=[];const ok=(t,c)=>out.push([t,!!c]);
 
 /* ---------- målinger ---------- */
 function caRead(R){const o=R.op;if(!S.on||!o)return null;const tp=topo();const vok=tp.dir('CA.V1')&&tp.dir('CA.N')==='N';const Uf=vok?230.94:0;
-  if(S.f.clamp==='før')return{where:'før FO',Uf,I:o.Irms,I1:o.I1,P:vok?o.Pin:0,Q:vok?o.Q:0,S:vok?o.S:0,D:vok?o.D:0,PF:o.PF,DPF:o.dpf,thd:o.thd,h:o.h};
+  if(S.f.clamp==='før')return{where:'før FO',Uf,I:o.Irms,I1:o.I1,P:vok?o.Pin/3:0,Q:vok?o.Q/3:0,S:vok?o.S/3:0,D:vok?o.D/3:0,PF:o.PF,DPF:o.dpf,thd:o.thd,h:o.h};
   return{where:'efter FO',Uf,I:R.running?o.Im*1.01:0,I1:R.running?o.Im:0,P:NaN,Q:NaN,S:NaN,D:NaN,PF:NaN,DPF:NaN,thd:R.running?0.045:0,h:{5:0.025,7:0.02,11:0.015,13:0.012,17:0.008,19:0.006,23:0.004,25:0.003}};}
 LAB.sheet=function(R){const A=S.act,rows=[];const r=(l,u,c,m,d=2)=>rows.push({l,u,c,m,d});const o=R.op;const c=caRead(R)||{};const kp=R.running&&o?o.Pm1:NaN;
   r('Omdrejninger (sætpunkt / momentbænk)','o/min',S.f.ref,R.n,0);r('Moment M','Nm',NaN,R.T,2);r('Belastning M/M<sub>N</sub>','%',NaN,R.T/MN8*100,0);
   if(A===1){r('U<sub>f</sub> før FO','V',230.9,c.Uf,1);r('I<sub>n,RMS</sub> før FO','A',NaN,o&&S.f.clamp==='før'?o.Irms:NaN,3);r('I<sub>RMS</sub> efter FO (motorstrøm)','A',NaN,o&&S.f.clamp==='efter'?o.Im:NaN,3);r('Motorstrøm (FO-display)','A',NaN,o?o.Im:NaN,2);
-    r('P før FO','W',NaN,c.P,0);r('Q før FO','var',NaN,c.Q,0);r('cos φ (DPF) før FO','',NaN,c.DPF,3);r('λ = P/S (effektfaktor) før FO','',NaN,c.PF,3);}
-  if(A===2||A===4){r('S før FO','VA',NaN,c.S,0);r('P<sub>1</sub> før FO','W',NaN,c.P,0);r('Q før FO','var',NaN,c.Q,0);r('Q<sub>D</sub> (forvrængningseffekt)','var',NaN,c.D,0);r('THD<sub>i</sub> før FO','%',NaN,c.thd*100,1);
+    r('P før FO (pr. fase)','W',NaN,c.P,0);r('Q før FO (pr. fase)','var',NaN,c.Q,0);r('cos φ (DPF) før FO','',NaN,c.DPF,3);r('λ = P/S (effektfaktor) før FO','',NaN,c.PF,3);}
+  if(A===2||A===4){r('S før FO (pr. fase) = U<sub>f</sub> · I','VA',c.Uf*c.I,c.S,0);r('P før FO (pr. fase)','W',NaN,c.P,0);r('Q før FO (pr. fase)','var',NaN,c.Q,0);r('Q<sub>D</sub> (forvrængningseffekt, pr. fase)','var',NaN,c.D,0);r('P<sub>1</sub> samlet = 3 · P<sub>fase</sub>','W',c.P*3,NaN,0);r('THD<sub>i</sub> før FO','%',NaN,c.thd*100,1);
     r('FO udgangseffekt (display) = P<sub>m1</sub>','W',NaN,kp,0);r('P<sub>2</sub> = M · ω','W',R.T*R.n*PI/30,NaN,0);
-    r('η<sub>FO</sub> = P<sub>m1</sub>/P<sub>1</sub>','%',c.P?kp/c.P*100:NaN,NaN,1);r('η<sub>motor</sub> = P<sub>2</sub>/P<sub>m1</sub>','%',kp?R.T*R.n*PI/30/kp*100:NaN,NaN,1);r('η<sub>samlet</sub> = P<sub>2</sub>/P<sub>1</sub>','%',c.P?R.T*R.n*PI/30/c.P*100:NaN,NaN,1);}
+    r('η<sub>FO</sub> = P<sub>m1</sub>/P<sub>1</sub>','%',c.P?kp/(3*c.P)*100:NaN,NaN,1);r('η<sub>motor</sub> = P<sub>2</sub>/P<sub>m1</sub>','%',kp?R.T*R.n*PI/30/kp*100:NaN,NaN,1);r('η<sub>samlet</sub> = P<sub>2</sub>/P<sub>1</sub>','%',c.P?R.T*R.n*PI/30/(3*c.P)*100:NaN,NaN,1);}
   if(A===3){const h=c.h||{};const I1=c.I1||0;HO.forEach(k=>r(`I<sub>${k}</sub>`,'A',NaN,I1*(h[k]||0),3));const sum=Math.sqrt(HO.reduce((s,k)=>s+(h[k]||0)**2,0));
-    r('I<sub>1</sub> (grundtone)','A',NaN,I1,3);r('THD<sub>i</sub> = √(ΣI<sub>h</sub>²)/I<sub>1</sub>','%',sum*100,c.thd*100,1);r('P<sub>1</sub> = √3·U·I<sub>1</sub>·cos φ<sub>1</sub>','W',SQ3*400*I1*(c.DPF||0),c.P,0);r('I<sub>RMS</sub> = I<sub>1</sub>·√(1 + THD²)','A',I1*Math.sqrt(1+sum*sum),c.I,3);}
+    r('I<sub>1</sub> (grundtone)','A',NaN,I1,3);r('THD<sub>i</sub> = √(ΣI<sub>h</sub>²)/I<sub>1</sub>','%',sum*100,c.thd*100,1);r('P (pr. fase) = U<sub>f</sub>·I<sub>1</sub>·cos φ<sub>1</sub>','W',(c.Uf||0)*I1*(c.DPF||0),c.P,0);r('I<sub>RMS</sub> = I<sub>1</sub>·√(1 + THD²)','A',I1*Math.sqrt(1+sum*sum),c.I,3);}
   return rows;};
 LAB.warnings=function(R,tp){const W=[];if(!S.on&&!S.trip)W.push(['','Spændingen er slukket.']);
   if(S.on&&!S.f.loc)W.push(['','Frekvensomformeren står i Remote. Tryk Loc/Rem og vælg Local.']);
@@ -801,14 +801,14 @@ LAB.warnings=function(R,tp){const W=[];if(!S.on&&!S.trip)W.push(['','Spændingen
   if(R.running&&R.op&&R.op.Im>SM.IN*1.05)W.push(['bad',`Motorstrøm ${fmt(R.op.Im,2)} A over I<sub>N</sub> ≈ 3,6 A (estimat).`]);
   if(S.f.clamp==='efter')W.push(['','Tangen sidder efter frekvensomformeren. Effektmålingen der er ikke meningsfuld med denne opkobling (PWM-spænding). P, Q og THD måles før.']);
   W.push(['','Momentbænkens DC-generator er ikke beskyttet mod overbelastning eller kortslutning og kører isoleret uden overvågning.']);return W;};
-LAB.logCols=a=>({1:[{k:'w',l:'Måling',d:0},{k:'I',l:'I<sub>RMS</sub>',u:'A',d:3},{k:'P',l:'P',u:'W',d:0},{k:'PF',l:'λ',d:3}],
-  2:[{k:'fr',l:'Last',d:0},{k:'n',l:'n',u:'o/min',d:0},{k:'T',l:'M',u:'Nm',d:2},{k:'S',l:'S',u:'VA',d:0},{k:'P',l:'P₁',u:'W',d:0},{k:'Q',l:'Q',u:'var',d:0},{k:'D',l:'Q<sub>D</sub>',u:'var',d:0},{k:'thd',l:'THD<sub>i</sub>',u:'%',d:1},{k:'Pm',l:'P<sub>m1</sub>',u:'W',d:0},{k:'P2',l:'P₂',u:'W',d:0},{k:'eF',l:'η<sub>FO</sub>',u:'%',d:1},{k:'eM',l:'η<sub>M</sub>',u:'%',d:1},{k:'eT',l:'η',u:'%',d:1}],
+LAB.logCols=a=>({1:[{k:'w',l:'Måling',d:0},{k:'I',l:'I<sub>RMS</sub>',u:'A',d:3},{k:'P',l:'P (fase)',u:'W',d:0},{k:'PF',l:'λ',d:3}],
+  2:[{k:'fr',l:'Last',d:0},{k:'n',l:'n',u:'o/min',d:0},{k:'T',l:'M',u:'Nm',d:2},{k:'S',l:'S (fase)',u:'VA',d:0},{k:'P',l:'P₁ (3·P<sub>fase</sub>)',u:'W',d:0},{k:'Q',l:'Q (fase)',u:'var',d:0},{k:'D',l:'Q<sub>D</sub> (fase)',u:'var',d:0},{k:'thd',l:'THD<sub>i</sub>',u:'%',d:1},{k:'Pm',l:'P<sub>m1</sub>',u:'W',d:0},{k:'P2',l:'P₂',u:'W',d:0},{k:'eF',l:'η<sub>FO</sub>',u:'%',d:1},{k:'eM',l:'η<sub>M</sub>',u:'%',d:1},{k:'eT',l:'η',u:'%',d:1}],
   3:[{k:'h',l:'Orden',d:0},{k:'I',l:'I<sub>h</sub>',u:'A',d:3},{k:'p',l:'% af I₁',u:'%',d:1}],
   4:[{k:'n',l:'n',u:'o/min',d:0},{k:'T',l:'M',u:'Nm',d:2},{k:'P',l:'P₁',u:'W',d:0},{k:'Pm',l:'P<sub>m1</sub>',u:'W',d:0},{k:'P2',l:'P₂',u:'W',d:0},{k:'eF',l:'η<sub>FO</sub>',u:'%',d:1},{k:'eM',l:'η<sub>M</sub>',u:'%',d:1},{k:'eT',l:'η',u:'%',d:1}]}[a]);
 LAB.logRow=function(R){const A=S.act,o=R.op,c=caRead(R);if(!c||!o)return null;const P2=R.T*R.n*PI/30,Pm=R.running?o.Pm1:0;
   if(A===1)return{w:c.where,I:c.I,P:c.P,PF:c.PF};
   if(A===3){const L=S.log[3]||[];const idx=L.length%HO.length;const k=HO[idx];return{h:k,I:c.I1*c.h[k],p:c.h[k]*100};}
-  const fr=R.T/MN8;const base={n:R.n,T:R.T,P:c.P,Pm,P2,eF:c.P?Pm/c.P*100:0,eM:Pm?P2/Pm*100:0,eT:c.P?P2/c.P*100:0};
+  const fr=R.T/MN8;const P1=3*c.P;const base={n:R.n,T:R.T,P:P1,Pm,P2,eF:P1?Pm/P1*100:0,eM:Pm?P2/Pm*100:0,eT:P1?P2/P1*100:0};
   if(A===2)return Object.assign(base,{fr:fr<0.12?'tomgang':fr<0.5?'1/3':fr<0.83?'2/3':'1/1',S:c.S,Q:c.Q,D:c.D,thd:c.thd*100});return base;};
 LAB.logHint=a=>({1:'Gem én måling med tangen før FO og én efter.',2:'Gem tomgang, 1/3, 2/3 og 1/1. Kurverne til højre viser modellen og dine punkter.',3:'Tryk "Gem målepunkt" én gang pr. harmonisk: 5., 7., 11., 13., 17., 19., 23., 25. (gemmes i rækkefølge).',4:'Gem ved 1000 o/min og 2/3 M<sub>N</sub>.'}[a]);
 
