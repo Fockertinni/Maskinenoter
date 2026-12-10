@@ -151,16 +151,16 @@ label{display:block;font-size:.9rem;font-weight:600;margin:.7rem 0 .25rem}
     el.className = "kort";
     var id = "d" + d.id + "-";
     el.innerHTML =
-      '<div class="h"><h3>' + esc(d.titel) + '</h3><span class="status ' + d.status + '">' + DSTATUS[d.status] + "</span></div>" +
+      '<div class="h"><h3>' + esc(d.titel) + (d.fra_studerende ? ' <span class="status ingen">Fra studerende</span>' : "") + '</h3><span class="status ' + d.status + '">' + DSTATUS[d.status] + "</span></div>" +
       '<div class="m">' + esc(d.fil_navn) + " · " + mb(d.stoerrelse) + " · uploadet " + tid(d.oprettet) + " af " + esc(p.navn || d.navn || "ukendt") +
         (p.email ? " (" + esc(p.email) + ")" : "") + (p.underviser_info ? " · " + esc(p.underviser_info) : "") + "</div>" +
       '<div class="handl"><button data-aabn>Åbn filen</button><button data-hent>Hent</button></div>' +
       '<label for="' + id + 'titel">Titel</label><input id="' + id + 'titel" maxlength="150">' +
       '<div class="to"><div><label for="' + id + 'fag">Fag</label><input id="' + id + 'fag" maxlength="80"></div>' +
         '<div><label for="' + id + 'sem">Semester</label><input id="' + id + 'sem" maxlength="20" placeholder="Fx M5"></div></div>' +
-      '<label for="' + id + 'navn">Underviser (vises for de studerende)</label><input id="' + id + 'navn" maxlength="120">' +
+      '<label for="' + id + 'navn">' + (d.fra_studerende ? "Navn (vises på siden)" : "Underviser (vises for de studerende)") + '</label><input id="' + id + 'navn" maxlength="120">' +
       '<label for="' + id + 'besk">Beskrivelse</label><textarea id="' + id + 'besk" maxlength="2000"></textarea>' +
-      '<label for="' + id + 'svar">Svar til underviseren (valgfrit)</label><textarea id="' + id + 'svar" maxlength="2000"></textarea>' +
+      '<label for="' + id + 'svar">Svar til ' + (d.fra_studerende ? "den studerende" : "underviseren") + ' (valgfrit)</label><textarea id="' + id + 'svar" maxlength="2000"></textarea>' +
       '<div class="handl">' +
         '<button class="ok" data-g="publiceret">Publicér</button><button class="nej" data-g="afvist">Afvis</button>' +
         '<button data-g="afventer">Sæt til venter</button><button data-gem>Gem ændringer</button>' +

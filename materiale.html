@@ -67,7 +67,7 @@ h2{margin:2rem 0 .8rem}
   <div class="top"><a href="index.html">‹ Maskinenoter</a><a href="underviser.html" id="til-underviser">Er du underviser?</a></div>
   <p class="kicker">Fra undervisere</p>
   <h1>Materiale fra undervisere</h1>
-  <p class="under">Slides, opgaver og andet materiale, som underviserne har delt. Alt er gennemset, før det kommer på her.</p>
+  <p class="under">Slides, opgaver, noter og andet materiale, som undervisere og studerende har delt. Alt er gennemset, før det kommer på her. <a href="indsend.html">Indsend dine noter</a></p>
 
   <div class="soeg">
     <input id="q" type="search" placeholder="Søg i titel og beskrivelse" aria-label="Søg">
@@ -87,7 +87,7 @@ h2{margin:2rem 0 .8rem}
 
   function start(auth) {
     k = auth.klient;
-    k.from("dokumenter").select("id,navn,titel,beskrivelse,fag,semester,fil_sti,fil_navn,stoerrelse,behandlet,oprettet")
+    k.from("dokumenter").select("*")
       .eq("status", "publiceret").order("behandlet", { ascending: false, nullsFirst: false }).limit(500).then(function (r) {
         if (r.error) { $("#liste").innerHTML = '<p class="muted">Materiale fra undervisere er ikke slået til endnu.</p>'; return; }
         alle = r.data;
@@ -121,7 +121,7 @@ h2{margin:2rem 0 .8rem}
         var li = document.createElement("li");
         li.innerHTML = "<b>" + esc(d.titel) + "</b>" +
           '<div class="m">' + endelse(d.fil_navn) + " · " + mb(d.stoerrelse) + (d.semester ? " · " + esc(d.semester) : "") +
-            (d.navn ? " · fra " + esc(d.navn) : "") + " · " + new Date(d.behandlet || d.oprettet).toLocaleDateString("da-DK") + "</div>" +
+            (d.fra_studerende ? " · noter fra studerende" + (d.navn ? " " + esc(d.navn) : "") : d.navn ? " · fra " + esc(d.navn) : "") + " · " + new Date(d.behandlet || d.oprettet).toLocaleDateString("da-DK") + "</div>" +
           (d.beskrivelse ? "<p>" + esc(d.beskrivelse) + "</p>" : "") +
           '<button class="hent" type="button">Hent</button>';
         var b = $(".hent", li);
