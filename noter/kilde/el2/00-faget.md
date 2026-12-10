@@ -1,12 +1,12 @@
 id: faget
 navn: Faget, laboratoriet og rapporter
 ikon: sikkerhed
-intro: Hvad faget kræver til eksamen, de ni sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.
+intro: Hvad faget kræver til eksamen, de 9 sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.
 ---
 # Noter
 
 > **Kilder**
-> Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne · de samlede noter
+> Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne
 
 M5 Elektroteknik 2 (10 ECTS) afsluttes med en **individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstrømslaboratoriet**. Derfor skal sikkerhedsreglerne og udstyret sidde på rygraden, ikke kun teorien.
 

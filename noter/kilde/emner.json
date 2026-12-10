@@ -437,7 +437,7 @@
    "id": "faget",
    "navn": "Faget, laboratoriet og rapporter",
    "ikon": "sikkerhed",
-   "intro": "Hvad faget kræver til eksamen, de ni sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.",
+   "intro": "Hvad faget kræver til eksamen, de 9 sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.",
    "quiz": 6,
    "formler": false
   },
@@ -451,9 +451,9 @@
   },
   {
    "id": "trefaset-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Trefaset belastning",
+   "navn": "Guide til eksamen: Trefaset belastning",
    "ikon": "trefase",
-   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
+   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
    "formler": false
   },
@@ -467,9 +467,9 @@
   },
   {
    "id": "generator-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Synkrongenerator",
+   "navn": "Guide til eksamen: Synkrongenerator",
    "ikon": "generator",
-   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
+   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
    "formler": false
   },
@@ -483,9 +483,9 @@
   },
   {
    "id": "asynkron-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Asynkronmotor",
+   "navn": "Guide til eksamen: Asynkronmotor",
    "ikon": "motor",
-   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
+   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
    "formler": false
   },
@@ -499,9 +499,9 @@
   },
   {
    "id": "jording-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Jording, målebroer og fordelingssystemer",
+   "navn": "Guide til eksamen: Jording, målebroer og fordelingssystemer",
    "ikon": "jord",
-   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise i laboratoriet.",
+   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise i laboratoriet.",
    "quiz": 0,
    "formler": false
   },
@@ -515,9 +515,9 @@
   },
   {
    "id": "transformer-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Transformer",
+   "navn": "Guide til eksamen: Transformer",
    "ikon": "transformer",
-   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
+   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
    "formler": false
   },
@@ -531,9 +531,9 @@
   },
   {
    "id": "kortslutning-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Kortslutning og koblingsciffer",
+   "navn": "Guide til eksamen: Kortslutning og koblingsciffer",
    "ikon": "kortslutning",
-   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
+   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
    "formler": false
   },
@@ -547,9 +547,9 @@
   },
   {
    "id": "synkronisering-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Synkronisering og paralleldrift",
+   "navn": "Guide til eksamen: Synkronisering og paralleldrift",
    "ikon": "synkron",
-   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
+   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
    "formler": false
   },
@@ -563,9 +563,9 @@
   },
   {
    "id": "frekvensomformer-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Frekvensomformer",
+   "navn": "Guide til eksamen: Frekvensomformer",
    "ikon": "frekvens",
-   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
+   "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
    "formler": false
   },
@@ -579,9 +579,9 @@
   },
   {
    "id": "vedligehold-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Tilstandsbaseret vedligehold",
+   "navn": "Guide til eksamen: Tilstandsbaseret vedligehold",
    "ikon": "vedligehold",
-   "intro": "Det du skal kunne forklare, de spørgsmål du kan forvente, og hvordan du kobler emnet til resten af faget.",
+   "intro": "Det du skal kunne forklare, samt de spørgsmål du kan forvente, og hvordan du kobler emnet til resten af faget.",
    "quiz": 0,
    "formler": false
   },
@@ -595,7 +595,7 @@
   },
   {
    "id": "lys-eksamen",
-   "navn": "Alt du skal bruge til eksamen: Lysteknik",
+   "navn": "Guide til eksamen: Lysteknik",
    "ikon": "lys",
    "intro": "De vigtigste formler og begreber, det du skal kunne forklare, og de spørgsmål du kan forvente til lysquizzen og eksamen.",
    "quiz": 0,

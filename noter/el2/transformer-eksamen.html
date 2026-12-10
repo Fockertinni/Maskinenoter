@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Alt du skal bruge til eksamen: Transformer · Elektroteknik 2 · Maskinenoter</title>
+<title>Guide til eksamen: Transformer · Elektroteknik 2 · Maskinenoter</title>
 <link rel="stylesheet" href="../../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
 <!-- Bygget af noter/kilde/byg.py. Ret i kildefilen i noter/kilde/, ikke her. -->
 <style>
@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -116,8 +126,8 @@ details[open] { padding-bottom: .8rem; }
 </div></header>
 <main>
   <p class="kicker">Elektroteknik 2</p>
-  <h1>Alt du skal bruge til eksamen: Transformer</h1>
-  <p class="intro">De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.</p>
+  <h1>Guide til eksamen: Transformer</h1>
+  <p class="intro">De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.</p>
   <section class="del" id="d-noter" role="tabpanel"><blockquote>
 <p><strong>Sådan foregår eksamen</strong>
 Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstrømslaboratoriet. Egne noter og rapporter må ikke medbringes, så alt herunder skal sidde i hovedet.</p>
@@ -135,59 +145,59 @@ Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstr
 <tbody>
 <tr>
 <td>1</td>
-<td>n = U_1 / U_2 = N_1 / N_2 = I_2 / I_1</td>
+<td><span class="mn-formel" data-latex="n= \frac{U_{1}}{U_{2}}= \frac{N_{1}}{N_{2}}= \frac{I_{2}}{I_{1}}" data-tekst="n = U_1 / U_2 = N_1 / N_2 = I_2 / I_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>n</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mn>1</mn></msub><msub><mi>U</mi><mn>2</mn></msub></mfrac></mrow><mo>=</mo><mrow><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac></mrow><mo>=</mo><mrow><mfrac><msub><mi>I</mi><mn>2</mn></msub><msub><mi>I</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span></td>
 <td>Omsætningsforhold</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Z' = n² · Z</td>
+<td><span class="mn-formel" data-latex="Z&#x27;= {n}^{2}\cdot Z" data-tekst="Z&#x27; = n² · Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Z</mi><mo>′</mo></mrow></mrow><mo>=</mo><mrow><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>·</mo><mi>Z</mi></mrow></mrow></mrow></math></span></td>
 <td>Henføring fra sekundær til primær</td>
 </tr>
 <tr>
 <td>3</td>
-<td>I_N = S_N / (√3 · U_N)</td>
+<td><span class="mn-formel" data-latex="I_{N}= \frac{S_{N}}{\sqrt{3}\cdot U_{N}}" data-tekst="I_N = S_N / (√3 · U_N)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>S</mi><mi>N</mi></msub><mrow><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>N</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
 <td>2 kVA på 400 V: 2,89 A</td>
 </tr>
 <tr>
 <td>4</td>
-<td>R_Fe = U_f² / P_0,fase, X_h = U_f² / Q_0,fase</td>
+<td><span class="mn-formel" data-latex="R_{\mathrm{Fe}}= \frac{{U_{f}}^{2}}{P_{\mathrm{0,fase}}}" data-tekst="R_Fe = U_f² / P_0,fase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">Fe</mi></msub></mrow><mo>=</mo><mrow><mfrac><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup><msub><mi>P</mi><mi mathvariant="normal">0,fase</mi></msub></mfrac></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{h}= \frac{{U_{f}}^{2}}{Q_{\mathrm{0,fase}}}" data-tekst="X_h = U_f² / Q_0,fase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>h</mi></msub></mrow><mo>=</mo><mrow><mfrac><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup><msub><mi>Q</mi><mi mathvariant="normal">0,fase</mi></msub></mfrac></mrow></mrow></math></span></td>
 <td>Tomgangsforsøg</td>
 </tr>
 <tr>
 <td>5</td>
-<td>P_0 = P_0N · (U / U_N)²</td>
-<td>Jerntabet følger U²</td>
+<td><span class="mn-formel" data-latex="P_{0}= P_{\mathrm{0N}}\cdot {\left(\frac{U}{U_{N}}\right)}^{2}" data-tekst="P_0 = P_0N · (U / U_N)²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">0N</mi></msub><mo>·</mo><msup><mrow><mo fence="true">(</mo><mrow><mrow><mfrac><mi>U</mi><msub><mi>U</mi><mi>N</mi></msub></mfrac></mrow></mrow><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow></mrow></mrow></math></span></td>
+<td>Jerntabet følger <span class="mn-formel" data-latex="{U}^{2}" data-tekst="U²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>U</mi><mn>2</mn></msup></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>6</td>
-<td>Z_1 = U_1k,f / I_1N, R_1 = Z_1 cos φ_k, X_1 = Z_1 sin φ_k</td>
+<td><span class="mn-formel" data-latex="Z_{1}= \frac{U_{\mathrm{1k,f}}}{I_{\mathrm{1N}}}" data-tekst="Z_1 = U_1k,f / I_1N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi mathvariant="normal">1k,f</mi></msub><msub><mi>I</mi><mi mathvariant="normal">1N</mi></msub></mfrac></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R_{1}= Z_{1}\,\cos\,\varphi _{k}" data-tekst="R_1 = Z_1 cos φ_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mi>k</mi></msub></mrow></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{1}= Z_{1}\,\sin\,\varphi _{k}" data-tekst="X_1 = Z_1 sin φ_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mi>k</mi></msub></mrow></mrow></mrow></mrow></math></span></td>
 <td>Kortslutningsforsøg</td>
 </tr>
 <tr>
 <td>7</td>
-<td>e_k = U_1k / U_1N · 100 %, e_k² = e_r² + e_x²</td>
+<td><span class="mn-formel" data-latex="e_{k}= \frac{U_{\mathrm{1k}}}{U_{\mathrm{1N}}}\cdot 100\%" data-tekst="e_k = U_1k / U_1N · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><msub><mi>U</mi><mi mathvariant="normal">1k</mi></msub><msub><mi>U</mi><mi mathvariant="normal">1N</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="{e_{k}}^{2}= {e_{r}}^{2}+{e_{x}}^{2}" data-tekst="e_k² = e_r² + e_x²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msubsup><mi>e</mi><mi>k</mi><mn>2</mn></msubsup></mrow><mo>=</mo><mrow><msubsup><mi>e</mi><mi>r</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>e</mi><mi>x</mi><mn>2</mn></msubsup></mrow></mrow></math></span></td>
 <td>Kortslutningsspænding</td>
 </tr>
 <tr>
 <td>8</td>
-<td>η = P_2 / (P_2 + P_0 + x² · P_k)</td>
-<td>x = I / I_N</td>
+<td><span class="mn-formel" data-latex="\eta = \frac{P_{2}}{P_{2}+P_{0}+{x}^{2}\cdot P_{k}}" data-tekst="η = P_2 / (P_2 + P_0 + x² · P_k)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>η</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>2</mn></msub><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>+</mo><msub><mi>P</mi><mn>0</mn></msub><mo>+</mo><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>·</mo><msub><mi>P</mi><mi>k</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="x= \frac{I}{I_{N}}" data-tekst="x = I / I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>x</mi></mrow><mo>=</mo><mrow><mfrac><mi>I</mi><msub><mi>I</mi><mi>N</mi></msub></mfrac></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>9</td>
-<td>x_ηmax = √(P_0 / P_k)</td>
+<td><span class="mn-formel" data-latex="x_{\mathrm{ηmax}}= \sqrt{\frac{P_{0}}{P_{k}}}" data-tekst="x_ηmax = √(P_0 / P_k)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>x</mi><mi mathvariant="normal">ηmax</mi></msub></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><mfrac><msub><mi>P</mi><mn>0</mn></msub><msub><mi>P</mi><mi>k</mi></msub></mfrac></mrow></mrow></msqrt></mrow></mrow></math></span></td>
 <td>Maks. virkningsgrad når kobbertab = jerntab</td>
 </tr>
 <tr>
 <td>10</td>
-<td>ΔU ≈ I · (R cos φ + X sin φ), ε ≈ x · (e_r cos φ + e_x sin φ)</td>
+<td><span class="mn-formel" data-latex="\Delta U\approx I\cdot \left(R\,\cos\,\varphi +X\,\sin\,\varphi \right)" data-tekst="ΔU ≈ I · (R cos φ + X sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>≈</mo><mrow><mrow><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="\varepsilon \approx x\cdot \left(e_{r}\,\cos\,\varphi +e_{x}\,\sin\,\varphi \right)" data-tekst="ε ≈ x · (e_r cos φ + e_x sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>ε</mi></mrow><mo>≈</mo><mrow><mrow><mi>x</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><msub><mi>e</mi><mi>r</mi></msub><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><msub><mi>e</mi><mi>x</mi></msub><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
 <td>Spændingsfald</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
 <p><strong>Fælden</strong>
-I tomgangs- og kortslutningsformlerne skal du bruge <strong>fasestørrelser</strong>: U_f = U_L / √3 og effekten pr. fase = P / 3.</p>
+I tomgangs- og kortslutningsformlerne skal du bruge <strong>fasestørrelser</strong>: <span class="mn-formel" data-latex="U_{f}= \frac{U_{L}}{\sqrt{3}}" data-tekst="U_f = U_L / √3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>f</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi>L</mi></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow></mrow></math></span> og effekten pr. fase = P / 3.</p>
 </blockquote>
 <h2>2 · Det du skal kunne forklare</h2>
 <h3>Opbygning</h3>
@@ -195,21 +205,21 @@ I tomgangs- og kortslutningsformlerne skal du bruge <strong>fasestørrelser</str
 <p><strong>Hvorfor lamineret:</strong> de isolerede plader holder hvirvelstrømstabet nede. <strong>Hvorfor HS yderst:</strong> den høje spænding holdes væk fra den jordede kerne, så den er lettere at isolere.</p>
 <p><strong>Store transformere:</strong> olie til isolation og køling, ekspansionsbeholder med silicagel og Buchholz-relæ, der opdager indre fejl. Om bord: tørtransformere i epoxy.</p>
 <h3>Ækvivalentskemaet</h3>
-<p><strong>Pointe:</strong> seriegren R_1 + jX_1 (viklinger og spredning) og tværgren R_Fe ∥ jX_h (jerntab og magnetisering).</p>
+<p><strong>Pointe:</strong> seriegren <span class="mn-formel" data-latex="R_{1}+jX_{1}" data-tekst="R_1 + jX_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><mrow><mi>j</mi><msub><mi>X</mi><mn>1</mn></msub></mrow></mrow></mrow></math></span> (viklinger og spredning) og tværgren <span class="mn-formel" data-latex="R_{\mathrm{Fe}}" data-tekst="R_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span> ∥ <span class="mn-formel" data-latex="jX_{h}" data-tekst="jX_h"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>h</mi></msub></mrow></mrow></mrow></math></span> (jerntab og magnetisering).</p>
 <h3>Tomgangsforsøget</h3>
 <p><strong>Pointe:</strong> nominel spænding, åben sekundær. Den målte effekt er jerntabet.</p>
-<p><strong>Hvorfor:</strong> strømmen er kun få % af I_N, så I²R er ubetydelig. Fluxen er nominel, så jerntabet er det samme som i drift. Forsøget giver også n.</p>
+<p><strong>Hvorfor:</strong> strømmen er kun få % af <span class="mn-formel" data-latex="I_{N}" data-tekst="I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span>, så <span class="mn-formel" data-latex="{I}^{2}R" data-tekst="I²R"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow></mrow></mrow></math></span> er ubetydelig. Fluxen er nominel, så jerntabet er det samme som i drift. Forsøget giver også n.</p>
 <h3>Kortslutningsforsøget</h3>
-<p><strong>Pointe:</strong> kortsluttet sekundær, spændingen skrues op fra 0, til der løber I_N. Den målte effekt er kobbertabet ved fuld last.</p>
-<p><strong>Hvorfor:</strong> spændingen er kun 3–10 % af U_N, så fluxen og jerntabet er ubetydelige.</p>
+<p><strong>Pointe:</strong> kortsluttet sekundær, spændingen skrues op fra 0, til der løber <span class="mn-formel" data-latex="I_{N}" data-tekst="I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span>. Den målte effekt er kobbertabet ved fuld last.</p>
+<p><strong>Hvorfor:</strong> spændingen er kun 3–10 % af <span class="mn-formel" data-latex="U_{N}" data-tekst="U_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>N</mi></msub></mrow></mrow></math></span>, så fluxen og jerntabet er ubetydelige.</p>
 <p><strong>Hvorfor R større end DC-modstanden:</strong> hvirvelstrømstab i metaldele og strømfortrængning i tykke ledere tæller med.</p>
-<p><strong>Tal du kan nævne:</strong> 2 kVA, 20 V og 80 W giver e_k = 5 %, Z_1 = 4,0 Ω, R_1 = 3,2 Ω, X_1 = 2,4 Ω, e_r = 4 % og e_x = 3 %.</p>
+<p><strong>Tal du kan nævne:</strong> 2 kVA, 20 V og 80 W giver <span class="mn-formel" data-latex="e_{k}= 5\%" data-tekst="e_k = 5 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>5</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="Z_{1}= 4{,}0\,\mathrm{Ω}" data-tekst="Z_1 = 4,0 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>4,0</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R_{1}= 3{,}2\,\mathrm{Ω}" data-tekst="R_1 = 3,2 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>3,2</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{1}= 2{,}4\,\mathrm{Ω}" data-tekst="X_1 = 2,4 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>2,4</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="e_{r}= 4\%" data-tekst="e_r = 4 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>r</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>4</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="e_{x}= 3\%" data-tekst="e_x = 3 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>x</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span>.</p>
 <h3>Virkningsgrad</h3>
-<p><strong>Pointe:</strong> jerntabet er konstant, kobbertabet vokser med x². Virkningsgraden er størst, hvor de to er lige store.</p>
-<p><strong>Tal:</strong> P_0 = 40 W og P_k = 80 W giver maks. η ved x = 0,71, og η = 94,3 % ved fuld last og cos φ = 1.</p>
+<p><strong>Pointe:</strong> jerntabet er konstant, kobbertabet vokser med <span class="mn-formel" data-latex="{x}^{2}" data-tekst="x²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mrow></math></span>. Virkningsgraden er størst, hvor de to er lige store.</p>
+<p><strong>Tal:</strong> <span class="mn-formel" data-latex="P_{0}= 40\,\mathrm{W}" data-tekst="P_0 = 40 W"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>40</mn><mspace width="0.2em"/><mi mathvariant="normal">W</mi></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="P_{k}= 80\,\mathrm{W}" data-tekst="P_k = 80 W"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>k</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>80</mn><mspace width="0.2em"/><mi mathvariant="normal">W</mi></mrow></mrow></mrow></math></span> giver maks. η ved <span class="mn-formel" data-latex="x= 0{,}71" data-tekst="x = 0,71"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>x</mi></mrow><mo>=</mo><mrow><mn>0,71</mn></mrow></mrow></math></span>, og <span class="mn-formel" data-latex="\eta = 94{,}3\%" data-tekst="η = 94,3 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>η</mi></mrow><mo>=</mo><mrow><mrow><mn>94,3</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span> ved fuld last og <span class="mn-formel" data-latex="\,\cos\,\varphi = 1" data-tekst="cos φ = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span>.</p>
 <h3>Spændingsfald</h3>
-<p><strong>Pointe:</strong> ΔU ≈ I · (R cos φ + X sin φ). Kun den del af spændingsfaldet, der ligger i U's retning, ændrer spændingens størrelse.</p>
-<p><strong>Hvorfor I · Z er forkert:</strong> den lægger hele I·Z til, uanset vinklen mellem strømmen og impedansen. Kapacitiv last kan give spændingsstigning.</p>
+<p><strong>Pointe:</strong> <span class="mn-formel" data-latex="\Delta U\approx I\cdot \left(R\,\cos\,\varphi +X\,\sin\,\varphi \right)" data-tekst="ΔU ≈ I · (R cos φ + X sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>≈</mo><mrow><mrow><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span>. Kun den del af spændingsfaldet, der ligger i U's retning, ændrer spændingens størrelse.</p>
+<p><strong>Hvorfor <span class="mn-formel" data-latex="I\cdot Z" data-tekst="I · Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>I</mi><mo>·</mo><mi>Z</mi></mrow></mrow></mrow></math></span> er forkert:</strong> den lægger hele <span class="mn-formel" data-latex="I\cdot Z" data-tekst="I·Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>I</mi><mo>·</mo><mi>Z</mi></mrow></mrow></mrow></math></span> til, uanset vinklen mellem strømmen og impedansen. Kapacitiv last kan give spændingsstigning.</p>
 <h3>Måletransformere</h3>
 <ul>
 <li><strong>Strømtransformer:</strong> sekundæren må aldrig åbnes under drift. Uden sekundærstrøm magnetiserer primærstrømmen kernen i dyb mætning, og der opstår farlig højspænding.</li>
@@ -221,29 +231,29 @@ I tomgangs- og kortslutningsformlerne skal du bruge <strong>fasestørrelser</str
 <li><strong>Ækvivalentskemaet</strong> med hvilket forsøg, der giver hvilken komponent.</li>
 <li><strong>Tomgangs- og kortslutningsopstillingen</strong> med variotransformer, tang og Aron-kobling.</li>
 <li><strong>η som funktion af x</strong> med jerntab som vandret linje og kobbertab som parabel, og toppunktet hvor de krydser.</li>
-<li><strong>Kapp-diagrammet:</strong> U_2 vandret, I·R parallelt med I, I·X vinkelret, U_1 som summen.</li>
-<li><strong>P_0 som funktion af U</strong>: en parabel.</li>
+<li><strong>Kapp-diagrammet:</strong> <span class="mn-formel" data-latex="U_{2}" data-tekst="U_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>2</mn></msub></mrow></mrow></math></span> vandret, <span class="mn-formel" data-latex="I\cdot R" data-tekst="I·R"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>I</mi><mo>·</mo><mi>R</mi></mrow></mrow></mrow></math></span> parallelt med I, <span class="mn-formel" data-latex="I\cdot X" data-tekst="I·X"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>I</mi><mo>·</mo><mi>X</mi></mrow></mrow></mrow></math></span> vinkelret, <span class="mn-formel" data-latex="U_{1}" data-tekst="U_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>1</mn></msub></mrow></mrow></math></span> som summen.</li>
+<li><strong><span class="mn-formel" data-latex="P_{0}" data-tekst="P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span> som funktion af U</strong>: en parabel.</li>
 </ol>
 <h2>4 · Spørgsmål du kan forvente</h2>
 <details>
-<summary>Hvorfor er P_0 jerntabet og P_k kobbertabet?</summary>
+<summary>Hvorfor er <span class="mn-formel" data-latex="P_{0}" data-tekst="P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span> jerntabet og <span class="mn-formel" data-latex="P_{k}" data-tekst="P_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>k</mi></msub></mrow></mrow></math></span> kobbertabet?</summary>
 <p>I tomgang er strømmen lille (ingen kobbertab), men fluxen nominel. I kortslutning er strømmen nominel, men spændingen og dermed fluxen meget lav (intet jerntab).</p>
 </details>
 <details>
-<summary>Hvad sker der med P_0, når du halverer spændingen?</summary>
-<p>Det falder til en fjerdedel, fordi jerntabet følger U². Det er Lab 5, aktivitet 2.</p>
+<summary>Hvad sker der med <span class="mn-formel" data-latex="P_{0}" data-tekst="P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span>, når du halverer spændingen?</summary>
+<p>Det falder til en fjerdedel, fordi jerntabet følger <span class="mn-formel" data-latex="{U}^{2}" data-tekst="U²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>U</mi><mn>2</mn></msup></mrow></mrow></math></span>. Det er Lab 5, aktivitet 2.</p>
 </details>
 <details>
 <summary>Hvorfor skal du måle 0 V, før kortslutningen monteres?</summary>
 <p>Variotransformeren skal stå på 0, ellers giver kortslutningen en stor strøm i det øjeblik, den sluttes. Øvelsestransformeren er ikke beskyttet.</p>
 </details>
 <details>
-<summary>Hvad bruges e_k til?</summary>
-<p>Den bestemmer kortslutningsstrømmen (I_k3 = I_N · 100 / e_k), spændingsfaldet og lastfordelingen ved paralleldrift.</p>
+<summary>Hvad bruges <span class="mn-formel" data-latex="e_{k}" data-tekst="e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow></mrow></math></span> til?</summary>
+<p>Den bestemmer kortslutningsstrømmen (<span class="mn-formel" data-latex="I_{\mathrm{k3}}= \frac{I_{N}\cdot 100}{e_{k}}" data-tekst="I_k3 = I_N · 100 / e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>I</mi><mi>N</mi></msub><mo>·</mo><mn>100</mn></mrow><msub><mi>e</mi><mi>k</mi></msub></mfrac></mrow></mrow></math></span>), spændingsfaldet og lastfordelingen ved paralleldrift.</p>
 </details>
 <details>
 <summary>Hvorfor har distributionstransformere lavt jerntab?</summary>
-<p>De står ofte på lav last, og jerntabet er der døgnet rundt. Maks. virkningsgrad ved lav last kræver lavt P_0 i forhold til P_k.</p>
+<p>De står ofte på lav last, og jerntabet er der døgnet rundt. Maks. virkningsgrad ved lav last kræver lavt <span class="mn-formel" data-latex="P_{0}" data-tekst="P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span> i forhold til <span class="mn-formel" data-latex="P_{k}" data-tekst="P_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>k</mi></msub></mrow></mrow></math></span>.</p>
 </details>
 <details>
 <summary>Hvorfor må en strømtransformer ikke åbnes?</summary>
@@ -252,25 +262,25 @@ I tomgangs- og kortslutningsformlerne skal du bruge <strong>fasestørrelser</str
 <h2>5 · Ved bordet i laboratoriet</h2>
 <p>Øvelsestransformer 2 kVA, 3 × 400 V / 3 × 400/230 V, Dyn, forsynet via variotransformer. Strømme med tang, effekt med 2-wattmetermetoden.</p>
 <ol>
-<li><strong>Forberedelse:</strong> I_N på begge sider (≈ 2,9 A).</li>
-<li><strong>Tomgang ved U_1N:</strong> cos φ_0, R_Fe, X_h og n.</li>
-<li><strong>P_0 ved 25, 50, 75 og 100 %</strong> og vis U²-sammenhængen.</li>
-<li><strong>Kortslutning:</strong> 0 V før montering, op til I_N, og find Z_1, R_1, X_1, e_k, e_r og e_x.</li>
+<li><strong>Forberedelse:</strong> <span class="mn-formel" data-latex="I_{N}" data-tekst="I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span> på begge sider (≈ 2,9 A).</li>
+<li><strong>Tomgang ved <span class="mn-formel" data-latex="U_{\mathrm{1N}}" data-tekst="U_1N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi mathvariant="normal">1N</mi></msub></mrow></mrow></math></span>:</strong> <span class="mn-formel" data-latex="\,\cos\,\varphi _{0}" data-tekst="cos φ_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>0</mn></msub></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R_{\mathrm{Fe}}" data-tekst="R_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{h}" data-tekst="X_h"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>h</mi></msub></mrow></mrow></math></span> og n.</li>
+<li><strong><span class="mn-formel" data-latex="P_{0}" data-tekst="P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span> ved 25, 50, 75 og 100 %</strong> og vis U²-sammenhængen.</li>
+<li><strong>Kortslutning:</strong> 0 V før montering, op til <span class="mn-formel" data-latex="I_{N}" data-tekst="I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span>, og find <span class="mn-formel" data-latex="Z_{1}" data-tekst="Z_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R_{1}" data-tekst="R_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{1}" data-tekst="X_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="e_{k}" data-tekst="e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="e_{r}" data-tekst="e_r"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>r</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="e_{x}" data-tekst="e_x"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>x</mi></msub></mrow></mrow></math></span>.</li>
 <li><strong>Spændingsfald</strong> ved tre belastninger med tre metoder.</li>
 </ol>
 <h2>6 · Faldgruber</h2>
 <ul>
-<li>Linjespænding brugt i stedet for fasespænding i R_Fe, X_h og Z_1.</li>
+<li>Linjespænding brugt i stedet for fasespænding <span class="mn-formel" data-latex="iR_{\mathrm{Fe}}" data-tekst="i R_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>i</mi><msub><mi>R</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{h}" data-tekst="X_h"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>h</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="Z_{1}" data-tekst="Z_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub></mrow></mrow></math></span>.</li>
 <li>Den samlede effekt brugt i stedet for effekten pr. fase.</li>
 <li>Kortslutningen monteret med spænding på.</li>
-<li>ΔU = I · Z brugt som facit.</li>
+<li><span class="mn-formel" data-latex="\Delta U= I\cdot Z" data-tekst="ΔU = I · Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>=</mo><mrow><mrow><mi>I</mi><mo>·</mo><mi>Z</mi></mrow></mrow></mrow></math></span> brugt som facit.</li>
 <li>Påstået at jerntabet afhænger af lasten.</li>
 </ul>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Huskekort: emnet på ét minut</h3>
 <details>
 <summary>Vis huskekortet</summary>
-<p>Transformeren har to viklinger på en lamineret jernkerne. Ækvivalentskemaet har en seriegren for viklinger og spredning og en tværgren for jerntab og magnetisering. Tomgangsforsøget ved nominel spænding giver jerntabet og tværgrenen, fordi strømmen er lille. Kortslutningsforsøget ved nominel strøm giver kobbertabet og seriegrenen, fordi spændingen er lav. Jerntabet er konstant og følger U², kobbertabet følger x², og virkningsgraden er størst, hvor de er lige store. Spændingsfaldet er I gange R cos φ plus X sin φ. En strømtransformer må aldrig åbnes under drift.</p>
+<p>Transformeren har to viklinger på en lamineret jernkerne. Ækvivalentskemaet har en seriegren for viklinger og spredning og en tværgren for jerntab og magnetisering. Tomgangsforsøget ved nominel spænding giver jerntabet og tværgrenen, fordi strømmen er lille. Kortslutningsforsøget ved nominel strøm giver kobbertabet og seriegrenen, fordi spændingen er lav. Jerntabet er konstant og følger <span class="mn-formel" data-latex="{U}^{2}" data-tekst="U²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>U</mi><mn>2</mn></msup></mrow></mrow></math></span>, kobbertabet følger <span class="mn-formel" data-latex="{x}^{2}" data-tekst="x²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mrow></math></span>, og virkningsgraden er størst, hvor de er lige store. Spændingsfaldet er I gange R cos φ plus X sin φ. En strømtransformer må aldrig åbnes under drift.</p>
 </details>
 </div></section>
   <section class="del" id="d-formler" role="tabpanel"></section>

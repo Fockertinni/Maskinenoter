@@ -18,7 +18,8 @@ const css = `
 .m .tal { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; margin-top: .7rem; }
 .m .tal div { background: var(--bg); border-radius: 10px; padding: .45rem .65rem; font-size: .8rem; color: var(--muted); line-height: 1.3; }
 .m .tal div b { display: block; font: 600 1rem var(--mono); color: var(--fg); }
-.m .regn { font: .85rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: .6rem .9rem; margin-top: .7rem; white-space: pre-wrap; overflow-x: auto; }
+.m .fv { font-style: italic; font-family: "MN Math", "Cambria Math", Georgia, serif; } .m sub { font-size: .75em; }
+.m .regn { font: .92rem/1.7 var(--sans); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: .6rem .9rem; margin-top: .7rem; white-space: pre-wrap; overflow-x: auto; }
 .m .lgd { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .8rem; color: var(--muted); margin-top: .5rem; }
 .m .lgd i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
 .m .besked { margin-top: .7rem; padding: .6rem .85rem; border-radius: 10px; font-size: .92rem; }
@@ -48,7 +49,7 @@ function ramme(el, titel) {
 }
 function skyder(r, navn, min, max, trin, start, enhed, kald, vis) {
   const l = document.createElement("label");
-  l.innerHTML = `<span>${navn}: <b></b></span><input type="range" min="${min}" max="${max}" step="${trin}" value="${start}">`;
+  l.innerHTML = `<span>${fx(navn)}: <b></b></span><input type="range" min="${min}" max="${max}" step="${trin}" value="${start}">`;
   const inp = l.querySelector("input"), b = l.querySelector("b");
   const opd = () => { b.textContent = (vis ? vis(+inp.value) : fmt(+inp.value, trin < 1 ? (trin < .1 ? 2 : 1) : 0)) + (enhed ? " " + enhed : ""); };
   inp.addEventListener("input", () => { opd(); kald(); });
@@ -72,9 +73,14 @@ function pil(s, x1, y1, x2, y2, farve, bred = 2.5, navn) {
     tegn(s, "path", { d: `M${x2},${y2} L${x2 - a * ux + b * uy},${y2 - a * uy - b * ux} L${x2 - a * ux - b * uy},${y2 - a * uy + b * ux}Z`, fill: farve }); }
   if (navn) tegn(s, "text", { x: x2 + 6, y: y2 - 4, fill: farve, "font-size": 13, "font-family": "ui-monospace, monospace" }, navn);
 }
-function lgd(r, liste) { r.lgd.innerHTML = liste.map(([f, t]) => `<span><i style="background:${f}"></i>${t}</span>`).join(""); }
-function tal(r, liste) { r.tal.innerHTML = liste.map(([t, v]) => `<div>${t}<b>${v}</b></div>`).join(""); }
-function regn(r, tekst) { let p = r.el.querySelector(".regn"); if (!p) { p = document.createElement("div"); p.className = "regn"; r.el.append(p); } p.textContent = tekst; }
+// Formler i tekst som i Word/WordMat: størrelser i kursiv med sænket skrift (U_L -> U med L sænket)
+function fx(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/(^|[^A-Za-zæøåÆØÅ])([A-Za-zΦφηδωΩ])_([A-Za-z0-9ηδæøå]+)/g, '$1<span class="fv">$2</span><sub>$3</sub>');
+}
+function lgd(r, liste) { r.lgd.innerHTML = liste.map(([f, t]) => `<span><i style="background:${f}"></i>${fx(t)}</span>`).join(""); }
+function tal(r, liste) { r.tal.innerHTML = liste.map(([t, v]) => `<div>${fx(t)}<b>${fx(v)}</b></div>`).join(""); }
+function regn(r, tekst) { let p = r.el.querySelector(".regn"); if (!p) { p = document.createElement("div"); p.className = "regn"; r.el.append(p); } p.innerHTML = fx(tekst); }
 function besked(r, tekst, ok) { let p = r.el.querySelector(".besked"); if (!p) { p = document.createElement("div"); r.el.append(p); } p.className = "besked " + (ok ? "ok" : "bad"); p.innerHTML = tekst; }
 // koordinatsystem til kurver
 function akser(s, W, H, m, xmin, xmax, ymin, ymax, xt, yt) {

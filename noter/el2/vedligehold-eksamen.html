@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Alt du skal bruge til eksamen: Tilstandsbaseret vedligehold · Elektroteknik 2 · Maskinenoter</title>
+<title>Guide til eksamen: Tilstandsbaseret vedligehold · Elektroteknik 2 · Maskinenoter</title>
 <link rel="stylesheet" href="../../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
 <!-- Bygget af noter/kilde/byg.py. Ret i kildefilen i noter/kilde/, ikke her. -->
 <style>
@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -116,8 +126,8 @@ details[open] { padding-bottom: .8rem; }
 </div></header>
 <main>
   <p class="kicker">Elektroteknik 2</p>
-  <h1>Alt du skal bruge til eksamen: Tilstandsbaseret vedligehold</h1>
-  <p class="intro">Det du skal kunne forklare, de spørgsmål du kan forvente, og hvordan du kobler emnet til resten af faget.</p>
+  <h1>Guide til eksamen: Tilstandsbaseret vedligehold</h1>
+  <p class="intro">Det du skal kunne forklare, samt de spørgsmål du kan forvente, og hvordan du kobler emnet til resten af faget.</p>
   <section class="del" id="d-noter" role="tabpanel"><blockquote>
 <p><strong>Selvstudie</strong>
 Emnet er selvstudie med obligatorisk opgave. UV3 og UV10 var ikke med i materialet, så tjek tallene mod UV-materialet. Til eksamen kommer det typisk som en kobling: "hvordan ville du finde fejlen, før den bliver til havari?"</p>
@@ -142,7 +152,7 @@ Emnet er selvstudie med obligatorisk opgave. UV3 og UV10 var ikke med i material
 </tr>
 <tr>
 <td>Opvarmning</td>
-<td>Følger I², så 30 % last viser kun ca. 1/11 af opvarmningen ved fuld last</td>
+<td>Følger <span class="mn-formel" data-latex="{I}^{2}" data-tekst="I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow></mrow></math></span>, så 30 % last viser kun ca. 1/11 af opvarmningen ved fuld last</td>
 </tr>
 <tr>
 <td>PD</td>
@@ -162,7 +172,7 @@ Emnet er selvstudie med obligatorisk opgave. UV3 og UV10 var ikke med i material
 <p><strong>Pointe:</strong> dårlige forbindelser, overbelastede ledere, faseubalance og defekte sikringer bliver varmere end omgivelserne.</p>
 <p><strong>Sådan gør du det rigtigt:</strong></p>
 <ol>
-<li>Mål under belastning, helst over 40 %, fordi opvarmningen følger I².</li>
+<li>Mål under belastning, helst over 40 %, fordi opvarmningen følger <span class="mn-formel" data-latex="{I}^{2}" data-tekst="I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow></mrow></math></span>.</li>
 <li>Sammenlign samme punkt på tre faser (ΔT mellem faser).</li>
 <li>Indstil emissiviteten, eller mål på tape, maling eller isolering. Blanke metaloverflader viser for lav temperatur.</li>
 <li>Åbn lågerne (IR går ikke gennem glas og plast), og overhold reglerne for arbejde nær spændingsførende dele. Eller brug IR-vinduer.</li>
@@ -185,7 +195,7 @@ Emnet er selvstudie med obligatorisk opgave. UV3 og UV10 var ikke med i material
 </details>
 <details>
 <summary>En forbindelse er 15 K varmere end de andre ved 30 % last. Er det alvorligt?</summary>
-<p>Opvarmningen følger I². Ved fuld last bliver den ca. (1/0,3)² ≈ 11 gange større, altså ca. 165 K. Det er alvorligt og skal udbedres.</p>
+<p>Opvarmningen følger <span class="mn-formel" data-latex="{I}^{2}" data-tekst="I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow></mrow></math></span>. Ved fuld last bliver den ca. <span class="mn-formel" data-latex="{\left(\frac{1}{0{,}3}\right)}^{2}\approx 11" data-tekst="(1/0,3)² ≈ 11"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mrow><mo fence="true">(</mo><mrow><mrow><mfrac><mn>1</mn><mn>0,3</mn></mfrac></mrow></mrow><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><mo>≈</mo><mrow><mn>11</mn></mrow></mrow></math></span> gange større, altså ca. 165 K. Det er alvorligt og skal udbedres.</p>
 </details>
 <details>
 <summary>Hvorfor viser en blank kobberskinne for lav temperatur?</summary>
@@ -206,11 +216,11 @@ Emnet er selvstudie med obligatorisk opgave. UV3 og UV10 var ikke med i material
 <li>Én PD-måling brugt som facit i stedet for trending.</li>
 <li>Sagt at tilstandsbaseret vedligehold altid er bedst. Til billigt, ikke-kritisk udstyr er korrektiv fin.</li>
 </ul>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Huskekort: emnet på ét minut</h3>
 <details>
 <summary>Vis huskekortet</summary>
-<p>Vedligehold kan være korrektivt, forebyggende efter faste intervaller eller tilstandsbaseret, hvor man måler den faktiske tilstand og griber ind ved en tendens. På el-anlæg bruges termografi, partielle udladninger, isolationsmodstand, vibration og olieanalyse. Termografi skal ske ved høj last, fordi opvarmningen følger I², med sammenligning mellem faserne og korrekt emissivitet. Partielle udladninger nedbryder isolationen i højspændingsudstyr, og det er udviklingen over tid, der tæller.</p>
+<p>Vedligehold kan være korrektivt, forebyggende efter faste intervaller eller tilstandsbaseret, hvor man måler den faktiske tilstand og griber ind ved en tendens. På el-anlæg bruges termografi, partielle udladninger, isolationsmodstand, vibration og olieanalyse. Termografi skal ske ved høj last, fordi opvarmningen følger <span class="mn-formel" data-latex="{I}^{2}" data-tekst="I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow></mrow></math></span>, med sammenligning mellem faserne og korrekt emissivitet. Partielle udladninger nedbryder isolationen i højspændingsudstyr, og det er udviklingen over tid, der tæller.</p>
 </details>
 </div></section>
   <section class="del" id="d-formler" role="tabpanel"></section>

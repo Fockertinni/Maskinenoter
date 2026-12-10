@@ -1,7 +1,7 @@
 id: kortslutning-eksamen
-navn: Alt du skal bruge til eksamen: Kortslutning og koblingsciffer
+navn: Guide til eksamen: Kortslutning og koblingsciffer
 ikon: kortslutning
-intro: De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+intro: De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 ---
 # Noter
 

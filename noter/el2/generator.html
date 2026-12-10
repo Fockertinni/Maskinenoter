@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -131,13 +141,13 @@ UV 5–8 · Bog 3 kap. 1, 4.1.1–4.1.6 og 4.5 · Lab 2</p>
 <li><strong>Magnetisering på marinegeneratorer:</strong> børsteløs. En lille vekselstrøms-magnetiseringsgenerator på samme aksel og roterende dioder. AVR'en styrer magnetiseringsgeneratorens statorfelt.</li>
 </ul>
 <h2>Grundformler</h2>
-<pre class="formel">f = p · n / 60          n_s = 60 · f / p          (p = antal polpar)
-E = 4,44 · f · N · Φ · k_w</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="f= \frac{p\cdot n}{60}" data-tekst="f = p · n / 60"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>f</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mi>p</mi><mo>·</mo><mi>n</mi></mrow><mn>60</mn></mfrac></mrow></mrow></math></span>          <span class="mn-formel" data-latex="n_{s}= \frac{60\cdot f}{p}" data-tekst="n_s = 60 · f / p"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>n</mi><mi>s</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac></mrow></mrow></math></span>          (p = antal polpar)
+<span class="mn-formel" data-latex="E= 4{,}44\cdot f\cdot N\cdot \Phi \cdot k_{w}" data-tekst="E = 4,44 · f · N · Φ · k_w"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mrow><mn>4,44</mn><mo>·</mo><mi>f</mi><mo>·</mo><mi>N</mi><mo>·</mo><mi>Φ</mi><mo>·</mo><msub><mi>k</mi><mi>w</mi></msub></mrow></mrow></mrow></math></span></pre>
 
-<p>En 4-polet generator (p = 2) skal køre 1.500 o/min for at give 50 Hz. EMK'en er proportional med frekvensen (omdrejningerne) og fluxen (magnetiseringsstrømmen), indtil jernet mættes.</p>
+<p>En 4-polet generator (<span class="mn-formel" data-latex="p= 2" data-tekst="p = 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>p</mi></mrow><mo>=</mo><mrow><mn>2</mn></mrow></mrow></math></span>) skal køre 1.500 o/min for at give 50 Hz. EMK'en er proportional med frekvensen (omdrejningerne) og fluxen (magnetiseringsstrømmen), indtil jernet mættes.</p>
 <h2>Ækvivalentskema og ankerreaktion</h2>
-<p>Pr. fase: en konstant EMK E i serie med statormodstanden R og synkronreaktansen X_s = X_σ (spredning) + X_a (ankerreaktion).</p>
-<pre class="formel">E = U + I · (R + jX_s) ≈ U + jX_s · I</pre>
+<p>Pr. fase: en konstant EMK E i serie med statormodstanden R og synkronreaktansen <span class="mn-formel" data-latex="X_{s}= X_{σ}" data-tekst="X_s = X_σ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>=</mo><mrow><msub><mi>X</mi><mi>σ</mi></msub></mrow></mrow></math></span> (spredning) + <span class="mn-formel" data-latex="X_{a}" data-tekst="X_a"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>a</mi></msub></mrow></mrow></math></span> (ankerreaktion).</p>
+<pre class="formel wm"><span class="mn-formel" data-latex="E= U+I\cdot \left(R+jX_{s}\right)\approx U+jX_{s}\cdot I" data-tekst="E = U + I · (R + jX_s) ≈ U + jX_s · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mi>U</mi><mo>+</mo><mrow><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mi>R</mi><mo>+</mo><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow><mo>≈</mo><mrow><mi>U</mi><mo>+</mo><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span></pre>
 
 <p><strong>Ankerreaktion</strong> er statorstrømmens eget felt, som påvirker hovedfeltet:</p>
 <table>
@@ -145,7 +155,7 @@ E = 4,44 · f · N · Φ · k_w</pre>
 <tr>
 <th>Last</th>
 <th>Ankerfeltet i forhold til hovedfeltet</th>
-<th>Klemspænding ved konstant I_m</th>
+<th>Klemspænding ved konstant <span class="mn-formel" data-latex="I_{m}" data-tekst="I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></math></span></th>
 </tr>
 </thead>
 <tbody>
@@ -166,19 +176,19 @@ E = 4,44 · f · N · Φ · k_w</pre>
 </tr>
 </tbody>
 </table>
-<p>I vektordiagrammet tegnes U vandret, I med vinklen φ, og jX_s·I står vinkelret på I. E er summen. Vinklen mellem E og U er <strong>lastvinklen δ</strong> (polhjulsvinklen).</p>
-<details>
+<p>I vektordiagrammet tegnes U vandret, I med vinklen φ, og <span class="mn-formel" data-latex="jX_{s}\cdot I" data-tekst="jX_s·I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span> står vinkelret på I. E er summen. Vinklen mellem E og U er <strong>lastvinklen δ</strong> (polhjulsvinklen).</p>
+<details class="mnr-kunadmin">
 <summary>Forudsig først: skal E være større eller mindre end U ved induktiv last? Og ved kapacitiv?</summary>
-<p>Ved induktiv last peger jX_s·I næsten i samme retning som U, så E skal være langt større end U. Ved kapacitiv last peger den modsat, så E kan være mindre end U. Skru på φ i modellen.</p>
+<p>Ved induktiv last peger <span class="mn-formel" data-latex="jX_{s}\cdot I" data-tekst="jX_s·I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span> næsten i samme retning som U, så E skal være langt større end U. Ved kapacitiv last peger den modsat, så E kan være mindre end U. Skru på φ i modellen.</p>
 </details>
 <div class="m" data-m="generator"></div>
 
-<p>Med I = 1 pu, X_s = 1 pu og cos φ = 0,8 induktiv (φ = 37°) bliver E ≈ 1,79 pu og δ ≈ 27°. Magnetiseringen skal altså næsten fordobles i forhold til tomgang for at holde spændingen.</p>
+<p>Med <span class="mn-formel" data-latex="I= 1" data-tekst="I = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>I</mi></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span> pu, <span class="mn-formel" data-latex="X_{s}= 1" data-tekst="X_s = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span> pu og <span class="mn-formel" data-latex="\,\cos\,\varphi = 0{,}8" data-tekst="cos φ = 0,8"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mn>0,8</mn></mrow></mrow></math></span> induktiv (<span class="mn-formel" data-latex="\varphi = 37^{\circ}" data-tekst="φ = 37°"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>φ</mi></mrow><mo>=</mo><mrow><mrow><mn>37</mn><mi mathvariant="normal">°</mi></mrow></mrow></mrow></math></span>) bliver <span class="mn-formel" data-latex="E\approx 1{,}79" data-tekst="E ≈ 1,79"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>≈</mo><mrow><mn>1,79</mn></mrow></mrow></math></span> pu og <span class="mn-formel" data-latex="\delta \approx 27^{\circ}" data-tekst="δ ≈ 27°"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>δ</mi></mrow><mo>≈</mo><mrow><mrow><mn>27</mn><mi mathvariant="normal">°</mi></mrow></mrow></mrow></math></span>. Magnetiseringen skal altså næsten fordobles i forhold til tomgang for at holde spændingen.</p>
 <h2>Karakteristikker</h2>
 <ul>
-<li><strong>Magnetiseringskarakteristik (tomgang):</strong> E = f(I_m) ved nominel n. Starter i den remanente spænding, stiger lineært og knækker, når jernet mættes. Hysterese giver forskellig kurve op og ned.</li>
-<li><strong>Belastningskarakteristik (ydre karakteristik):</strong> U = f(I) ved konstant I_m og n. Tre kurver: resistiv (svagt faldende), induktiv (stærkt faldende) og kapacitiv (stigende).</li>
-<li><strong>Reguleringskarakteristik:</strong> den I_m, der kræves for at holde U konstant ved stigende last. Det er AVR'ens opgave.</li>
+<li><strong>Magnetiseringskarakteristik (tomgang):</strong> <span class="mn-formel" data-latex="E= f\left(I_{m}\right)" data-tekst="E = f(I_m)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mrow><mi>f</mi><mrow><mo fence="true">(</mo><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span> ved nominel n. Starter i den remanente spænding, stiger lineært og knækker, når jernet mættes. Hysterese giver forskellig kurve op og ned.</li>
+<li><strong>Belastningskarakteristik (ydre karakteristik):</strong> <span class="mn-formel" data-latex="U= f\left(I\right)" data-tekst="U = f(I)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>U</mi></mrow><mo>=</mo><mrow><mrow><mi>f</mi><mrow><mo fence="true">(</mo><mrow><mrow><mi>I</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span> ved konstant <span class="mn-formel" data-latex="I_{m}" data-tekst="I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></math></span> og n. Tre kurver: resistiv (svagt faldende), induktiv (stærkt faldende) og kapacitiv (stigende).</li>
+<li><strong>Reguleringskarakteristik:</strong> den <span class="mn-formel" data-latex="I_{m}" data-tekst="I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></math></span>, der kræves for at holde U konstant ved stigende last. Det er AVR'ens opgave.</li>
 </ul>
 <h2>Remanent spænding</h2>
 <p>Restmagnetisme i polhjulets jern giver en lille spænding uden magnetisering. Den er nødvendig, for at en selvmagnetiseret generator kan bygge spænding op.</p>
@@ -186,7 +196,7 @@ E = 4,44 · f · N · Φ · k_w</pre>
 <h2>THDu i generatoren</h2>
 <p>Generatorens spænding er ikke en ren sinus. Noterne, viklingsfordelingen og polskoenes form giver overharmoniske. Derfor måles en THDu også i tomgang. THD-formlen står under Frekvensomformer.</p>
 <h2>Effekt</h2>
-<pre class="formel">S_N = √3 · U_N · I_N          P_2 = √3 · U_N · I_N · cos φ</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="S_{N}= \sqrt{3}\cdot U_{N}\cdot I_{N}" data-tekst="S_N = √3 · U_N · I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>S</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>N</mi></msub><mo>·</mo><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></mrow></math></span>          <span class="mn-formel" data-latex="P_{2}= \sqrt{3}\cdot U_{N}\cdot I_{N}\cdot \,\cos\,\varphi " data-tekst="P_2 = √3 · U_N · I_N · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>N</mi></msub><mo>·</mo><msub><mi>I</mi><mi>N</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span></pre>
 
 <p>Generatoren dimensioneres efter S (strøm og opvarmning). Drivmaskinen dimensioneres efter P.</p>
 <h2>Asynkrongeneratoren</h2>
@@ -196,16 +206,16 @@ E = 4,44 · f · N · Φ · k_w</pre>
 <ol>
 <li>Start drivmotoren (rpm-mode, setpunkt op til 1.500).</li>
 <li>Mål den remanente spænding, før magnetiseringen tilsluttes.</li>
-<li>Optag magnetiseringskarakteristikken. I_m op fra 0 A, aldrig over mærkepladens I_ex. Størst ændring mellem 0 og 0,7 A.</li>
+<li>Optag magnetiseringskarakteristikken. <span class="mn-formel" data-latex="I_{m}" data-tekst="I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></math></span> op fra 0 A, aldrig over mærkepladens <span class="mn-formel" data-latex="I_{\mathrm{ex}}" data-tekst="I_ex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">ex</mi></msub></mrow></mrow></math></span>. Størst ændring mellem 0 og 0,7 A.</li>
 <li>Optag belastningskarakteristikken ved 400 V og 1.500 o/min for R-, L- og C-last.</li>
 <li>Mål THDu i tomgang.</li>
 <li>Mål den remanente spænding igen efter afrigning, og forklar ændringen ud fra hysteresekurven.</li>
 </ol>
-<blockquote>
+<blockquote class="mnr-kunadmin">
 <p><strong>Mere til labøvelse 2</strong>
 <a href="../../modeller/el2/lab2-noter.html?vis=noter">Labnoterne</a> har hele forberedelsen og måleskemaet, <a href="../../modeller/el2/lab2.html?vis=sim">simulatoren</a> lader dig øve opstillingen, og <a href="../../modeller/el2/lab2-noter.html?vis=test">Test dig selv</a> har flere regneopgaver med trin-for-trin løsning.</p>
 </blockquote>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Test dig selv</h3>
 <ol>
 <li>Hvad bestemmer frekvensen, og hvad bestemmer spændingen?</li>
@@ -216,28 +226,28 @@ E = 4,44 · f · N · Φ · k_w</pre>
 <details>
 <summary>Svar</summary>
 <ol>
-<li>Frekvensen af omdrejningstallet (f = p·n/60). Spændingen af magnetiseringen (flux) og omdrejningstallet.</li>
+<li>Frekvensen af omdrejningstallet (<span class="mn-formel" data-latex="f= \frac{p\cdot n}{60}" data-tekst="f = p·n/60"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>f</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mi>p</mi><mo>·</mo><mi>n</mi></mrow><mn>60</mn></mfrac></mrow></mrow></math></span>). Spændingen af magnetiseringen (flux) og omdrejningstallet.</li>
 <li>Ankerfeltet står næsten modsat hovedfeltet og svækker det kraftigt.</li>
-<li>Kurven starter i en lille spænding ved I_m = 0, stiger lineært og flader ud, når jernet mættes. Kurven ned ligger lidt over kurven op (hysterese).</li>
-<li>At øge I_m, når lasten stiger (mest ved induktiv last), så U holdes konstant.</li>
+<li>Kurven starter i en lille spænding ved <span class="mn-formel" data-latex="I_{m}= 0" data-tekst="I_m = 0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mn>0</mn></mrow></mrow></math></span>, stiger lineært og flader ud, når jernet mættes. Kurven ned ligger lidt over kurven op (hysterese).</li>
+<li>At øge <span class="mn-formel" data-latex="I_{m}" data-tekst="I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></math></span>, når lasten stiger (mest ved induktiv last), så U holdes konstant.</li>
 </ol>
 </details>
 </div></section>
   <section class="del" id="d-formler" role="tabpanel"><h3>Frekvens og omdrejninger</h3>
-<pre class="formel">f   = p · n / 60
-n_s = 60 · f / p          p = antal polpar</pre>
+<pre class="formel wm">f   <span class="mn-formel" data-latex="\frac{=p\cdot n}{60}" data-tekst="= p · n / 60"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mo>=</mo><mi>p</mi><mo>·</mo><mi>n</mi></mrow><mn>60</mn></mfrac></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="n_{s}= \frac{60\cdot f}{p}" data-tekst="n_s = 60 · f / p"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>n</mi><mi>s</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac></mrow></mrow></math></span>          p = antal polpar</pre>
 
 <h3>EMK</h3>
-<pre class="formel">E = 4,44 · f · N · Φ · k_w</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="E= 4{,}44\cdot f\cdot N\cdot \Phi \cdot k_{w}" data-tekst="E = 4,44 · f · N · Φ · k_w"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mrow><mn>4,44</mn><mo>·</mo><mi>f</mi><mo>·</mo><mi>N</mi><mo>·</mo><mi>Φ</mi><mo>·</mo><msub><mi>k</mi><mi>w</mi></msub></mrow></mrow></mrow></math></span></pre>
 
 <h3>Ækvivalentskema pr. fase</h3>
-<pre class="formel">E = U + I · (R + jX_s) ≈ U + jX_s · I
-X_s = X_σ + X_a</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="E= U+I\cdot \left(R+jX_{s}\right)\approx U+jX_{s}\cdot I" data-tekst="E = U + I · (R + jX_s) ≈ U + jX_s · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mi>U</mi><mo>+</mo><mrow><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mi>R</mi><mo>+</mo><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow><mo>≈</mo><mrow><mi>U</mi><mo>+</mo><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="X_{s}= X_{σ}+X_{a}" data-tekst="X_s = X_σ + X_a"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>=</mo><mrow><msub><mi>X</mi><mi>σ</mi></msub><mo>+</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></mrow></math></span></pre>
 
 <h3>Effekt</h3>
-<pre class="formel">S_N = √3 · U_N · I_N
-P_2 = √3 · U_N · I_N · cos φ
-P   = 3 · E · U_f · sin δ / X_s      (lastvinkel δ)</pre></section>
+<pre class="formel wm"><span class="mn-formel" data-latex="S_{N}= \sqrt{3}\cdot U_{N}\cdot I_{N}" data-tekst="S_N = √3 · U_N · I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>S</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>N</mi></msub><mo>·</mo><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="P_{2}= \sqrt{3}\cdot U_{N}\cdot I_{N}\cdot \,\cos\,\varphi " data-tekst="P_2 = √3 · U_N · I_N · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>N</mi></msub><mo>·</mo><msub><mi>I</mi><mi>N</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>
+P   <span class="mn-formel" data-latex="\frac{=3\cdot E\cdot U_{f}\cdot \,\sin\,\delta }{X_{s}}" data-tekst="= 3 · E · U_f · sin δ / X_s"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mo>=</mo><mn>3</mn><mo>·</mo><mi>E</mi><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>δ</mi></mrow></mrow><msub><mi>X</mi><mi>s</mi></msub></mfrac></mrow></mrow></math></span>      (lastvinkel δ)</pre></section>
   <section class="del" id="d-quiz" role="tabpanel">
     <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
     <div id="quiz"></div>
@@ -245,7 +255,7 @@ P   = 3 · E · U_f · sin δ / X_s      (lastvinkel δ)</pre></section>
   </section>
 </main>
 <script>
-const QUIZ = [{"q": "En generator har 6 poler. Hvilket omdrejningstal giver 50 Hz? (o/min)", "tal": 1000.0, "tol": 1.0, "enhed": "o/min", "losning": "p = 3 polpar. n = 60 · f / p = 60 · 50 / 3 = 1.000 o/min.", "f": "Husk at p er polpar, ikke poler.", "emne": "Synkrongenerator"}, {"q": "En 4-polet generator kører 1.440 o/min. Hvilken frekvens giver den? (Hz)", "tal": 48.0, "tol": 0.1, "enhed": "Hz", "losning": "f = p · n / 60 = 2 · 1.440 / 60 = 48 Hz.", "f": "Frekvensen følger omdrejningstallet direkte.", "emne": "Synkrongenerator"}, {"valg": ["Resistiv", "Induktiv", "Kapacitiv", "Det er ens for alle"], "rigtig": 1, "q": "Hvilken last giver det største spændingsfald ved konstant magnetisering?", "f": "Ankerfeltet modvirker hovedfeltet næsten direkte ved induktiv last.", "emne": "Synkrongenerator"}, {"valg": ["Den falder kraftigt", "Den er uændret", "Den stiger, begrænset af mætning", "Den bliver nul"], "rigtig": 2, "q": "Hvad sker der med klemspændingen ved kapacitiv last og konstant I_m?", "f": "Ankerfeltet understøtter hovedfeltet.", "emne": "Synkrongenerator"}, {"valg": ["Den bestemmer frekvensen", "Uden den kan en selvmagnetiseret generator ikke bygge spænding op", "Den beskytter mod kortslutning", "Den sænker THDu"], "rigtig": 1, "q": "Hvorfor er remanent spænding vigtig?", "f": "Mister generatoren remanensen, skal feltet \"flashes\" med DC.", "emne": "Synkrongenerator"}, {"valg": ["S (tilsyneladende effekt)", "P (aktiv effekt)", "Q (reaktiv effekt)", "Magnetiseringsstrømmen"], "rigtig": 1, "q": "Hvad skal drivmaskinen dimensioneres efter?", "f": "Generatoren dimensioneres efter S (strøm og opvarmning), drivmaskinen efter P.", "emne": "Synkrongenerator"}, {"valg": ["Et højere omdrejningstal end synkront", "Reaktiv effekt til magnetiseringen", "En dæmpervikling", "Børster"], "rigtig": 1, "q": "Hvad har en asynkrongenerator brug for, som en synkrongenerator laver selv?", "f": "Den trækker Q fra nettet eller fra kondensatorer i ø-drift. Den skal også køre over synkron hastighed, men det er driften, ikke en mangel.", "emne": "Synkrongenerator"}];
+const QUIZ = [{"q": "En generator har 6 poler. Hvilket omdrejningstal giver 50 Hz? (o/min)", "tal": 1000.0, "tol": 1.0, "enhed": "o/min", "losning": "<span class=\"mn-formel\" data-latex=\"p= 3\" data-tekst=\"p = 3\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>p<\/mi><\/mrow><mo>=<\/mo><mrow><mn>3<\/mn><\/mrow><\/mrow><\/math><\/span> polpar. <span class=\"mn-formel\" data-latex=\"n= \\frac{60\\cdot f}{p}= \\frac{60\\cdot 50}{3}= 1.000\" data-tekst=\"n = 60 · f / p = 60 · 50 / 3 = 1.000\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>n<\/mi><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mn>60<\/mn><mo>·<\/mo><mi>f<\/mi><\/mrow><mi>p<\/mi><\/mfrac><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mn>60<\/mn><mo>·<\/mo><mn>50<\/mn><\/mrow><mn>3<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mn>1.000<\/mn><\/mrow><\/mrow><\/math><\/span> o/min.", "f": "Husk at p er polpar, ikke poler.", "emne": "Synkrongenerator"}, {"q": "En 4-polet generator kører 1.440 o/min. Hvilken frekvens giver den? (Hz)", "tal": 48.0, "tol": 0.1, "enhed": "Hz", "losning": "<span class=\"mn-formel\" data-latex=\"f= \\frac{p\\cdot n}{60}= \\frac{2\\cdot 1.440}{60}= 48\\,\\mathrm{Hz}\" data-tekst=\"f = p · n / 60 = 2 · 1.440 / 60 = 48 Hz\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>f<\/mi><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mi>p<\/mi><mo>·<\/mo><mi>n<\/mi><\/mrow><mn>60<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mn>2<\/mn><mo>·<\/mo><mn>1.440<\/mn><\/mrow><mn>60<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mrow><mn>48<\/mn><mspace width=\"0.2em\"/><mi>Hz<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "Frekvensen følger omdrejningstallet direkte.", "emne": "Synkrongenerator"}, {"valg": ["Resistiv", "Induktiv", "Kapacitiv", "Det er ens for alle"], "rigtig": 1, "q": "Hvilken last giver det største spændingsfald ved konstant magnetisering?", "f": "Ankerfeltet modvirker hovedfeltet næsten direkte ved induktiv last.", "emne": "Synkrongenerator"}, {"valg": ["Den falder kraftigt", "Den er uændret", "Den stiger, begrænset af mætning", "Den bliver nul"], "rigtig": 2, "q": "Hvad sker der med klemspændingen ved kapacitiv last og konstant <span class=\"mn-formel\" data-latex=\"I_{m}\" data-tekst=\"I_m\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>I<\/mi><mi>m<\/mi><\/msub><\/mrow><\/mrow><\/math><\/span>?", "f": "Ankerfeltet understøtter hovedfeltet.", "emne": "Synkrongenerator"}, {"valg": ["Den bestemmer frekvensen", "Uden den kan en selvmagnetiseret generator ikke bygge spænding op", "Den beskytter mod kortslutning", "Den sænker THDu"], "rigtig": 1, "q": "Hvorfor er remanent spænding vigtig?", "f": "Mister generatoren remanensen, skal feltet \"flashes\" med DC.", "emne": "Synkrongenerator"}, {"valg": ["S (tilsyneladende effekt)", "P (aktiv effekt)", "Q (reaktiv effekt)", "Magnetiseringsstrømmen"], "rigtig": 1, "q": "Hvad skal drivmaskinen dimensioneres efter?", "f": "Generatoren dimensioneres efter S (strøm og opvarmning), drivmaskinen efter P.", "emne": "Synkrongenerator"}, {"valg": ["Et højere omdrejningstal end synkront", "Reaktiv effekt til magnetiseringen", "En dæmpervikling", "Børster"], "rigtig": 1, "q": "Hvad har en asynkrongenerator brug for, som en synkrongenerator laver selv?", "f": "Den trækker Q fra nettet eller fra kondensatorer i ø-drift. Den skal også køre over synkron hastighed, men det er driften, ikke en mangel.", "emne": "Synkrongenerator"}];
 const NOGLE = "mn-el2-generator", SAMLET = "" === "1";
 const q = new URLSearchParams(location.search);
 

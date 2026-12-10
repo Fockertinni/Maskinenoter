@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -125,11 +135,11 @@ UV 9–12 · Bog 3 kap. 4.2, 4.4, 4.6.2 og 8.1 · SUV1–2 · UV2 · Lab 3</p>
 <p>Asynkronmotoren (induktionsmotoren) kører altid lidt langsommere end statorens drejefelt. <strong>Det er slippet, der inducerer rotorstrøm og dermed moment.</strong> Ved fuld last er slippet typisk 2–5 %, så en 4-polet motor kører ca. 1.420–1.450 o/min.</p>
 <h2>Drejefelt og slip</h2>
 <p>Tre viklinger forskudt 120° og fodret med 3-faset strøm giver et magnetfelt med konstant styrke, der roterer med synkron hastighed. Bytter man to faser, vender drejefeltet, og dermed motoren.</p>
-<pre class="formel">n_1 = 60 · f / p        s = (n_1 − n_2) / n_1        n_2 = n_1 · (1 − s)        f_2 = s · f_1</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="n_{1}= \frac{60\cdot f}{p}" data-tekst="n_1 = 60 · f / p"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac></mrow></mrow></math></span>        <span class="mn-formel" data-latex="s= \frac{n_{1}-n_{2}}{n_{1}}" data-tekst="s = (n_1 − n_2) / n_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>s</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mrow><msub><mi>n</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span>        <span class="mn-formel" data-latex="n_{2}= n_{1}\cdot \left(1-s\right)" data-tekst="n_2 = n_1 · (1 − s)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span>        <span class="mn-formel" data-latex="f_{2}= s\cdot f_{1}" data-tekst="f_2 = s · f_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>f</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>f</mi><mn>1</mn></msub></mrow></mrow></mrow></math></span></pre>
 
 <ul>
 <li>Synkron hastighed ved 50 Hz: 2-polet 3.000, 4-polet 1.500, 6-polet 1.000 o/min.</li>
-<li>s = 1 ved stilstand (start), s ≈ 0 i tomgang, s &lt; 0 er generatordrift.</li>
+<li><span class="mn-formel" data-latex="s= 1" data-tekst="s = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>s</mi></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span> ved stilstand (start), <span class="mn-formel" data-latex="s\approx 0" data-tekst="s ≈ 0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>s</mi></mrow><mo>≈</mo><mrow><mn>0</mn></mrow></mrow></math></span> i tomgang, <span class="mn-formel" data-latex="s&lt; 0" data-tekst="s &lt; 0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>s</mi></mrow><mo>&lt;</mo><mrow><mn>0</mn></mrow></mrow></math></span> er generatordrift.</li>
 </ul>
 <h2>Opbygning</h2>
 <ul>
@@ -138,8 +148,8 @@ UV 9–12 · Bog 3 kap. 4.2, 4.4, 4.6.2 og 8.1 · SUV1–2 · UV2 · Lab 3</p>
 <li><strong>Strømfortrængningsmotor:</strong> dybe eller dobbelte rotorstave. Ved start (høj rotorfrekvens) presses strømmen ud i den yderste del af staven, så rotormodstanden og startmomentet bliver højt.</li>
 </ul>
 <h2>Ækvivalentskema og effektbalance</h2>
-<p>Pr. fase: statorviklingen R1 + jX1 i serie, en tværgren (R_Fe ∥ jX_h) til magnetisering og jerntab, og rotoren henført til statorsiden som R2'/s + jX2'. Det ligner transformeren, men med en lastafhængig rotormodstand:</p>
-<pre class="formel">R2&#x27;/s = R2&#x27; + R2&#x27; · (1 − s) / s</pre>
+<p>Pr. fase: statorviklingen <span class="mn-formel" data-latex="R_{1}+jX_{1}" data-tekst="R1 + jX1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><mrow><mi>j</mi><msub><mi>X</mi><mn>1</mn></msub></mrow></mrow></mrow></math></span> i serie, en tværgren (<span class="mn-formel" data-latex="R_{\mathrm{Fe}}" data-tekst="R_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span> ∥ <span class="mn-formel" data-latex="jX_{h}" data-tekst="jX_h"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>h</mi></msub></mrow></mrow></mrow></math></span>) til magnetisering og jerntab, og rotoren henført til statorsiden som <span class="mn-formel" data-latex="\frac{R_{2}&#x27;}{s}+jX_{2}&#x27;" data-tekst="R2&#x27;/s + jX2&#x27;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow><mi>s</mi></mfrac><mo>+</mo><mrow><mi>j</mi><mrow><msub><mi>X</mi><mn>2</mn></msub><mo>′</mo></mrow></mrow></mrow></mrow></math></span>. Det ligner transformeren, men med en lastafhængig rotormodstand:</p>
+<pre class="formel wm"><span class="mn-formel" data-latex="\frac{R_{2}&#x27;}{s}= R_{2}&#x27;+\frac{R_{2}&#x27;\cdot \left(1-s\right)}{s}" data-tekst="R2&#x27;/s = R2&#x27; + R2&#x27; · (1 − s) / s"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow><mi>s</mi></mfrac></mrow><mo>=</mo><mrow><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow><mo>+</mo><mfrac><mrow><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow><mi>s</mi></mfrac></mrow></mrow></math></span></pre>
 
 <p>Det første led er rotorens kobbertab. Det andet repræsenterer den mekaniske effekt.</p>
 <table>
@@ -152,39 +162,39 @@ UV 9–12 · Bog 3 kap. 4.2, 4.4, 4.6.2 og 8.1 · SUV1–2 · UV2 · Lab 3</p>
 <tbody>
 <tr>
 <td>Optaget effekt</td>
-<td>P_1 = √3 · U · I · cos φ</td>
+<td><span class="mn-formel" data-latex="P_{1}= \sqrt{3}\cdot U\cdot I\cdot \,\cos\,\varphi " data-tekst="P_1 = √3 · U · I · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mi>U</mi><mo>·</mo><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>Luftgabseffekt</td>
-<td>P_δ = P_1 − P_Cu1 − P_Fe</td>
+<td><span class="mn-formel" data-latex="P_{δ}= P_{1}-P_{\mathrm{Cu1}}-P_{\mathrm{Fe}}" data-tekst="P_δ = P_1 − P_Cu1 − P_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>δ</mi></msub></mrow><mo>=</mo><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">Cu1</mi></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>Rotorkobbertab</td>
-<td>P_Cu2 = s · P_δ</td>
+<td><span class="mn-formel" data-latex="P_{\mathrm{Cu2}}= s\cdot P_{δ}" data-tekst="P_Cu2 = s · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>Mekanisk effekt</td>
-<td>P_mek = (1 − s) · P_δ</td>
+<td><span class="mn-formel" data-latex="P_{\mathrm{mek}}= \left(1-s\right)\cdot P_{δ}" data-tekst="P_mek = (1 − s) · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub></mrow><mo>=</mo><mrow><mrow><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>Akseleffekt</td>
-<td>P_2 = P_mek − P_frik</td>
+<td><span class="mn-formel" data-latex="P_{2}= P_{\mathrm{mek}}-P_{\mathrm{frik}}" data-tekst="P_2 = P_mek − P_frik"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">frik</mi></msub></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>Virkningsgrad</td>
-<td>η = P_2 / P_1</td>
+<td><span class="mn-formel" data-latex="\eta = \frac{P_{2}}{P_{1}}" data-tekst="η = P_2 / P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>η</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>Moment</td>
-<td>M = P_2 / ω = 60 · P_2 / (2π · n) ≈ 9,55 · P_2 / n</td>
+<td><span class="mn-formel" data-latex="M= \frac{P_{2}}{\omega }= \frac{60\cdot P_{2}}{2\pi \cdot n}\approx \frac{9{,}55\cdot P_{2}}{n}" data-tekst="M = P_2 / ω = 60 · P_2 / (2π · n) ≈ 9,55 · P_2 / n"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>M</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>2</mn></msub><mi>ω</mi></mfrac></mrow><mo>=</mo><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><msub><mi>P</mi><mn>2</mn></msub></mrow><mrow><mrow><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mi>n</mi></mrow></mrow></mrow></mfrac></mrow><mo>≈</mo><mrow><mfrac><mrow><mn>9,55</mn><mo>·</mo><msub><mi>P</mi><mn>2</mn></msub></mrow><mi>n</mi></mfrac></mrow></mrow></math></span></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Forenklet metode (Lab 3, aktivitet 3):</strong> tomgangsmålingen giver P_0 ≈ P_Fe + P_mek (kobbertabet i tomgang ses bort fra). Ved fuld last er P_Cu1 = 3 · I² · R_fase (målt viklingsmodstand) og P_Cu2 = s · P_δ.</p>
-<p><strong>Fuld metode (aktivitet 4):</strong> træk også tomgangens statorkobbertab og de kendte mekaniske tab (10 W pr. fase) fra P_0 for at få P_Fe alene.</p>
-<h3>Gennemregnet eksempel: mærkepladen</h3>
-<p>En motor har 1,5 kW, 400 V, 3,3 A, cos φ = 0,80 og 1.440 o/min (eksempeltal, brug din egen mærkeplade i labbet). Find M_N, η_N og s_N, før du åbner.</p>
-<details>
+<p><strong>Forenklet metode (Lab 3, aktivitet 3):</strong> tomgangsmålingen giver <span class="mn-formel" data-latex="P_{0}\approx P_{\mathrm{Fe}}+P_{\mathrm{mek}}" data-tekst="P_0 ≈ P_Fe + P_mek"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><mo>≈</mo><mrow><msub><mi>P</mi><mi mathvariant="normal">Fe</mi></msub><mo>+</mo><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub></mrow></mrow></math></span> (kobbertabet i tomgang ses bort fra). Ved fuld last er <span class="mn-formel" data-latex="P_{\mathrm{Cu1}}= 3\cdot {I}^{2}\cdot R_{\mathrm{fase}}" data-tekst="P_Cu1 = 3 · I² · R_fase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu1</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msup><mi>I</mi><mn>2</mn></msup><mo>·</mo><msub><mi>R</mi><mi mathvariant="normal">fase</mi></msub></mrow></mrow></mrow></math></span> (målt viklingsmodstand) og <span class="mn-formel" data-latex="P_{\mathrm{Cu2}}= s\cdot P_{δ}" data-tekst="P_Cu2 = s · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span>.</p>
+<p><strong>Fuld metode (aktivitet 4):</strong> træk også tomgangens statorkobbertab og de kendte mekaniske tab (10 W pr. fase) fra <span class="mn-formel" data-latex="P_{0}" data-tekst="P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span> for at få <span class="mn-formel" data-latex="P_{\mathrm{Fe}}" data-tekst="P_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span> alene.</p>
+<h3 class="mnr-kunadmin">Gennemregnet eksempel: mærkepladen</h3>
+<p class="mnr-kunadmin">En motor har 1,5 kW, 400 V, 3,3 A, <span class="mn-formel" data-latex="\,\cos\,\varphi = 0{,}80" data-tekst="cos φ = 0,80"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mn>0,80</mn></mrow></mrow></math></span> og 1.440 o/min (eksempeltal, brug din egen mærkeplade i labbet). Find <span class="mn-formel" data-latex="M_{N}" data-tekst="M_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="\eta _{N}" data-tekst="η_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi>N</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="s_{N}" data-tekst="s_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>s</mi><mi>N</mi></msub></mrow></mrow></math></span>, før du åbner.</p>
+<details class="mnr-kunadmin">
 <summary>Vis udregning</summary>
 <table>
 <thead>
@@ -196,41 +206,41 @@ UV 9–12 · Bog 3 kap. 4.2, 4.4, 4.6.2 og 8.1 · SUV1–2 · UV2 · Lab 3</p>
 </thead>
 <tbody>
 <tr>
-<td>P_1</td>
-<td>√3 · 400 · 3,3 · 0,80</td>
+<td><span class="mn-formel" data-latex="P_{1}" data-tekst="P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="\sqrt{3}\cdot 400\cdot 3{,}3\cdot 0{,}80" data-tekst="√3 · 400 · 3,3 · 0,80"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mn>400</mn><mo>·</mo><mn>3,3</mn><mo>·</mo><mn>0,80</mn></mrow></mrow></mrow></math></span></td>
 <td>1.829 W</td>
 </tr>
 <tr>
-<td>η_N</td>
+<td><span class="mn-formel" data-latex="\eta _{N}" data-tekst="η_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi>N</mi></msub></mrow></mrow></math></span></td>
 <td>1.500 / 1.829</td>
 <td>0,82</td>
 </tr>
 <tr>
-<td>s_N</td>
-<td>(1.500 − 1.440) / 1.500</td>
+<td><span class="mn-formel" data-latex="s_{N}" data-tekst="s_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>s</mi><mi>N</mi></msub></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="\frac{1.500-1.440}{1.500}" data-tekst="(1.500 − 1.440) / 1.500"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mrow><mn>1.500</mn><mo>−</mo><mn>1.440</mn></mrow></mrow><mn>1.500</mn></mfrac></mrow></mrow></math></span></td>
 <td>4 %</td>
 </tr>
 <tr>
-<td>M_N</td>
-<td>9,55 · 1.500 / 1.440</td>
+<td><span class="mn-formel" data-latex="M_{N}" data-tekst="M_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="\frac{9{,}55\cdot 1.500}{1.440}" data-tekst="9,55 · 1.500 / 1.440"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mn>9,55</mn><mo>·</mo><mn>1.500</mn></mrow><mn>1.440</mn></mfrac></mrow></mrow></math></span></td>
 <td>9,95 Nm</td>
 </tr>
 </tbody>
 </table>
-<p>Mærkepladens effekt er altid akseleffekten P_2.</p>
+<p>Mærkepladens effekt er altid akseleffekten <span class="mn-formel" data-latex="P_{2}" data-tekst="P_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow></mrow></math></span>.</p>
 </details>
-<h2>Momentkurven M = f(n)</h2>
+<h2>Momentkurven <span class="mn-formel" data-latex="M= f\left(n\right)" data-tekst="M = f(n)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>M</mi></mrow><mo>=</mo><mrow><mrow><mi>f</mi><mrow><mo fence="true">(</mo><mrow><mrow><mi>n</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></h2>
 <ul>
-<li><strong>Startmoment</strong> (n = 0): ofte 1,3–2 × M_N.</li>
-<li><strong>Kipmoment</strong> (maksimum): typisk 2–3 × M_N. Ved større slip end kipslippet er driften ustabil.</li>
+<li><strong>Startmoment</strong> (<span class="mn-formel" data-latex="n= 0" data-tekst="n = 0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>n</mi></mrow><mo>=</mo><mrow><mn>0</mn></mrow></mrow></math></span>): ofte 1,3–2 × <span class="mn-formel" data-latex="M_{N}" data-tekst="M_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow></mrow></math></span>.</li>
+<li><strong>Kipmoment</strong> (maksimum): typisk 2–3 × <span class="mn-formel" data-latex="M_{N}" data-tekst="M_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow></mrow></math></span>. Ved større slip end kipslippet er driften ustabil.</li>
 <li><strong>Driftsområde:</strong> den næsten lineære del tæt ved synkron hastighed.</li>
-<li><strong>Momentet er proportionalt med U².</strong> 10 % lavere spænding giver ca. 19 % mindre moment.</li>
+<li><strong>Momentet er proportionalt med <span class="mn-formel" data-latex="{U}^{2}" data-tekst="U²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>U</mi><mn>2</mn></msup></mrow></mrow></math></span>.</strong> 10 % lavere spænding giver ca. 19 % mindre moment.</li>
 <li>Motoren skal under hele starten give mindst ca. 20 % mere moment end lasten (accelerationsmoment).</li>
 </ul>
 <p>Lastkarakteristikker: konstant moment (kraner, transportbånd), lineært stigende, kvadratisk stigende (pumper, blæsere) og faldende (oprulning).</p>
-<details>
+<details class="mnr-kunadmin">
 <summary>Forudsig først: en kran med konstant lastmoment lige under startmomentet. Hvad sker der, hvis spændingen falder 10 %?</summary>
-<p>Startmomentet falder til ca. 81 %, så motoren kan ikke længere starte. En pumpe har næsten intet moment ved n = 0, så den starter stadig. Prøv begge i modellen.</p>
+<p>Startmomentet falder til ca. 81 %, så motoren kan ikke længere starte. En pumpe har næsten intet moment ved <span class="mn-formel" data-latex="n= 0" data-tekst="n = 0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>n</mi></mrow><mo>=</mo><mrow><mn>0</mn></mrow></mrow></math></span>, så den starter stadig. Prøv begge i modellen.</p>
 </details>
 <div class="m" data-m="moment"></div>
 
@@ -247,8 +257,8 @@ UV 9–12 · Bog 3 kap. 4.2, 4.4, 4.6.2 og 8.1 · SUV1–2 · UV2 · Lab 3</p>
 <tbody>
 <tr>
 <td>Direkte start (DOL)</td>
-<td>4–8 × I_N</td>
-<td>1,3–2 × M_N</td>
+<td>4–8 × <span class="mn-formel" data-latex="I_{N}" data-tekst="I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span></td>
+<td>1,3–2 × <span class="mn-formel" data-latex="M_{N}" data-tekst="M_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow></mrow></math></span></td>
 <td>Standard, når nettet kan klare det</td>
 </tr>
 <tr>
@@ -260,13 +270,13 @@ UV 9–12 · Bog 3 kap. 4.2, 4.4, 4.6.2 og 8.1 · SUV1–2 · UV2 · Lab 3</p>
 <tr>
 <td>Softstarter</td>
 <td>Reduceret, indstillelig</td>
-<td>Reduceret (∝ U²)</td>
+<td>Reduceret (∝ <span class="mn-formel" data-latex="{U}^{2}" data-tekst="U²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>U</mi><mn>2</mn></msup></mrow></mrow></math></span>)</td>
 <td>Pumper og blæsere, blød start og stop</td>
 </tr>
 <tr>
 <td>Frekvensomformer</td>
-<td>≈ I_N</td>
-<td>Op til M_N eller mere</td>
+<td>≈ <span class="mn-formel" data-latex="I_{N}" data-tekst="I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span></td>
+<td>Op til <span class="mn-formel" data-latex="M_{N}" data-tekst="M_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow></mrow></math></span> eller mere</td>
 <td>Hastighedsregulering og start</td>
 </tr>
 <tr>
@@ -280,10 +290,10 @@ UV 9–12 · Bog 3 kap. 4.2, 4.4, 4.6.2 og 8.1 · SUV1–2 · UV2 · Lab 3</p>
 <p>Y/Δ-start giver to strømstød (ved start og ved omkobling) og for lang starttid ved belastet start. Det giver varme og nedbrudt isolation.</p>
 <h2>Fasekompensering</h2>
 <p>Motoren trækker reaktiv strøm til magnetiseringen, især ved lav last (dårlig cos φ). Kondensatorer leverer Q lokalt, så strømmen i kablerne falder.</p>
-<pre class="formel">Q_C = P · (tan φ_1 − tan φ_2)
-C_Y = Q_C / (3 · ω · U_f²)        C_Δ = Q_C / (3 · ω · U_L²) = C_Y / 3</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="Q_{C}= P\cdot \left(\,\tan\,\varphi _{1}-\,\tan\,\varphi _{2}\right)" data-tekst="Q_C = P · (tan φ_1 − tan φ_2)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Q</mi><mi>C</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>P</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mspace width="0.17em"/><mi>tan</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow><mo>−</mo><mrow><mspace width="0.17em"/><mi>tan</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>2</mn></msub></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="C_{Y}= \frac{Q_{C}}{3\cdot \omega \cdot {U_{f}}^{2}}" data-tekst="C_Y = Q_C / (3 · ω · U_f²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>C</mi><mi>Y</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>Q</mi><mi>C</mi></msub><mrow><mrow><mrow><mn>3</mn><mo>·</mo><mi>ω</mi><mo>·</mo><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>        <span class="mn-formel" data-latex="C_{Δ}= \frac{Q_{C}}{3\cdot \omega \cdot {U_{L}}^{2}}= \frac{C_{Y}}{3}" data-tekst="C_Δ = Q_C / (3 · ω · U_L²) = C_Y / 3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>C</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>Q</mi><mi>C</mi></msub><mrow><mrow><mrow><mn>3</mn><mo>·</mo><mi>ω</mi><mo>·</mo><msubsup><mi>U</mi><mi>L</mi><mn>2</mn></msubsup></mrow></mrow></mrow></mfrac></mrow><mo>=</mo><mrow><mfrac><msub><mi>C</mi><mi>Y</mi></msub><mn>3</mn></mfrac></mrow></mrow></math></span></pre>
 
-<p>Kontrol i labbet: C = I_C / (ω · U_f) ud fra den målte kondensatorstrøm.</p>
+<p>Kontrol i labbet: <span class="mn-formel" data-latex="C= \frac{I_{C}}{\omega \cdot U_{f}}" data-tekst="C = I_C / (ω · U_f)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>C</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>I</mi><mi>C</mi></msub><mrow><mrow><mrow><mi>ω</mi><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span> ud fra den målte kondensatorstrøm.</p>
 <div class="m" data-m="kompensering"></div>
 
 <blockquote>
@@ -314,7 +324,7 @@ Kondensatorerne ændrer ikke motorens egen strøm. Det er strømmen i forsyninge
 <tr>
 <td>CSR</td>
 <td>Start- og driftskondensator</td>
-<td>Ca. 150 % af M_N, bedst ydeevne</td>
+<td>Ca. 150 % af <span class="mn-formel" data-latex="M_{N}" data-tekst="M_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow></mrow></math></span>, bedst ydeevne</td>
 </tr>
 <tr>
 <td>Skyggepolsmotor</td>
@@ -327,58 +337,58 @@ Kondensatorerne ændrer ikke motorens egen strøm. Det er strømmen i forsyninge
 <h2>Lab 3 kort</h2>
 <p>ABB 1,5 kW motor belastet af en fremmedmagnetiseret DC-generator på Terco-momentbænken. Rapporten skrives på engelsk, max 2 sider.</p>
 <ol>
-<li>Forberedelse: beregn M_N, η_N og s_N fra mærkepladen, og vælg Y eller Δ til 3 × 400 V.</li>
+<li>Forberedelse: beregn <span class="mn-formel" data-latex="M_{N}" data-tekst="M_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="\eta _{N}" data-tekst="η_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi>N</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="s_{N}" data-tekst="s_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>s</mi><mi>N</mi></msub></mrow></mrow></math></span> fra mærkepladen, og vælg Y eller Δ til 3 × 400 V.</li>
 <li>Mål statorviklingernes modstand, og kalibrér momentet til 0 Nm i tomgang.</li>
 <li>Direkte start. Mål n, U, I, P, Q og cos φ ved tomgang, 1/3, 2/3, 1/1 og 6/5 last. Beregn P2, η og s, og tegn kurver som i Bog 3 kap. 4.4.5.</li>
-<li>Tab med forenklet og fuld metode. Sammenlign med P_tab = P1 − P2.</li>
-<li>Fasekompensér ved ca. ½ M_N til cos φ ≈ 0,95 med et Y-koblet kondensatorbatteri, og vis det vektorielt.</li>
+<li>Tab med forenklet og fuld metode. Sammenlign med <span class="mn-formel" data-latex="P_{\mathrm{tab}}= P_{1}-P_{2}" data-tekst="P_tab = P1 − P2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">tab</mi></msub></mrow><mo>=</mo><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>2</mn></msub></mrow></mrow></math></span>.</li>
+<li>Fasekompensér ved ca. ½ <span class="mn-formel" data-latex="M_{N}" data-tekst="M_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow></mrow></math></span> til <span class="mn-formel" data-latex="\,\cos\,\varphi \approx 0{,}95" data-tekst="cos φ ≈ 0,95"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>≈</mo><mrow><mn>0,95</mn></mrow></mrow></math></span> med et Y-koblet kondensatorbatteri, og vis det vektorielt.</li>
 </ol>
-<blockquote>
+<blockquote class="mnr-kunadmin">
 <p><strong>Mere til labøvelse 3</strong>
 <a href="../../modeller/el2/lab3-noter.html?vis=noter">Labnoterne</a> har hele forberedelsen og måleskemaet, <a href="../../modeller/el2/lab3.html?vis=sim">simulatoren</a> lader dig øve opstillingen, og <a href="../../modeller/el2/lab3-noter.html?vis=test">Test dig selv</a> har flere regneopgaver med trin-for-trin løsning.</p>
 </blockquote>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Test dig selv</h3>
 <ol>
 <li>Hvorfor kan en asynkronmotor aldrig nå synkron hastighed af sig selv?</li>
 <li>Hvad sker der med rotorfrekvensen fra start til fuld last?</li>
-<li>Hvorfor er P_Cu2 = s · P_δ?</li>
+<li>Hvorfor er <span class="mn-formel" data-latex="P_{\mathrm{Cu2}}= s\cdot P_{δ}" data-tekst="P_Cu2 = s · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span>?</li>
 <li>Hvorfor duer Y/Δ-start ikke til en tungt belastet start?</li>
 </ol>
 <details>
 <summary>Svar</summary>
 <ol>
 <li>Uden slip skærer feltet ikke rotorlederne, så der induceres ingen strøm og intet moment.</li>
-<li>Den falder fra 50 Hz (s = 1) til 1–2,5 Hz (s = 2–5 %).</li>
-<li>Af luftgabseffekten går brøkdelen s tabt som varme i rotoren, resten (1 − s) bliver mekanisk effekt. Det følger af R2'/s = R2' + R2'(1 − s)/s.</li>
+<li>Den falder fra 50 Hz (<span class="mn-formel" data-latex="s= 1" data-tekst="s = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>s</mi></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span>) til 1–2,5 Hz (s = 2–5 %).</li>
+<li>Af luftgabseffekten går brøkdelen s tabt som varme i rotoren, resten (<span class="mn-formel" data-latex="1-s" data-tekst="1 − s"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow></math></span>) bliver mekanisk effekt. Det følger af <span class="mn-formel" data-latex="\frac{R_{2}&#x27;}{s}= R_{2}&#x27;" data-tekst="R2&#x27;/s = R2&#x27;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow><mi>s</mi></mfrac></mrow><mo>=</mo><mrow><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow></mrow></mrow></math></span> + R2'(1 − s)/s.</li>
 <li>Startmomentet bliver kun ⅓, så motoren kan ikke accelerere lasten, eller starten tager for lang tid.</li>
 </ol>
 </details>
 </div></section>
   <section class="del" id="d-formler" role="tabpanel"><h3>Hastighed og slip</h3>
-<pre class="formel">n_1 = 60 · f / p
-s   = (n_1 − n_2) / n_1
-n_2 = n_1 · (1 − s)
-f_2 = s · f_1</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="n_{1}= \frac{60\cdot f}{p}" data-tekst="n_1 = 60 · f / p"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac></mrow></mrow></math></span>
+s   <span class="mn-formel" data-latex="\frac{=\left(n_{1}-n_{2}\right)}{n_{1}}" data-tekst="= (n_1 − n_2) / n_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mo>=</mo><mrow><mo fence="true">(</mo><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mrow><mo fence="true">)</mo></mrow></mrow><msub><mi>n</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="n_{2}= n_{1}\cdot \left(1-s\right)" data-tekst="n_2 = n_1 · (1 − s)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="f_{2}= s\cdot f_{1}" data-tekst="f_2 = s · f_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>f</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>f</mi><mn>1</mn></msub></mrow></mrow></mrow></math></span></pre>
 
 <h3>Effektbalance</h3>
-<pre class="formel">P_1    = √3 · U · I · cos φ
-P_δ    = P_1 − P_Cu1 − P_Fe
-P_Cu1  = 3 · I² · R_fase
-P_Cu2  = s · P_δ
-P_mek  = (1 − s) · P_δ
-P_2    = P_mek − P_frik
-η      = P_2 / P_1</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="P_{1}" data-tekst="P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow></mrow></math></span>    <span class="mn-formel" data-latex="=\sqrt{3}\cdot U\cdot I\cdot \,\cos\,\varphi " data-tekst="= √3 · U · I · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mo>=</mo><msqrt><mn>3</mn></msqrt><mo>·</mo><mi>U</mi><mo>·</mo><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="P_{δ}" data-tekst="P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></math></span>    <span class="mn-formel" data-latex="=P_{1}-P_{\mathrm{Cu1}}-P_{\mathrm{Fe}}" data-tekst="= P_1 − P_Cu1 − P_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mo>=</mo><msub><mi>P</mi><mn>1</mn></msub></mrow><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">Cu1</mi></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="P_{\mathrm{Cu1}}" data-tekst="P_Cu1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu1</mi></msub></mrow></mrow></math></span>  <span class="mn-formel" data-latex="=3\cdot {I}^{2}\cdot R_{\mathrm{fase}}" data-tekst="= 3 · I² · R_fase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mo>=</mo><mn>3</mn><mo>·</mo><msup><mi>I</mi><mn>2</mn></msup><mo>·</mo><msub><mi>R</mi><mi mathvariant="normal">fase</mi></msub></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="P_{\mathrm{Cu2}}" data-tekst="P_Cu2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow></mrow></math></span>  <span class="mn-formel" data-latex="=s\cdot P_{δ}" data-tekst="= s · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mo>=</mo><mi>s</mi><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="P_{\mathrm{mek}}" data-tekst="P_mek"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub></mrow></mrow></math></span>  <span class="mn-formel" data-latex="=\left(1-s\right)\cdot P_{δ}" data-tekst="= (1 − s) · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mo>=</mo><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="P_{2}" data-tekst="P_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow></mrow></math></span>    <span class="mn-formel" data-latex="=P_{\mathrm{mek}}-P_{\mathrm{frik}}" data-tekst="= P_mek − P_frik"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mo>=</mo><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub></mrow><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">frik</mi></msub></mrow></mrow></math></span>
+η      <span class="mn-formel" data-latex="\frac{=P_{2}}{P_{1}}" data-tekst="= P_2 / P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mo>=</mo><msub><mi>P</mi><mn>2</mn></msub></mrow><msub><mi>P</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span></pre>
 
 <h3>Moment</h3>
-<pre class="formel">M = P_2 / ω = 60 · P_2 / (2π · n) ≈ 9,55 · P_2 / n      (Nm, W, o/min)
-M ∝ U²</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="M= \frac{P_{2}}{\omega }= \frac{60\cdot P_{2}}{2\pi \cdot n}\approx \frac{9{,}55\cdot P_{2}}{n}" data-tekst="M = P_2 / ω = 60 · P_2 / (2π · n) ≈ 9,55 · P_2 / n"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>M</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>2</mn></msub><mi>ω</mi></mfrac></mrow><mo>=</mo><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><msub><mi>P</mi><mn>2</mn></msub></mrow><mrow><mrow><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mi>n</mi></mrow></mrow></mrow></mfrac></mrow><mo>≈</mo><mrow><mfrac><mrow><mn>9,55</mn><mo>·</mo><msub><mi>P</mi><mn>2</mn></msub></mrow><mi>n</mi></mfrac></mrow></mrow></math></span>      (Nm, W, o/min)
+<span class="mn-formel" data-latex="M\propto {U}^{2}" data-tekst="M ∝ U²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>M</mi></mrow><mo>∝</mo><mrow><msup><mi>U</mi><mn>2</mn></msup></mrow></mrow></math></span></pre>
 
 <h3>Fasekompensering</h3>
-<pre class="formel">Q_C = P · (tan φ_1 − tan φ_2)
-C_Y = Q_C / (3 · ω · U_f²)
-C_Δ = Q_C / (3 · ω · U_L²) = C_Y / 3
-C   = I_C / (ω · U_f)        (kontrol ud fra målt strøm i Y)</pre></section>
+<pre class="formel wm"><span class="mn-formel" data-latex="Q_{C}= P\cdot \left(\,\tan\,\varphi _{1}-\,\tan\,\varphi _{2}\right)" data-tekst="Q_C = P · (tan φ_1 − tan φ_2)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Q</mi><mi>C</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>P</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mspace width="0.17em"/><mi>tan</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow><mo>−</mo><mrow><mspace width="0.17em"/><mi>tan</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>2</mn></msub></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="C_{Y}= \frac{Q_{C}}{3\cdot \omega \cdot {U_{f}}^{2}}" data-tekst="C_Y = Q_C / (3 · ω · U_f²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>C</mi><mi>Y</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>Q</mi><mi>C</mi></msub><mrow><mrow><mrow><mn>3</mn><mo>·</mo><mi>ω</mi><mo>·</mo><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="C_{Δ}= \frac{Q_{C}}{3\cdot \omega \cdot {U_{L}}^{2}}= \frac{C_{Y}}{3}" data-tekst="C_Δ = Q_C / (3 · ω · U_L²) = C_Y / 3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>C</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>Q</mi><mi>C</mi></msub><mrow><mrow><mrow><mn>3</mn><mo>·</mo><mi>ω</mi><mo>·</mo><msubsup><mi>U</mi><mi>L</mi><mn>2</mn></msubsup></mrow></mrow></mrow></mfrac></mrow><mo>=</mo><mrow><mfrac><msub><mi>C</mi><mi>Y</mi></msub><mn>3</mn></mfrac></mrow></mrow></math></span>
+C   <span class="mn-formel" data-latex="\frac{=I_{C}}{\omega \cdot U_{f}}" data-tekst="= I_C / (ω · U_f)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mo>=</mo><msub><mi>I</mi><mi>C</mi></msub></mrow><mrow><mrow><mrow><mi>ω</mi><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>        (kontrol ud fra målt strøm i Y)</pre></section>
   <section class="del" id="d-quiz" role="tabpanel">
     <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
     <div id="quiz"></div>
@@ -386,7 +396,7 @@ C   = I_C / (ω · U_f)        (kontrol ud fra målt strøm i Y)</pre></section>
   </section>
 </main>
 <script>
-const QUIZ = [{"q": "En 4-polet motor kører 1.440 o/min på 50 Hz. Hvad er slippet? (%)", "tal": 4.0, "tol": 0.05, "enhed": "%", "losning": "n_1 = 1.500 o/min. s = (1.500 − 1.440) / 1.500 = 0,04 = 4 %.", "f": "Slip regnes i forhold til den synkrone hastighed.", "emne": "Asynkronmotor"}, {"q": "Hvad er rotorfrekvensen i samme motor? (Hz)", "tal": 2.0, "tol": 0.05, "enhed": "Hz", "losning": "f_2 = s · f_1 = 0,04 · 50 = 2 Hz.", "f": "Rotorfrekvensen er lav i drift og 50 Hz ved start.", "emne": "Asynkronmotor"}, {"q": "En motor afgiver 1.500 W ved 1.440 o/min. Hvad er momentet? (Nm, 1 decimal)", "tal": 9.9, "tol": 0.1, "enhed": "Nm", "losning": "M = 9,55 · P_2 / n = 9,55 · 1.500 / 1.440 = 9,95 Nm.", "f": "9,55 = 60 / (2π).", "emne": "Asynkronmotor"}, {"q": "Luftgabseffekten er 1.700 W og slippet 4 %. Hvad er rotorkobbertabet? (W)", "tal": 68.0, "tol": 1.0, "enhed": "W", "losning": "P_Cu2 = s · P_δ = 0,04 · 1.700 = 68 W.", "f": "Jo større slip, jo større rotortab.", "emne": "Asynkronmotor"}, {"valg": ["Det falder 10 %", "Det falder ca. 19 %", "Det er uændret", "Det stiger"], "rigtig": 1, "q": "Spændingen falder 10 %. Hvad sker der med motorens moment?", "f": "M ∝ U², og 0,9² = 0,81.", "emne": "Asynkronmotor"}, {"valg": ["Halv startstrøm og fuldt startmoment", "⅓ startstrøm og ⅓ startmoment", "⅓ startstrøm og fuldt startmoment", "√3 lavere strøm og uændret moment"], "rigtig": 1, "q": "Hvad giver stjerne-trekantstart i forhold til direkte start?", "f": "Viklingen får 1/√3 af spændingen, og strøm og moment i nettet falder begge til en tredjedel.", "emne": "Asynkronmotor"}, {"q": "P = 1,2 kW, cos φ skal hæves fra 0,65 til 0,95. Hvor stor Q_C kræves? (var, hele tal)", "tal": 1009.0, "tol": 10.0, "enhed": "var", "losning": "tan φ₁ = 1,169, tan φ₂ = 0,329. Q_C = 1.200 · (1,169 − 0,329) = 1.009 var.", "f": "Q_C er forskellen i reaktiv effekt før og efter.", "emne": "Asynkronmotor"}, {"q": "Samme Q_C leveres af et Y-koblet batteri på 3 × 400 V. Hvad er C pr. fase? (µF, 1 decimal)", "tal": 20.2, "tol": 0.3, "enhed": "µF", "losning": "C_Y = Q_C / (3 · ω · U_f²) = 1.009 / (3 · 314,16 · 230²) = 20,2 µF.", "f": "I Δ ville det kun kræve en tredjedel, ca. 6,7 µF.", "emne": "Asynkronmotor"}, {"valg": ["Ved at bytte fase og nul i stikket", "Ved at bytte tilledningerne på enten hoved- eller hjælpeviklingen", "Ved at fjerne kondensatoren", "Det kan ikke lade sig gøre"], "rigtig": 1, "q": "Hvordan vender du omdrejningsretningen på en 1-faset kondensatormotor?", "f": "Det er faseforskydningen mellem de to viklinger, der bestemmer retningen.", "emne": "Asynkronmotor"}];
+const QUIZ = [{"q": "En 4-polet motor kører 1.440 o/min på 50 Hz. Hvad er slippet? (%)", "tal": 4.0, "tol": 0.05, "enhed": "%", "losning": "<span class=\"mn-formel\" data-latex=\"n_{1}= 1.500\" data-tekst=\"n_1 = 1.500\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>n<\/mi><mn>1<\/mn><\/msub><\/mrow><mo>=<\/mo><mrow><mn>1.500<\/mn><\/mrow><\/mrow><\/math><\/span> o/min. <span class=\"mn-formel\" data-latex=\"s= \\frac{1.500-1.440}{1.500}= 0{,}04= 4\\%\" data-tekst=\"s = (1.500 − 1.440) / 1.500 = 0,04 = 4 %\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>s<\/mi><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mrow><mn>1.500<\/mn><mo>−<\/mo><mn>1.440<\/mn><\/mrow><\/mrow><mn>1.500<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mn>0,04<\/mn><\/mrow><mo>=<\/mo><mrow><mrow><mn>4<\/mn><mi mathvariant=\"normal\">%<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "Slip regnes i forhold til den synkrone hastighed.", "emne": "Asynkronmotor"}, {"q": "Hvad er rotorfrekvensen i samme motor? (Hz)", "tal": 2.0, "tol": 0.05, "enhed": "Hz", "losning": "<span class=\"mn-formel\" data-latex=\"f_{2}= s\\cdot f_{1}= 0{,}04\\cdot 50= 2\\,\\mathrm{Hz}\" data-tekst=\"f_2 = s · f_1 = 0,04 · 50 = 2 Hz\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>f<\/mi><mn>2<\/mn><\/msub><\/mrow><mo>=<\/mo><mrow><mrow><mi>s<\/mi><mo>·<\/mo><msub><mi>f<\/mi><mn>1<\/mn><\/msub><\/mrow><\/mrow><mo>=<\/mo><mrow><mrow><mn>0,04<\/mn><mo>·<\/mo><mn>50<\/mn><\/mrow><\/mrow><mo>=<\/mo><mrow><mrow><mn>2<\/mn><mspace width=\"0.2em\"/><mi>Hz<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "Rotorfrekvensen er lav i drift og 50 Hz ved start.", "emne": "Asynkronmotor"}, {"q": "En motor afgiver 1.500 W ved 1.440 o/min. Hvad er momentet? (Nm, 1 decimal)", "tal": 9.9, "tol": 0.1, "enhed": "Nm", "losning": "<span class=\"mn-formel\" data-latex=\"M= \\frac{9{,}55\\cdot P_{2}}{n}= \\frac{9{,}55\\cdot 1.500}{1.440}= 9{,}95\\,\\mathrm{Nm}\" data-tekst=\"M = 9,55 · P_2 / n = 9,55 · 1.500 / 1.440 = 9,95 Nm\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>M<\/mi><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mn>9,55<\/mn><mo>·<\/mo><msub><mi>P<\/mi><mn>2<\/mn><\/msub><\/mrow><mi>n<\/mi><\/mfrac><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mn>9,55<\/mn><mo>·<\/mo><mn>1.500<\/mn><\/mrow><mn>1.440<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mrow><mn>9,95<\/mn><mspace width=\"0.2em\"/><mi>Nm<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "<span class=\"mn-formel\" data-latex=\"9{,}55= \\frac{60}{2\\pi }\" data-tekst=\"9,55 = 60 / (2π)\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mn>9,55<\/mn><\/mrow><mo>=<\/mo><mrow><mfrac><mn>60<\/mn><mrow><mrow><mrow><mn>2<\/mn><mi>π<\/mi><\/mrow><\/mrow><\/mrow><\/mfrac><\/mrow><\/mrow><\/math><\/span>.", "emne": "Asynkronmotor"}, {"q": "Luftgabseffekten er 1.700 W og slippet 4 %. Hvad er rotorkobbertabet? (W)", "tal": 68.0, "tol": 1.0, "enhed": "W", "losning": "<span class=\"mn-formel\" data-latex=\"P_{\\mathrm{Cu2}}= s\\cdot P_{δ}= 0{,}04\\cdot 1.700= 68\\,\\mathrm{W}\" data-tekst=\"P_Cu2 = s · P_δ = 0,04 · 1.700 = 68 W\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>P<\/mi><mi mathvariant=\"normal\">Cu2<\/mi><\/msub><\/mrow><mo>=<\/mo><mrow><mrow><mi>s<\/mi><mo>·<\/mo><msub><mi>P<\/mi><mi>δ<\/mi><\/msub><\/mrow><\/mrow><mo>=<\/mo><mrow><mrow><mn>0,04<\/mn><mo>·<\/mo><mn>1.700<\/mn><\/mrow><\/mrow><mo>=<\/mo><mrow><mrow><mn>68<\/mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">W<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "Jo større slip, jo større rotortab.", "emne": "Asynkronmotor"}, {"valg": ["Det falder 10 %", "Det falder ca. 19 %", "Det er uændret", "Det stiger"], "rigtig": 1, "q": "Spændingen falder 10 %. Hvad sker der med motorens moment?", "f": "<span class=\"mn-formel\" data-latex=\"M\\propto {U}^{2}\" data-tekst=\"M ∝ U²\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>M<\/mi><\/mrow><mo>∝<\/mo><mrow><msup><mi>U<\/mi><mn>2<\/mn><\/msup><\/mrow><\/mrow><\/math><\/span>, og <span class=\"mn-formel\" data-latex=\"{0{,}9}^{2}= 0{,}81\" data-tekst=\"0,9² = 0,81\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msup><mn>0,9<\/mn><mn>2<\/mn><\/msup><\/mrow><mo>=<\/mo><mrow><mn>0,81<\/mn><\/mrow><\/mrow><\/math><\/span>.", "emne": "Asynkronmotor"}, {"valg": ["Halv startstrøm og fuldt startmoment", "⅓ startstrøm og ⅓ startmoment", "⅓ startstrøm og fuldt startmoment", "<span class=\"mn-formel\" data-latex=\"\\sqrt{3}\" data-tekst=\"√3\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msqrt><mn>3<\/mn><\/msqrt><\/mrow><\/mrow><\/math><\/span> lavere strøm og uændret moment"], "rigtig": 1, "q": "Hvad giver stjerne-trekantstart i forhold til direkte start?", "f": "Viklingen får <span class=\"mn-formel\" data-latex=\"\\frac{1}{\\sqrt{3}}\" data-tekst=\"1/√3\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mfrac><mn>1<\/mn><msqrt><mn>3<\/mn><\/msqrt><\/mfrac><\/mrow><\/mrow><\/math><\/span> af spændingen, og strøm og moment i nettet falder begge til en tredjedel.", "emne": "Asynkronmotor"}, {"q": "<span class=\"mn-formel\" data-latex=\"P= 1{,}2\\,\\mathrm{kW}\" data-tekst=\"P = 1,2 kW\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>P<\/mi><\/mrow><mo>=<\/mo><mrow><mrow><mn>1,2<\/mn><mspace width=\"0.2em\"/><mi>kW<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>, cos φ skal hæves fra 0,65 til 0,95. Hvor stor <span class=\"mn-formel\" data-latex=\"Q_{C}\" data-tekst=\"Q_C\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>Q<\/mi><mi>C<\/mi><\/msub><\/mrow><\/mrow><\/math><\/span> kræves? (var, hele tal)", "tal": 1009.0, "tol": 10.0, "enhed": "var", "losning": "tan φ₁ = 1,169, tan φ₂ = 0,329. <span class=\"mn-formel\" data-latex=\"Q_{C}= 1.200\\cdot \\left(1{,}169-0{,}329\\right)= 1.009\" data-tekst=\"Q_C = 1.200 · (1,169 − 0,329) = 1.009\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>Q<\/mi><mi>C<\/mi><\/msub><\/mrow><mo>=<\/mo><mrow><mrow><mn>1.200<\/mn><mo>·<\/mo><mrow><mo fence=\"true\">(<\/mo><mrow><mrow><mn>1,169<\/mn><mo>−<\/mo><mn>0,329<\/mn><\/mrow><\/mrow><mo fence=\"true\">)<\/mo><\/mrow><\/mrow><\/mrow><mo>=<\/mo><mrow><mn>1.009<\/mn><\/mrow><\/mrow><\/math><\/span> var.", "f": "<span class=\"mn-formel\" data-latex=\"Q_{C}\" data-tekst=\"Q_C\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>Q<\/mi><mi>C<\/mi><\/msub><\/mrow><\/mrow><\/math><\/span> er forskellen i reaktiv effekt før og efter.", "emne": "Asynkronmotor"}, {"q": "Samme <span class=\"mn-formel\" data-latex=\"Q_{C}\" data-tekst=\"Q_C\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>Q<\/mi><mi>C<\/mi><\/msub><\/mrow><\/mrow><\/math><\/span> leveres af et Y-koblet batteri på 3 × 400 V. Hvad er C pr. fase? (µF, 1 decimal)", "tal": 20.2, "tol": 0.3, "enhed": "µF", "losning": "<span class=\"mn-formel\" data-latex=\"C_{Y}= \\frac{Q_{C}}{3\\cdot \\omega \\cdot {U_{f}}^{2}}= \\frac{1.009}{3\\cdot 314{,}16\\cdot {230}^{2}}= 20{,}2\\,\\mathrm{µF}\" data-tekst=\"C_Y = Q_C / (3 · ω · U_f²) = 1.009 / (3 · 314,16 · 230²) = 20,2 µF\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>C<\/mi><mi>Y<\/mi><\/msub><\/mrow><mo>=<\/mo><mrow><mfrac><msub><mi>Q<\/mi><mi>C<\/mi><\/msub><mrow><mrow><mrow><mn>3<\/mn><mo>·<\/mo><mi>ω<\/mi><mo>·<\/mo><msubsup><mi>U<\/mi><mi>f<\/mi><mn>2<\/mn><\/msubsup><\/mrow><\/mrow><\/mrow><\/mfrac><\/mrow><mo>=<\/mo><mrow><mfrac><mn>1.009<\/mn><mrow><mrow><mrow><mn>3<\/mn><mo>·<\/mo><mn>314,16<\/mn><mo>·<\/mo><msup><mn>230<\/mn><mn>2<\/mn><\/msup><\/mrow><\/mrow><\/mrow><\/mfrac><\/mrow><mo>=<\/mo><mrow><mrow><mn>20,2<\/mn><mspace width=\"0.2em\"/><mi>µF<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "I Δ ville det kun kræve en tredjedel, ca. 6,7 µF.", "emne": "Asynkronmotor"}, {"valg": ["Ved at bytte fase og nul i stikket", "Ved at bytte tilledningerne på enten hoved- eller hjælpeviklingen", "Ved at fjerne kondensatoren", "Det kan ikke lade sig gøre"], "rigtig": 1, "q": "Hvordan vender du omdrejningsretningen på en 1-faset kondensatormotor?", "f": "Det er faseforskydningen mellem de to viklinger, der bestemmer retningen.", "emne": "Asynkronmotor"}];
 const NOGLE = "mn-el2-asynkron", SAMLET = "" === "1";
 const q = new URLSearchParams(location.search);
 

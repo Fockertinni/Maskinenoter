@@ -1,7 +1,7 @@
 id: vedligehold-eksamen
-navn: Alt du skal bruge til eksamen: Tilstandsbaseret vedligehold
+navn: Guide til eksamen: Tilstandsbaseret vedligehold
 ikon: vedligehold
-intro: Det du skal kunne forklare, de spørgsmål du kan forvente, og hvordan du kobler emnet til resten af faget.
+intro: Det du skal kunne forklare, samt de spørgsmål du kan forvente, og hvordan du kobler emnet til resten af faget.
 ---
 # Noter
 

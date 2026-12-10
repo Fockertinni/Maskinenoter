@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -152,14 +162,14 @@ UV3 og UV10 var ikke med i materialet, så afsnittet bygger på kursets emnelist
 </tbody>
 </table>
 <p>Typiske målinger på el-anlæg: termografi, partielle udladninger, isolationsmodstand (megger, polarisationsindeks), vibrationsanalyse på motorer, strømsignaturanalyse og olieanalyse på transformere.</p>
-<details>
+<details class="mnr-kunadmin">
 <summary>Forudsig først: hvilken strategi passer til styremaskinens pumpemotor, og hvilken til en lille ventilator i et lagerrum?</summary>
 <p>Styremaskinen er kritisk, så den skal have tilstandsbaseret (eller mindst forebyggende) vedligehold. Ventilatoren er billig og ikke kritisk, så korrektiv vedligehold er fornuftigt: skift den, når den står af.</p>
 </details>
 <h2>Termografering</h2>
 <p>Et IR-kamera viser overfladetemperaturen. Dårlige forbindelser, overbelastede ledere, ubalance mellem faser og defekte sikringer bliver varmere end omgivelserne.</p>
 <ul>
-<li><strong>Mål under belastning</strong>, helst over 40 % af nominel last, fordi opvarmningen stiger med I².</li>
+<li><strong>Mål under belastning</strong>, helst over 40 % af nominel last, fordi opvarmningen stiger med <span class="mn-formel" data-latex="{I}^{2}" data-tekst="I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow></mrow></math></span>.</li>
 <li><strong>Sammenlign</strong> samme punkt på de tre faser (ΔT mellem faser) og mod referencen eller omgivelsen.</li>
 <li><strong>Emissivitet:</strong> blanke metaloverflader reflekterer og viser en forkert (for lav) temperatur. Indstil emissiviteten, eller mål på isolering, tape eller maling.</li>
 <li><strong>Tavlelåger</strong> skal ofte åbnes, fordi IR ikke går gennem glas og plast. Det kræver sikkerhed for arbejde nær spændingsførende dele, eller IR-vinduer.</li>
@@ -169,9 +179,9 @@ UV3 og UV10 var ikke med i materialet, så afsnittet bygger på kursets emnelist
 <p><strong>Faldgrube</strong>
 En blank kobberskinne kan se kold ud på kameraet, selvom den er varm. Det er emissiviteten, ikke temperaturen.</p>
 </blockquote>
-<details>
+<details class="mnr-kunadmin">
 <summary>Prøv selv: en forbindelse er 15 K varmere end de to andre faser ved 30 % last. Hvor varm ville den ca. være ved fuld last?</summary>
-<p>Opvarmningen følger I². Fra 30 % til 100 % stiger I² med (1 / 0,3)² ≈ 11. ΔT bliver altså ca. 11 · 15 ≈ 165 K. Derfor skal man måle ved høj last, eller regne op, før man vurderer alvoren.</p>
+<p>Opvarmningen følger <span class="mn-formel" data-latex="{I}^{2}" data-tekst="I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow></mrow></math></span>. Fra 30 % til 100 % stiger <span class="mn-formel" data-latex="{I}^{2}" data-tekst="I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow></mrow></math></span> med <span class="mn-formel" data-latex="{\left(\frac{1}{0{,}3}\right)}^{2}\approx 11" data-tekst="(1 / 0,3)² ≈ 11"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mrow><mo fence="true">(</mo><mrow><mrow><mfrac><mn>1</mn><mn>0,3</mn></mfrac></mrow></mrow><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><mo>≈</mo><mrow><mn>11</mn></mrow></mrow></math></span>. ΔT bliver altså ca. <span class="mn-formel" data-latex="11\cdot 15\approx 165\,\mathrm{K}" data-tekst="11 · 15 ≈ 165 K"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>11</mn><mo>·</mo><mn>15</mn></mrow></mrow><mo>≈</mo><mrow><mrow><mn>165</mn><mspace width="0.2em"/><mi mathvariant="normal">K</mi></mrow></mrow></mrow></math></span>. Derfor skal man måle ved høj last, eller regne op, før man vurderer alvoren.</p>
 </details>
 <h2>Partielle udladninger (PD)</h2>
 <p>Små elektriske udladninger, der kun delvist bryder isolationen igennem. De opstår typisk i luftlommer i støbt isolation, på overflader (krybestrømme) eller som korona ved skarpe kanter. PD nedbryder isolationen gradvist og ender i et fuldt gennemslag.</p>
@@ -180,7 +190,7 @@ En blank kobberskinne kan se kold ud på kameraet, selvom den er varm. Det er em
 <li>Måles online med HF-strømtransformere, koblingskondensatorer, TEV-sensorer (transient earth voltage) eller ultralyd.</li>
 <li><strong>Udviklingen over tid (trending) er vigtigere end en enkelt måling.</strong></li>
 </ul>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Test dig selv</h3>
 <ol>
 <li>Hvad er forskellen på forebyggende og tilstandsbaseret vedligehold?</li>
@@ -192,7 +202,7 @@ En blank kobberskinne kan se kold ud på kameraet, selvom den er varm. Det er em
 <summary>Svar</summary>
 <ol>
 <li>Forebyggende sker efter et fast interval uanset tilstand. Tilstandsbaseret sker, når målinger viser, at tilstanden er ved at blive dårligere.</li>
-<li>Varmeudviklingen følger I², så fejl ved lav last ser små ud.</li>
+<li>Varmeudviklingen følger <span class="mn-formel" data-latex="{I}^{2}" data-tekst="I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow></mrow></math></span>, så fejl ved lav last ser små ud.</li>
 <li>Den har lav emissivitet og reflekterer omgivelsernes stråling i stedet for at udsende sin egen.</li>
 <li>Niveauet afhænger af udstyret og målemetoden. Det er en stigning over tid, der viser, at isolationen nedbrydes.</li>
 </ol>
@@ -206,7 +216,7 @@ En blank kobberskinne kan se kold ud på kameraet, selvom den er varm. Det er em
   </section>
 </main>
 <script>
-const QUIZ = [{"valg": ["Udskift efter et fast antal driftstimer", "Grib ind, når målinger viser en udvikling", "Reparér, når det går i stykker", "Udskift alt ved hvert værftsophold"], "rigtig": 1, "q": "Hvilken strategi er tilstandsbaseret vedligehold?", "f": "CBM bygger på målinger af den faktiske tilstand.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["Fordi kameraet ellers ikke virker", "Fordi opvarmningen stiger med I², så fejl ved lav last er svære at se", "Fordi tavlen ellers er spændingsløs", "Fordi emissiviteten ændrer sig med lasten"], "rigtig": 1, "q": "Hvorfor bør termografering ske over ca. 40 % last?", "f": "En dårlig forbindelse afsætter I²R, som vokser kraftigt med strømmen.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["Skinnen er overdimensioneret", "Lav emissivitet, så kameraet ser reflekteret stråling", "Der løber ingen strøm", "Kameraet er defekt"], "rigtig": 1, "q": "En blank kobberskinne viser lav temperatur på IR-kameraet. Hvad er den mest sandsynlige forklaring?", "f": "Mål på tape, maling eller isolering, eller indstil emissiviteten.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["En fuld kortslutning gennem isolationen", "En lille udladning, der kun delvist bryder isolationen igennem", "En jordfejl i et IT-net", "En udladning af en kondensator"], "rigtig": 1, "q": "Hvad er en partiel udladning?", "f": "PD nedbryder isolationen gradvist og ender i et gennemslag.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["På 24 V styrestrøm", "På 230 V belysning", "På højspændingsgeneratorer, -motorer og -kabler (3,3–11 kV)", "På batterier"], "rigtig": 2, "q": "Hvor er PD-måling mest relevant om bord?", "f": "PD kræver høj feltstyrke i isolationen.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["Kun temperaturen", "Normalfoto, last, ΔT, vurdering af alvoren og anbefalet handling", "Kameraets serienummer", "Tavlens IP-klasse"], "rigtig": 1, "q": "Hvad skal en termograferingsrapport indeholde ud over IR-billedet?", "f": "Uden lasten og ΔT kan man ikke vurdere alvoren.", "emne": "Tilstandsbaseret vedligehold"}];
+const QUIZ = [{"valg": ["Udskift efter et fast antal driftstimer", "Grib ind, når målinger viser en udvikling", "Reparér, når det går i stykker", "Udskift alt ved hvert værftsophold"], "rigtig": 1, "q": "Hvilken strategi er tilstandsbaseret vedligehold?", "f": "CBM bygger på målinger af den faktiske tilstand.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["Fordi kameraet ellers ikke virker", "Fordi opvarmningen stiger med <span class=\"mn-formel\" data-latex=\"{I}^{2}\" data-tekst=\"I²\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msup><mi>I<\/mi><mn>2<\/mn><\/msup><\/mrow><\/mrow><\/math><\/span>, så fejl ved lav last er svære at se", "Fordi tavlen ellers er spændingsløs", "Fordi emissiviteten ændrer sig med lasten"], "rigtig": 1, "q": "Hvorfor bør termografering ske over ca. 40 % last?", "f": "En dårlig forbindelse afsætter <span class=\"mn-formel\" data-latex=\"{I}^{2}R\" data-tekst=\"I²R\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mrow><msup><mi>I<\/mi><mn>2<\/mn><\/msup><mi>R<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>, som vokser kraftigt med strømmen.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["Skinnen er overdimensioneret", "Lav emissivitet, så kameraet ser reflekteret stråling", "Der løber ingen strøm", "Kameraet er defekt"], "rigtig": 1, "q": "En blank kobberskinne viser lav temperatur på IR-kameraet. Hvad er den mest sandsynlige forklaring?", "f": "Mål på tape, maling eller isolering, eller indstil emissiviteten.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["En fuld kortslutning gennem isolationen", "En lille udladning, der kun delvist bryder isolationen igennem", "En jordfejl i et IT-net", "En udladning af en kondensator"], "rigtig": 1, "q": "Hvad er en partiel udladning?", "f": "PD nedbryder isolationen gradvist og ender i et gennemslag.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["På 24 V styrestrøm", "På 230 V belysning", "På højspændingsgeneratorer, -motorer og -kabler (3,3–11 kV)", "På batterier"], "rigtig": 2, "q": "Hvor er PD-måling mest relevant om bord?", "f": "PD kræver høj feltstyrke i isolationen.", "emne": "Tilstandsbaseret vedligehold"}, {"valg": ["Kun temperaturen", "Normalfoto, last, ΔT, vurdering af alvoren og anbefalet handling", "Kameraets serienummer", "Tavlens IP-klasse"], "rigtig": 1, "q": "Hvad skal en termograferingsrapport indeholde ud over IR-billedet?", "f": "Uden lasten og ΔT kan man ikke vurdere alvoren.", "emne": "Tilstandsbaseret vedligehold"}];
 const NOGLE = "mn-el2-vedligehold", SAMLET = "" === "1";
 const q = new URLSearchParams(location.search);
 

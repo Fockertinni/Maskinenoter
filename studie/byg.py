@@ -15,7 +15,7 @@ Laver:
 
 Mapperne noter/<fag>/ hører til faget med samme id i index.html. modeller/el2/ hører til el2.
 """
-import json, re, sys
+import copy, json, re, sys
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -25,6 +25,11 @@ MAPPER = {"modeller/el2": "el2"}   # mapper hvis navn ikke er fagets id
 
 
 def tekst(el):
+    # formler (MathML fra noter/kilde/wordmat.py) søges på deres oprindelige tekst, fx "U_L = √3 · U_f"
+    if el.select_one(".mn-formel[data-tekst]"):
+        el = copy.copy(el)
+    for f in el.select(".mn-formel[data-tekst]"):
+        f.replace_with(f["data-tekst"])
     return re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
 
 

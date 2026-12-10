@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -170,27 +180,27 @@ UV-materialet var ikke med i materialet, så afsnittet bygger på kursets emneli
 <p>Candela er SI-grundenhed: stråling ved 540 THz (grønt lys, hvor øjet er mest følsomt) med 1/683 W pr. steradian.</p>
 <h2>Fotometriske love</h2>
 <p><strong>Afstandskvadratloven</strong> (punktformig kilde, lyset rammer vinkelret):</p>
-<pre class="formel">E = I / r²</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="E= \frac{I}{{r}^{2}}" data-tekst="E = I / r²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mfrac><mi>I</mi><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span></pre>
 
 <p><strong>Cosinusloven</strong> (lyset rammer fladen skråt med vinklen α fra fladens normal):</p>
-<pre class="formel">E = I · cos α / r²        E_vandret = I · cos³α / h²</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="E= \frac{I\cdot \,\cos\,\alpha }{{r}^{2}}" data-tekst="E = I · cos α / r²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span>        <span class="mn-formel" data-latex="E_{\mathrm{vandret}}= \frac{I\cdot \,{\cos}^{3}\,\alpha }{{h}^{2}}" data-tekst="E_vandret = I · cos³α / h²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi mathvariant="normal">vandret</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>3</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span></pre>
 
-<p>Den sidste form bruges, når lampen hænger i højden h over et vandret bord: r = h / cos α, så r² = h² / cos²α.</p>
-<details>
+<p>Den sidste form bruges, når lampen hænger i højden h over et vandret bord: <span class="mn-formel" data-latex="r= \frac{h}{\,\cos\,\alpha }" data-tekst="r = h / cos α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>r</mi></mrow><mo>=</mo><mrow><mfrac><mi>h</mi><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mfrac></mrow></mrow></math></span>, så <span class="mn-formel" data-latex="{r}^{2}= \frac{{h}^{2}}{\,{\cos}^{2}\,\alpha }" data-tekst="r² = h² / cos²α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><mfrac><msup><mi>h</mi><mn>2</mn></msup><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>2</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mfrac></mrow></mrow></math></span>.</p>
+<details class="mnr-kunadmin">
 <summary>Forudsig først: lampen hejses fra 2 m til 4 m over bordet. Hvad sker der med E lige under lampen?</summary>
-<p>Den falder til en fjerdedel, fordi E = I / h². Prøv i modellen, og se også hvordan E falder, når du går til siden.</p>
+<p>Den falder til en fjerdedel, fordi <span class="mn-formel" data-latex="E= \frac{I}{{h}^{2}}" data-tekst="E = I / h²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mfrac><mi>I</mi><msup><mi>h</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span>. Prøv i modellen, og se også hvordan E falder, når du går til siden.</p>
 </details>
 <div class="m" data-m="lys"></div>
 
 <p><strong>Gennemsnitlig belysning i et rum:</strong></p>
-<pre class="formel">E_m = n · Φ · UF · MF / A</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="E_{m}= \frac{n\cdot \Phi \cdot \mathrm{UF}\cdot \mathrm{MF}}{A}" data-tekst="E_m = n · Φ · UF · MF / A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>n</mi><mo>·</mo><mi>Φ</mi><mo>·</mo><mi>UF</mi><mo>·</mo><mi>MF</mi></mrow><mi>A</mi></mfrac></mrow></mrow></math></span></pre>
 
 <p>n er antal lyskilder, UF udnyttelsesfaktoren (hvor meget af lyset der når arbejdsfladen), MF vedligeholdelsesfaktoren (snavs og aldring) og A arealet.</p>
-<h3>Gennemregnet eksempel</h3>
-<p>Et værksted på 60 m² har 12 armaturer med 4.000 lm hver. UF = 0,6 og MF = 0,8. Hvad er E_m? Regn først.</p>
-<details>
+<h3 class="mnr-kunadmin">Gennemregnet eksempel</h3>
+<p class="mnr-kunadmin">Et værksted på <span class="mn-formel" data-latex="60{m}^{2}" data-tekst="60 m²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>60</mn><msup><mi>m</mi><mn>2</mn></msup></mrow></mrow></mrow></math></span> har 12 armaturer med 4.000 lm hver. <span class="mn-formel" data-latex="\mathrm{UF}= 0{,}6" data-tekst="UF = 0,6"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>UF</mi></mrow><mo>=</mo><mrow><mn>0,6</mn></mrow></mrow></math></span> og <span class="mn-formel" data-latex="\mathrm{MF}= 0{,}8" data-tekst="MF = 0,8"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>MF</mi></mrow><mo>=</mo><mrow><mn>0,8</mn></mrow></mrow></math></span>. Hvad er <span class="mn-formel" data-latex="E_{m}" data-tekst="E_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow></mrow></math></span>? Regn først.</p>
+<details class="mnr-kunadmin">
 <summary>Vis udregning</summary>
-<p>E_m = 12 · 4.000 · 0,6 · 0,8 / 60 = 23.040 / 60 = 384 lx.</p>
+<p><span class="mn-formel" data-latex="E_{m}= \frac{12\cdot 4.000\cdot 0{,}6\cdot 0{,}8}{60}= \frac{23.040}{60}= 384\,\mathrm{lx}" data-tekst="E_m = 12 · 4.000 · 0,6 · 0,8 / 60 = 23.040 / 60 = 384 lx"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mn>12</mn><mo>·</mo><mn>4.000</mn><mo>·</mo><mn>0,6</mn><mo>·</mo><mn>0,8</mn></mrow><mn>60</mn></mfrac></mrow><mo>=</mo><mrow><mfrac><mn>23.040</mn><mn>60</mn></mfrac></mrow><mo>=</mo><mrow><mrow><mn>384</mn><mspace width="0.2em"/><mi>lx</mi></mrow></mrow></mrow></math></span>.</p>
 </details>
 <h2>Lyskilder</h2>
 <table>
@@ -231,11 +241,11 @@ UV-materialet var ikke med i materialet, så afsnittet bygger på kursets emneli
 <p><strong>Stroboskopeffekt</strong>
 Lys, der flimrer med 100 Hz, kan få roterende maskiner til at se stillestående ud. Det er farligt i et maskinrum. Undgås med elektronisk forkobling eller ved at fordele armaturerne på tre faser.</p>
 </blockquote>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Test dig selv</h3>
 <ol>
 <li>Hvad er forskellen på lumen, candela og lux?</li>
-<li>Hvorfor indgår cos³α og ikke cos α, når lampen hænger over et vandret bord?</li>
+<li>Hvorfor indgår <span class="mn-formel" data-latex="\,{\cos}^{3}\,\alpha " data-tekst="cos³α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>3</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow></mrow></math></span> og ikke cos α, når lampen hænger over et vandret bord?</li>
 <li>Hvorfor har et lysstofrør med konventionel forkobling dårlig cos φ?</li>
 <li>Hvordan undgår man stroboskopeffekt i et maskinrum?</li>
 </ol>
@@ -243,24 +253,24 @@ Lys, der flimrer med 100 Hz, kan få roterende maskiner til at se stillestående
 <summary>Svar</summary>
 <ol>
 <li>Lumen er den samlede lysmængde, candela er lysstyrken i én retning (lm pr. steradian), og lux er hvor meget lys der rammer en flade (lm/m²).</li>
-<li>Én cos α kommer fra den skrå indfaldsvinkel. De to andre kommer fra, at afstanden r er større end h: r² = h² / cos²α.</li>
+<li>Én cos α kommer fra den skrå indfaldsvinkel. De to andre kommer fra, at afstanden r er større end h: <span class="mn-formel" data-latex="{r}^{2}= \frac{{h}^{2}}{\,{\cos}^{2}\,\alpha }" data-tekst="r² = h² / cos²α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><mfrac><msup><mi>h</mi><mn>2</mn></msup><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>2</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mfrac></mrow></mrow></math></span>.</li>
 <li>Forkoblingsspolen er en induktiv last, der trækker reaktiv strøm.</li>
 <li>Elektronisk forkobling (højfrekvent drift) eller ved at fordele armaturerne på tre faser, så flimmeret ikke er i takt.</li>
 </ol>
 </details>
 </div></section>
   <section class="del" id="d-formler" role="tabpanel"><h3>Enheder</h3>
-<pre class="formel">1 cd  = 1 lm/sr
-1 lx  = 1 lm/m²
-η     = Φ / P            (lm/W)</pre>
+<pre class="formel wm">1 cd  <span class="mn-formel" data-latex="\frac{=1\,\mathrm{lm}}{sr}" data-tekst="= 1 lm/sr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mo>=</mo><mrow><mn>1</mn><mspace width="0.2em"/><mi>lm</mi></mrow></mrow><mrow><mi>s</mi><mi>r</mi></mrow></mfrac></mrow></mrow></math></span>
+1 lx  <span class="mn-formel" data-latex="\frac{=1\,\mathrm{lm}}{{m}^{2}}" data-tekst="= 1 lm/m²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mo>=</mo><mrow><mn>1</mn><mspace width="0.2em"/><mi>lm</mi></mrow></mrow><msup><mi>m</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span>
+η     <span class="mn-formel" data-latex="\frac{=\Phi }{P}" data-tekst="= Φ / P"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mo>=</mo><mi>Φ</mi></mrow><mi>P</mi></mfrac></mrow></mrow></math></span>            <span class="mn-formel" data-latex="\left(\frac{lm}{W}\right)" data-tekst="(lm/W)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mo fence="true">(</mo><mrow><mrow><mfrac><mrow><mi>l</mi><mi>m</mi></mrow><mi>W</mi></mfrac></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></math></span></pre>
 
 <h3>Punktkilde</h3>
-<pre class="formel">E = I / r²                   (vinkelret indfald)
-E = I · cos α / r²           (skråt indfald)
-E_vandret = I · cos³α / h²   (lampe i højden h)</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="E= \frac{I}{{r}^{2}}" data-tekst="E = I / r²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mfrac><mi>I</mi><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span>                   (vinkelret indfald)
+<span class="mn-formel" data-latex="E= \frac{I\cdot \,\cos\,\alpha }{{r}^{2}}" data-tekst="E = I · cos α / r²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span>           (skråt indfald)
+<span class="mn-formel" data-latex="E_{\mathrm{vandret}}= \frac{I\cdot \,{\cos}^{3}\,\alpha }{{h}^{2}}" data-tekst="E_vandret = I · cos³α / h²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi mathvariant="normal">vandret</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>3</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span>   (lampe i højden h)</pre>
 
 <h3>Rumbelysning</h3>
-<pre class="formel">E_m = n · Φ · UF · MF / A</pre></section>
+<pre class="formel wm"><span class="mn-formel" data-latex="E_{m}= \frac{n\cdot \Phi \cdot \mathrm{UF}\cdot \mathrm{MF}}{A}" data-tekst="E_m = n · Φ · UF · MF / A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>n</mi><mo>·</mo><mi>Φ</mi><mo>·</mo><mi>UF</mi><mo>·</mo><mi>MF</mi></mrow><mi>A</mi></mfrac></mrow></mrow></math></span></pre></section>
   <section class="del" id="d-quiz" role="tabpanel">
     <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
     <div id="quiz"></div>
@@ -268,7 +278,7 @@ E_vandret = I · cos³α / h²   (lampe i højden h)</pre>
   </section>
 </main>
 <script>
-const QUIZ = [{"valg": ["Lumen", "Candela", "Lux", "cd/m²"], "rigtig": 2, "q": "Hvilken enhed har belysningsstyrke?", "f": "Lux er lumen pr. kvadratmeter, altså hvor meget lys der rammer en flade.", "emne": "Lysteknik"}, {"q": "En lampe med I = 1.000 cd hænger 2 m over bordet. Hvad er E lige under lampen? (lx)", "tal": 250.0, "tol": 1.0, "enhed": "lx", "losning": "E = I / h² = 1.000 / 2² = 250 lx.", "f": "Afstandskvadratloven.", "emne": "Lysteknik"}, {"q": "Samme lampe. Hvad er E på bordet 1,5 m til siden? (lx)", "tal": 128.0, "tol": 1.0, "enhed": "lx", "losning": "r = √(2² + 1,5²) = 2,5 m, cos α = 2 / 2,5 = 0,8. E = 1.000 · 0,8³ / 2² = 1.000 · 0,512 / 4 = 128 lx.", "f": "E falder både fordi afstanden vokser, og fordi lyset rammer skråt.", "emne": "Lysteknik"}, {"q": "Et rum på 60 m² har 12 armaturer à 4.000 lm, UF = 0,6 og MF = 0,8. Hvad er E_m? (lx)", "tal": 384.0, "tol": 1.0, "enhed": "lx", "losning": "E_m = 12 · 4.000 · 0,6 · 0,8 / 60 = 384 lx.", "f": "MF tager højde for snavs og aldring af lyskilderne.", "emne": "Lysteknik"}, {"valg": ["Glødelampe", "Halogen", "Lysstofrør", "LED"], "rigtig": 3, "q": "Hvilken lyskilde har det højeste lysudbytte?", "f": "LED ligger på ca. 100–200 lm/W.", "emne": "Lysteknik"}, {"valg": ["50", "65", "80", "100"], "rigtig": 2, "q": "Hvad er den mindste anbefalede farvegengivelse (Ra) på en arbejdsplads?", "f": "Ra ≥ 80.", "emne": "Lysteknik"}, {"valg": ["Den giver hovedpine", "Roterende maskiner kan se ud, som om de står stille", "Den overbelaster nullen", "Den ødelægger lysstofrørene"], "rigtig": 1, "q": "Hvorfor er stroboskopeffekt farlig i et maskinrum?", "f": "Lys, der flimrer med 100 Hz, kan \"fryse\" en aksel, der drejer med et multiplum af frekvensen.", "emne": "Lysteknik"}];
+const QUIZ = [{"valg": ["Lumen", "Candela", "Lux", "cd/m²"], "rigtig": 2, "q": "Hvilken enhed har belysningsstyrke?", "f": "Lux er lumen pr. kvadratmeter, altså hvor meget lys der rammer en flade.", "emne": "Lysteknik"}, {"q": "En lampe med <span class=\"mn-formel\" data-latex=\"I= 1.000\\,\\mathrm{cd}\" data-tekst=\"I = 1.000 cd\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>I<\/mi><\/mrow><mo>=<\/mo><mrow><mrow><mn>1.000<\/mn><mspace width=\"0.2em\"/><mi>cd<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span> hænger 2 m over bordet. Hvad er E lige under lampen? (lx)", "tal": 250.0, "tol": 1.0, "enhed": "lx", "losning": "<span class=\"mn-formel\" data-latex=\"E= \\frac{I}{{h}^{2}}= \\frac{1.000}{{2}^{2}}= 250\\,\\mathrm{lx}\" data-tekst=\"E = I / h² = 1.000 / 2² = 250 lx\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>E<\/mi><\/mrow><mo>=<\/mo><mrow><mfrac><mi>I<\/mi><msup><mi>h<\/mi><mn>2<\/mn><\/msup><\/mfrac><\/mrow><mo>=<\/mo><mrow><mfrac><mn>1.000<\/mn><msup><mn>2<\/mn><mn>2<\/mn><\/msup><\/mfrac><\/mrow><mo>=<\/mo><mrow><mrow><mn>250<\/mn><mspace width=\"0.2em\"/><mi>lx<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "Afstandskvadratloven.", "emne": "Lysteknik"}, {"q": "Samme lampe. Hvad er E på bordet 1,5 m til siden? (lx)", "tal": 128.0, "tol": 1.0, "enhed": "lx", "losning": "<span class=\"mn-formel\" data-latex=\"r= \\sqrt{{2}^{2}+{1{,}5}^{2}}= 2{,}5\\,\\mathrm{m}\" data-tekst=\"r = √(2² + 1,5²) = 2,5 m\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>r<\/mi><\/mrow><mo>=<\/mo><mrow><msqrt><mrow><mrow><msup><mn>2<\/mn><mn>2<\/mn><\/msup><mo>+<\/mo><msup><mn>1,5<\/mn><mn>2<\/mn><\/msup><\/mrow><\/mrow><\/msqrt><\/mrow><mo>=<\/mo><mrow><mrow><mn>2,5<\/mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">m<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>, <span class=\"mn-formel\" data-latex=\"\\,\\cos\\,\\alpha = \\frac{2}{2{,}5}= 0{,}8\" data-tekst=\"cos α = 2 / 2,5 = 0,8\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mrow><mspace width=\"0.17em\"/><mi>cos<\/mi><mo>&#x2061;<\/mo><mspace width=\"0.17em\"/><mi>α<\/mi><\/mrow><\/mrow><mo>=<\/mo><mrow><mfrac><mn>2<\/mn><mn>2,5<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mn>0,8<\/mn><\/mrow><\/mrow><\/math><\/span>. <span class=\"mn-formel\" data-latex=\"E= \\frac{1.000\\cdot {0{,}8}^{3}}{{2}^{2}}= \\frac{1.000\\cdot 0{,}512}{4}= 128\\,\\mathrm{lx}\" data-tekst=\"E = 1.000 · 0,8³ / 2² = 1.000 · 0,512 / 4 = 128 lx\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>E<\/mi><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mn>1.000<\/mn><mo>·<\/mo><msup><mn>0,8<\/mn><mn>3<\/mn><\/msup><\/mrow><msup><mn>2<\/mn><mn>2<\/mn><\/msup><\/mfrac><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mn>1.000<\/mn><mo>·<\/mo><mn>0,512<\/mn><\/mrow><mn>4<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mrow><mn>128<\/mn><mspace width=\"0.2em\"/><mi>lx<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "E falder både fordi afstanden vokser, og fordi lyset rammer skråt.", "emne": "Lysteknik"}, {"q": "Et rum på <span class=\"mn-formel\" data-latex=\"60{m}^{2}\" data-tekst=\"60 m²\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mrow><mn>60<\/mn><msup><mi>m<\/mi><mn>2<\/mn><\/msup><\/mrow><\/mrow><\/mrow><\/math><\/span> har 12 armaturer à 4.000 lm, <span class=\"mn-formel\" data-latex=\"\\mathrm{UF}= 0{,}6\" data-tekst=\"UF = 0,6\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>UF<\/mi><\/mrow><mo>=<\/mo><mrow><mn>0,6<\/mn><\/mrow><\/mrow><\/math><\/span> og <span class=\"mn-formel\" data-latex=\"\\mathrm{MF}= 0{,}8\" data-tekst=\"MF = 0,8\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>MF<\/mi><\/mrow><mo>=<\/mo><mrow><mn>0,8<\/mn><\/mrow><\/mrow><\/math><\/span>. Hvad er <span class=\"mn-formel\" data-latex=\"E_{m}\" data-tekst=\"E_m\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>E<\/mi><mi>m<\/mi><\/msub><\/mrow><\/mrow><\/math><\/span>? (lx)", "tal": 384.0, "tol": 1.0, "enhed": "lx", "losning": "<span class=\"mn-formel\" data-latex=\"E_{m}= \\frac{12\\cdot 4.000\\cdot 0{,}6\\cdot 0{,}8}{60}= 384\\,\\mathrm{lx}\" data-tekst=\"E_m = 12 · 4.000 · 0,6 · 0,8 / 60 = 384 lx\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>E<\/mi><mi>m<\/mi><\/msub><\/mrow><mo>=<\/mo><mrow><mfrac><mrow><mn>12<\/mn><mo>·<\/mo><mn>4.000<\/mn><mo>·<\/mo><mn>0,6<\/mn><mo>·<\/mo><mn>0,8<\/mn><\/mrow><mn>60<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mrow><mn>384<\/mn><mspace width=\"0.2em\"/><mi>lx<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "MF tager højde for snavs og aldring af lyskilderne.", "emne": "Lysteknik"}, {"valg": ["Glødelampe", "Halogen", "Lysstofrør", "LED"], "rigtig": 3, "q": "Hvilken lyskilde har det højeste lysudbytte?", "f": "LED ligger på ca. 100–200 lm/W.", "emne": "Lysteknik"}, {"valg": ["50", "65", "80", "100"], "rigtig": 2, "q": "Hvad er den mindste anbefalede farvegengivelse (Ra) på en arbejdsplads?", "f": "Ra ≥ 80.", "emne": "Lysteknik"}, {"valg": ["Den giver hovedpine", "Roterende maskiner kan se ud, som om de står stille", "Den overbelaster nullen", "Den ødelægger lysstofrørene"], "rigtig": 1, "q": "Hvorfor er stroboskopeffekt farlig i et maskinrum?", "f": "Lys, der flimrer med 100 Hz, kan \"fryse\" en aksel, der drejer med et multiplum af frekvensen.", "emne": "Lysteknik"}];
 const NOGLE = "mn-el2-lys", SAMLET = "" === "1";
 const q = new URLSearchParams(location.search);
 

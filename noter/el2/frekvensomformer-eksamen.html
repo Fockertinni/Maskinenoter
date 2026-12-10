@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Alt du skal bruge til eksamen: Frekvensomformer · Elektroteknik 2 · Maskinenoter</title>
+<title>Guide til eksamen: Frekvensomformer · Elektroteknik 2 · Maskinenoter</title>
 <link rel="stylesheet" href="../../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
 <!-- Bygget af noter/kilde/byg.py. Ret i kildefilen i noter/kilde/, ikke her. -->
 <style>
@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -116,8 +126,8 @@ details[open] { padding-bottom: .8rem; }
 </div></header>
 <main>
   <p class="kicker">Elektroteknik 2</p>
-  <h1>Alt du skal bruge til eksamen: Frekvensomformer</h1>
-  <p class="intro">De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.</p>
+  <h1>Guide til eksamen: Frekvensomformer</h1>
+  <p class="intro">De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.</p>
   <section class="del" id="d-noter" role="tabpanel"><blockquote>
 <p><strong>Sådan foregår eksamen</strong>
 Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstrømslaboratoriet. Egne noter og rapporter må ikke medbringes, så alt herunder skal sidde i hovedet.</p>
@@ -135,17 +145,17 @@ Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstr
 <tbody>
 <tr>
 <td>1</td>
-<td>U_DC ≈ √2 · U_L ≈ 540–565 V</td>
+<td><span class="mn-formel" data-latex="U_{\mathrm{DC}}\approx \sqrt{2}\cdot U_{L}" data-tekst="U_DC ≈ √2 · U_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi mathvariant="normal">DC</mi></msub></mrow><mo>≈</mo><mrow><mrow><msqrt><mn>2</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub></mrow></mrow></mrow></math></span> ≈ 540–565 V</td>
 <td>Mellemkredsen på et 400 V-net</td>
 </tr>
 <tr>
 <td>2</td>
-<td>U_d = 1,35 · U_L · cos α</td>
+<td><span class="mn-formel" data-latex="U_{d}= 1{,}35\cdot U_{L}\cdot \,\cos\,\alpha " data-tekst="U_d = 1,35 · U_L · cos α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>d</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>1,35</mn><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow></mrow></mrow></math></span></td>
 <td>Styret 6-puls thyristorbro</td>
 </tr>
 <tr>
 <td>3</td>
-<td>n_2 = 60 · f / p · (1 − s)</td>
+<td><span class="mn-formel" data-latex="n_{2}= \frac{60\cdot f}{p}\cdot \left(1-s\right)" data-tekst="n_2 = 60 · f / p · (1 − s)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
 <td>Hastighed</td>
 </tr>
 <tr>
@@ -155,39 +165,39 @@ Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstr
 </tr>
 <tr>
 <td>5</td>
-<td>P ∝ n³</td>
+<td><span class="mn-formel" data-latex="P\propto {n}^{3}" data-tekst="P ∝ n³"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>∝</mo><mrow><msup><mi>n</mi><mn>3</mn></msup></mrow></mrow></math></span></td>
 <td>Pumper og blæsere (affinitetslovene)</td>
 </tr>
 <tr>
 <td>6</td>
-<td>h = 6k ± 1</td>
+<td><span class="mn-formel" data-latex="h= 6k\pm 1" data-tekst="h = 6k ± 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>h</mi></mrow><mo>=</mo><mrow><mrow><mn>6</mn><mi>k</mi></mrow><mo>±</mo><mn>1</mn></mrow></mrow></math></span></td>
 <td>6-puls: 5., 7., 11., 13. harmoniske</td>
 </tr>
 <tr>
 <td>7</td>
-<td>THD_i = √(Σ I_h²) / I_1 · 100 %</td>
+<td><span class="mn-formel" data-latex="\mathrm{THD}_{i}= \frac{\sqrt{\sum {I_{h}}^{2}}}{I_{1}}\cdot 100\%" data-tekst="THD_i = √(Σ I_h²) / I_1 · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>THD</mi><mi>i</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><msqrt><mrow><mrow><mrow><mo>∑</mo><msubsup><mi>I</mi><mi>h</mi><mn>2</mn></msubsup></mrow></mrow></mrow></msqrt><msub><mi>I</mi><mn>1</mn></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
 <td>Strømforvrængning</td>
 </tr>
 <tr>
 <td>8</td>
-<td>I_RMS = I_1 · √(1 + THD²)</td>
+<td><span class="mn-formel" data-latex="I_{\mathrm{RMS}}= I_{1}\cdot \sqrt{1+{\mathrm{THD}}^{2}}" data-tekst="I_RMS = I_1 · √(1 + THD²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>·</mo><msqrt><mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>THD</mi><mn>2</mn></msup></mrow></mrow></msqrt></mrow></mrow></mrow></math></span></td>
 <td>Den faktiske strøm</td>
 </tr>
 <tr>
 <td>9</td>
-<td>S² = P² + Q² + D², PF = cos φ_1 · I_1 / I_RMS</td>
+<td><span class="mn-formel" data-latex="{S}^{2}= {P}^{2}+{Q}^{2}+{D}^{2}" data-tekst="S² = P² + Q² + D²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup><mo>+</mo><msup><mi>D</mi><mn>2</mn></msup></mrow></mrow></math></span>, <span class="mn-formel" data-latex="\mathrm{PF}= \frac{\,\cos\,\varphi _{1}\cdot I_{1}}{I_{\mathrm{RMS}}}" data-tekst="PF = cos φ_1 · I_1 / I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>PF</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub></mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mfrac></mrow></mrow></math></span></td>
 <td>Effekter med harmoniske</td>
 </tr>
 <tr>
 <td>10</td>
-<td>η_samlet = η_FO · η_motor</td>
+<td><span class="mn-formel" data-latex="\eta _{\mathrm{samlet}}= \eta _{\mathrm{FO}}\cdot \eta _{\mathrm{motor}}" data-tekst="η_samlet = η_FO · η_motor"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">samlet</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">FO</mi></msub><mo>·</mo><msub><mi>η</mi><mi mathvariant="normal">motor</mi></msub></mrow></mrow></mrow></math></span></td>
 <td>Lab 8</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
 <p><strong>Fælden</strong>
-cos φ og effektfaktoren PF er <strong>ikke</strong> det samme ved harmoniske. En frekvensomformer kan have cos φ ≈ 1 og PF på 0,7.</p>
+cos φ og effektfaktoren PF er <strong>ikke</strong> det samme ved harmoniske. En frekvensomformer kan have <span class="mn-formel" data-latex="\,\cos\,\varphi \approx 1" data-tekst="cos φ ≈ 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>≈</mo><mrow><mn>1</mn></mrow></mrow></math></span> og PF på 0,7.</p>
 </blockquote>
 <h2>2 · Det du skal kunne forklare</h2>
 <h3>Halvlederne</h3>
@@ -223,7 +233,7 @@ cos φ og effektfaktoren PF er <strong>ikke</strong> det samme ved harmoniske. E
 </tbody>
 </table>
 <p><strong>Pointe:</strong> kun transistorer (IGBT) kan slukkes aktivt, derfor bruges de i vekselretteren.</p>
-<p><strong>Styret ensretning:</strong> tændvinklen α sænker middelspændingen. Over 90° bliver U_d negativ, og broen sender energi tilbage til nettet.</p>
+<p><strong>Styret ensretning:</strong> tændvinklen α sænker middelspændingen. Over 90° bliver <span class="mn-formel" data-latex="U_{d}" data-tekst="U_d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>d</mi></msub></mrow></mrow></math></span> negativ, og broen sender energi tilbage til nettet.</p>
 <h3>De fire dele</h3>
 <ol>
 <li><strong>Ensretter:</strong> 6-puls diodebro, laver pulserende DC.</li>
@@ -233,15 +243,15 @@ cos φ og effektfaktoren PF er <strong>ikke</strong> det samme ved harmoniske. E
 </ol>
 <p><strong>PWM:</strong> fast mellemkredsspænding, og pulsbredderne varieres i et kHz-mønster. Motorens induktans udglatter strømmen til næsten sinus.</p>
 <h3>Hastighedsregulering</h3>
-<p><strong>Pointe:</strong> U/f holdes konstant op til 50 Hz, så fluxen og momentet er konstant. Over 50 Hz feltsvækning.</p>
+<p><strong>Pointe:</strong> <span class="mn-formel" data-latex="\frac{U}{f}" data-tekst="U/f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mi>U</mi><mi>f</mi></mfrac></mrow></mrow></math></span> holdes konstant op til 50 Hz, så fluxen og momentet er konstant. Over 50 Hz feltsvækning.</p>
 <p><strong>Hvorfor:</strong> fluxen ∝ U / f. Lav frekvens med fuld spænding ville mætte motoren. Boost ved lav frekvens kompenserer spændingsfaldet i R1. Vektorstyring styrer flux og moment direkte.</p>
-<p><strong>Energi:</strong> pumper og blæsere: 20 % lavere hastighed giver ca. halv effekt (0,8³ = 0,51).</p>
+<p><strong>Energi:</strong> pumper og blæsere: 20 % lavere hastighed giver ca. halv effekt (<span class="mn-formel" data-latex="{0{,}8}^{3}= 0{,}51" data-tekst="0,8³ = 0,51"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mn>0,8</mn><mn>3</mn></msup></mrow><mo>=</mo><mrow><mn>0,51</mn></mrow></mrow></math></span>).</p>
 <h3>Lineære og ulineære forbrugere</h3>
 <p><strong>Pointe:</strong> en ensretter med kondensator leder kun, når netspændingen er højere end kondensatorens. Strømmen kommer i korte, høje pulser.</p>
 <h3>Harmoniske og THD</h3>
 <p><strong>Pointe:</strong> den pulserede strøm kan skrives som grundtonen plus harmoniske. En 6-puls ensretter giver 5., 7., 11., 13. osv.</p>
 <p><strong>Hvorfor ingen 3.:</strong> i et symmetrisk 3-ledernet er 3. harmoniske i fase i alle faser og har ingen vej uden nul.</p>
-<p><strong>Hvorfor THDu er størst i svage net:</strong> U_h = I_h · h · X_net. Et skib i ø-drift på én generator har stor X_net.</p>
+<p><strong>Hvorfor THDu er størst i svage net:</strong> <span class="mn-formel" data-latex="U_{h}= I_{h}\cdot h\cdot X_{\mathrm{net}}" data-tekst="U_h = I_h · h · X_net"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>h</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>I</mi><mi>h</mi></msub><mo>·</mo><mi>h</mi><mo>·</mo><msub><mi>X</mi><mi mathvariant="normal">net</mi></msub></mrow></mrow></mrow></math></span>. Et skib i ø-drift på én generator har stor <span class="mn-formel" data-latex="X_{\mathrm{net}}" data-tekst="X_net"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi mathvariant="normal">net</mi></msub></mrow></mrow></math></span>.</p>
 <p><strong>Konsekvenser:</strong> opvarmning, overbelastet nul (fra 1-fasede ulineære laster), resonans med kompenseringskondensatorer, fejl i elektronik og RCD'er.</p>
 <p><strong>Afhjælpning:</strong> DC- eller AC-spole, 12- eller 18-puls ensretter, passive og aktive filtre, Active Front End.</p>
 <h3>Ulemper ved frekvensomformere</h3>
@@ -257,16 +267,16 @@ cos φ og effektfaktoren PF er <strong>ikke</strong> det samme ved harmoniske. E
 <li><strong>Netstrømmen</strong> før omformeren: to korte pulser pr. halvperiode.</li>
 <li><strong>PWM-spændingen</strong> og den udglattede motorstrøm.</li>
 <li><strong>U/f-kurven</strong> med knæk ved 50 Hz og boost ved lav frekvens.</li>
-<li><strong>Effektflowet</strong> i Lab 8 med η_FO og η_motor.</li>
+<li><strong>Effektflowet</strong> i Lab 8 med <span class="mn-formel" data-latex="\eta _{\mathrm{FO}}" data-tekst="η_FO"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">FO</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="\eta _{\mathrm{motor}}" data-tekst="η_motor"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">motor</mi></msub></mrow></mrow></math></span>.</li>
 </ol>
 <h2>4 · Spørgsmål du kan forvente</h2>
 <details>
-<summary>Hvorfor er I_RMS før omformeren anderledes end efter?</summary>
+<summary>Hvorfor er <span class="mn-formel" data-latex="I_{\mathrm{RMS}}" data-tekst="I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mrow></mrow></math></span> før omformeren anderledes end efter?</summary>
 <p>Før omformeren er strømmen pulseret og rig på harmoniske. Efter er den næsten sinusformet, og i tomgang er den mest motorens magnetiseringsstrøm, som omformeren leverer fra mellemkredsen. Den reaktive strøm går ikke gennem nettet.</p>
 </details>
 <details>
-<summary>I_5 = 20 %, I_7 = 14 %, I_11 = 9 %, I_13 = 7 %. Hvad er THDi?</summary>
-<p>√(400 + 196 + 81 + 49) = √726 = 26,9 %.</p>
+<summary><span class="mn-formel" data-latex="I_{5}= 20\%" data-tekst="I_5 = 20 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>5</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>20</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="I_{7}= 14\%" data-tekst="I_7 = 14 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>7</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>14</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="I_{11}= 9\%" data-tekst="I_11 = 9 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>11</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>9</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="I_{13}= 7\%" data-tekst="I_13 = 7 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>13</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>7</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span>. Hvad er THDi?</summary>
+<p><span class="mn-formel" data-latex="\sqrt{400+196+81+49}= \sqrt{726}= 26{,}9\%" data-tekst="√(400 + 196 + 81 + 49) = √726 = 26,9 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mrow><mrow><mn>400</mn><mo>+</mo><mn>196</mn><mo>+</mo><mn>81</mn><mo>+</mo><mn>49</mn></mrow></mrow></msqrt></mrow><mo>=</mo><mrow><msqrt><mn>726</mn></msqrt></mrow><mo>=</mo><mrow><mrow><mn>26,9</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span>.</p>
 </details>
 <details>
 <summary>Hvorfor skal der RCD type B efter en frekvensomformer?</summary>
@@ -274,7 +284,7 @@ cos φ og effektfaktoren PF er <strong>ikke</strong> det samme ved harmoniske. E
 </details>
 <details>
 <summary>Hvorfor sparer en frekvensomformer energi på en pumpe?</summary>
-<p>Effekten følger n³. I stedet for at drøvle flowet med en ventil sænkes hastigheden, og 20 % lavere hastighed giver ca. halv effekt.</p>
+<p>Effekten følger <span class="mn-formel" data-latex="{n}^{3}" data-tekst="n³"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>n</mi><mn>3</mn></msup></mrow></mrow></math></span>. I stedet for at drøvle flowet med en ventil sænkes hastigheden, og 20 % lavere hastighed giver ca. halv effekt.</p>
 </details>
 <details>
 <summary>Hvad er fordelen ved en reluktansmotor?</summary>
@@ -287,8 +297,8 @@ cos φ og effektfaktoren PF er <strong>ikke</strong> det samme ved harmoniske. E
 <h2>5 · Ved bordet i laboratoriet</h2>
 <p>Frekvensomformeren i local mode driver reluktansmotoren, belastet af Terco-momentbænken med DC-generator og modstandskasse. THD-meter CA8335, tangens pil mod omformeren.</p>
 <ol>
-<li><strong>1.500 o/min:</strong> mål I_RMS før og efter omformeren i tomgang og forklar forskellen.</li>
-<li><strong>Tomgang til fuld last:</strong> S, P, Q, Q_D, n og THDi før omformeren. Beregn η_FO, η_motor og η_samlet.</li>
+<li><strong>1.500 o/min:</strong> mål <span class="mn-formel" data-latex="I_{\mathrm{RMS}}" data-tekst="I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mrow></mrow></math></span> før og efter omformeren i tomgang og forklar forskellen.</li>
+<li><strong>Tomgang til fuld last:</strong> S, P, Q, <span class="mn-formel" data-latex="Q_{D}" data-tekst="Q_D"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Q</mi><mi>D</mi></msub></mrow></mrow></math></span>, n og THDi før omformeren. Beregn <span class="mn-formel" data-latex="\eta _{\mathrm{FO}}" data-tekst="η_FO"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">FO</mi></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="\eta _{\mathrm{motor}}" data-tekst="η_motor"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">motor</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="\eta _{\mathrm{samlet}}" data-tekst="η_samlet"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">samlet</mi></msub></mrow></mrow></math></span>.</li>
 <li><strong>Harmoniske:</strong> mål de ulige harmoniske og regn THDi selv.</li>
 <li><strong>1.000 o/min:</strong> virkningsgraderne igen.</li>
 </ol>
@@ -297,14 +307,14 @@ cos φ og effektfaktoren PF er <strong>ikke</strong> det samme ved harmoniske. E
 <li>cos φ og PF blandet sammen.</li>
 <li>Harmoniske lagt sammen lineært i stedet for kvadratisk.</li>
 <li>Påstået at 3. harmoniske dominerer fra en 3-faset 6-puls ensretter.</li>
-<li>η_motor regnet uden at omregne n til ω (ω = 2π · n / 60).</li>
+<li><span class="mn-formel" data-latex="\eta _{\mathrm{motor}}" data-tekst="η_motor"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">motor</mi></msub></mrow></mrow></math></span> regnet uden at omregne n til ω (<span class="mn-formel" data-latex="\omega = \frac{2\pi \cdot n}{60}" data-tekst="ω = 2π · n / 60"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>ω</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mi>n</mi></mrow><mn>60</mn></mfrac></mrow></mrow></math></span>).</li>
 <li>Mellemkredsspændingen sat til 400 V.</li>
 </ul>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Huskekort: emnet på ét minut</h3>
 <details>
 <summary>Vis huskekortet</summary>
-<p>Frekvensomformeren ensretter nettet til ca. 560 V DC, udglatter i mellemkredsen og danner med IGBT'er og PWM en spænding med variabel frekvens til motoren. U/f holdes konstant op til 50 Hz, så momentet er konstant. Fordi ensretteren kun leder i korte pulser, trækker den en strøm med 5., 7., 11. og 13. harmoniske. THDi måler forvrængningen, og den samlede strøm er I_1 gange kvadratroden af 1 plus THD². Harmoniske giver varme, belastet nul og spændingsforvrængning, størst i svage net som et skib i ø-drift. Reluktansmotoren kører synkront uden rotortab og kræver en frekvensomformer.</p>
+<p>Frekvensomformeren ensretter nettet til ca. 560 V DC, udglatter i mellemkredsen og danner med IGBT'er og PWM en spænding med variabel frekvens til motoren. <span class="mn-formel" data-latex="\frac{U}{f}" data-tekst="U/f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mi>U</mi><mi>f</mi></mfrac></mrow></mrow></math></span> holdes konstant op til 50 Hz, så momentet er konstant. Fordi ensretteren kun leder i korte pulser, trækker den en strøm med 5., 7., 11. og 13. harmoniske. THDi måler forvrængningen, og den samlede strøm er <span class="mn-formel" data-latex="I_{1}" data-tekst="I_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mrow></math></span> gange kvadratroden af 1 plus <span class="mn-formel" data-latex="{\mathrm{THD}}^{2}" data-tekst="THD²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>THD</mi><mn>2</mn></msup></mrow></mrow></math></span>. Harmoniske giver varme, belastet nul og spændingsforvrængning, størst i svage net som et skib i ø-drift. Reluktansmotoren kører synkront uden rotortab og kræver en frekvensomformer.</p>
 </details>
 </div></section>
   <section class="del" id="d-formler" role="tabpanel"></section>
