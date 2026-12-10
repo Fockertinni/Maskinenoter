@@ -7,7 +7,7 @@ intro: Selvstudie. Lysstrøm, lysstyrke, belysningsstyrke og luminans, afstandsk
 
 > **Kilder**
 > Selvstudie med obligatorisk opgave og lysquiz på Wiseflow · UV3 og UV10
-> UV-materialet var ikke med i Martins materiale, så afsnittet bygger på kursets emneliste og standardteori. Tjek det mod UV-materialet.
+> UV-materialet var ikke med i materialet, så afsnittet bygger på kursets emneliste og standardteori. Tjek det mod UV-materialet.
 
 Lysteknik handler om at beskrive, hvor meget lys en kilde giver, hvordan det fordeler sig, og hvor meget der rammer arbejdsfladen.
 

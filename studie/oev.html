@@ -260,7 +260,7 @@
     const sek = Math.round((P.slut - P.start) / 1000);
     const res = P.spm.map((s, i) => ({ s, v: P.svar[i], ok: rigtig(s, P.svar[i]), svaret: besvaret(i) }));
     const r = res.filter(x => x.ok).length, n = res.length, pct = Math.round(100 * r / n);
-    // gem: fejl-listen, prøvehistorik og quizsvar (til Martins statistik)
+    // gem: fejl-listen, prøvehistorik og quizsvar (til statistikken)
     const oev = S.lsGet("mn-s-oevfejl", {});
     res.forEach(x => { if (x.svaret) oev[id(x.s)] = !x.ok; });
     S.lsSet("mn-s-oevfejl", oev);

@@ -1,5 +1,5 @@
 # M4 Grundlæggende termodynamik
-Martins noter til faget, fra Maskinenoter.dk.
+Noter til faget, fra Maskinenoter.dk.
 
 ## Emne: Temperatur og temperaturskalaer
 Side: noter/term/temperatur.html

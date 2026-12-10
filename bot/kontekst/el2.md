@@ -1,5 +1,5 @@
 # M5 Elektroteknik 2
-Martins noter til faget, fra Maskinenoter.dk.
+Noter til faget, fra Maskinenoter.dk.
 
 ## Emne: Faget, laboratoriet og rapporter
 Side: noter/el2/faget.html
@@ -8,7 +8,7 @@ Hvad faget kræver til eksamen, de ni sikkerhedsregler i stærkstrømslaboratori
 ### Noter
 
 > **Kilder**
-> Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne · Martins samlede noter
+> Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne · de samlede noter
 
 M5 Elektroteknik 2 (10 ECTS) afsluttes med en **individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstrømslaboratoriet**. Derfor skal sikkerhedsreglerne og udstyret sidde på rygraden, ikke kun teorien.
 
@@ -2668,7 +2668,7 @@ Selvstudie. Korrektiv, forebyggende og tilstandsbaseret vedligehold, termografer
 
 > **Kilder**
 > Selvstudie med obligatorisk opgave · UV10 og UV3
-> UV3 og UV10 var ikke med i Martins materiale, så afsnittet bygger på kursets emneliste og standardteori. Tjek det mod UV-materialet.
+> UV3 og UV10 var ikke med i materialet, så afsnittet bygger på kursets emneliste og standardteori. Tjek det mod UV-materialet.
 
 I stedet for at udskifte eller efterse til faste tider **måles udstyrets faktiske tilstand, og der gribes ind, når målingerne viser en udvikling.** Det sparer unødige stop og fanger fejl, før de bliver til havari.
 
@@ -2837,7 +2837,7 @@ Selvstudie. Lysstrøm, lysstyrke, belysningsstyrke og luminans, afstandskvadratl
 
 > **Kilder**
 > Selvstudie med obligatorisk opgave og lysquiz på Wiseflow · UV3 og UV10
-> UV-materialet var ikke med i Martins materiale, så afsnittet bygger på kursets emneliste og standardteori. Tjek det mod UV-materialet.
+> UV-materialet var ikke med i materialet, så afsnittet bygger på kursets emneliste og standardteori. Tjek det mod UV-materialet.
 
 Lysteknik handler om at beskrive, hvor meget lys en kilde giver, hvordan det fordeler sig, og hvor meget der rammer arbejdsfladen.
 

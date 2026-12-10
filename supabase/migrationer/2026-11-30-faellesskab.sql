@@ -11,7 +11,7 @@ create table if not exists public.kommentarer (
   side       text not null check (char_length(side) between 1 and 300 and side ~ '^[A-Za-z0-9_./-]+$'),   -- fx 'noter/el2/trefaset.html'
   bruger_id  uuid not null default auth.uid() references public.profiler (id) on delete cascade,
   navn       text,                                                         -- sættes automatisk fra profilen
-  fra_admin  boolean not null default false,                               -- sættes automatisk (Martins svar får et mærke)
+  fra_admin  boolean not null default false,                               -- sættes automatisk (admins svar får et mærke)
   svar_til   bigint references public.kommentarer (id) on delete cascade,  -- null = nyt spørgsmål, ellers et svar
   tekst      text not null check (char_length(btrim(tekst)) between 1 and 2000),
   oprettet   timestamptz not null default now()

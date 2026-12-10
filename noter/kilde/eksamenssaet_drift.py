@@ -362,7 +362,7 @@ SAET = [
                   ("finansiering", "REDERIET Østersø A/S", "en ny kranpram"), ("investering", "REDERIET Østersø A/S", "en scrubber")]),
 ]
 
-# indhylning bruges ikke i sættene: indhyllingskurver er ikke eksamensstof (Martin, 8. dec 2026)
+# indhylning bruges ikke i sættene: indhyllingskurver er ikke eksamensstof (8. dec 2026)
 FN = dict(prisopt=prisopt, elasticitet=elasticitet, indhylning=indhylning, kapacitet=kapacitet,
           budget=budget, investering=investering, tco=tco, finansiering=finansiering)
 VAEGT = [15, 35, 15, 35]

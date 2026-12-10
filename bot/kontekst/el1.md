@@ -1,5 +1,5 @@
 # M4 Elektroteknik 1
-Martins noter til faget, fra Maskinenoter.dk.
+Noter til faget, fra Maskinenoter.dk.
 
 ## Emne: DC-kredse
 Side: noter/el1/dc.html

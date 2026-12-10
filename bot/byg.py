@@ -103,7 +103,7 @@ def byg():
             dele = [fra_html(f) for f in sorted((ROD / "noter" / fag).glob("*.html")) if f.name != "quiz.html"]
         if not dele:
             continue
-        tekst = f"# {titel}\nMartins noter til faget, fra Maskinenoter.dk.\n\n" + "\n\n".join(dele)
+        tekst = f"# {titel}\nNoter til faget, fra Maskinenoter.dk.\n\n" + "\n\n".join(dele)
         (UD / f"{fag}.md").write_text(tekst, encoding="utf-8")
         print(f"bot/kontekst/{fag}.md  {len(tekst) // 1000} kB  ({len(dele)} emner)")
 

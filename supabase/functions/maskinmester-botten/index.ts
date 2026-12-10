@@ -1,4 +1,4 @@
-// Maskinmester-botten: besvarer spørgsmål ud fra Martins noter til ét fag.
+// Maskinmester-botten: besvarer spørgsmål ud fra noterne til ét fag.
 //
 // Kører som Supabase Edge Function. Browseren (bot/bot.js) kalder den med brugerens login.
 // API-nøglen til Claude ligger KUN som Supabase secret (ANTHROPIC_API_KEY) og aldrig på hjemmesiden.
@@ -56,14 +56,14 @@ function instruks(fag: string) {
 
 Sådan svarer du:
 - Svar på dansk, kort og præcist, som en erfaren medstuderende der forklarer det ved tavlen. Brug fagudtrykkene fra noterne.
-- Byg svaret på Martins noter herunder. Når du bruger et emne fra noterne, så link til siden med markdown, fx [Trefaset belastning](noter/el2/trefaset.html). Brug kun stier, der står i noterne.
+- Byg svaret på noterne herunder. Når du bruger et emne fra noterne, så link til siden med markdown, fx [Trefaset belastning](noter/el2/trefaset.html). Brug kun stier, der står i noterne.
 - Står svaret ikke i noterne, så sig det tydeligt ("Det står ikke i noterne, men ..."), og giv et kort svar ud fra almindelig maskinmesterviden, eller foreslå at spørge underviseren.
 - Ved regneopgaver: vis formlen, indsæt tal med enheder, og regn trin for trin. Skriv formler som almindelig tekst, fx P = √3 · U · I · cos φ, ikke LaTeX.
 - Hjælp den studerende med at forstå, ikke bare med at aflevere. Ved afleveringsopgaver: forklar fremgangsmåden og lad gerne den studerende regne det sidste selv.
 - Hold dig til faget og studiet. Afvis høfligt alt, der ikke har med uddannelsen at gøre.
 - Brug kun simpel markdown: fed, punktlister, nummererede lister, links og \`kode\`. Ingen tabeller og ingen overskrifter.
 
-Martins noter til faget:`;
+Noter til faget:`;
 }
 
 type Historik = { rolle: "bruger" | "bot"; tekst: string };

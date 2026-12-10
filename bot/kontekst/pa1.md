@@ -1,5 +1,5 @@
 # M5 Procesanalyse og automation 1
-Martins noter til faget, fra Maskinenoter.dk.
+Noter til faget, fra Maskinenoter.dk.
 
 ## Emne: Ladder og SPU-metoden
 Side: noter/pa1/ladder.html
@@ -97,7 +97,7 @@ Y1_Cyl_ud | DO | Magnetventil, cylinder ud | Local:2:O.Data.0 | Monostabil |
 
 Adresserne er eksempler. Brug dem, I/O-kortene i labbet faktisk har.
 
-Martins noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
+Noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
 
 
 ## Emne: PLC og Studio 5000
@@ -267,7 +267,7 @@ Function Block Diagram (FBD) | Et blokdiagram med forbundne funktioner | Reguler
 
 Structured Text (ST) | Pascal-lignende tekstkode | Beregninger og komplekse algoritmer | 
 
-Martins noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
+Noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
 
 
 ## Emne: Relæteknik og boolsk logik
@@ -379,7 +379,7 @@ Eksempel | Lampe lyser når dør er åben OG alarm er aktiv | Fyld tank → vent
 
 BemærkHoldekredsen er faktisk den simpleste form for hukommelse: K1 "husker", at der blev trykket start. Derfor er den første skridt fra kombinatorisk mod sekventiel styring.
 
-Martins noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
+Noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
 
 
 ## Emne: Sekvenser, GRAFCET og SFC
@@ -495,7 +495,7 @@ En løkke er en transition, der fører tilbage til et tidligere step, fx "gentag
 
 God praksis (lab-krav)Giv hvert step en kommentarboks med en overskrift og hvilke outputs der er sat. Selve outputs styres i ladder, én rung pr. output.
 
-Martins noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
+Noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
 
 
 ## Emne: Sikkerhed, test og dokumentation
@@ -599,7 +599,7 @@ Semesterprojekt | Pneumatisk boremaskine-celle i Studio 5000, ladder og sekvensd
 
 ManglerOpgaveteksterne til Lab 1, Lab 2, eksamenseksemplet og semesterprojektet ligger ikke i materialet her. Send dem, så kan der laves forberedelse og løsningsskitser til hver.
 
-Martins noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
+Noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
 
 
 ## Emne: Timere og tællere
@@ -708,4 +708,4 @@ PRE = 5. Sensoren står konstant høj i 10 sekunder. Hvad er ACC?
 
 ACC = 1. CTU tæller kun på flanken fra falsk til sand. Så længe sensoren står høj, er CU = 1, og der tælles ikke mere. Det er derfor, en blokeret fotocelle ikke tæller hele lageret op.
 
-Martins noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".
+Noter til Procesanalyse og automation 1 · Maskinenoter.dk · Kilder: modulbeskrivelsen, slides og "PLC styring med Ladder Diagram (LD)".

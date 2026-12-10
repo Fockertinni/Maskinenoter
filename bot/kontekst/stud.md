@@ -1,5 +1,5 @@
 # M4 Studiekompetence og metode
-Martins noter til faget, fra Maskinenoter.dk.
+Noter til faget, fra Maskinenoter.dk.
 
 ## Emne: Faget, forløbet og opgaverne
 Side: noter/stud/faget.html
