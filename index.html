@@ -234,7 +234,15 @@ a.quiet.eks { color: var(--fg); border-color: var(--accent); }
    INDHOLD  (se README.md for hvordan man tilføjer semestre, fag og emner)
    Semester -> fag -> emner -> dele. En del er et link eller null.
    ===================================================================== */
-const NU = 5; // det semester jeg er på lige nu
+// Det semester brugeren står på i sin profil (lyser op på forsiden). Huskes i browseren, så det ikke blinker.
+let NU = (() => { try { const m = /^M([1-9])$/.exec(localStorage.getItem("mn-semester") || ""); return m ? +m[1] : null; } catch (e) { return null; } })();
+function saetNu(semester) {
+  const m = /^M([1-9])$/.exec(semester || ""), n = m ? +m[1] : null;
+  try { if (semester) localStorage.setItem("mn-semester", semester); else localStorage.removeItem("mn-semester"); } catch (e) {}
+  if (n === NU) return;
+  NU = n;
+  if (!$("#landing").hidden) forside();
+}
 
 // Genvej til EL2-emner med labøvelse: teorinoter, formler og quiz fra noter/el2/<id>.html (bygget af byg.py),
 // plus eksamenssiden (noter/el2/<id>-eksamen.html), simulatoren og forståelsesdelen fra lab nr. n
@@ -1047,6 +1055,8 @@ rute();
     document.getElementById("konto-ud").onclick = a.logUd;
     document.getElementById("konto").hidden = false;
     document.body.classList.add("har-konto");
+    // Fremhæv brugerens semester på forsiden
+    a.klient.from("profiler").select("semester").eq("id", a.bruger.id).maybeSingle().then(function (r) { if (!r.error && r.data) saetNu(r.data.semester); });
     a.klient.rpc("er_admin").then(function (r) { if (r.data === true) { document.getElementById("konto-admin").hidden = false; document.body.classList.add("er-admin"); } });
     // Materiale fra undervisere: "Upload" for godkendte undervisere, ellers "Materiale" når der er noget at hente
     var m = document.getElementById("konto-materiale");
