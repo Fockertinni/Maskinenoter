@@ -181,3 +181,10 @@ if __name__ == "__main__":
     # Maskinmester-bottens viden (bot/kontekst/<fag>.md) bygges ud fra de samme kilder
     import runpy
     runpy.run_path(str(Path(__file__).resolve().parent.parent.parent / "bot" / "byg.py"), run_name="__main__")
+    # Søgning, quizbank, flashcards og formelsamling (studie/data/) bygges med det samme, så de passer til noterne
+    import subprocess
+    studie = ROD.parent.parent / "studie" / "byg.py"
+    if studie.exists():
+        r = subprocess.run([sys.executable, str(studie)], cwd=str(studie.parent.parent))
+        if r.returncode:
+            print("Bemærk: studie/byg.py fejlede (kræver pip install beautifulsoup4). Noterne er bygget alligevel.")
