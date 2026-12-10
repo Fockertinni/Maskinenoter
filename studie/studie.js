@@ -437,7 +437,7 @@ body.mn-har-bar{padding-bottom:64px}\
   function aabnFejl() {
     var markeret = String(window.getSelection ? window.getSelection() : "").trim().slice(0, 400);
     var o = overlay('<header><b style="flex:1">Fandt du en fejl?</b><button class="mn-x" data-luk aria-label="Luk">' + ik("luk") + '</button></header>' +
-      '<form class="mn-form"><p>Skriv hvad der er galt, eller hvad du savner. Martin får beskeden sammen med siden du står på' + (markeret ? " og den tekst du har markeret" : "") + '.</p>' +
+      '<form class="mn-form"><p>Skriv hvad der er galt, eller hvad du savner. Det bliver rettet så hurtigt som muligt.</p>' +
       '<div class="mn-seg" role="group" aria-label="Type"><button type="button" data-t="fejl" aria-pressed="true">Fejl i noterne</button><button type="button" data-t="oenske" aria-pressed="false">Ønske eller idé</button></div>' +
       '<textarea required maxlength="1800" placeholder="Fx: Formlen for Q i afsnittet om effekt mangler sin φ."></textarea>' +
       '<div class="mn-fejltekst" hidden></div><button class="mn-knap" type="submit">Send</button></form>');
@@ -456,7 +456,7 @@ body.mn-har-bar{padding-bottom:64px}\
       var knap = f.querySelector(".mn-knap"); knap.disabled = true; knap.textContent = "Sender…";
       window.mnAuth.klient.from("fejlmeldinger").insert({ type: type, sti: rel().replace(/[?&]mnfind=[^&#]*/, "").slice(0, 500), titel: titel(), tekst: tekst.slice(0, 2000) }).then(function (r) {
         if (r.error) { knap.disabled = false; knap.textContent = "Send"; fejl.hidden = false; fejl.textContent = "Beskeden kunne ikke sendes (" + r.error.message + "). Prøv igen senere."; return; }
-        f.innerHTML = '<div class="mn-ok"><b>Tak!</b> Martin har fået din besked.</div><button class="mn-knap" type="button" data-luk>Luk</button>';
+        f.innerHTML = '<div class="mn-ok"><b>Tak!</b> Det bliver rettet så hurtigt som muligt.</div><button class="mn-knap" type="button" data-luk>Luk</button>';
       }, function () { knap.disabled = false; knap.textContent = "Send"; fejl.hidden = false; fejl.textContent = "Ingen forbindelse. Prøv igen."; });
     });
   }
@@ -472,7 +472,7 @@ body.mn-har-bar{padding-bottom:64px}\
       h += '<button type="button" data-a="fav" aria-pressed="' + erFav(sti) + '" title="Gem som favorit på forsiden">' + ik("stjerne") + '<span class="lbl">' + (erFav(sti) ? "Gemt" : "Gem") + "</span></button>";
       h += '<button type="button" data-a="laest" aria-pressed="' + erLaest(FIL) + '" title="Markér siden som læst">' + ik("flueben") + '<span class="lbl">' + (erLaest(FIL) ? "Læst" : "Markér læst") + "</span></button>";
     }
-    h += '<button type="button" data-a="fejl" title="Fandt du en fejl? Skriv til Martin">' + ik("flag") + '<span class="lbl">Fejl?</span></button>';
+    h += '<button type="button" data-a="fejl" title="Fandt du en fejl? Skriv det her">' + ik("flag") + '<span class="lbl">Fejl?</span></button>';
     if (FIL !== "profil.html") h += '<a href="' + ROD + 'profil.html" title="Din profil: fremskridt, eksamener, quizresultater og favoritter">' + ik("person") + '<span class="lbl">Profil</span></a>';
     bar.innerHTML = h;
     var mini = (ER_LAB || innerWidth < 600) && !baraaben;

@@ -56,7 +56,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
   <div class="top"><a href="index.html">‹ Maskinenoter</a><a href="javascript:history.back()">Tilbage</a></div>
   <p class="kicker">Fællesskab</p>
   <h1>Foreslå en note eller rettelse</h1>
-  <p class="under">Har du fundet en fejl, mangler der noget, eller har du selv gode noter til et fag? Send det her. Martin læser alle forslag, og du kan følge dit forslag nederst på siden.</p>
+  <p class="under">Har du fundet en fejl, mangler der noget, eller har du selv gode noter til et fag? Send det her, så kan du følge dit forslag nederst på siden.</p>
 
   <form id="form">
     <div>
@@ -160,7 +160,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
         $("#send").disabled = false;
         if (r.error) return besked("Kunne ikke sende: " + r.error.message, false);
         $("#titel").value = ""; $("#tekst").value = ""; $("#link").value = "";
-        besked("Tak! Dit forslag er sendt til Martin. Du kan følge det herunder.", true);
+        besked("Tak! Dit forslag er sendt. Du kan følge det herunder.", true);
         mine(k);
       });
     };
@@ -173,7 +173,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
       $("#mine").innerHTML = r.data.map(function (f) {
         return '<li><div class="h"><b>' + esc(f.titel) + '</b><span class="status ' + f.status + '">' + STATUS[f.status] + "</span></div>" +
           '<div class="m">' + (f.type === "ny" ? "Ny note" : "Rettelse") + (f.fag ? " · " + esc(f.fag) : "") + " · " + new Date(f.oprettet).toLocaleDateString("da-DK") + "</div>" +
-          (f.admin_svar ? '<p class="svar"><b>Martin:</b> ' + esc(f.admin_svar) + "</p>" : "") + "</li>";
+          (f.admin_svar ? '<p class="svar"><b>Svar:</b> ' + esc(f.admin_svar) + "</p>" : "") + "</li>";
       }).join("") || '<li class="muted">Du har ikke sendt nogen forslag endnu.</li>';
     });
   }
