@@ -415,6 +415,7 @@ const SEMESTRE = [
           dele: { eksamen: "noter/stud/maaling-eksamen.html", ...emne("stud", "maaling") } } ] } ] },
   { n: 5, quiz: null, fag: [
     { id: "el2", navn: "Elektroteknik 2", ikon: "el", quiz: "noter/el2/quiz.html",
+      delNavn: { eksamen: "Guide til Eksamen" },   // fagets egne navne på delene (ellers dem i DELE)
       traek: { type: "lab", tekst: "Træk en tilfældig af de 8 labøvelser, ligesom til eksamen. Forklar forsøget, teorien bag og dine resultater." },
       laeringsmaal: "https://www.teknikaqms.dk/showpage.php?pageid=485818",
       emner: [
@@ -1000,7 +1001,8 @@ function emneSide(s, f, e) {
   visApp(e.navn, `
     <h1>${esc(e.navn)}</h1>
     ${e.intro ? `<p class="intro">${esc(e.intro)}</p>` : ""}
-    <div class="tiles">${DELE.filter(([k]) => e.dele[k]).map(([k, navn]) => tile({ href: link(e.dele[k], navn), navn, ikon: k, c: farve(k) })).join("")}</div>`,
+    <div class="tiles">${DELE.filter(([k]) => e.dele[k]).map(([k, navn]) => (navn = (f.delNavn || {})[k] || navn,
+      tile({ href: link(e.dele[k], navn), navn, ikon: k, c: farve(k) }))).join("")}</div>`,
     [[`M${s.n}`, `m${s.n}`], [f.navn, `m${s.n}-${f.id}`], [e.navn]], "side");
 }
 function quizSide(s, f) {

@@ -3,12 +3,12 @@ Noter til faget, fra Maskinenoter.dk.
 
 ## Emne: Faget, laboratoriet og rapporter
 Side: noter/el2/faget.html
-Hvad faget kræver til eksamen, de ni sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.
+Hvad faget kræver til eksamen, de 9 sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.
 
 ### Noter
 
 > **Kilder**
-> Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne · de samlede noter
+> Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne
 
 M5 Elektroteknik 2 (10 ECTS) afsluttes med en **individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstrømslaboratoriet**. Derfor skal sikkerhedsreglerne og udstyret sidde på rygraden, ikke kun teorien.
 
@@ -284,9 +284,9 @@ Symmetrisk last:           W_a = U_L·I_L·cos(30° + φ)
 ```
 
 
-## Emne: Alt du skal bruge til eksamen: Trefaset belastning
+## Emne: Guide til eksamen: Trefaset belastning
 Side: noter/el2/trefaset-eksamen.html
-De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 
 ### Noter
 
@@ -612,9 +612,9 @@ P   = 3 · E · U_f · sin δ / X_s      (lastvinkel δ)
 ```
 
 
-## Emne: Alt du skal bruge til eksamen: Synkrongenerator
+## Emne: Guide til eksamen: Synkrongenerator
 Side: noter/el2/generator-eksamen.html
-De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 
 ### Noter
 
@@ -950,9 +950,9 @@ C   = I_C / (ω · U_f)        (kontrol ud fra målt strøm i Y)
 ```
 
 
-## Emne: Alt du skal bruge til eksamen: Asynkronmotor
+## Emne: Guide til eksamen: Asynkronmotor
 Side: noter/el2/asynkron-eksamen.html
-De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 
 ### Noter
 
@@ -1260,9 +1260,9 @@ b = 2 (1-faset)   b = √3 (3-faset, netspænding)   b = 1 (fasespænding)
 ```
 
 
-## Emne: Alt du skal bruge til eksamen: Jording, målebroer og fordelingssystemer
+## Emne: Guide til eksamen: Jording, målebroer og fordelingssystemer
 Side: noter/el2/jording-eksamen.html
-De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise i laboratoriet.
+De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise i laboratoriet.
 
 ### Noter
 
@@ -1596,9 +1596,9 @@ x_ηmax = √(P_0 / P_k)
 ```
 
 
-## Emne: Alt du skal bruge til eksamen: Transformer
+## Emne: Guide til eksamen: Transformer
 Side: noter/el2/transformer-eksamen.html
-De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 
 ### Noter
 
@@ -1887,9 +1887,9 @@ I_k     = c · U_f / Z_total
 ```
 
 
-## Emne: Alt du skal bruge til eksamen: Kortslutning og koblingsciffer
+## Emne: Guide til eksamen: Kortslutning og koblingsciffer
 Side: noter/el2/kortslutning-eksamen.html
-De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 
 ### Noter
 
@@ -2186,9 +2186,9 @@ I_k  = E / X_d     (stationær)
 ```
 
 
-## Emne: Alt du skal bruge til eksamen: Synkronisering og paralleldrift
+## Emne: Guide til eksamen: Synkronisering og paralleldrift
 Side: noter/el2/synkronisering-eksamen.html
-De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 
 ### Noter
 
@@ -2507,9 +2507,9 @@ PF = P / S = cos φ_1 · I_1 / I_RMS
 ```
 
 
-## Emne: Alt du skal bruge til eksamen: Frekvensomformer
+## Emne: Guide til eksamen: Frekvensomformer
 Side: noter/el2/frekvensomformer-eksamen.html
-De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 
 ### Noter
 
@@ -2731,9 +2731,9 @@ Små elektriske udladninger, der kun delvist bryder isolationen igennem. De opst
 </div>
 
 
-## Emne: Alt du skal bruge til eksamen: Tilstandsbaseret vedligehold
+## Emne: Guide til eksamen: Tilstandsbaseret vedligehold
 Side: noter/el2/vedligehold-eksamen.html
-Det du skal kunne forklare, de spørgsmål du kan forvente, og hvordan du kobler emnet til resten af faget.
+Det du skal kunne forklare, samt de spørgsmål du kan forvente, og hvordan du kobler emnet til resten af faget.
 
 ### Noter
 
@@ -2946,7 +2946,7 @@ E_m = n · Φ · UF · MF / A
 ```
 
 
-## Emne: Alt du skal bruge til eksamen: Lysteknik
+## Emne: Guide til eksamen: Lysteknik
 Side: noter/el2/lys-eksamen.html
 De vigtigste formler og begreber, det du skal kunne forklare, og de spørgsmål du kan forvente til lysquizzen og eksamen.
 

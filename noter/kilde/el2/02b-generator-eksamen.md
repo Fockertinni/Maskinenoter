@@ -1,7 +1,7 @@
 id: generator-eksamen
-navn: Alt du skal bruge til eksamen: Synkrongenerator
+navn: Guide til eksamen: Synkrongenerator
 ikon: generator
-intro: De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+intro: De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 ---
 # Noter
 

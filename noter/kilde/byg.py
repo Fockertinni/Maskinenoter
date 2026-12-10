@@ -29,6 +29,7 @@ eller som talopgave:
 import json, re, sys, html
 from pathlib import Path
 import markdown
+from wordmat import blandet, html_formler
 
 ROD = Path(__file__).resolve().parent          # noter/kilde
 UD = ROD.parent                                # noter
@@ -37,15 +38,36 @@ FAG = {
     "forb": {"navn": "Forbrændingsmotoranlæg", "farve": "#c8501d", "farve_m": "#f08a5a", "fra": "m5-forb"},
     # js: et script ved siden af siderne, der tegner modeller skrevet som <div class="m" data-m="..."></div>
     "el1": {"navn": "Elektroteknik 1", "farve": "#1d6fa5", "farve_m": "#6db8ec", "fra": "m4-el1", "js": "modeller.js"},
-    "el2": {"navn": "Elektroteknik 2", "farve": "#8a5f00", "farve_m": "#f2bd3d", "fra": "m5-el2", "js": "modeller.js"},
+    # wordmat: formler opstilles som i Word/WordMat (MathML), se wordmat.py
+    # skjul: øvebokse (Forudsig først, Vis udregning, Prøv selv, Test dig selv, Huskekort, Mere til labøvelse) vises kun for admin
+    "el2": {"navn": "Elektroteknik 2", "farve": "#8a5f00", "farve_m": "#f2bd3d", "fra": "m5-el2", "js": "modeller.js",
+            "wordmat": True, "skjul": True},
     "stud": {"navn": "Studiekompetence og metode", "farve": "#46627f", "farve_m": "#9fb6cf", "fra": "m4-stud", "js": "modeller.js"},
     "term": {"navn": "Grundlæggende termodynamik", "farve": "#b3361f", "farve_m": "#f0775a", "fra": "m4-term", "js": "modeller.js"},
 }
 
-def md(tekst):
-    tekst = re.sub(r"```[a-z]*\n(.*?)```", lambda m: '<pre class="formel">' + html.escape(m.group(1).rstrip()) + "</pre>",
-                   tekst, flags=re.S)
-    return markdown.markdown(tekst, extensions=["tables", "md_in_html", "sane_lists", "attr_list"])
+def md(tekst, wm=False):
+    if wm:   # hver linje i en formelboks: formlerne som MathML, etiketter og bemærkninger som tekst
+        kode = lambda m: '<pre class="formel wm">' + "\n".join(blandet(l) for l in m.group(1).rstrip().split("\n")) + "</pre>"
+    else:
+        kode = lambda m: '<pre class="formel">' + html.escape(m.group(1).rstrip()) + "</pre>"
+    tekst = re.sub(r"```[a-z]*\n(.*?)```", kode, tekst, flags=re.S)
+    h = markdown.markdown(tekst, extensions=["tables", "md_in_html", "sane_lists", "attr_list"])
+    return html_formler(h) if wm else h
+
+KUN_ADMIN = ' class="mnr-kunadmin"'
+def skjul(h):
+    """Øvebokse skjules for alle andre end admin (klassen mnr-kunadmin, samme som "Skjul for andre end admin"
+    i redigeringen på siden). Intet slettes: admin ser dem stadig."""
+    h = re.sub(r"<details>(\s*<summary>(?:Forudsig først|Vis udregning|Prøv selv|Tjek din))", r"<details" + KUN_ADMIN + r">\1", h)
+    h = h.replace('<div class="genkald">', '<div class="genkald mnr-kunadmin">')
+    h = re.sub(r"<blockquote>(\s*<p><strong>Mere til labøvelse)", r"<blockquote" + KUN_ADMIN + r">\1", h)
+    h = h.replace("<p>Svar højt, før du åbner.</p>", "<p" + KUN_ADMIN + ">Svar højt, før du åbner.</p>")
+    # Gennemregnet eksempel: overskriften og opgaveteksten frem til "Vis udregning"
+    def eks(m):
+        return re.sub(r"<(h3|p)>", r"<\1" + KUN_ADMIN + ">", m.group(1)) + m.group(2)
+    h = re.sub(r"(<h3>Gennemregnet eksempel.*?)(<details" + KUN_ADMIN + r">)", eks, h, flags=re.S)
+    return h
 
 def inline(tekst):
     h = markdown.markdown(tekst, extensions=["sane_lists"]).strip()
@@ -154,10 +176,14 @@ def main():
                 emner.append({k: meta.get(k) for k in ("id", "navn", "ikon", "intro")} | {"kort": n, "quiz": 0, "formler": False})
                 print(f"{fag}/{meta['id']}: {n} kort")
                 continue
+            wm = FAG[fag].get("wordmat", False)
             qs = quiz(d.get("Quiz", ""))
+            if wm: qs = [quiz_formler(q) for q in qs]
             for q in qs: q["emne"] = meta["navn"]
+            noter = md(d.get("Noter", ""), wm)
+            if FAG[fag].get("skjul"): noter = skjul(noter)
             (UD / fag / f"{meta['id']}.html").write_text(
-                side(fag, meta, md(d.get("Noter", "")), md(d.get("Formler", "")), qs), encoding="utf-8")
+                side(fag, meta, noter, md(d.get("Formler", ""), wm), qs), encoding="utf-8")
             emner.append({k: meta.get(k) for k in ("id", "navn", "ikon", "intro")} | {"quiz": len(qs), "formler": bool(d.get("Formler", "").strip())}
                           | ({"eksamen": False} if meta.get("eksamen", "").lower() == "nej" else {}))
             # eksamen: nej = ikke eksamensstof, så emnets spørgsmål kommer ikke med i den samlede quiz
@@ -170,6 +196,12 @@ def main():
         (UD / fag / "quiz.html").write_text(side(fag, meta, "", "", blandet, samlet=True), encoding="utf-8")
         alle_emner[fag] = emner
     (ROD / "emner.json").write_text(json.dumps(alle_emner, ensure_ascii=False, indent=1), encoding="utf-8")
+
+def quiz_formler(q):
+    for k in ("q", "f", "losning"):
+        if q.get(k): q[k] = html_formler(q[k])
+    if q.get("valg"): q["valg"] = [html_formler(v) for v in q["valg"]]
+    return q
 
 def hash_(s):
     h = 0

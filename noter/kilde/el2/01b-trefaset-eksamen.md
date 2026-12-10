@@ -1,7 +1,7 @@
 id: trefaset-eksamen
-navn: Alt du skal bruge til eksamen: Trefaset belastning
+navn: Guide til eksamen: Trefaset belastning
 ikon: trefase
-intro: De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+intro: De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 ---
 # Noter
 

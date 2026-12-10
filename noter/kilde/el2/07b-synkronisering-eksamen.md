@@ -1,7 +1,7 @@
 id: synkronisering-eksamen
-navn: Alt du skal bruge til eksamen: Synkronisering og paralleldrift
+navn: Guide til eksamen: Synkronisering og paralleldrift
 ikon: synkron
-intro: De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+intro: De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 ---
 # Noter
 

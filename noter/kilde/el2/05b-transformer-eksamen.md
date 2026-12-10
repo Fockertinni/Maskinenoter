@@ -1,7 +1,7 @@
 id: transformer-eksamen
-navn: Alt du skal bruge til eksamen: Transformer
+navn: Guide til eksamen: Transformer
 ikon: transformer
-intro: De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
+intro: De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.
 ---
 # Noter
 

@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -117,10 +127,10 @@ details[open] { padding-bottom: .8rem; }
 <main>
   <p class="kicker">Elektroteknik 2</p>
   <h1>Faget, laboratoriet og rapporter</h1>
-  <p class="intro">Hvad faget kræver til eksamen, de ni sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.</p>
+  <p class="intro">Hvad faget kræver til eksamen, de 9 sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.</p>
   <section class="del" id="d-noter" role="tabpanel"><blockquote>
 <p><strong>Kilder</strong>
-Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne · de samlede noter</p>
+Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne</p>
 </blockquote>
 <p>M5 Elektroteknik 2 (10 ECTS) afsluttes med en <strong>individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstrømslaboratoriet</strong>. Derfor skal sikkerhedsreglerne og udstyret sidde på rygraden, ikke kun teorien.</p>
 <h2>Om faget</h2>
@@ -147,7 +157,7 @@ Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne
 </tr>
 <tr>
 <td>STCW</td>
-<td>A-III/1, A-III/2 og A-III/6 (drift, vedligehold og fejlfinding af elektriske anlæg og generatorer)</td>
+<td><span class="mn-formel" data-latex="A-\frac{\mathrm{III}}{1}" data-tekst="A-III/1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>A</mi><mo>−</mo><mfrac><mi>III</mi><mn>1</mn></mfrac></mrow></mrow></math></span>, <span class="mn-formel" data-latex="A-\frac{\mathrm{III}}{2}" data-tekst="A-III/2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>A</mi><mo>−</mo><mfrac><mi>III</mi><mn>2</mn></mfrac></mrow></mrow></math></span> og <span class="mn-formel" data-latex="A-\frac{\mathrm{III}}{6}" data-tekst="A-III/6"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>A</mi><mo>−</mo><mfrac><mi>III</mi><mn>6</mn></mfrac></mrow></mrow></math></span> (drift, vedligehold og fejlfinding af elektriske anlæg og generatorer)</td>
 </tr>
 </tbody>
 </table>
@@ -251,7 +261,7 @@ Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne
 Generatorens magnetiseringskreds og statorvikling, DC-generatorerne på momentbænkene og øvelsestransformeren er ikke beskyttet mod overbelastning og kortslutning. Flere kører isoleret (ujordet stjernepunkt) uden isolationsovervågning. Beregn derfor altid max-strømme i forberedelsen.</p>
 </blockquote>
 <p><strong>Tangens pil skal pege mod forbrugeren.</strong> For en generator er nettet forbrugeren. Vender pilen forkert, får P forkert fortegn.</p>
-<details>
+<details class="mnr-kunadmin">
 <summary>Forudsig først: hvorfor RCD type B og ikke type A?</summary>
 <p>Labbet har frekvensomformere og ensrettere. En fejlstrøm efter en ensretter kan være glat DC, og den kan mætte kernen i en type A, så den ikke udløser. Type B registrerer også glat DC.</p>
 </details>
@@ -294,7 +304,7 @@ Generatorens magnetiseringskreds og statorvikling, DC-generatorerne på momentb�
 </tr>
 <tr>
 <td>Langlois C20 / variabel spole</td>
-<td>Kondensatordekade 0,5–10 µF; spole 0,15–1,4 H, R = 12 Ω</td>
+<td>Kondensatordekade 0,5–10 µF; spole 0,15–1,4 H, <span class="mn-formel" data-latex="R= 12\,\mathrm{Ω}" data-tekst="R = 12 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>R</mi></mrow><mo>=</mo><mrow><mrow><mn>12</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>Maskinsæt NR.2</td>
@@ -361,7 +371,7 @@ Generatorens magnetiseringskreds og statorvikling, DC-generatorerne på momentb�
 <li><strong>Forberedelse til hver øvelse:</strong> et Excel-måleskema, der regner resultaterne live i labbet, og de beregnede max-strømme.</li>
 <li><strong>GAI-regler:</strong> AI må bruges til forståelse og forklaringer, ikke til tekst, diagrammer eller beregninger i obligatoriske afleveringer.</li>
 </ul>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Test dig selv</h3>
 <ol>
 <li>Nævn de ni sikkerhedsregler uden at kigge.</li>

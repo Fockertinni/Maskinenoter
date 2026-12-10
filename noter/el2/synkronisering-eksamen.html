@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Alt du skal bruge til eksamen: Synkronisering og paralleldrift · Elektroteknik 2 · Maskinenoter</title>
+<title>Guide til eksamen: Synkronisering og paralleldrift · Elektroteknik 2 · Maskinenoter</title>
 <link rel="stylesheet" href="../../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
 <!-- Bygget af noter/kilde/byg.py. Ret i kildefilen i noter/kilde/, ikke her. -->
 <style>
@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -116,8 +126,8 @@ details[open] { padding-bottom: .8rem; }
 </div></header>
 <main>
   <p class="kicker">Elektroteknik 2</p>
-  <h1>Alt du skal bruge til eksamen: Synkronisering og paralleldrift</h1>
-  <p class="intro">De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.</p>
+  <h1>Guide til eksamen: Synkronisering og paralleldrift</h1>
+  <p class="intro">De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.</p>
   <section class="del" id="d-noter" role="tabpanel"><blockquote>
 <p><strong>Sådan foregår eksamen</strong>
 Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstrømslaboratoriet. Egne noter og rapporter må ikke medbringes, så alt herunder skal sidde i hovedet.</p>
@@ -135,27 +145,27 @@ Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstr
 <tbody>
 <tr>
 <td>1</td>
-<td>f = p · n / 60</td>
+<td><span class="mn-formel" data-latex="f= \frac{p\cdot n}{60}" data-tekst="f = p · n / 60"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>f</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mi>p</mi><mo>·</mo><mi>n</mi></mrow><mn>60</mn></mfrac></mrow></mrow></math></span></td>
 <td>Frekvens og omdrejninger</td>
 </tr>
 <tr>
 <td>2</td>
-<td>E ∝ Φ · n</td>
+<td><span class="mn-formel" data-latex="E\propto \Phi \cdot n" data-tekst="E ∝ Φ · n"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>∝</mo><mrow><mrow><mi>Φ</mi><mo>·</mo><mi>n</mi></mrow></mrow></mrow></math></span></td>
 <td>Hastighed og spænding hænger sammen i ø-drift</td>
 </tr>
 <tr>
 <td>3</td>
-<td>P = 3 · E · U_f · sin δ / X_s</td>
+<td><span class="mn-formel" data-latex="P= \frac{3\cdot E\cdot U_{f}\cdot \,\sin\,\delta }{X_{s}}" data-tekst="P = 3 · E · U_f · sin δ / X_s"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>3</mn><mo>·</mo><mi>E</mi><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>δ</mi></mrow></mrow><msub><mi>X</mi><mi>s</mi></msub></mfrac></mrow></mrow></math></span></td>
 <td>Effekt og lastvinkel</td>
 </tr>
 <tr>
 <td>4</td>
-<td>S = √3 · U · I, P = S · cos φ, Q = S · sin φ</td>
+<td><span class="mn-formel" data-latex="S= \sqrt{3}\cdot U\cdot I" data-tekst="S = √3 · U · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>S</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mi>U</mi><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="P= S\cdot \,\cos\,\varphi " data-tekst="P = S · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><mi>S</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="Q= S\cdot \,\sin\,\varphi " data-tekst="Q = S · sin φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Q</mi></mrow><mo>=</mo><mrow><mrow><mi>S</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span></td>
 <td>Effekter ved måling</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Statik = (f_tomgang − f_fuldlast) / f_N · 100 %</td>
+<td>Statik = <span class="mn-formel" data-latex="\frac{f_{\mathrm{tomgang}}-f_{\mathrm{fuldlast}}}{f_{N}}\cdot 100\%" data-tekst="(f_tomgang − f_fuldlast) / f_N · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mfrac><mrow><mrow><msub><mi>f</mi><mi mathvariant="normal">tomgang</mi></msub><mo>−</mo><msub><mi>f</mi><mi mathvariant="normal">fuldlast</mi></msub></mrow></mrow><msub><mi>f</mi><mi>N</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
 <td>Typisk 3–5 %</td>
 </tr>
 </tbody>
@@ -167,7 +177,7 @@ Mere magnetisering giver <strong>ikke</strong> mere P i paralleldrift, kun mere 
 <h2>2 · Det du skal kunne forklare</h2>
 <h3>Ø-drift</h3>
 <p><strong>Pointe:</strong> alene på nettet bestemmer lasten P og Q, og generatoren leverer, hvad der trækkes.</p>
-<p><strong>Hvorfor efterregulering:</strong> lasten bremser drivmaskinen (frekvensen falder) og giver spændingsfald. Hastighed og spænding påvirker hinanden, fordi E ∝ Φ · n.</p>
+<p><strong>Hvorfor efterregulering:</strong> lasten bremser drivmaskinen (frekvensen falder) og giver spændingsfald. Hastighed og spænding påvirker hinanden, fordi <span class="mn-formel" data-latex="E\propto \Phi \cdot n" data-tekst="E ∝ Φ · n"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>∝</mo><mrow><mrow><mi>Φ</mi><mo>·</mo><mi>n</mi></mrow></mrow></mrow></math></span>.</p>
 <h3>De fire synkroniseringsbetingelser</h3>
 <table>
 <thead>
@@ -232,7 +242,7 @@ Mere magnetisering giver <strong>ikke</strong> mere P i paralleldrift, kun mere 
 </tbody>
 </table>
 <p><strong>Hvorfor:</strong> et stort net holder frekvens og spænding fast. Mere drivmoment trykker polhjulet frem (større δ) og giver mere P. Mere magnetisering ændrer kun den reaktive strøm.</p>
-<p><strong>V-kurven:</strong> ankerstrømmen mod magnetiseringen ved fast P, med minimum ved cos φ = 1.</p>
+<p><strong>V-kurven:</strong> ankerstrømmen mod magnetiseringen ved fast P, med minimum ved <span class="mn-formel" data-latex="\,\cos\,\varphi = 1" data-tekst="cos φ = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span>.</p>
 <p><strong>Polslip:</strong> bliver δ for stor (over 90° teoretisk), falder generatoren ud af synkronisme.</p>
 <h3>Statik</h3>
 <p><strong>Pointe:</strong> governor og AVR har en faldende karakteristik, så flere generatorer deler lasten stabilt.</p>
@@ -245,13 +255,13 @@ Mere magnetisering giver <strong>ikke</strong> mere P i paralleldrift, kun mere 
 <li>Beskyttelse: overstrøm, kortslutning, bakeffekt, over- og underspænding og -frekvens, differential. Load shedding kobler uvigtige forbrugere fra.</li>
 </ul>
 <h3>Generatoren ved kortslutning</h3>
-<p><strong>Pointe:</strong> strømmen klinger af fra subtransient (X"_d, dæmpervikling) over transient (X'_d) til stationær (X_d). Afbrydere dimensioneres efter den subtransiente.</p>
+<p><strong>Pointe:</strong> strømmen klinger af fra subtransient (X"_d, dæmpervikling) over transient (X'_d) til stationær (<span class="mn-formel" data-latex="X_{d}" data-tekst="X_d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>d</mi></msub></mrow></mrow></math></span>). Afbrydere dimensioneres efter den subtransiente.</p>
 <h2>3 · Det du skal kunne tegne</h2>
 <ol>
 <li><strong>Synkronoskopet</strong> med viser og retningen for "for hurtig".</li>
 <li><strong>Vektordiagrammet</strong> for U og E med lastvinklen δ, før og efter mere drivmoment.</li>
 <li><strong>Frekvensstatikken:</strong> f mod P for to generatorer, og hvordan lasten fordeles.</li>
-<li><strong>V-kurven:</strong> I_a mod I_m med minimum ved cos φ = 1.</li>
+<li><strong>V-kurven:</strong> <span class="mn-formel" data-latex="I_{a}" data-tekst="I_a"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>a</mi></msub></mrow></mrow></math></span> mod <span class="mn-formel" data-latex="I_{m}" data-tekst="I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></math></span> med minimum ved <span class="mn-formel" data-latex="\,\cos\,\varphi = 1" data-tekst="cos φ = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span>.</li>
 <li><strong>Kortslutningsstrømmen</strong> fra en generator med de tre faser.</li>
 </ol>
 <h2>4 · Spørgsmål du kan forvente</h2>
@@ -296,7 +306,7 @@ Mere magnetisering giver <strong>ikke</strong> mere P i paralleldrift, kun mere 
 <li>Tangens pil mod generatoren, så P får forkert fortegn.</li>
 <li>Glemt at forklare forskellen på ø-drift og paralleldrift.</li>
 </ul>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Huskekort: emnet på ét minut</h3>
 <details>
 <summary>Vis huskekortet</summary>

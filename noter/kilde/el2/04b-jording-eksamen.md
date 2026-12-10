@@ -1,7 +1,7 @@
 id: jording-eksamen
-navn: Alt du skal bruge til eksamen: Jording, målebroer og fordelingssystemer
+navn: Guide til eksamen: Jording, målebroer og fordelingssystemer
 ikon: jord
-intro: De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise i laboratoriet.
+intro: De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise i laboratoriet.
 ---
 # Noter
 

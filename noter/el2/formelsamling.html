@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -133,39 +143,39 @@ Formelsamlingen er til opslag. Til eksamen må du kun have lærebøger og UV-mat
 </thead>
 <tbody>
 <tr>
-<td>U_L = √3 · U_f</td>
+<td><span class="mn-formel" data-latex="U_{L}= \sqrt{3}\cdot U_{f}" data-tekst="U_L = √3 · U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span></td>
 <td>Stjerne</td>
 </tr>
 <tr>
-<td>I_L = √3 · I_f</td>
+<td><span class="mn-formel" data-latex="I_{L}= \sqrt{3}\cdot I_{f}" data-tekst="I_L = √3 · I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span></td>
 <td>Trekant</td>
 </tr>
 <tr>
-<td>P = √3 · U_L · I_L · cos φ</td>
+<td><span class="mn-formel" data-latex="P= \sqrt{3}\cdot U_{L}\cdot I_{L}\cdot \,\cos\,\varphi " data-tekst="P = √3 · U_L · I_L · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span></td>
 <td>Altid netværdier</td>
 </tr>
 <tr>
-<td>Q = √3 · U_L · I_L · sin φ</td>
+<td><span class="mn-formel" data-latex="Q= \sqrt{3}\cdot U_{L}\cdot I_{L}\cdot \,\sin\,\varphi " data-tekst="Q = √3 · U_L · I_L · sin φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Q</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>S² = P² + Q²</td>
+<td><span class="mn-formel" data-latex="{S}^{2}= {P}^{2}+{Q}^{2}" data-tekst="S² = P² + Q²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow></mrow></math></span></td>
 <td>Uden harmoniske</td>
 </tr>
 <tr>
-<td>Z_Δ = 3 · Z_Y</td>
+<td><span class="mn-formel" data-latex="Z_{Δ}= 3\cdot Z_{Y}" data-tekst="Z_Δ = 3 · Z_Y"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msub><mi>Z</mi><mi>Y</mi></msub></mrow></mrow></mrow></math></span></td>
 <td>Samme effekt</td>
 </tr>
 <tr>
-<td>P = W1 + W2</td>
+<td><span class="mn-formel" data-latex="P= W_{1}+W_{2}" data-tekst="P = W1 + W2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub></mrow></mrow></math></span></td>
 <td>Aron, 3-leder, vilkårlig last</td>
 </tr>
 <tr>
-<td>Q = √3 · (W_b − W_a)</td>
+<td><span class="mn-formel" data-latex="Q= \sqrt{3}\cdot \left(W_{b}-W_{a}\right)" data-tekst="Q = √3 · (W_b − W_a)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Q</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><msub><mi>W</mi><mi>b</mi></msub><mo>−</mo><msub><mi>W</mi><mi>a</mi></msub></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
 <td>Aron, kun symmetrisk last</td>
 </tr>
 <tr>
-<td>X_L = 2πfL, X_C = 1 / (2πfC)</td>
+<td><span class="mn-formel" data-latex="X_{L}= 2\pi fL" data-tekst="X_L = 2πfL"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>2</mn><mrow><mi>π</mi><mi>f</mi><mi>L</mi></mrow></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{C}= \frac{1}{2\pi fC}" data-tekst="X_C = 1 / (2πfC)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>=</mo><mrow><mfrac><mn>1</mn><mrow><mrow><mrow><mn>2</mn><mrow><mi>π</mi><mi>f</mi><mi>C</mi></mrow></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
 <td>Reaktans</td>
 </tr>
 </tbody>
@@ -180,19 +190,19 @@ Formelsamlingen er til opslag. Til eksamen må du kun have lærebøger og UV-mat
 </thead>
 <tbody>
 <tr>
-<td>n = 60 · f / p</td>
+<td><span class="mn-formel" data-latex="n= \frac{60\cdot f}{p}" data-tekst="n = 60 · f / p"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>n</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac></mrow></mrow></math></span></td>
 <td>p = polpar</td>
 </tr>
 <tr>
-<td>E = 4,44 · f · N · Φ · k_w</td>
+<td><span class="mn-formel" data-latex="E= 4{,}44\cdot f\cdot N\cdot \Phi \cdot k_{w}" data-tekst="E = 4,44 · f · N · Φ · k_w"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mrow><mn>4,44</mn><mo>·</mo><mi>f</mi><mo>·</mo><mi>N</mi><mo>·</mo><mi>Φ</mi><mo>·</mo><msub><mi>k</mi><mi>w</mi></msub></mrow></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>E = U + jX_s · I</td>
+<td><span class="mn-formel" data-latex="E= U+jX_{s}\cdot I" data-tekst="E = U + jX_s · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mi>U</mi><mo>+</mo><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span></td>
 <td>Pr. fase</td>
 </tr>
 <tr>
-<td>P = 3 · E · U_f · sin δ / X_s</td>
+<td><span class="mn-formel" data-latex="P= \frac{3\cdot E\cdot U_{f}\cdot \,\sin\,\delta }{X_{s}}" data-tekst="P = 3 · E · U_f · sin δ / X_s"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>3</mn><mo>·</mo><mi>E</mi><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>δ</mi></mrow></mrow><msub><mi>X</mi><mi>s</mi></msub></mfrac></mrow></mrow></math></span></td>
 <td>Lastvinkel δ</td>
 </tr>
 </tbody>
@@ -207,36 +217,36 @@ Formelsamlingen er til opslag. Til eksamen må du kun have lærebøger og UV-mat
 </thead>
 <tbody>
 <tr>
-<td>s = (n_1 − n_2) / n_1</td>
+<td><span class="mn-formel" data-latex="s= \frac{n_{1}-n_{2}}{n_{1}}" data-tekst="s = (n_1 − n_2) / n_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>s</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mrow><msub><mi>n</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>f_2 = s · f_1</td>
+<td><span class="mn-formel" data-latex="f_{2}= s\cdot f_{1}" data-tekst="f_2 = s · f_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>f</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>f</mi><mn>1</mn></msub></mrow></mrow></mrow></math></span></td>
 <td>Rotorfrekvens</td>
 </tr>
 <tr>
-<td>P_Cu2 = s · P_δ</td>
-<td>P_δ = luftgabseffekt</td>
+<td><span class="mn-formel" data-latex="P_{\mathrm{Cu2}}= s\cdot P_{δ}" data-tekst="P_Cu2 = s · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="P_{δ}" data-tekst="P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></math></span> = luftgabseffekt</td>
 </tr>
 <tr>
-<td>P_mek = (1 − s) · P_δ</td>
+<td><span class="mn-formel" data-latex="P_{\mathrm{mek}}= \left(1-s\right)\cdot P_{δ}" data-tekst="P_mek = (1 − s) · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub></mrow><mo>=</mo><mrow><mrow><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>M = 9,55 · P_2 / n</td>
+<td><span class="mn-formel" data-latex="M= \frac{9{,}55\cdot P_{2}}{n}" data-tekst="M = 9,55 · P_2 / n"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>M</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>9,55</mn><mo>·</mo><msub><mi>P</mi><mn>2</mn></msub></mrow><mi>n</mi></mfrac></mrow></mrow></math></span></td>
 <td>Nm, W, o/min</td>
 </tr>
 <tr>
-<td>η = P_2 / P_1</td>
+<td><span class="mn-formel" data-latex="\eta = \frac{P_{2}}{P_{1}}" data-tekst="η = P_2 / P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>η</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>Q_C = P · (tan φ_1 − tan φ_2)</td>
+<td><span class="mn-formel" data-latex="Q_{C}= P" data-tekst="Q_C = P"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Q</mi><mi>C</mi></msub></mrow><mo>=</mo><mrow><mi>P</mi></mrow></mrow></math></span> · (tan <span class="mn-formel" data-latex="\varphi _{1}-\,\tan\,\varphi _{2}" data-tekst="φ_1 − tan φ_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><mrow><mspace width="0.17em"/><mi>tan</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>2</mn></msub></mrow></mrow></mrow></math></span>)</td>
 <td>Kompensering</td>
 </tr>
 <tr>
-<td>C_Y = Q_C / (3 · ω · U_f²)</td>
-<td>C_Δ = C_Y / 3</td>
+<td><span class="mn-formel" data-latex="C_{Y}= \frac{Q_{C}}{3\cdot \omega \cdot {U_{f}}^{2}}" data-tekst="C_Y = Q_C / (3 · ω · U_f²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>C</mi><mi>Y</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>Q</mi><mi>C</mi></msub><mrow><mrow><mrow><mn>3</mn><mo>·</mo><mi>ω</mi><mo>·</mo><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="C_{Δ}= \frac{C_{Y}}{3}" data-tekst="C_Δ = C_Y / 3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>C</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>C</mi><mi>Y</mi></msub><mn>3</mn></mfrac></mrow></mrow></math></span></td>
 </tr>
 </tbody>
 </table>
@@ -250,47 +260,47 @@ Formelsamlingen er til opslag. Til eksamen må du kun have lærebøger og UV-mat
 </thead>
 <tbody>
 <tr>
-<td>n = U_1 / U_2 = N_1 / N_2 = I_2 / I_1</td>
+<td><span class="mn-formel" data-latex="n= \frac{U_{1}}{U_{2}}= \frac{N_{1}}{N_{2}}= \frac{I_{2}}{I_{1}}" data-tekst="n = U_1 / U_2 = N_1 / N_2 = I_2 / I_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>n</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mn>1</mn></msub><msub><mi>U</mi><mn>2</mn></msub></mfrac></mrow><mo>=</mo><mrow><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac></mrow><mo>=</mo><mrow><mfrac><msub><mi>I</mi><mn>2</mn></msub><msub><mi>I</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>Z' = n² · Z</td>
+<td><span class="mn-formel" data-latex="Z&#x27;= {n}^{2}\cdot Z" data-tekst="Z&#x27; = n² · Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Z</mi><mo>′</mo></mrow></mrow><mo>=</mo><mrow><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>·</mo><mi>Z</mi></mrow></mrow></mrow></math></span></td>
 <td>Henføring til primær</td>
 </tr>
 <tr>
-<td>I_N = S_N / (√3 · U_N)</td>
+<td><span class="mn-formel" data-latex="I_{N}= \frac{S_{N}}{\sqrt{3}\cdot U_{N}}" data-tekst="I_N = S_N / (√3 · U_N)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>S</mi><mi>N</mi></msub><mrow><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>N</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>R_Fe = U_f² / P_0,fase, X_h = U_f² / Q_0,fase</td>
+<td><span class="mn-formel" data-latex="R_{\mathrm{Fe}}= \frac{{U_{f}}^{2}}{P_{\mathrm{0,fase}}}" data-tekst="R_Fe = U_f² / P_0,fase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">Fe</mi></msub></mrow><mo>=</mo><mrow><mfrac><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup><msub><mi>P</mi><mi mathvariant="normal">0,fase</mi></msub></mfrac></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{h}= \frac{{U_{f}}^{2}}{Q_{\mathrm{0,fase}}}" data-tekst="X_h = U_f² / Q_0,fase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>h</mi></msub></mrow><mo>=</mo><mrow><mfrac><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup><msub><mi>Q</mi><mi mathvariant="normal">0,fase</mi></msub></mfrac></mrow></mrow></math></span></td>
 <td>Tomgangsforsøg</td>
 </tr>
 <tr>
-<td>P_0 = P_0N · (U / U_N)²</td>
+<td><span class="mn-formel" data-latex="P_{0}= P_{\mathrm{0N}}\cdot {\left(\frac{U}{U_{N}}\right)}^{2}" data-tekst="P_0 = P_0N · (U / U_N)²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">0N</mi></msub><mo>·</mo><msup><mrow><mo fence="true">(</mo><mrow><mrow><mfrac><mi>U</mi><msub><mi>U</mi><mi>N</mi></msub></mfrac></mrow></mrow><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow></mrow></mrow></math></span></td>
 <td>Tomgangsforsøg</td>
 </tr>
 <tr>
-<td>Z_1 = U_1k,f / I_1N, R_1 = Z_1 cos φ_k, X_1 = Z_1 sin φ_k</td>
+<td><span class="mn-formel" data-latex="Z_{1}= \frac{U_{\mathrm{1k,f}}}{I_{\mathrm{1N}}}" data-tekst="Z_1 = U_1k,f / I_1N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi mathvariant="normal">1k,f</mi></msub><msub><mi>I</mi><mi mathvariant="normal">1N</mi></msub></mfrac></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R_{1}= Z_{1}\,\cos\,\varphi _{k}" data-tekst="R_1 = Z_1 cos φ_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mi>k</mi></msub></mrow></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{1}= Z_{1}\,\sin\,\varphi _{k}" data-tekst="X_1 = Z_1 sin φ_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mi>k</mi></msub></mrow></mrow></mrow></mrow></math></span></td>
 <td>Kortslutningsforsøg</td>
 </tr>
 <tr>
-<td>e_k = U_1k / U_1N · 100 %</td>
-<td>e_k² = e_r² + e_x²</td>
+<td><span class="mn-formel" data-latex="e_{k}= \frac{U_{\mathrm{1k}}}{U_{\mathrm{1N}}}\cdot 100\%" data-tekst="e_k = U_1k / U_1N · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><msub><mi>U</mi><mi mathvariant="normal">1k</mi></msub><msub><mi>U</mi><mi mathvariant="normal">1N</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="{e_{k}}^{2}= {e_{r}}^{2}+{e_{x}}^{2}" data-tekst="e_k² = e_r² + e_x²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msubsup><mi>e</mi><mi>k</mi><mn>2</mn></msubsup></mrow><mo>=</mo><mrow><msubsup><mi>e</mi><mi>r</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>e</mi><mi>x</mi><mn>2</mn></msubsup></mrow></mrow></math></span></td>
 </tr>
 <tr>
-<td>η = P_2 / (P_2 + P_0 + x² · P_k)</td>
-<td>x = I / I_N</td>
+<td><span class="mn-formel" data-latex="\eta = \frac{P_{2}}{P_{2}+P_{0}+{x}^{2}\cdot P_{k}}" data-tekst="η = P_2 / (P_2 + P_0 + x² · P_k)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>η</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>2</mn></msub><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>+</mo><msub><mi>P</mi><mn>0</mn></msub><mo>+</mo><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>·</mo><msub><mi>P</mi><mi>k</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="x= \frac{I}{I_{N}}" data-tekst="x = I / I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>x</mi></mrow><mo>=</mo><mrow><mfrac><mi>I</mi><msub><mi>I</mi><mi>N</mi></msub></mfrac></mrow></mrow></math></span></td>
 </tr>
 <tr>
-<td>x_ηmax = √(P_0 / P_k)</td>
+<td><span class="mn-formel" data-latex="x_{\mathrm{ηmax}}= \sqrt{\frac{P_{0}}{P_{k}}}" data-tekst="x_ηmax = √(P_0 / P_k)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>x</mi><mi mathvariant="normal">ηmax</mi></msub></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><mfrac><msub><mi>P</mi><mn>0</mn></msub><msub><mi>P</mi><mi>k</mi></msub></mfrac></mrow></mrow></msqrt></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>ΔU ≈ I · (R cos φ + X sin φ)</td>
+<td><span class="mn-formel" data-latex="\Delta U\approx I\cdot \left(R\,\cos\,\varphi +X\,\sin\,\varphi \right)" data-tekst="ΔU ≈ I · (R cos φ + X sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>≈</mo><mrow><mrow><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
 <td>DS/HD 60364</td>
 </tr>
 <tr>
-<td>ε ≈ x · (e_r cos φ + e_x sin φ)</td>
+<td><span class="mn-formel" data-latex="\varepsilon \approx x\cdot \left(e_{r}\,\cos\,\varphi +e_{x}\,\sin\,\varphi \right)" data-tekst="ε ≈ x · (e_r cos φ + e_x sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>ε</mi></mrow><mo>≈</mo><mrow><mrow><mi>x</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><msub><mi>e</mi><mi>r</mi></msub><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><msub><mi>e</mi><mi>x</mi></msub><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
 <td>Procent</td>
 </tr>
 </tbody>
@@ -305,16 +315,16 @@ Formelsamlingen er til opslag. Til eksamen må du kun have lærebøger og UV-mat
 </thead>
 <tbody>
 <tr>
-<td>I_k3 = I_N · 100 / e_k</td>
+<td><span class="mn-formel" data-latex="I_{\mathrm{k3}}= \frac{I_{N}\cdot 100}{e_{k}}" data-tekst="I_k3 = I_N · 100 / e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>I</mi><mi>N</mi></msub><mo>·</mo><mn>100</mn></mrow><msub><mi>e</mi><mi>k</mi></msub></mfrac></mrow></mrow></math></span></td>
 <td>Stiv forsyning</td>
 </tr>
 <tr>
-<td>I_k2 = (√3 / 2) · I_k3</td>
+<td><span class="mn-formel" data-latex="I_{\mathrm{k2}}= \left(\frac{\sqrt{3}}{2}\right)\cdot I_{\mathrm{k3}}" data-tekst="I_k2 = (√3 / 2) · I_k3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k2</mi></msub></mrow><mo>=</mo><mrow><mrow><mrow><mo fence="true">(</mo><mrow><mrow><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></mrow></mrow><mo fence="true">)</mo></mrow><mo>·</mo><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>i_p = κ · √2 · I_k</td>
-<td>Stødstrøm, κ ≤ 2</td>
+<td><span class="mn-formel" data-latex="i_{p}= \kappa \cdot \sqrt{2}\cdot I_{k}" data-tekst="i_p = κ · √2 · I_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>i</mi><mi>p</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>κ</mi><mo>·</mo><msqrt><mn>2</mn></msqrt><mo>·</mo><msub><mi>I</mi><mi>k</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Stødstrøm, <span class="mn-formel" data-latex="\kappa \le 2" data-tekst="κ ≤ 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>κ</mi></mrow><mo>≤</mo><mrow><mn>2</mn></mrow></mrow></math></span></td>
 </tr>
 </tbody>
 </table>
@@ -328,16 +338,16 @@ Formelsamlingen er til opslag. Til eksamen må du kun have lærebøger og UV-mat
 </thead>
 <tbody>
 <tr>
-<td>(R_max − R_min) / R_min · 100 % ≤ 3 %</td>
-<td>55/60/65 % af a = 5 · d</td>
+<td><span class="mn-formel" data-latex="\frac{R_{\mathrm{max}}-R_{\mathrm{min}}}{R_{\mathrm{min}}}\cdot 100\%\le 3\%" data-tekst="(R_max − R_min) / R_min · 100 % ≤ 3 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mfrac><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub></mrow></mrow><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow><mo>≤</mo><mrow><mrow><mn>3</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
+<td>55/60/65 % af <span class="mn-formel" data-latex="a= 5\cdot d" data-tekst="a = 5 · d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>a</mi></mrow><mo>=</mo><mrow><mrow><mn>5</mn><mo>·</mo><mi>d</mi></mrow></mrow></mrow></math></span></td>
 </tr>
 <tr>
-<td>R_x = R_2 · R_3 / R_4</td>
+<td><span class="mn-formel" data-latex="R_{x}= \frac{R_{2}\cdot R_{3}}{R_{4}}" data-tekst="R_x = R_2 · R_3 / R_4"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>x</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>·</mo><msub><mi>R</mi><mn>3</mn></msub></mrow><msub><mi>R</mi><mn>4</mn></msub></mfrac></mrow></mrow></math></span></td>
 <td>Wheatstone-bro</td>
 </tr>
 <tr>
-<td>ΔU = b · I_B · (R cos φ + X sin φ)</td>
-<td>b = 2 (1-faset), √3 (3-faset)</td>
+<td><span class="mn-formel" data-latex="\Delta U= b\cdot I_{B}\cdot \left(R\,\cos\,\varphi +X\,\sin\,\varphi \right)" data-tekst="ΔU = b · I_B · (R cos φ + X sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>=</mo><mrow><mrow><mi>b</mi><mo>·</mo><msub><mi>I</mi><mi>B</mi></msub><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="b= 2" data-tekst="b = 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>b</mi></mrow><mo>=</mo><mrow><mn>2</mn></mrow></mrow></math></span> (1-faset), <span class="mn-formel" data-latex="\sqrt{3}" data-tekst="√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mn>3</mn></msqrt></mrow></mrow></math></span> (3-faset)</td>
 </tr>
 </tbody>
 </table>
@@ -351,23 +361,23 @@ Formelsamlingen er til opslag. Til eksamen må du kun have lærebøger og UV-mat
 </thead>
 <tbody>
 <tr>
-<td>THD = √(Σ I_h²) / I_1 · 100 %</td>
-<td>h ≥ 2</td>
+<td><span class="mn-formel" data-latex="\mathrm{THD}= \frac{\sqrt{\sum {I_{h}}^{2}}}{I_{1}}\cdot 100\%" data-tekst="THD = √(Σ I_h²) / I_1 · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>THD</mi></mrow><mo>=</mo><mrow><mrow><mfrac><msqrt><mrow><mrow><mrow><mo>∑</mo><msubsup><mi>I</mi><mi>h</mi><mn>2</mn></msubsup></mrow></mrow></mrow></msqrt><msub><mi>I</mi><mn>1</mn></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="h\ge 2" data-tekst="h ≥ 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>h</mi></mrow><mo>≥</mo><mrow><mn>2</mn></mrow></mrow></math></span></td>
 </tr>
 <tr>
-<td>I_RMS = I_1 · √(1 + THD²)</td>
+<td><span class="mn-formel" data-latex="I_{\mathrm{RMS}}= I_{1}\cdot \sqrt{1+{\mathrm{THD}}^{2}}" data-tekst="I_RMS = I_1 · √(1 + THD²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>·</mo><msqrt><mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>THD</mi><mn>2</mn></msup></mrow></mrow></msqrt></mrow></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>S² = P² + Q² + D²</td>
+<td><span class="mn-formel" data-latex="{S}^{2}= {P}^{2}+{Q}^{2}+{D}^{2}" data-tekst="S² = P² + Q² + D²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup><mo>+</mo><msup><mi>D</mi><mn>2</mn></msup></mrow></mrow></math></span></td>
 <td>Med forvrængning</td>
 </tr>
 <tr>
-<td>PF = cos φ_1 · I_1 / I_RMS</td>
+<td><span class="mn-formel" data-latex="\mathrm{PF}= \frac{\,\cos\,\varphi _{1}\cdot I_{1}}{I_{\mathrm{RMS}}}" data-tekst="PF = cos φ_1 · I_1 / I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>PF</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub></mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mfrac></mrow></mrow></math></span></td>
 <td></td>
 </tr>
 <tr>
-<td>U_d = 1,35 · U_L · cos α</td>
+<td><span class="mn-formel" data-latex="U_{d}= 1{,}35\cdot U_{L}\cdot \,\cos\,\alpha " data-tekst="U_d = 1,35 · U_L · cos α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>d</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>1,35</mn><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow></mrow></mrow></math></span></td>
 <td>6-puls bro</td>
 </tr>
 </tbody>
@@ -382,15 +392,15 @@ Formelsamlingen er til opslag. Til eksamen må du kun have lærebøger og UV-mat
 </thead>
 <tbody>
 <tr>
-<td>E = I / r² · cos α</td>
+<td><span class="mn-formel" data-latex="E= \frac{I}{{r}^{2}}\cdot \,\cos\,\alpha " data-tekst="E = I / r² · cos α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mrow><mfrac><mi>I</mi><msup><mi>r</mi><mn>2</mn></msup></mfrac><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow></mrow></mrow></math></span></td>
 <td>lux</td>
 </tr>
 <tr>
-<td>E_vandret = I · cos³α / h²</td>
+<td><span class="mn-formel" data-latex="E_{\mathrm{vandret}}= \frac{I\cdot \,{\cos}^{3}\,\alpha }{{h}^{2}}" data-tekst="E_vandret = I · cos³α / h²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi mathvariant="normal">vandret</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>3</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span></td>
 <td>Lampe i højden h</td>
 </tr>
 <tr>
-<td>E_m = n · Φ · UF · MF / A</td>
+<td><span class="mn-formel" data-latex="E_{m}= n\cdot \Phi " data-tekst="E_m = n · Φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>n</mi><mo>·</mo><mi>Φ</mi></mrow></mrow></mrow></math></span> · UF · MF / A</td>
 <td>Rumbelysning</td>
 </tr>
 </tbody>

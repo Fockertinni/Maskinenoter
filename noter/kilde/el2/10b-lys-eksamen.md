@@ -1,5 +1,5 @@
 id: lys-eksamen
-navn: Alt du skal bruge til eksamen: Lysteknik
+navn: Guide til eksamen: Lysteknik
 ikon: lys
 intro: De vigtigste formler og begreber, det du skal kunne forklare, og de spørgsmål du kan forvente til lysquizzen og eksamen.
 ---

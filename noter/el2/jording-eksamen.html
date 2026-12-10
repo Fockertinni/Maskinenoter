@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Alt du skal bruge til eksamen: Jording, målebroer og fordelingssystemer · Elektroteknik 2 · Maskinenoter</title>
+<title>Guide til eksamen: Jording, målebroer og fordelingssystemer · Elektroteknik 2 · Maskinenoter</title>
 <link rel="stylesheet" href="../../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
 <!-- Bygget af noter/kilde/byg.py. Ret i kildefilen i noter/kilde/, ikke her. -->
 <style>
@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -116,8 +126,8 @@ details[open] { padding-bottom: .8rem; }
 </div></header>
 <main>
   <p class="kicker">Elektroteknik 2</p>
-  <h1>Alt du skal bruge til eksamen: Jording, målebroer og fordelingssystemer</h1>
-  <p class="intro">De vigtigste formler, det du skal kunne forklare og tegne, de spørgsmål du kan forvente, og hvad du skal vise i laboratoriet.</p>
+  <h1>Guide til eksamen: Jording, målebroer og fordelingssystemer</h1>
+  <p class="intro">De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise i laboratoriet.</p>
   <section class="del" id="d-noter" role="tabpanel"><blockquote>
 <p><strong>Sådan foregår eksamen</strong>
 Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstrømslaboratoriet. Egne noter og rapporter må ikke medbringes, så alt herunder skal sidde i hovedet.</p>
@@ -135,38 +145,38 @@ Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstr
 <tbody>
 <tr>
 <td>1</td>
-<td>R_x = R_2 · R_3 / R_4</td>
+<td><span class="mn-formel" data-latex="R_{x}= \frac{R_{2}\cdot R_{3}}{R_{4}}" data-tekst="R_x = R_2 · R_3 / R_4"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>x</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>·</mo><msub><mi>R</mi><mn>3</mn></msub></mrow><msub><mi>R</mi><mn>4</mn></msub></mfrac></mrow></mrow></math></span></td>
 <td>Wheatstone-bro i balance</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Z = U / I, R = P / I², X_L = √(Z² − R²)</td>
+<td><span class="mn-formel" data-latex="Z= \frac{U}{I}" data-tekst="Z = U / I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Z</mi></mrow><mo>=</mo><mrow><mfrac><mi>U</mi><mi>I</mi></mfrac></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R= \frac{P}{{I}^{2}}" data-tekst="R = P / I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>R</mi></mrow><mo>=</mo><mrow><mfrac><mi>P</mi><msup><mi>I</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{L}= \sqrt{{Z}^{2}-{R}^{2}}" data-tekst="X_L = √(Z² − R²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><msup><mi>Z</mi><mn>2</mn></msup><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup></mrow></mrow></msqrt></mrow></mrow></math></span></td>
 <td>Spole målt med U, I og P</td>
 </tr>
 <tr>
 <td>3</td>
-<td>L = X_L / (2πf), cos φ = R / Z</td>
+<td><span class="mn-formel" data-latex="L= \frac{X_{L}}{2\pi f}" data-tekst="L = X_L / (2πf)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>L</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>X</mi><mi>L</mi></msub><mrow><mrow><mrow><mn>2</mn><mrow><mi>π</mi><mi>f</mi></mrow></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>, <span class="mn-formel" data-latex="\,\cos\,\varphi = \frac{R}{Z}" data-tekst="cos φ = R / Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mfrac><mi>R</mi><mi>Z</mi></mfrac></mrow></mrow></math></span></td>
 <td>Samme måling</td>
 </tr>
 <tr>
 <td>4</td>
-<td>a ≈ 5 · d</td>
+<td><span class="mn-formel" data-latex="a\approx 5\cdot d" data-tekst="a ≈ 5 · d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>a</mi></mrow><mo>≈</mo><mrow><mrow><mn>5</mn><mo>·</mo><mi>d</mi></mrow></mrow></mrow></math></span></td>
 <td>Afstand til strømspyddet</td>
 </tr>
 <tr>
 <td>5</td>
-<td>(R_max − R_min) / R_min · 100 % ≤ 3 %</td>
+<td><span class="mn-formel" data-latex="\frac{R_{\mathrm{max}}-R_{\mathrm{min}}}{R_{\mathrm{min}}}\cdot 100\%\le 3\%" data-tekst="(R_max − R_min) / R_min · 100 % ≤ 3 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mfrac><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub></mrow></mrow><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow><mo>≤</mo><mrow><mrow><mn>3</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
 <td>Målinger ved 55/60/65 % af a</td>
 </tr>
 <tr>
 <td>6</td>
-<td>R = ρ · l / A, R_drift ≈ 1,25 · R_20</td>
+<td><span class="mn-formel" data-latex="R= \frac{\rho \cdot l}{A}" data-tekst="R = ρ · l / A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>R</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mi>ρ</mi><mo>·</mo><mi>l</mi></mrow><mi>A</mi></mfrac></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R_{\mathrm{drift}}\approx 1{,}25\cdot R_{20}" data-tekst="R_drift ≈ 1,25 · R_20"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">drift</mi></msub></mrow><mo>≈</mo><mrow><mrow><mn>1,25</mn><mo>·</mo><msub><mi>R</mi><mn>20</mn></msub></mrow></mrow></mrow></math></span></td>
 <td>Ledermodstand</td>
 </tr>
 <tr>
 <td>7</td>
-<td>ΔU = b · I_B · (R cos φ + X sin φ)</td>
-<td>Spændingsfald, b = 2 (1-faset) eller √3</td>
+<td><span class="mn-formel" data-latex="\Delta U= b\cdot I_{B}\cdot \left(R\,\cos\,\varphi +X\,\sin\,\varphi \right)" data-tekst="ΔU = b · I_B · (R cos φ + X sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>=</mo><mrow><mrow><mi>b</mi><mo>·</mo><msub><mi>I</mi><mi>B</mi></msub><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
+<td>Spændingsfald, <span class="mn-formel" data-latex="b= 2" data-tekst="b = 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>b</mi></mrow><mo>=</mo><mrow><mn>2</mn></mrow></mrow></math></span> (1-faset) eller <span class="mn-formel" data-latex="\sqrt{3}" data-tekst="√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mn>3</mn></msqrt></mrow></mrow></math></span></td>
 </tr>
 </tbody>
 </table>
@@ -182,11 +192,11 @@ Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstr
 <p><strong>Pointe:</strong> strømmen fra en jordelektrode spreder sig i halvkugleskaller, så spændingen falder stærkt tæt ved elektroden og flader ud længere væk.</p>
 <p><strong>Hvorfor farligt:</strong> står man på skrånende potentiale, er der spænding mellem fødderne (skridtspænding). Det sker ved nedfaldne højspændingsledninger og lynnedslag.</p>
 <h3>3-punktsmetoden</h3>
-<p><strong>Pointe:</strong> strøm sendes fra elektroden til strømspyddet C ved a ≈ 5 · d, og spændingen måles med spændingsspyddet P ved 55, 60 og 65 % af a.</p>
+<p><strong>Pointe:</strong> strøm sendes fra elektroden til strømspyddet C ved <span class="mn-formel" data-latex="a\approx 5\cdot d" data-tekst="a ≈ 5 · d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>a</mi></mrow><mo>≈</mo><mrow><mrow><mn>5</mn><mo>·</mo><mi>d</mi></mrow></mrow></mrow></math></span>, og spændingen måles med spændingsspyddet P ved 55, 60 og 65 % af a.</p>
 <p><strong>Hvorfor 62 %:</strong> her udligner potentialet fra elektroden og fra strømspyddet hinanden, så målingen giver elektrodens modstand til neutral jord (Tagg 1964).</p>
 <p><strong>Hvorfor tre målinger:</strong> er de tre næsten ens (højst 3 % afvigelse), står P i det flade stykke mellem de to potentialebjerge. Ellers overlapper bjergene, og a skal fordobles.</p>
-<p><strong>R_C og R_P:</strong> hjælpespyddenes egne overgangsmodstande. Er de for høje, bliver målingen usikker. Vand jorden, eller slå spyddene dybere.</p>
-<p><strong>For høj R_E:</strong> længere spyd, flere spyd i parallel (mindst én spydlængde imellem), ringjord eller bedre jordforhold.</p>
+<p><strong><span class="mn-formel" data-latex="R_{C}" data-tekst="R_C"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>C</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="R_{P}" data-tekst="R_P"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>P</mi></msub></mrow></mrow></math></span>:</strong> hjælpespyddenes egne overgangsmodstande. Er de for høje, bliver målingen usikker. Vand jorden, eller slå spyddene dybere.</p>
+<p><strong>For høj <span class="mn-formel" data-latex="R_{E}" data-tekst="R_E"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow></mrow></math></span>:</strong> længere spyd, flere spyd i parallel (mindst én spydlængde imellem), ringjord eller bedre jordforhold.</p>
 <h3>Fordelingssystemer</h3>
 <table>
 <thead>
@@ -223,7 +233,7 @@ Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstr
 </ul>
 <h3>Materialer og materiel</h3>
 <ul>
-<li>Kobber ca. 0,0175 og aluminium ca. 0,028 Ω·mm²/m. Ved driftstemperatur ca. 25 % højere modstand.</li>
+<li>Kobber ca. 0,0175 og aluminium ca. <span class="mn-formel" data-latex="\frac{0{,}028\,\mathrm{Ω}\cdot {mm}^{2}}{m}" data-tekst="0,028 Ω·mm²/m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mrow><mn>0,028</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow><mo>·</mo><msup><mrow><mi>m</mi><mi>m</mi></mrow><mn>2</mn></msup></mrow><mi>m</mi></mfrac></mrow></mrow></math></span>. Ved driftstemperatur ca. 25 % højere modstand.</li>
 <li>PVC 70 °C, PEX 90 °C. 8–10 °C over isolationsklassens grænse halverer ca. levetiden.</li>
 <li>IP-kode: 1. ciffer støv og faste genstande, 2. ciffer vand.</li>
 </ul>
@@ -238,14 +248,14 @@ Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstr
 <h2>4 · Spørgsmål du kan forvente</h2>
 <details>
 <summary>Spyddet er 3 m dybt. Hvor sætter du spyddene?</summary>
-<p>Strømspyddet ved a = 15 m. Spændingsspyddet ved 8,25, 9 og 9,75 m (55, 60 og 65 %).</p>
+<p>Strømspyddet ved <span class="mn-formel" data-latex="a= 15\,\mathrm{m}" data-tekst="a = 15 m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>a</mi></mrow><mo>=</mo><mrow><mrow><mn>15</mn><mspace width="0.2em"/><mi mathvariant="normal">m</mi></mrow></mrow></mrow></math></span>. Spændingsspyddet ved 8,25, 9 og 9,75 m (55, 60 og 65 %).</p>
 </details>
 <details>
 <summary>Du måler 41,0 / 41,6 / 42,5 Ω. Er målingen gyldig?</summary>
-<p>(42,5 − 41,0) / 41,0 = 3,7 %. Nej, kravet er 3 %. Fordobl afstanden a og mål igen.</p>
+<p><span class="mn-formel" data-latex="\frac{42{,}5-41{,}0}{41{,}0}= 3{,}7\%" data-tekst="(42,5 − 41,0) / 41,0 = 3,7 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mrow><mn>42,5</mn><mo>−</mo><mn>41,0</mn></mrow></mrow><mn>41,0</mn></mfrac></mrow><mo>=</mo><mrow><mrow><mn>3,7</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span>. Nej, kravet er 3 %. Fordobl afstanden a og mål igen.</p>
 </details>
 <details>
-<summary>Hvad sker der med målingen, når a = 2,5 · d?</summary>
+<summary>Hvad sker der med målingen, når <span class="mn-formel" data-latex="a= 2{,}5\cdot d" data-tekst="a = 2,5 · d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>a</mi></mrow><mo>=</mo><mrow><mrow><mn>2,5</mn><mo>·</mo><mi>d</mi></mrow></mrow></mrow></math></span>?</summary>
 <p>Potentialebjergene overlapper, så der er intet fladt stykke. De tre målinger bliver forskellige, og 3 %-kravet fejler.</p>
 </details>
 <details>
@@ -257,17 +267,17 @@ Individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstr
 <p>Forsyningssikkerhed. Første jordfejl giver kun en lille kapacitiv strøm, så vigtige forbrugere kører videre. IMD'en alarmerer, så fejlen kan findes, før en anden fejl giver kortslutning.</p>
 </details>
 <details>
-<summary>En spole måles til 50 V, 2 A og 40 W. Hvad er R, X_L og L?</summary>
-<p>Z = 25 Ω, R = 40 / 4 = 10 Ω, X_L = √(625 − 100) = 22,9 Ω, L = 22,9 / 314 = 0,073 H.</p>
+<summary>En spole måles til 50 V, 2 A og 40 W. Hvad er R, <span class="mn-formel" data-latex="X_{L}" data-tekst="X_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow></mrow></math></span> og L?</summary>
+<p><span class="mn-formel" data-latex="Z= 25\,\mathrm{Ω}" data-tekst="Z = 25 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Z</mi></mrow><mo>=</mo><mrow><mrow><mn>25</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R= \frac{40}{4}= 10\,\mathrm{Ω}" data-tekst="R = 40 / 4 = 10 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>R</mi></mrow><mo>=</mo><mrow><mfrac><mn>40</mn><mn>4</mn></mfrac></mrow><mo>=</mo><mrow><mrow><mn>10</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="X_{L}= \sqrt{625-100}= 22{,}9\,\mathrm{Ω}" data-tekst="X_L = √(625 − 100) = 22,9 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><mn>625</mn><mo>−</mo><mn>100</mn></mrow></mrow></msqrt></mrow><mo>=</mo><mrow><mrow><mn>22,9</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="L= \frac{22{,}9}{314}= 0{,}073\,\mathrm{H}" data-tekst="L = 22,9 / 314 = 0,073 H"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>L</mi></mrow><mo>=</mo><mrow><mfrac><mn>22,9</mn><mn>314</mn></mfrac></mrow><mo>=</mo><mrow><mrow><mn>0,073</mn><mspace width="0.2em"/><mi mathvariant="normal">H</mi></mrow></mrow></mrow></math></span>.</p>
 </details>
-<h2>5 · I laboratoriet</h2>
-<p>Lab 4 foregår ude i haven med fem spyd (A = 2 m galvaniseret stål, B–E = 2, 3, 4 og 5 m kobberbelagt) og Metrel MI3101.</p>
+<h2><span class="mn-formel" data-latex="5\cdot I" data-tekst="5 · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>5</mn><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span> laboratoriet</h2>
+<p>Lab 4 foregår ude i haven med fem spyd (<span class="mn-formel" data-latex="A= 2\,\mathrm{m}" data-tekst="A = 2 m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>A</mi></mrow><mo>=</mo><mrow><mrow><mn>2</mn><mspace width="0.2em"/><mi mathvariant="normal">m</mi></mrow></mrow></mrow></math></span> galvaniseret stål, B–E = 2, 3, 4 og 5 m kobberbelagt) og Metrel MI3101.</p>
 <ol>
 <li>Sæt spyddene på lige linje, væk fra vandrør og andre jordanlæg.</li>
-<li>Mål ved 55, 60 og 65 % af a = 5 · d, og kontrollér 3 %-kravet.</li>
-<li>Gentag ved a = 2,5 · d og 10 · d, og forklar forskellen.</li>
+<li>Mål ved 55, 60 og 65 % af <span class="mn-formel" data-latex="a= 5\cdot d" data-tekst="a = 5 · d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>a</mi></mrow><mo>=</mo><mrow><mrow><mn>5</mn><mo>·</mo><mi>d</mi></mrow></mrow></mrow></math></span>, og kontrollér 3 %-kravet.</li>
+<li>Gentag ved <span class="mn-formel" data-latex="a= 2{,}5\cdot d" data-tekst="a = 2,5 · d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>a</mi></mrow><mo>=</mo><mrow><mrow><mn>2,5</mn><mo>·</mo><mi>d</mi></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="10\cdot d" data-tekst="10 · d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>10</mn><mo>·</mo><mi>d</mi></mrow></mrow></mrow></math></span>, og forklar forskellen.</li>
 <li>Optag potentialebjerget for ét spyd.</li>
-<li>Kig på R_C og R_P og vurdér, om målingen er gyldig.</li>
+<li>Kig på <span class="mn-formel" data-latex="R_{C}" data-tekst="R_C"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>C</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="R_{P}" data-tekst="R_P"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>P</mi></msub></mrow></mrow></math></span> og vurdér, om målingen er gyldig.</li>
 </ol>
 <blockquote>
 <p><strong>Sikkerhed</strong>
@@ -281,7 +291,7 @@ Uisolerede krokodillenæb må ikke berøres under måling og må aldrig bruges i
 <li>IT-net forklaret som "uden jord" i stedet for med isoleret stjernepunkt og jordede udsatte dele.</li>
 <li>RCD type A nævnt efter en frekvensomformer.</li>
 </ul>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Huskekort: emnet på ét minut</h3>
 <details>
 <summary>Vis huskekortet</summary>

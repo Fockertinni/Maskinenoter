@@ -59,6 +59,16 @@ th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bot
 th { font-weight: 650; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
 blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
 blockquote p { margin: .3rem 0; }
 blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -122,7 +132,7 @@ details[open] { padding-bottom: .8rem; }
 <p><strong>Kilder</strong>
 UV 1–4 · FL1 5.5 · UV8 5.4 · Bog 2 kap. 6.5–6.10 og 7.5 · Lab 1</p>
 </blockquote>
-<p>I et 3 × 400/230 V net er netspændingen √3 gange større end fasespændingen, og ved symmetri summerer de tre fasestrømme til nul. Når lasten er usymmetrisk, skal nullen enten føre differensstrømmen, eller stjernepunktet flytter sig.</p>
+<p>I et 3 × 400/230 V net er netspændingen <span class="mn-formel" data-latex="\sqrt{3}" data-tekst="√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mn>3</mn></msqrt></mrow></mrow></math></span> gange større end fasespændingen, og ved symmetri summerer de tre fasestrømme til nul. Når lasten er usymmetrisk, skal nullen enten føre differensstrømmen, eller stjernepunktet flytter sig.</p>
 <h2>Stjerne (Y) og trekant (Δ)</h2>
 <table>
 <thead>
@@ -135,42 +145,42 @@ UV 1–4 · FL1 5.5 · UV8 5.4 · Bog 2 kap. 6.5–6.10 og 7.5 · Lab 1</p>
 <tbody>
 <tr>
 <td>Spænding over hver impedans</td>
-<td>U_f = U_L / √3 (230 V)</td>
-<td>U_L (400 V)</td>
+<td><span class="mn-formel" data-latex="U_{f}= \frac{U_{L}}{\sqrt{3}}" data-tekst="U_f = U_L / √3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>f</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi>L</mi></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow></mrow></math></span> (230 V)</td>
+<td><span class="mn-formel" data-latex="U_{L}" data-tekst="U_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow></mrow></math></span> (400 V)</td>
 </tr>
 <tr>
 <td>Linjestrøm</td>
-<td>I_L = I_f</td>
-<td>I_L = √3 · I_f</td>
+<td><span class="mn-formel" data-latex="I_{L}= I_{f}" data-tekst="I_L = I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="I_{L}= \sqrt{3}\cdot I_{f}" data-tekst="I_L = √3 · I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>Samme impedans Z i hver gren</td>
-<td>P_Y</td>
-<td>P_Δ = 3 · P_Y</td>
+<td><span class="mn-formel" data-latex="P_{Y}" data-tekst="P_Y"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>Y</mi></msub></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="P_{Δ}= 3\cdot P_{Y}" data-tekst="P_Δ = 3 · P_Y"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msub><mi>P</mi><mi>Y</mi></msub></mrow></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>Ækvivalent impedans</td>
-<td>Z_Y = Z_Δ / 3</td>
-<td>Z_Δ = 3 · Z_Y</td>
+<td><span class="mn-formel" data-latex="Z_{Y}= \frac{Z_{Δ}}{3}" data-tekst="Z_Y = Z_Δ / 3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mi>Y</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>Z</mi><mi>Δ</mi></msub><mn>3</mn></mfrac></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="Z_{Δ}= 3\cdot Z_{Y}" data-tekst="Z_Δ = 3 · Z_Y"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msub><mi>Z</mi><mi>Y</mi></msub></mrow></mrow></mrow></math></span></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Samme effekt i begge koblinger kræver R_Δ = 3 · R_Y. Det gælder også X og L. I Lab 1, aktivitet 2 betyder det: skal en Y-koblet spole optage samme Q i Δ, skal L være 3 gange større.</li>
-<li><strong>Mærkeplade:</strong> "400 V Δ / 690 V Y" kobles i Δ på et 400 V-net. "230 V Δ / 400 V Y" kobles i Y. Forkert kobling giver √3 for høj viklingsspænding.</li>
+<li>Samme effekt i begge koblinger kræver <span class="mn-formel" data-latex="R_{Δ}= 3\cdot R_{Y}" data-tekst="R_Δ = 3 · R_Y"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msub><mi>R</mi><mi>Y</mi></msub></mrow></mrow></mrow></math></span>. Det gælder også X og L. I Lab 1, aktivitet 2 betyder det: skal en Y-koblet spole optage samme Q i Δ, skal L være 3 gange større.</li>
+<li><strong>Mærkeplade:</strong> "400 V Δ / 690 V Y" kobles i Δ på et 400 V-net. "230 V Δ / 400 V Y" kobles i Y. Forkert kobling giver <span class="mn-formel" data-latex="\sqrt{3}" data-tekst="√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mn>3</mn></msqrt></mrow></mrow></math></span> for høj viklingsspænding.</li>
 </ul>
 <h2>Effekt i 3-fasede systemer</h2>
-<p>Formlerne bruger altid netværdier (U_L og I_L), uanset om lasten er Y eller Δ.</p>
-<pre class="formel">S = √3 · U_L · I_L      P = √3 · U_L · I_L · cos φ      Q = √3 · U_L · I_L · sin φ
-S² = P² + Q²            S = 3 · U_f · I_f*  (kompleks)</pre>
+<p>Formlerne bruger altid netværdier (<span class="mn-formel" data-latex="U_{L}" data-tekst="U_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="I_{L}" data-tekst="I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></math></span>), uanset om lasten er Y eller Δ.</p>
+<pre class="formel wm"><span class="mn-formel" data-latex="S= \sqrt{3}\cdot U_{L}\cdot I_{L}" data-tekst="S = √3 · U_L · I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>S</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></mrow></math></span>      <span class="mn-formel" data-latex="P= \sqrt{3}\cdot U_{L}\cdot I_{L}\cdot \,\cos\,\varphi " data-tekst="P = √3 · U_L · I_L · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>      <span class="mn-formel" data-latex="Q= \sqrt{3}\cdot U_{L}\cdot I_{L}\cdot \,\sin\,\varphi " data-tekst="Q = √3 · U_L · I_L · sin φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Q</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="{S}^{2}= {P}^{2}+{Q}^{2}" data-tekst="S² = P² + Q²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow></mrow></math></span>            <span class="mn-formel" data-latex="S= 3\cdot U_{f}\cdot {I_{f}}^{*}" data-tekst="S = 3 · U_f · I_f*"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>S</mi></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub><mo>·</mo><msubsup><mi>I</mi><mi>f</mi><mo>*</mo></msubsup></mrow></mrow></mrow></math></span>  (kompleks)</pre>
 
 <ul>
-<li>Strømme lægges sammen vektorielt, aldrig aritmetisk. Resistiv og induktiv last i parallel: I = √(I_w² + I_b²).</li>
-<li>Reaktiv effekt for en spole: Q = U² / X_L, og X_L = 2πfL, så L = X_L / (2πf).</li>
+<li>Strømme lægges sammen vektorielt, aldrig aritmetisk. Resistiv og induktiv last i parallel: <span class="mn-formel" data-latex="I= \sqrt{{I_{w}}^{2}+{I_{b}}^{2}}" data-tekst="I = √(I_w² + I_b²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>I</mi></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><msubsup><mi>I</mi><mi>w</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>I</mi><mi>b</mi><mn>2</mn></msubsup></mrow></mrow></msqrt></mrow></mrow></math></span>.</li>
+<li>Reaktiv effekt for en spole: <span class="mn-formel" data-latex="Q= \frac{{U}^{2}}{X_{L}}" data-tekst="Q = U² / X_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Q</mi></mrow><mo>=</mo><mrow><mfrac><msup><mi>U</mi><mn>2</mn></msup><msub><mi>X</mi><mi>L</mi></msub></mfrac></mrow></mrow></math></span>, og <span class="mn-formel" data-latex="X_{L}= 2\pi fL" data-tekst="X_L = 2πfL"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>2</mn><mrow><mi>π</mi><mi>f</mi><mi>L</mi></mrow></mrow></mrow></mrow></math></span>, så <span class="mn-formel" data-latex="L= \frac{X_{L}}{2\pi f}" data-tekst="L = X_L / (2πf)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>L</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>X</mi><mi>L</mi></msub><mrow><mrow><mrow><mn>2</mn><mrow><mi>π</mi><mi>f</mi></mrow></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>.</li>
 </ul>
-<h3>Gennemregnet eksempel (Lab 1, aktivitet 1 og 2)</h3>
-<p>Symmetrisk Δ med 320 Ω pr. gren på 400 V, og derefter en symmetrisk Y-koblet spole med X_L = 100 Ω i parallel. Regn I_L, P, Q, L og den samlede linjestrøm, før du åbner.</p>
-<details>
+<h3 class="mnr-kunadmin">Gennemregnet eksempel (Lab 1, aktivitet 1 og 2)</h3>
+<p class="mnr-kunadmin">Symmetrisk Δ med 320 Ω pr. gren på 400 V, og derefter en symmetrisk Y-koblet spole med <span class="mn-formel" data-latex="X_{L}= 100\,\mathrm{Ω}" data-tekst="X_L = 100 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>100</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span> i parallel. Regn <span class="mn-formel" data-latex="I_{L}" data-tekst="I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></math></span>, P, Q, L og den samlede linjestrøm, før du åbner.</p>
+<details class="mnr-kunadmin">
 <summary>Vis udregning</summary>
 <table>
 <thead>
@@ -182,54 +192,54 @@ S² = P² + Q²            S = 3 · U_f · I_f*  (kompleks)</pre>
 </thead>
 <tbody>
 <tr>
-<td>I_f (Δ)</td>
+<td><span class="mn-formel" data-latex="I_{f}" data-tekst="I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></math></span> (Δ)</td>
 <td>400 / 320</td>
 <td>1,25 A</td>
 </tr>
 <tr>
-<td>I_L (Δ) = I_w</td>
-<td>√3 · 1,25</td>
+<td><span class="mn-formel" data-latex="I_{L}" data-tekst="I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></math></span> <span class="mn-formel" data-latex="\left(\Delta \right)= I_{w}" data-tekst="(Δ) = I_w"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mo fence="true">(</mo><mrow><mrow><mi>Δ</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow><mo>=</mo><mrow><msub><mi>I</mi><mi>w</mi></msub></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="\sqrt{3}\cdot 1{,}25" data-tekst="√3 · 1,25"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mn>1,25</mn></mrow></mrow></mrow></math></span></td>
 <td>2,17 A</td>
 </tr>
 <tr>
 <td>P</td>
-<td>3 · 400² / 320 = 3 · 500</td>
+<td><span class="mn-formel" data-latex="\frac{3\cdot {400}^{2}}{320}= 3\cdot 500" data-tekst="3 · 400² / 320 = 3 · 500"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mn>3</mn><mo>·</mo><msup><mn>400</mn><mn>2</mn></msup></mrow><mn>320</mn></mfrac></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><mn>500</mn></mrow></mrow></mrow></math></span></td>
 <td>1.500 W</td>
 </tr>
 <tr>
-<td>I_L (Y-spole) = I_b</td>
+<td><span class="mn-formel" data-latex="I_{L}" data-tekst="I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></math></span> (Y-spole) = <span class="mn-formel" data-latex="I_{b}" data-tekst="I_b"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>b</mi></msub></mrow></mrow></math></span></td>
 <td>230 / 100</td>
 <td>2,30 A</td>
 </tr>
 <tr>
 <td>Q</td>
-<td>3 · 230² / 100</td>
+<td><span class="mn-formel" data-latex="\frac{3\cdot {230}^{2}}{100}" data-tekst="3 · 230² / 100"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><mn>3</mn><mo>·</mo><msup><mn>230</mn><mn>2</mn></msup></mrow><mn>100</mn></mfrac></mrow></mrow></math></span></td>
 <td>1.587 var</td>
 </tr>
 <tr>
 <td>L</td>
-<td>100 / (2π · 50)</td>
+<td><span class="mn-formel" data-latex="\frac{100}{2\pi \cdot 50}" data-tekst="100 / (2π · 50)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mn>100</mn><mrow><mrow><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mn>50</mn></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
 <td>0,318 H</td>
 </tr>
 <tr>
-<td>Samlet I_L</td>
-<td>√(2,17² + 2,30²)</td>
+<td>Samlet <span class="mn-formel" data-latex="I_{L}" data-tekst="I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="\sqrt{{2{,}17}^{2}+{2{,}30}^{2}}" data-tekst="√(2,17² + 2,30²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mrow><mrow><msup><mn>2,17</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2,30</mn><mn>2</mn></msup></mrow></mrow></msqrt></mrow></mrow></math></span></td>
 <td>3,16 A</td>
 </tr>
 </tbody>
 </table>
-<p>Skulle spolen yde samme Q i Δ, skal X_L være 300 Ω, altså L = 0,955 H.</p>
+<p>Skulle spolen yde samme Q i Δ, skal <span class="mn-formel" data-latex="X_{L}" data-tekst="X_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow></mrow></math></span> være 300 Ω, altså <span class="mn-formel" data-latex="L= 0{,}955\,\mathrm{H}" data-tekst="L = 0,955 H"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>L</mi></mrow><mo>=</mo><mrow><mrow><mn>0,955</mn><mspace width="0.2em"/><mi mathvariant="normal">H</mi></mrow></mrow></mrow></math></span>.</p>
 </details>
 <h2>Usymmetrisk belastning</h2>
-<p><strong>Med nul (4-leder):</strong> hver fase får sine 230 V uanset lasten. Nulstrømmen er vektorsummen af fasestrømmene: I_N = I_1 + I_2 + I_3 (komplekst). Med ikke-lineære laster (LED, PC, omformere) kan nulstrømmen blive større end fasestrømmen, fordi 3. harmoniske lægges sammen i nullen.</p>
+<p><strong>Med nul (4-leder):</strong> hver fase får sine 230 V uanset lasten. Nulstrømmen er vektorsummen af fasestrømmene: <span class="mn-formel" data-latex="I_{N}= I_{1}+I_{2}+I_{3}" data-tekst="I_N = I_1 + I_2 + I_3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mo>+</mo><msub><mi>I</mi><mn>3</mn></msub></mrow></mrow></math></span> (komplekst). Med ikke-lineære laster (LED, PC, omformere) kan nulstrømmen blive større end fasestrømmen, fordi 3. harmoniske lægges sammen i nullen.</p>
 <p><strong>Uden nul (3-leder):</strong> stjernepunktet forskydes mod den fase, der har mindst impedans. Fasen med størst impedans får højest spænding. Forskydningen findes med Millmans sætning, eller ved at omregne lasten fra Y til Δ, så den regnes som trekant på 400 V.</p>
-<details>
-<summary>Forudsig først: R1 = 200, R2 = 160 og R3 = 320 Ω. Hvilken fase får højest spænding, når nullen fjernes?</summary>
+<details class="mnr-kunadmin">
+<summary>Forudsig først: <span class="mn-formel" data-latex="R_{1}= 200" data-tekst="R1 = 200"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mn>200</mn></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R_{2}= 160" data-tekst="R2 = 160"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mn>160</mn></mrow></mrow></math></span> og <span class="mn-formel" data-latex="R_{3}= 320\,\mathrm{Ω}" data-tekst="R3 = 320 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>3</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>320</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>. Hvilken fase får højest spænding, når nullen fjernes?</summary>
 <p>R3, fordi den har størst modstand. Stjernepunktet trækkes mod R2 (mindst modstand), så R2 får lavest spænding. Prøv det i modellen herunder.</p>
 </details>
 <div class="m" data-m="stjerne"></div>
 
-<p>Med 200/160/320 Ω og nul er I_N ≈ 0,63 A og P ≈ 760 W. Uden nul forskydes stjernepunktet ca. 44 V, faserne får 229 / 197 / 271 V, og P falder til ca. 733 W.</p>
+<p>Med 200/160/320 Ω og nul er <span class="mn-formel" data-latex="I_{N}\approx 0{,}63\,\mathrm{A}" data-tekst="I_N ≈ 0,63 A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>≈</mo><mrow><mrow><mn>0,63</mn><mspace width="0.2em"/><mi mathvariant="normal">A</mi></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="P\approx 760\,\mathrm{W}" data-tekst="P ≈ 760 W"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>≈</mo><mrow><mrow><mn>760</mn><mspace width="0.2em"/><mi mathvariant="normal">W</mi></mrow></mrow></mrow></math></span>. Uden nul forskydes stjernepunktet ca. 44 V, faserne får 229 / 197 / 271 V, og P falder til ca. 733 W.</p>
 <blockquote>
 <p><strong>Hvorfor falder P uden nul?</strong>
 Spændingen flyttes væk fra de små modstande, som tog mest effekt, og over på den store.</p>
@@ -237,8 +247,8 @@ Spændingen flyttes væk fra de små modstande, som tog mest effekt, og over på
 <p>Afbrudt nul i en landinstallation giver det samme fænomen. Apparater på den let belastede fase kan få op mod 400 V.</p>
 <h2>Kirchhoffs 1. lov med tangamperemeter</h2>
 <ul>
-<li><strong>3-leder:</strong> tang om L1+L2+L3 viser altid 0. Tang om to ledere viser strømmen i den tredje (den, der mangler).</li>
-<li><strong>4-leder:</strong> L1+L2+L3 viser nulstrømmen. L1+L2+L3+N viser 0.</li>
+<li><strong>3-leder:</strong> tang om <span class="mn-formel" data-latex="L_{1}+L_{2}+L_{3}" data-tekst="L1+L2+L3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub><mo>+</mo><msub><mi>L</mi><mn>3</mn></msub></mrow></mrow></math></span> viser altid 0. Tang om to ledere viser strømmen i den tredje (den, der mangler).</li>
+<li><strong>4-leder:</strong> <span class="mn-formel" data-latex="L_{1}+L_{2}+L_{3}" data-tekst="L1+L2+L3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub><mo>+</mo><msub><mi>L</mi><mn>3</mn></msub></mrow></mrow></math></span> viser nulstrømmen. <span class="mn-formel" data-latex="L_{1}+L_{2}+L_{3}+N" data-tekst="L1+L2+L3+N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub><mo>+</mo><msub><mi>L</mi><mn>3</mn></msub><mo>+</mo><mi>N</mi></mrow></mrow></math></span> viser 0.</li>
 </ul>
 <h2>Wattmetermetoder</h2>
 <table>
@@ -255,32 +265,32 @@ Spændingen flyttes væk fra de små modstande, som tog mest effekt, og over på
 <td>1-wattmeter</td>
 <td>Adgang til N (eller kunstigt nulpunkt)</td>
 <td>Kun symmetrisk</td>
-<td>P = 3 · W</td>
+<td><span class="mn-formel" data-latex="P= 3\cdot W" data-tekst="P = 3 · W"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><mi>W</mi></mrow></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>3-wattmeter</td>
 <td>4-leder</td>
 <td>Vilkårlig</td>
-<td>P = W1 + W2 + W3</td>
+<td><span class="mn-formel" data-latex="P= W_{1}+W_{2}+W_{3}" data-tekst="P = W1 + W2 + W3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub><mo>+</mo><msub><mi>W</mi><mn>3</mn></msub></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>2-wattmeter (Aron)</td>
 <td>3-leder uden nul</td>
 <td>Vilkårlig</td>
-<td>P = W1 + W2 (med fortegn)</td>
+<td><span class="mn-formel" data-latex="P= W_{1}+W_{2}" data-tekst="P = W1 + W2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub></mrow></mrow></math></span> (med fortegn)</td>
 </tr>
 </tbody>
 </table>
-<p>Aron-koblingen har strømspoler i to faser og spændingsspoler mod den tredje. Den virker, fordi I1 + I2 + I3 = 0. Wattmeterets visning er generelt U_spændingsspole · I_strømspole · cos(vinklen mellem netop de to vektorer).</p>
-<details>
+<p>Aron-koblingen har strømspoler i to faser og spændingsspoler mod den tredje. Den virker, fordi <span class="mn-formel" data-latex="I_{1}+I_{2}+I_{3}= 0" data-tekst="I1 + I2 + I3 = 0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mo>+</mo><msub><mi>I</mi><mn>3</mn></msub></mrow><mo>=</mo><mrow><mn>0</mn></mrow></mrow></math></span>. Wattmeterets visning er generelt <span class="mn-formel" data-latex="U_{\mathrm{spændingsspole}}\cdot I_{\mathrm{strømspole}}" data-tekst="U_spændingsspole · I_strømspole"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>U</mi><mi mathvariant="normal">spændingsspole</mi></msub><mo>·</mo><msub><mi>I</mi><mi mathvariant="normal">strømspole</mi></msub></mrow></mrow></mrow></math></span> · cos(vinklen mellem netop de to vektorer).</p>
+<details class="mnr-kunadmin">
 <summary>Forudsig først: ved hvilken cos φ viser det ene wattmeter 0?</summary>
-<p>Ved cos φ = 0,5 (φ = 60°), fordi cos(30° + 60°) = cos 90° = 0. Under 0,5 bliver visningen negativ, og det er ikke en fejl.</p>
+<p>Ved <span class="mn-formel" data-latex="\,\cos\,\varphi = 0{,}5" data-tekst="cos φ = 0,5"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mn>0,5</mn></mrow></mrow></math></span> (<span class="mn-formel" data-latex="\varphi = 60^{\circ}" data-tekst="φ = 60°"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>φ</mi></mrow><mo>=</mo><mrow><mrow><mn>60</mn><mi mathvariant="normal">°</mi></mrow></mrow></mrow></math></span>), fordi cos(30° + 60°) = cos 90° = 0. Under 0,5 bliver visningen negativ, og det er ikke en fejl.</p>
 </details>
 <div class="m" data-m="aron"></div>
 
 <blockquote>
 <p><strong>Typiske fejl i Lab 1</strong>
-Strømme lagt sammen som tal i stedet for vektorer · √3 på den forkerte side i Δ · 1-wattmetermetoden brugt på usymmetrisk last · 230 V pr. fase brugt i aktivitet 4, hvor nullen er fjernet.</p>
+Strømme lagt sammen som tal i stedet for vektorer · <span class="mn-formel" data-latex="\sqrt{3}" data-tekst="√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mn>3</mn></msqrt></mrow></mrow></math></span> på den forkerte side i Δ · 1-wattmetermetoden brugt på usymmetrisk last · 230 V pr. fase brugt i aktivitet 4, hvor nullen er fjernet.</p>
 </blockquote>
 <h2>Lab 1 kort</h2>
 <table>
@@ -297,11 +307,11 @@ Strømme lagt sammen som tal i stedet for vektorer · √3 på den forkerte side
 <td>1</td>
 <td>Symmetrisk Δ, resistiv (320 Ω pr. gren)</td>
 <td>1-wattmeter</td>
-<td>KCL med tang, P = 3 · W</td>
+<td>KCL med tang, <span class="mn-formel" data-latex="P= 3\cdot W" data-tekst="P = 3 · W"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><mi>W</mi></mrow></mrow></mrow></math></span></td>
 </tr>
 <tr>
 <td>2</td>
-<td>+ symmetrisk Y induktiv (X_L = 100 Ω) i parallel</td>
+<td>+ symmetrisk Y induktiv (<span class="mn-formel" data-latex="X_{L}= 100\,\mathrm{Ω}" data-tekst="X_L = 100 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>100</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>) i parallel</td>
 <td>1-wattmeter</td>
 <td>Vektoriel sum af strømme, beregn L</td>
 </tr>
@@ -319,22 +329,22 @@ Strømme lagt sammen som tal i stedet for vektorer · √3 på den forkerte side
 </tr>
 </tbody>
 </table>
-<blockquote>
+<blockquote class="mnr-kunadmin">
 <p><strong>Mere til labøvelse 1</strong>
 <a href="../../modeller/el2/lab1-noter.html?vis=noter">Labnoterne</a> har hele forberedelsen og måleskemaet, <a href="../../modeller/el2/lab1.html?vis=sim">simulatoren</a> lader dig øve opstillingen, og <a href="../../modeller/el2/lab1-noter.html?vis=test">Test dig selv</a> har flere regneopgaver med trin-for-trin løsning.</p>
 </blockquote>
-<div class="genkald">
+<div class="genkald mnr-kunadmin">
 <h3>Test dig selv</h3>
 <ol>
-<li>Hvorfor bruger effektformlen √3 · U_L · I_L både for Y og Δ?</li>
-<li>Hvad viser en tang om L1+L2+L3 i et 4-ledernet?</li>
+<li>Hvorfor bruger effektformlen <span class="mn-formel" data-latex="\sqrt{3}\cdot U_{L}\cdot I_{L}" data-tekst="√3 · U_L · I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></mrow></math></span> både for Y og Δ?</li>
+<li>Hvad viser en tang om <span class="mn-formel" data-latex="L_{1}+L_{2}+L_{3}" data-tekst="L1+L2+L3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub><mo>+</mo><msub><mi>L</mi><mn>3</mn></msub></mrow></mrow></math></span> i et 4-ledernet?</li>
 <li>Hvorfor kan nulstrømmen blive større end fasestrømmen?</li>
 <li>Tegn vektordiagrammet for U1, U2, U3 og stjernepunktet N' uden nul.</li>
 </ol>
 <details>
 <summary>Svar</summary>
 <ol>
-<li>I Y er I_L = I_f og U_f = U_L/√3. I Δ er U_f = U_L og I_f = I_L/√3. I begge tilfælde bliver 3 · U_f · I_f = √3 · U_L · I_L.</li>
+<li>I Y er <span class="mn-formel" data-latex="I_{L}= I_{f}" data-tekst="I_L = I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="U_{f}= \frac{U_{L}}{\sqrt{3}}" data-tekst="U_f = U_L/√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>f</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi>L</mi></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow></mrow></math></span>. I Δ er <span class="mn-formel" data-latex="U_{f}= U_{L}" data-tekst="U_f = U_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>f</mi></msub></mrow><mo>=</mo><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="I_{f}= \frac{I_{L}}{\sqrt{3}}" data-tekst="I_f = I_L/√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>f</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>I</mi><mi>L</mi></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow></mrow></math></span>. I begge tilfælde bliver <span class="mn-formel" data-latex="3\cdot U_{f}\cdot I_{f}= \sqrt{3}\cdot U_{L}\cdot I_{L}" data-tekst="3 · U_f · I_f = √3 · U_L · I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>3</mn><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub><mo>·</mo><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></mrow></math></span>.</li>
 <li>Nulstrømmen (vektorsummen af fasestrømmene).</li>
 <li>Ved ikke-lineære 1-fasede laster er 3. harmoniske i fase i alle tre faser, så de lægges sammen i nullen i stedet for at udligne hinanden.</li>
 <li>Spændingstrekanten ligger fast. N' trækkes mod hjørnet for fasen med mindst impedans, og pilene fra N' til hjørnerne er fasespændingerne over lasten.</li>
@@ -342,32 +352,32 @@ Strømme lagt sammen som tal i stedet for vektorer · √3 på den forkerte side
 </details>
 </div></section>
   <section class="del" id="d-formler" role="tabpanel"><h3>Stjerne og trekant</h3>
-<pre class="formel">Y:  U_L = √3 · U_f     I_L = I_f
-Δ:  U_L = U_f          I_L = √3 · I_f
-Z_Δ = 3 · Z_Y          (samme effekt)</pre>
+<pre class="formel wm">Y:  <span class="mn-formel" data-latex="U_{L}= \sqrt{3}\cdot U_{f}" data-tekst="U_L = √3 · U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span>     <span class="mn-formel" data-latex="I_{L}= I_{f}" data-tekst="I_L = I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></math></span>
+Δ:  <span class="mn-formel" data-latex="U_{L}= U_{f}" data-tekst="U_L = U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></math></span>          <span class="mn-formel" data-latex="I_{L}= \sqrt{3}\cdot I_{f}" data-tekst="I_L = √3 · I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="Z_{Δ}= 3\cdot Z_{Y}" data-tekst="Z_Δ = 3 · Z_Y"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msub><mi>Z</mi><mi>Y</mi></msub></mrow></mrow></mrow></math></span>          (samme effekt)</pre>
 
 <h3>Effekt</h3>
-<pre class="formel">S = √3 · U_L · I_L
-P = √3 · U_L · I_L · cos φ
-Q = √3 · U_L · I_L · sin φ
-S² = P² + Q²</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="S= \sqrt{3}\cdot U_{L}\cdot I_{L}" data-tekst="S = √3 · U_L · I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>S</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="P= \sqrt{3}\cdot U_{L}\cdot I_{L}\cdot \,\cos\,\varphi " data-tekst="P = √3 · U_L · I_L · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="Q= \sqrt{3}\cdot U_{L}\cdot I_{L}\cdot \,\sin\,\varphi " data-tekst="Q = √3 · U_L · I_L · sin φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Q</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="{S}^{2}= {P}^{2}+{Q}^{2}" data-tekst="S² = P² + Q²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow></mrow></math></span></pre>
 
 <h3>Reaktans</h3>
-<pre class="formel">X_L = 2πfL          X_C = 1 / (2πfC)
-Q = U² / X          L = X_L / (2πf)</pre>
+<pre class="formel wm"><span class="mn-formel" data-latex="X_{L}= 2\pi fL" data-tekst="X_L = 2πfL"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>2</mn><mrow><mi>π</mi><mi>f</mi><mi>L</mi></mrow></mrow></mrow></mrow></math></span>          <span class="mn-formel" data-latex="X_{C}= \frac{1}{2\pi fC}" data-tekst="X_C = 1 / (2πfC)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>=</mo><mrow><mfrac><mn>1</mn><mrow><mrow><mrow><mn>2</mn><mrow><mi>π</mi><mi>f</mi><mi>C</mi></mrow></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>
+<span class="mn-formel" data-latex="Q= \frac{{U}^{2}}{X}" data-tekst="Q = U² / X"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Q</mi></mrow><mo>=</mo><mrow><mfrac><msup><mi>U</mi><mn>2</mn></msup><mi>X</mi></mfrac></mrow></mrow></math></span>          <span class="mn-formel" data-latex="L= \frac{X_{L}}{2\pi f}" data-tekst="L = X_L / (2πf)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>L</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>X</mi><mi>L</mi></msub><mrow><mrow><mrow><mn>2</mn><mrow><mi>π</mi><mi>f</mi></mrow></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></pre>
 
 <h3>Usymmetrisk last</h3>
-<pre class="formel">Med nul:   I_N = I_1 + I_2 + I_3                   (komplekst)
-Uden nul:  U_N&#x27;N = (U_1·Y_1 + U_2·Y_2 + U_3·Y_3) / (Y_1 + Y_2 + Y_3)   (Millman)
-Y → Δ:     R_12 = (R_1R_2 + R_2R_3 + R_3R_1) / R_3   osv.</pre>
+<pre class="formel wm">Med nul:   <span class="mn-formel" data-latex="I_{N}= I_{1}+I_{2}+I_{3}" data-tekst="I_N = I_1 + I_2 + I_3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mo>+</mo><msub><mi>I</mi><mn>3</mn></msub></mrow></mrow></math></span>                   (komplekst)
+Uden nul:  <span class="mn-formel" data-latex="U_{\mathrm{N&#x27;N}}= \frac{U_{1}\cdot Y_{1}+U_{2}\cdot Y_{2}+U_{3}\cdot Y_{3}}{Y_{1}+Y_{2}+Y_{3}}" data-tekst="U_N&#x27;N = (U_1·Y_1 + U_2·Y_2 + U_3·Y_3) / (Y_1 + Y_2 + Y_3)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mrow><mi>N</mi><mo>′</mo><mi>N</mi></mrow></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>·</mo><msub><mi>Y</mi><mn>1</mn></msub></mrow><mo>+</mo><mrow><msub><mi>U</mi><mn>2</mn></msub><mo>·</mo><msub><mi>Y</mi><mn>2</mn></msub></mrow><mo>+</mo><mrow><msub><mi>U</mi><mn>3</mn></msub><mo>·</mo><msub><mi>Y</mi><mn>3</mn></msub></mrow></mrow></mrow><mrow><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>2</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>3</mn></msub></mrow></mrow></mfrac></mrow></mrow></math></span>   (Millman)
+Y → Δ:     <span class="mn-formel" data-latex="R_{12}= \frac{R_{1}R_{2}+R_{2}R_{3}+R_{3}R_{1}}{R_{3}}" data-tekst="R_12 = (R_1R_2 + R_2R_3 + R_3R_1) / R_3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>12</mn></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><msub><mi>R</mi><mn>2</mn></msub></mrow><mo>+</mo><mrow><msub><mi>R</mi><mn>2</mn></msub><msub><mi>R</mi><mn>3</mn></msub></mrow><mo>+</mo><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mrow></mrow></mrow><msub><mi>R</mi><mn>3</mn></msub></mfrac></mrow></mrow></math></span>   osv.</pre>
 
 <h3>Wattmetre</h3>
-<pre class="formel">1-wattmeter (symmetrisk):  P = 3 · W
-3-wattmeter:               P = W1 + W2 + W3
-Aron (3-leder):            P = W1 + W2     (med fortegn)
-Symmetrisk last:           W_a = U_L·I_L·cos(30° + φ)
-                           W_b = U_L·I_L·cos(30° − φ)
-                           Q = √3 · (W_b − W_a)</pre></section>
+<pre class="formel wm">1-wattmeter (symmetrisk):  <span class="mn-formel" data-latex="P= 3\cdot W" data-tekst="P = 3 · W"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><mi>W</mi></mrow></mrow></mrow></math></span>
+3-wattmeter:               <span class="mn-formel" data-latex="P= W_{1}+W_{2}+W_{3}" data-tekst="P = W1 + W2 + W3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub><mo>+</mo><msub><mi>W</mi><mn>3</mn></msub></mrow></mrow></math></span>
+Aron (3-leder):            <span class="mn-formel" data-latex="P= W_{1}+W_{2}" data-tekst="P = W1 + W2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub></mrow></mrow></math></span>     (med fortegn)
+Symmetrisk last:           <span class="mn-formel" data-latex="W_{a}= U_{L}\cdot I_{L}\cdot \,\cos \left(30^{\circ}+\varphi \right)" data-tekst="W_a = U_L·I_L·cos(30° + φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>W</mi><mi>a</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mn>30</mn><mi mathvariant="normal">°</mi></mrow><mo>+</mo><mi>φ</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></mrow></math></span>
+                           <span class="mn-formel" data-latex="W_{b}= U_{L}\cdot I_{L}\cdot \,\cos \left(30^{\circ}-\varphi \right)" data-tekst="W_b = U_L·I_L·cos(30° − φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>W</mi><mi>b</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mn>30</mn><mi mathvariant="normal">°</mi></mrow><mo>−</mo><mi>φ</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></mrow></math></span>
+                           <span class="mn-formel" data-latex="Q= \sqrt{3}\cdot \left(W_{b}-W_{a}\right)" data-tekst="Q = √3 · (W_b − W_a)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Q</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><msub><mi>W</mi><mi>b</mi></msub><mo>−</mo><msub><mi>W</mi><mi>a</mi></msub></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></pre></section>
   <section class="del" id="d-quiz" role="tabpanel">
     <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
     <div id="quiz"></div>
@@ -375,7 +385,7 @@ Symmetrisk last:           W_a = U_L·I_L·cos(30° + φ)
   </section>
 </main>
 <script>
-const QUIZ = [{"q": "En symmetrisk trekantlast har 320 Ω i hver gren på et 400 V-net. Hvad er den samlede effekt? (W)", "tal": 1500.0, "tol": 5.0, "enhed": "W", "losning": "Hver gren får 400 V: P_gren = 400² / 320 = 500 W. P = 3 · 500 = 1.500 W.", "f": "I Δ ligger netspændingen direkte over hver impedans.", "emne": "Trefaset belastning"}, {"valg": ["Den bliver √3 gange mindre", "Den bliver 3 gange mindre", "Den er uændret", "Den bliver 3 gange større"], "rigtig": 1, "q": "Samme tre modstande kobles i stjerne i stedet. Hvad sker der med effekten?", "f": "Hver modstand får 230 V i stedet for 400 V, og effekten følger U²: (1/√3)² = 1/3.", "emne": "Trefaset belastning"}, {"q": "En resistiv strøm på 2,17 A og en induktiv strøm på 2,30 A løber i samme linje. Hvad er linjestrømmen? (A, 2 decimaler)", "tal": 3.16, "tol": 0.02, "enhed": "A", "losning": "I = √(2,17² + 2,30²) = √(4,71 + 5,29) = √10,0 = 3,16 A.", "f": "Strømmene står 90° på hinanden, så de lægges sammen vektorielt.", "emne": "Trefaset belastning"}, {"q": "En spole skal have X_L = 100 Ω ved 50 Hz. Hvad er L? (H, 3 decimaler)", "tal": 0.318, "tol": 0.002, "enhed": "H", "losning": "L = X_L / (2πf) = 100 / 314,16 = 0,318 H.", "f": "X_L = 2πfL.", "emne": "Trefaset belastning"}, {"valg": ["Fasen med mindst impedans", "Fasen med størst impedans", "Alle får 230 V", "Den fase, der er sluttet til L1"], "rigtig": 1, "q": "En usymmetrisk Y-last kører uden nul. Hvilken fase får den højeste spænding?", "f": "Stjernepunktet trækkes mod den fase, der har mindst impedans, så den store impedans får mest spænding.", "emne": "Trefaset belastning"}, {"valg": ["1-wattmetermetoden", "2-wattmetermetoden (Aron)", "3-wattmetermetoden med N", "Ingen af dem"], "rigtig": 1, "q": "Hvilken wattmetermetode må du bruge på en usymmetrisk last i et 3-ledernet uden nul?", "f": "Aron virker for vilkårlig last, fordi I1 + I2 + I3 = 0 i et 3-ledernet.", "emne": "Trefaset belastning"}, {"valg": ["Wattmeteret er koblet forkert", "cos φ er under 0,5", "Lasten er kapacitiv", "Der er en jordfejl"], "rigtig": 1, "q": "Ved symmetrisk last viser det ene wattmeter i Aron-koblingen negativt. Hvad betyder det?", "f": "W_a = U·I·cos(30° + φ) bliver negativ, når φ &gt; 60°. Visningen skal tælles med fortegn.", "emne": "Trefaset belastning"}, {"valg": ["0 A", "Summen af de tre strømme som tal", "Nulstrømmen", "√3 gange fasestrømmen"], "rigtig": 0, "q": "Du sætter tang om L1, L2 og L3 i et 3-ledernet. Hvad viser den?", "f": "Kirchhoffs 1. lov: uden nul skal den samlede strøm ind være nul.", "emne": "Trefaset belastning"}];
+const QUIZ = [{"q": "En symmetrisk trekantlast har 320 Ω i hver gren på et 400 V-net. Hvad er den samlede effekt? (W)", "tal": 1500.0, "tol": 5.0, "enhed": "W", "losning": "Hver gren får 400 V: <span class=\"mn-formel\" data-latex=\"P_{\\mathrm{gren}}= \\frac{{400}^{2}}{320}= 500\\,\\mathrm{W}\" data-tekst=\"P_gren = 400² / 320 = 500 W\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>P<\/mi><mi mathvariant=\"normal\">gren<\/mi><\/msub><\/mrow><mo>=<\/mo><mrow><mfrac><msup><mn>400<\/mn><mn>2<\/mn><\/msup><mn>320<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mrow><mn>500<\/mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">W<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>. <span class=\"mn-formel\" data-latex=\"P= 3\\cdot 500= 1.500\\,\\mathrm{W}\" data-tekst=\"P = 3 · 500 = 1.500 W\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>P<\/mi><\/mrow><mo>=<\/mo><mrow><mrow><mn>3<\/mn><mo>·<\/mo><mn>500<\/mn><\/mrow><\/mrow><mo>=<\/mo><mrow><mrow><mn>1.500<\/mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">W<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "I Δ ligger netspændingen direkte over hver impedans.", "emne": "Trefaset belastning"}, {"valg": ["Den bliver <span class=\"mn-formel\" data-latex=\"\\sqrt{3}\" data-tekst=\"√3\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msqrt><mn>3<\/mn><\/msqrt><\/mrow><\/mrow><\/math><\/span> gange mindre", "Den bliver 3 gange mindre", "Den er uændret", "Den bliver 3 gange større"], "rigtig": 1, "q": "Samme tre modstande kobles i stjerne i stedet. Hvad sker der med effekten?", "f": "Hver modstand får 230 V i stedet for 400 V, og effekten følger <span class=\"mn-formel\" data-latex=\"{U}^{2}\" data-tekst=\"U²\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msup><mi>U<\/mi><mn>2<\/mn><\/msup><\/mrow><\/mrow><\/math><\/span>: <span class=\"mn-formel\" data-latex=\"{\\left(\\frac{1}{\\sqrt{3}}\\right)}^{2}\" data-tekst=\"(1/√3)²\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msup><mrow><mo fence=\"true\">(<\/mo><mrow><mrow><mfrac><mn>1<\/mn><msqrt><mn>3<\/mn><\/msqrt><\/mfrac><\/mrow><\/mrow><mo fence=\"true\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><\/mrow><\/mrow><\/math><\/span> = 1/3.", "emne": "Trefaset belastning"}, {"q": "En resistiv strøm på 2,17 A og en induktiv strøm på 2,30 A løber i samme linje. Hvad er linjestrømmen? (A, 2 decimaler)", "tal": 3.16, "tol": 0.02, "enhed": "A", "losning": "<span class=\"mn-formel\" data-latex=\"I= \\sqrt{{2{,}17}^{2}+{2{,}30}^{2}}= \\sqrt{4{,}71+5{,}29}= \\sqrt{10{,}0}= 3{,}16\\,\\mathrm{A}\" data-tekst=\"I = √(2,17² + 2,30²) = √(4,71 + 5,29) = √10,0 = 3,16 A\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>I<\/mi><\/mrow><mo>=<\/mo><mrow><msqrt><mrow><mrow><msup><mn>2,17<\/mn><mn>2<\/mn><\/msup><mo>+<\/mo><msup><mn>2,30<\/mn><mn>2<\/mn><\/msup><\/mrow><\/mrow><\/msqrt><\/mrow><mo>=<\/mo><mrow><msqrt><mrow><mrow><mn>4,71<\/mn><mo>+<\/mo><mn>5,29<\/mn><\/mrow><\/mrow><\/msqrt><\/mrow><mo>=<\/mo><mrow><msqrt><mn>10,0<\/mn><\/msqrt><\/mrow><mo>=<\/mo><mrow><mrow><mn>3,16<\/mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">A<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "Strømmene står 90° på hinanden, så de lægges sammen vektorielt.", "emne": "Trefaset belastning"}, {"q": "En spole skal have <span class=\"mn-formel\" data-latex=\"X_{L}= 100\\,\\mathrm{Ω}\" data-tekst=\"X_L = 100 Ω\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>X<\/mi><mi>L<\/mi><\/msub><\/mrow><mo>=<\/mo><mrow><mrow><mn>100<\/mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">Ω<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span> ved 50 Hz. Hvad er L? (H, 3 decimaler)", "tal": 0.318, "tol": 0.002, "enhed": "H", "losning": "<span class=\"mn-formel\" data-latex=\"L= \\frac{X_{L}}{2\\pi f}= \\frac{100}{314{,}16}= 0{,}318\\,\\mathrm{H}\" data-tekst=\"L = X_L / (2πf) = 100 / 314,16 = 0,318 H\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>L<\/mi><\/mrow><mo>=<\/mo><mrow><mfrac><msub><mi>X<\/mi><mi>L<\/mi><\/msub><mrow><mrow><mrow><mn>2<\/mn><mrow><mi>π<\/mi><mi>f<\/mi><\/mrow><\/mrow><\/mrow><\/mrow><\/mfrac><\/mrow><mo>=<\/mo><mrow><mfrac><mn>100<\/mn><mn>314,16<\/mn><\/mfrac><\/mrow><mo>=<\/mo><mrow><mrow><mn>0,318<\/mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">H<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "f": "<span class=\"mn-formel\" data-latex=\"X_{L}= 2\\pi fL\" data-tekst=\"X_L = 2πfL\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>X<\/mi><mi>L<\/mi><\/msub><\/mrow><mo>=<\/mo><mrow><mrow><mn>2<\/mn><mrow><mi>π<\/mi><mi>f<\/mi><mi>L<\/mi><\/mrow><\/mrow><\/mrow><\/mrow><\/math><\/span>.", "emne": "Trefaset belastning"}, {"valg": ["Fasen med mindst impedans", "Fasen med størst impedans", "Alle får 230 V", "Den fase, der er sluttet til L1"], "rigtig": 1, "q": "En usymmetrisk Y-last kører uden nul. Hvilken fase får den højeste spænding?", "f": "Stjernepunktet trækkes mod den fase, der har mindst impedans, så den store impedans får mest spænding.", "emne": "Trefaset belastning"}, {"valg": ["1-wattmetermetoden", "2-wattmetermetoden (Aron)", "3-wattmetermetoden med N", "Ingen af dem"], "rigtig": 1, "q": "Hvilken wattmetermetode må du bruge på en usymmetrisk last i et 3-ledernet uden nul?", "f": "Aron virker for vilkårlig last, fordi <span class=\"mn-formel\" data-latex=\"I_{1}+I_{2}+I_{3}= 0\" data-tekst=\"I1 + I2 + I3 = 0\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>I<\/mi><mn>1<\/mn><\/msub><mo>+<\/mo><msub><mi>I<\/mi><mn>2<\/mn><\/msub><mo>+<\/mo><msub><mi>I<\/mi><mn>3<\/mn><\/msub><\/mrow><mo>=<\/mo><mrow><mn>0<\/mn><\/mrow><\/mrow><\/math><\/span> i et 3-ledernet.", "emne": "Trefaset belastning"}, {"valg": ["Wattmeteret er koblet forkert", "cos φ er under 0,5", "Lasten er kapacitiv", "Der er en jordfejl"], "rigtig": 1, "q": "Ved symmetrisk last viser det ene wattmeter i Aron-koblingen negativt. Hvad betyder det?", "f": "<span class=\"mn-formel\" data-latex=\"W_{a}= U\\cdot I\\cdot \\,\\cos \\left(30^{\\circ}+\\varphi \\right)\" data-tekst=\"W_a = U·I·cos(30° + φ)\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msub><mi>W<\/mi><mi>a<\/mi><\/msub><\/mrow><mo>=<\/mo><mrow><mrow><mi>U<\/mi><mo>·<\/mo><mi>I<\/mi><mo>·<\/mo><mrow><mspace width=\"0.17em\"/><mi>cos<\/mi><mo>&#x2061;<\/mo><mrow><mo fence=\"true\">(<\/mo><mrow><mrow><mrow><mn>30<\/mn><mi mathvariant=\"normal\">°<\/mi><\/mrow><mo>+<\/mo><mi>φ<\/mi><\/mrow><\/mrow><mo fence=\"true\">)<\/mo><\/mrow><\/mrow><\/mrow><\/mrow><\/mrow><\/math><\/span> bliver negativ, når <span class=\"mn-formel\" data-latex=\"\\varphi &gt; 60^{\\circ}\" data-tekst=\"φ &gt; 60°\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi>φ<\/mi><\/mrow><mo>&gt;<\/mo><mrow><mrow><mn>60<\/mn><mi mathvariant=\"normal\">°<\/mi><\/mrow><\/mrow><\/mrow><\/math><\/span>. Visningen skal tælles med fortegn.", "emne": "Trefaset belastning"}, {"valg": ["0 A", "Summen af de tre strømme som tal", "Nulstrømmen", "<span class=\"mn-formel\" data-latex=\"\\sqrt{3}\" data-tekst=\"√3\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><msqrt><mn>3<\/mn><\/msqrt><\/mrow><\/mrow><\/math><\/span> gange fasestrømmen"], "rigtig": 0, "q": "Du sætter tang om L1, L2 og L3 i et 3-ledernet. Hvad viser den?", "f": "Kirchhoffs 1. lov: uden nul skal den samlede strøm ind være nul.", "emne": "Trefaset belastning"}];
 const NOGLE = "mn-el2-trefaset", SAMLET = "" === "1";
 const q = new URLSearchParams(location.search);
 
