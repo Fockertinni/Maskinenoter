@@ -8,6 +8,7 @@
 <title>Eksamenstilstand · Maskinenoter</title>
 <link rel="stylesheet" href="../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
 <link rel="stylesheet" href="studie.css">
+<script src="oplaes.js"></script>
 <style>
 .opsaet { display: grid; gap: 1.2rem; margin-top: 1.6rem; }
 .raekke { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: end; }
@@ -38,13 +39,20 @@
 .gennem .g .q { font-weight: 600; }
 .gennem .g .s { margin-top: .4rem; font-size: .94rem; }
 .gennem .g .f { margin-top: .4rem; font-size: .92rem; color: var(--muted); }
+.spmtop { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.laesop { display: inline-flex; align-items: center; gap: 6px; font: 600 .85rem/1 var(--sans); color: var(--fg); background: var(--hover); border: 1px solid transparent; border-radius: 999px; padding: .45rem .8rem; cursor: pointer; white-space: nowrap; }
+.laesop:hover { border-color: var(--accent); }
+.laesop.spiller { background: var(--soft); border-color: var(--accent); color: var(--accent); }
+.laesop svg { width: 16px; height: 16px; }
+.oplaesKnap { font: 600 .8rem/1 var(--sans); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .65rem; cursor: pointer; }
+.oplaesKnap[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .emnetab td:last-child, .emnetab th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
 <header class="bar"><div class="in">
   <a class="tilbage" id="tilbage" href="../index.html">‹ Maskinenoter</a>
-  <div class="hoejre"><span id="taeller"></span><span class="ur" id="ur" hidden></span></div>
+  <div class="hoejre"><button type="button" class="oplaesKnap" id="oplaesKnap" hidden aria-pressed="false" title="Slå oplæsning til eller fra">Oplæsning: fra</button><span id="taeller"></span><span class="ur" id="ur" hidden></span></div>
 </div></header>
 <main>
   <p class="kicker">Eksamenstilstand</p>
@@ -69,6 +77,14 @@
         <p style="margin:0 0 .5rem;font-weight:600;font-size:.92rem">Emner <button type="button" class="knap stille" id="alleEmner" style="padding:.3rem .6rem;font-size:.8rem;margin-left:.4rem">Vælg alle/ingen</button></p>
         <div class="chips" id="emner"></div>
       </div>
+      <div>
+        <p style="margin:0 0 .5rem;font-weight:600;font-size:.92rem">Oplæsning</p>
+        <div class="seg" role="group" aria-label="Oplæsning" id="oplaesValg">
+          <button type="button" data-k="fra" aria-pressed="true">Fra</button>
+          <button type="button" data-k="til" aria-pressed="false">Til</button>
+        </div>
+        <p class="mut lille" style="margin:.5rem 0 0">Når oplæsning er slået til, læses hvert spørgsmål og svarmulighederne op med en dansk stemme. Tast L for at høre det igen.</p>
+      </div>
       <div class="knapper"><button class="knap" id="start">Start prøven</button><span class="mut lille" id="startinfo"></span></div>
     </div>
     <div id="historik"></div>
@@ -76,7 +92,7 @@
 
   <section id="s-proeve" hidden>
     <div class="spm kort">
-      <div class="nr" id="nr"></div>
+      <div class="spmtop"><div class="nr" id="nr"></div><button type="button" class="laesop" id="laesop" hidden></button></div>
       <div class="tekst" id="tekst"></div>
       <div id="svarfelt"></div>
     </div>
@@ -173,6 +189,7 @@
   }
   function tegnOpsaet() {
     $("s-opsaet").hidden = false; $("s-proeve").hidden = $("s-resultat").hidden = true; $("ur").hidden = true; $("taeller").textContent = "";
+    if (O) O.stop(); tegnOplaes();
     $("h1").textContent = "Prøv dig selv på tid";
     tegnEmner(); tegnInfo(); tegnHistorik();
   }
@@ -187,6 +204,36 @@
   $("alleEmner").addEventListener("click", () => { const ib = [...document.querySelectorAll("#emner input")], alle = ib.every(i => i.checked); ib.forEach(i => i.checked = !alle); tegnInfo(); });
   $("hvilke").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; hvilke = b.dataset.k; tegnEmner(); tegnInfo(); });
 
+  /* ---------- oplæsning (kan slås til og fra) ---------- */
+  const O = window.mnOplaes;
+  const HOEJTTALER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  let oplaesTil = O ? O.slaaetTil() : false;
+  function tegnOplaes() {
+    document.querySelectorAll("#oplaesValg button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.k === "til") === oplaesTil));
+    const k = $("oplaesKnap"); k.hidden = !O || $("s-proeve").hidden; k.setAttribute("aria-pressed", oplaesTil); k.textContent = "Oplæsning: " + (oplaesTil ? "til" : "fra");
+    $("laesop").hidden = !O || !oplaesTil;
+  }
+  function saetOplaes(til) { oplaesTil = til; if (O) O.saet(til); tegnOplaes(); }
+  function spmTilTale() {
+    const s = P.spm[P.pos];
+    let t = `Spørgsmål ${P.pos + 1}. ${O.tekstFraHtml(s.q)}`;
+    if (!/[.?!:]$/.test(t)) t += ".";
+    if (s.valg) t += " " + s.valg.map((v, j) => `Mulighed ${j + 1}: ${O.tekstFraHtml(v).replace(/[.\s]+$/, "")}.`).join(" ");
+    else t += ` Svar med et tal${s.enhed ? " i " + O.tekstFraHtml(s.enhed) : ""}.`;
+    return t;
+  }
+  function laesSpm() { if (O && P && !P.slut) O.laes(spmTilTale()); }
+  if (O) O.paaTilstand(t => {
+    const b = $("laesop"); const spiller = t === "spiller" || t === "henter";
+    b.classList.toggle("spiller", spiller);
+    b.innerHTML = HOEJTTALER + (t === "henter" ? " Henter ..." : spiller ? " Stop" : " Læs op");
+  });
+  $("laesop").innerHTML = HOEJTTALER + " Læs op";
+  $("laesop").addEventListener("click", () => { if ($("laesop").classList.contains("spiller")) O.stop(); else laesSpm(); });
+  $("oplaesValg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) saetOplaes(b.dataset.k === "til"); });
+  $("oplaesKnap").addEventListener("click", () => { saetOplaes(!oplaesTil); if (oplaesTil) laesSpm(); });
+  tegnOplaes();
+
   /* ---------- selve prøven ---------- */
   let P = null, urTimer = null;
   $("start").addEventListener("click", () => {
@@ -196,7 +243,7 @@
     $("s-opsaet").hidden = true; $("s-proeve").hidden = false;
     $("h1").textContent = FAG[fag] ? FAG[fag].navn : fag;
     if (P.min) { $("ur").hidden = false; urTimer = setInterval(tik, 500); tik(); }
-    tegnSpm(); window.scrollTo(0, 0);
+    tegnOplaes(); tegnSpm(); window.scrollTo(0, 0);
   });
   function tik() {
     const rest = Math.max(0, P.min * 60 - (Date.now() - P.start) / 1000), m = Math.floor(rest / 60), s = Math.floor(rest % 60);
@@ -222,6 +269,7 @@
     $("forrige").disabled = i === 0; $("naeste").disabled = i === P.spm.length - 1;
     afleverKlar = false; $("aflever").textContent = "Aflever";
     tegnPrikker();
+    if (O) { if (oplaesTil) laesSpm(); else O.stop(); }
   }
   $("svarfelt").addEventListener("click", e => {
     const b = e.target.closest("button[data-j]"); if (!b) return;
@@ -245,6 +293,8 @@
   document.addEventListener("keydown", e => {
     if ($("s-proeve").hidden || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (e.key === "ArrowRight") flyt(1); if (e.key === "ArrowLeft") flyt(-1);
+    if (O && (e.key === "l" || e.key === "L")) laesSpm();
+    if (O && e.key === "Escape") O.stop();
     const s = P && P.spm[P.pos]; if (s && s.valg && /^[1-9]$/.test(e.key) && +e.key <= s.valg.length) { const b = $("svarfelt").querySelectorAll("button")[+e.key - 1]; if (b) b.click(); }
   });
   addEventListener("beforeunload", e => { if (P && !P.slut && !$("s-proeve").hidden) { e.preventDefault(); e.returnValue = ""; } });
@@ -256,7 +306,7 @@
   }
   function aflever(tidenUde) {
     if (P.slut) return;
-    clearInterval(urTimer); P.slut = Date.now();
+    clearInterval(urTimer); P.slut = Date.now(); if (O) O.stop(); $("oplaesKnap").hidden = true;
     const sek = Math.round((P.slut - P.start) / 1000);
     const res = P.spm.map((s, i) => ({ s, v: P.svar[i], ok: rigtig(s, P.svar[i]), svaret: besvaret(i) }));
     const r = res.filter(x => x.ok).length, n = res.length, pct = Math.round(100 * r / n);
