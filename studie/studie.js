@@ -1,7 +1,7 @@
 /* Maskinenoter: studieværktøjer på alle sider.
    Hentes automatisk af auth/vagt.js, så ingen sider skal rettes for at få dem.
 
-   - Studiebar nederst til højre: søg, gem som favorit, markér som læst, "Fandt du en fejl?", lyst/mørkt, Min side
+   - Studiebar nederst til venstre: søg, gem som favorit, markér som læst, "Fandt du en fejl?", lyst/mørkt, Profil
    - Søgning i alle noter (studie/data/soeg.json, bygges af studie/byg.py)
    - Fremskridt (tabellen laest), favoritter (favoritter) og quizsvar (quizstatus + quizsvar) gemmes på profilen i Supabase
    - Forsiden får "Fortsæt hvor du slap", favoritter, fremskridt pr. fag og genveje til eksamenstilstand, flashcards og formelsamling
@@ -499,7 +499,7 @@ body.mn-har-bar{padding-bottom:64px}\
     }
     h += '<button type="button" data-a="fejl" title="Fandt du en fejl? Skriv til Martin">' + ik("flag") + '<span class="lbl">Fejl?</span></button>';
     if (!ER_INDEX) h += '<button type="button" data-a="tema" title="' + (TEMA === "lys" ? "Skift til mørkt" : "Skift til lyst") + '" aria-label="' + (TEMA === "lys" ? "Skift til mørkt" : "Skift til lyst") + '">' + ik(TEMA === "lys" ? "maane" : "sol") + "</button>";
-    if (FIL !== "studie/mine.html") h += '<a href="' + ROD + 'studie/mine.html" title="Min side: fremskridt, quizresultater og favoritter">' + ik("person") + '<span class="lbl">Min side</span></a>';
+    if (FIL !== "profil.html") h += '<a href="' + ROD + 'profil.html" title="Din profil: fremskridt, eksamener, quizresultater og favoritter">' + ik("person") + '<span class="lbl">Profil</span></a>';
     bar.innerHTML = h;
     var mini = (ER_LAB || innerWidth < 600) && !baraaben;
     bar.classList.toggle("mini", mini);
@@ -583,7 +583,7 @@ body.mn-har-bar{padding-bottom:64px}\
       '<a href="' + ROD + 'studie/oev.html">' + ik("ur") + "Eksamenstilstand</a>" +
       '<a href="' + ROD + 'studie/kort.html">' + ik("kort") + "Flashcards</a>" +
       '<a href="' + ROD + 'studie/formelsamling.html">' + ik("print") + "Formelsamling</a>" +
-      '<a href="' + ROD + 'studie/mine.html">' + ik("person") + "Min side</a>" + appKnap +
+      '<a href="' + ROD + 'studie/mine.html">' + ik("person") + "Mit studie</a>" + appKnap +
       "</div></div></div>";
     hentSidste(4).then(function (l) {
       var el = document.getElementById("mn-fortsaet"); if (!el) return;

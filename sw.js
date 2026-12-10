@@ -4,7 +4,7 @@
 var CACHE = "mn-sider";
 var KERNE = [
   "./", "index.html", "hav.css", "manifest.webmanifest",
-  "auth/vagt.js", "auth/config.js", "auth/supabase.js",
+  "profil.html", "auth/vagt.js", "auth/config.js", "auth/supabase.js",
   "studie/studie.js", "studie/studie.css", "studie/mine.html", "studie/oev.html", "studie/kort.html", "studie/formelsamling.html",
   "studie/data/fag.json", "studie/ikon/192.png",
 ];

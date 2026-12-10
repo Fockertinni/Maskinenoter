@@ -82,6 +82,18 @@
           : hent(ROD + "rediger/rediger.js").then(function () { return window.mnRediger && window.mnRediger.klar; });
         Promise.race([rettelser.catch(function () {}), new Promise(function (ok) { setTimeout(ok, 1500); })]).then(vis);
         log(klient, bruger);
+        // Ryk automatisk til næste semester, når alle eksamener i dit semester er overstået (én gang pr. besøg)
+        try {
+          if (!sessionStorage.getItem("mn-semtjek")) {
+            sessionStorage.setItem("mn-semtjek", "1");
+            klient.rpc("tjek_semester").then(function (r) {
+              if (r.error || !r.data) return;
+              try { localStorage.setItem("mn-nyt-semester", r.data); } catch (e) {}
+              var t = r.data === "Færdig" ? "Tillykke! Du er færdig med uddannelsen." : "Tillykke med eksamen! Du er rykket til " + r.data + ".";
+              if (window.mnStudie && window.mnStudie.toast) window.mnStudie.toast(t);
+            });
+          }
+        } catch (e) {}
         window.addEventListener("hashchange", function () { log(klient, bruger); });
         klient.auth.onAuthStateChange(function (hændelse) { if (hændelse === "SIGNED_OUT") tilLogin(); });
         document.dispatchEvent(new CustomEvent("mn-auth", { detail: window.mnAuth }));

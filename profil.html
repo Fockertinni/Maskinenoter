@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <title>Min profil · Maskinenoter</title>
 <style>
-:root{--bg:#0a131c;--surface:#122130;--hover:#182a3c;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;--ok:#6fd08c;
+:root{--bg:#0a131c;--surface:#122130;--hover:#182a3c;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;--ok:#6fd08c;--mid:#f2c14e;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -15,18 +15,27 @@ body{margin:0;background:radial-gradient(90% 70% at 70% 0%,#14283b,var(--bg) 70%
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
 a{color:var(--accent)}
-.wrap{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 110px}
 .top{display:flex;justify-content:space-between;gap:1rem;margin-bottom:2rem}
 .top a{color:var(--muted);text-decoration:none}.top a:hover{color:var(--fg)}
 .kicker{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.hoved{display:flex;gap:1.1rem;align-items:center;margin-bottom:2rem}
-.avatar{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#0a131c;font-weight:750;font-size:1.6rem;letter-spacing:-.02em}
+.hoved{display:flex;gap:1.1rem;align-items:center;margin-bottom:1.5rem}
+.avatar-wrap{position:relative;flex:none}
+.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--accent) center/cover no-repeat;color:#0a131c;font-weight:750;font-size:1.8rem;letter-spacing:-.02em;border:0;padding:0;cursor:pointer;font-family:inherit}
+.avatar.foto{color:transparent}
+.avatar-ret{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--surface);border:2px solid var(--bg);display:grid;place-items:center;color:var(--fg);pointer-events:none}
+.avatar-ret svg{width:15px;height:15px}
 h1{margin:.15rem 0 .2rem;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
 .under{color:var(--muted);margin:0;font-size:.95rem;overflow-wrap:anywhere}
 .maerker{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 .maerke{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.1rem .6rem;background:#2b3a4c;color:#cfd9e3}
 .maerke.ok{background:#1e4a2e;color:var(--ok)}.maerke.fejl{background:#4a2420;color:var(--fejl)}.maerke.admin{background:#4a3420;color:var(--accent)}
+.maerke.streak{background:#4a3420;color:#ffc58a}
+.billedknapper{display:flex;gap:.8rem;margin-top:.4rem;font-size:.85rem}
+.billedknapper button{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;font:inherit;text-decoration:underline}
 h2{font-size:1.2rem;margin:2.6rem 0 1rem}
+h2 small{font-weight:500;color:var(--muted);font-size:.85rem;margin-left:.4rem}
+.kort{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
 .tal{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
 .tal div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
 .tal b{display:block;font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -42,52 +51,127 @@ h2{font-size:1.2rem;margin:2.6rem 0 1rem}
 .genveje{display:flex;flex-wrap:wrap;gap:.5rem}
 .genveje a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;color:var(--fg);text-decoration:none;font-size:.95rem}
 .genveje a:hover{background:var(--hover)}
+/* Eksamen */
+.naeste{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.naeste .dage{font-size:2.6rem;font-weight:750;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.naeste .dage small{display:block;font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:.2rem}
+.naeste .hvad b{display:block;font-size:1.1rem}
+.naeste .hvad span{color:var(--muted);font-size:.9rem}
+.eks{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:2px}
+.eks li{display:flex;align-items:center;gap:.8rem;padding:.45rem 0;border-top:1px solid var(--line);font-size:.95rem}
+.eks li .n{flex:1;min-width:0}
+.eks li .d{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eks li.forbi{opacity:.55}
+.eks button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem}
+.eks button:hover{color:var(--fejl)}
+@media (max-width:560px){.eks li{flex-wrap:wrap;gap:.1rem .8rem}.eks li .n{flex-basis:100%}.eks li .d{flex:1;font-size:.88rem;white-space:normal}}
+.nyeks{display:grid;grid-template-columns:1fr 170px auto;gap:.6rem;margin-top:1rem;align-items:end}
+@media (max-width:560px){.nyeks{grid-template-columns:1fr 1fr}.nyeks .knap{grid-column:1/-1}}
+.auto{display:flex;gap:.6rem;align-items:flex-start;margin-top:1rem;font-size:.92rem;color:var(--muted);cursor:pointer;font-weight:400}
+.auto input{width:18px;height:18px;margin:.15rem 0 0;accent-color:var(--accent);flex:none}
+/* Eksamensklar */
+.klar{display:grid;gap:.6rem}
+.klar .fag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center}
+.klar .fag b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.klar .fag .p{font-weight:750;font-variant-numeric:tabular-nums;font-size:1.1rem}
+.klar .fag .s{grid-column:1/-1;color:var(--muted);font-size:.85rem}
+.barre{grid-column:1/-1;height:8px;border-radius:99px;background:#1d3044;overflow:hidden}
+.barre i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.barre.mid i{background:var(--mid)}.barre.bad i{background:var(--fejl)}
+.mut{color:var(--muted)}.lille{font-size:.85rem}
+/* Svage spørgsmål */
+.svage{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.svage li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:center}
+.svage .q{font-size:.95rem}
+.svage .e{color:var(--muted);font-size:.82rem}
+.svage .f{color:var(--fejl);font-weight:650;font-size:.85rem;white-space:nowrap;text-align:right}
+.svage a{font-size:.85rem;white-space:nowrap;text-decoration:none}
 form{display:grid;gap:1rem}
 .to{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media (max-width:520px){.to{grid-template-columns:1fr}}
 label{display:block;font-weight:600;font-size:.95rem}
 label input,label select{margin-top:.35rem}
-input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;width:100%}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;width:100%}
+section > form input, section > form select{background:var(--surface)}
 input:focus,select:focus{outline:0;border-color:var(--accent)}
 input:disabled{color:var(--muted)}
 .hj{display:block;color:var(--muted);font-weight:400;font-size:.85rem;margin-top:.25rem}
 .knapper{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.knap{font:inherit;font-weight:650;background:var(--accent);color:#0a131c;border:0;border-radius:10px;padding:.7rem 1.3rem;cursor:pointer}
+.knap{font:inherit;font-weight:650;background:var(--accent);color:#0a131c;border:0;border-radius:10px;padding:.65rem 1.2rem;cursor:pointer;text-decoration:none;display:inline-block}
 .knap.sek{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.knap.fare{background:#6a2c26;color:#fff}
+.knap.lille{padding:.45rem .85rem;font-size:.88rem}
 .knap:disabled{opacity:.5;cursor:default}
 .besked{border-radius:12px;padding:.8rem 1rem;border:1px solid var(--line);background:var(--surface);margin:0}
 .besked.ok{border-color:#2b6b41;color:var(--ok)}
 .besked.fejl{border-color:#6a2c26;color:var(--fejl)}
-.muted{color:var(--muted)}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem}
+.fejring{border-color:var(--accent);color:var(--fg);display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-bottom:1rem}
+.fejring button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem;margin-bottom:.6rem}
 details[open]{padding-bottom:1rem}
 summary{cursor:pointer;font-weight:600;padding:.6rem 0}
+details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><a href="index.html">‹ Maskinenoter</a><a href="javascript:history.back()">Tilbage</a></div>
 
+  <p class="besked fejring" id="fejring" hidden><span id="fejring-tekst"></span><button type="button" id="fejring-luk" aria-label="Luk">✕</button></p>
+
   <div class="hoved">
-    <div class="avatar" id="avatar" aria-hidden="true">?</div>
+    <div class="avatar-wrap">
+      <button class="avatar" id="avatar" type="button" title="Skift profilbillede" aria-label="Skift profilbillede">?</button>
+      <span class="avatar-ret" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      <input type="file" id="billedfil" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
+    </div>
     <div>
       <p class="kicker">Min profil</p>
       <h1 id="navn">Henter …</h1>
       <p class="under" id="info"></p>
       <div class="maerker" id="maerker"></div>
+      <div class="billedknapper" id="billedknapper" hidden><button type="button" id="fjern-billede">Fjern billede</button></div>
     </div>
   </div>
 
   <p class="besked fejl" id="fejl" hidden></p>
 
   <section>
+    <h2>Eksamen</h2>
+    <div class="kort">
+      <div id="naeste"><p class="mut" style="margin:0">Henter …</p></div>
+      <ul class="eks" id="eksliste"></ul>
+      <form class="nyeks" id="nyeks">
+        <label>Fag<select name="fag" required></select></label>
+        <label>Dato<input type="date" name="dato" required></label>
+        <button class="knap" type="submit">Tilføj</button>
+      </form>
+      <p class="besked" id="eks-besked" hidden style="margin-top:.8rem"></p>
+      <label class="auto"><input type="checkbox" id="auto"><span>Ryk mig automatisk til næste semester, når alle eksamener i mit semester er overstået. Læg derfor alle semesterets eksamener ind.</span></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Eksamensklar <small id="klar-sem"></small></h2>
+    <div class="kort klar" id="klar"><p class="mut" style="margin:0">Henter …</p></div>
+    <p class="mut lille">Halvdelen er hvor mange af fagets emner du har markeret som læst, halvdelen er hvor mange af fagets quizspørgsmål du har svaret rigtigt på. <a href="studie/mine.html">Markér emner som læst</a></p>
+  </section>
+
+  <section>
     <h2>Din aktivitet</h2>
     <div class="tal">
-      <div><b id="t-visninger">–</b><span>sidevisninger</span></div>
+      <div><b id="t-streak">–</b><span>dage i træk</span></div>
       <div><b id="t-dage">–</b><span>dage du har læst</span></div>
       <div><b id="t-uge">–</b><span>sider de sidste 7 dage</span></div>
       <div><b id="t-kommentarer">–</b><span>spørgsmål og svar</span></div>
     </div>
+    <p class="mut lille" id="streak-tekst"></p>
+  </section>
+
+  <section>
+    <h2>Øv dig på det du svarer forkert på</h2>
+    <ul class="svage" id="svage"><li class="mut">Henter …</li></ul>
+    <div class="knapper" style="margin-top:.8rem"><a class="knap sek lille" href="studie/oev.html">Eksamenstilstand på tid</a><a class="knap sek lille" href="studie/kort.html">Flashcards</a></div>
   </section>
 
   <section>
@@ -96,18 +180,24 @@ summary{cursor:pointer;font-weight:600;padding:.6rem 0}
   </section>
 
   <section>
-    <h2>Dine mest brugte sider</h2>
-    <ul class="liste" id="mest"><li class="tom">Henter …</li></ul>
+    <h2>Favoritter</h2>
+    <ul class="liste" id="fav"><li class="tom">Henter …</li></ul>
   </section>
 
   <section>
     <h2>Genveje</h2>
-    <div class="genveje" id="genveje">
-      <a href="foreslaa.html">Mine forslag <span class="muted" id="t-forslag"></span></a>
+    <div class="genveje">
+      <a href="studie/mine.html">Mit studie (fremskridt og quizzer)</a>
+      <a href="foreslaa.html">Mine forslag <span class="mut" id="t-forslag"></span></a>
       <a href="materiale.html" id="g-materiale" hidden>Materiale fra undervisere</a>
       <a href="underviser.html" id="g-upload" hidden>Upload materiale</a>
       <a href="admin.html" id="g-admin" hidden>Admin: brugere</a>
     </div>
+  </section>
+
+  <section id="underviser-sek" hidden>
+    <h2>Underviser</h2>
+    <div class="kort" id="underviser-boks"></div>
   </section>
 
   <section>
@@ -151,6 +241,15 @@ summary{cursor:pointer;font-weight:600;padding:.6rem 0}
         <p class="besked" id="kode-besked" hidden></p>
       </form>
     </details>
+    <details id="slet-boks">
+      <summary>Slet min profil</summary>
+      <p>Din profil, dit login og alt hvad du har gemt bliver slettet: fremskridt, favoritter, quizsvar, eksamensdatoer, profilbillede, dine kommentarer og forslag. Det kan ikke fortrydes.</p>
+      <form id="slet-form">
+        <label>Skriv SLET for at bekræfte<input name="ord" autocomplete="off"></label>
+        <div class="knapper"><button class="knap fare" type="submit" id="slet-knap" disabled>Slet min profil</button></div>
+        <p class="besked" id="slet-besked" hidden></p>
+      </form>
+    </details>
     <div class="knapper" style="margin-top:1rem"><button class="knap sek" type="button" id="logud">Log ud</button></div>
   </section>
 </div>
@@ -166,6 +265,9 @@ summary{cursor:pointer;font-weight:600;padding:.6rem 0}
   }
   function besked(el, tekst, ok) { el.textContent = tekst; el.className = "besked " + (ok ? "ok" : "fejl"); el.hidden = false; }
   function dato(t) { return new Date(t).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" }); }
+  function dagNoegle(d) { var x = new Date(d); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); }
+  function idag() { return dagNoegle(new Date()); }
+  function dageTil(iso) { var a = new Date(iso + "T00:00:00"), b = new Date(idag() + "T00:00:00"); return Math.round((a - b) / 864e5); }
   function siden(t) {
     var min = Math.round((Date.now() - new Date(t)) / 60000);
     if (min < 1) return "lige nu";
@@ -176,97 +278,280 @@ summary{cursor:pointer;font-weight:600;padding:.6rem 0}
     if (dage < 30) return dage + (dage === 1 ? " dag" : " dage") + " siden";
     return dato(t);
   }
-  // Pæn titel: "Trefaset · Maskinenoter" -> "Trefaset"
   function titel(v) { return (v.titel || v.sti || "").replace(/\s*[·|–-]\s*Maskinenoter\s*$/i, "") || v.sti; }
-  // Sider der ikke skal foreslås som "fortsæt" (profilen selv, admin, login)
-  function springOver(sti) { return /^(profil|login|admin[\w-]*)\.html/.test(sti); }
+  function springOver(sti) { return /^(profil|login|admin[\w-]*)\.html/.test(sti) || /^studie\/mine\.html/.test(sti); }
+  function barre(p) { return '<div class="barre ' + (p < 50 ? "bad" : p < 80 ? "mid" : "") + '"><i style="width:' + p + '%"></i></div>'; }
+  function hentJson(n) { return fetch("studie/data/" + n).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return {}; }); }
 
-  function visProfil(a, p) {
-    var navn = (p && p.navn) || a.navn || a.bruger.email;
+  var A, P = null, FAG = {}, QZ = {}, EKS = [], LAEST = new Set(), QS = [];
+
+  /* ------------------------------------------------------------ profil og billede */
+  function semNr() { var m = /^M([1-9])$/.exec((P && P.semester) || ""); return m ? +m[1] : 0; }
+  function visProfil() {
+    var navn = (P && P.navn) || A.navn || A.bruger.email;
     $("#navn").textContent = navn;
-    $("#avatar").textContent = initialer(navn);
+    if (!$("#avatar").classList.contains("foto")) $("#avatar").textContent = initialer(navn);
     var dele = [];
-    if (p && p.skole) dele.push(p.skole);
-    if (p && p.semester && p.semester !== "Underviser") dele.push(p.semester);
-    if (p && p.oprettet) dele.push("medlem siden " + dato(p.oprettet));
+    if (P && P.skole) dele.push(P.skole);
+    if (P && P.semester && P.semester !== "Underviser") dele.push(P.semester);
+    if (P && P.oprettet) dele.push("medlem siden " + dato(P.oprettet));
     $("#info").textContent = dele.join(" · ");
     var m = [];
-    if (p && p.er_admin) m.push('<span class="maerke admin">Admin</span>');
-    if (p && p.underviser === "godkendt") m.push('<span class="maerke ok">Underviser</span>');
-    else if (p && p.underviser === "afventer") m.push('<span class="maerke">Underviser · afventer godkendelse</span>');
-    else if (p && p.underviser === "afvist") m.push('<span class="maerke fejl">Underviser · ikke godkendt</span>');
+    if (P && P.er_admin) m.push('<span class="maerke admin">Admin</span>');
+    if (P && P.underviser === "godkendt") m.push('<span class="maerke ok">Underviser</span>');
+    else if (P && P.underviser === "afventer") m.push('<span class="maerke">Underviser · afventer godkendelse</span>');
     else m.push('<span class="maerke">Studerende</span>');
+    if (STREAK >= 2) m.push('<span class="maerke streak">' + STREAK + " dage i træk</span>");
     $("#maerker").innerHTML = m.join("");
     var f = $("#form");
+    if (document.activeElement && f.contains(document.activeElement)) return;
     f.navn.value = navn;
-    f.email.value = a.bruger.email || "";
-    f.skole.value = (p && p.skole) || "";
-    f.semester.value = (p && p.semester) || "";
-    if (p && p.er_admin) $("#g-admin").hidden = false;
-    if (p && p.underviser === "godkendt") $("#g-upload").hidden = false;
+    f.email.value = A.bruger.email || "";
+    f.skole.value = (P && P.skole) || "";
+    f.semester.value = (P && P.semester) || "";
+    $("#auto").checked = !P || P.auto_semester !== false;
+    $("#g-admin").hidden = !(P && P.er_admin);
+    $("#g-upload").hidden = !(P && P.underviser === "godkendt");
+    $("#slet-boks").hidden = !!(P && P.er_admin);
+    visUnderviser();
+  }
+  function visBillede() {
+    var av = $("#avatar");
+    if (!P || !P.billede) { av.classList.remove("foto"); av.style.backgroundImage = ""; av.textContent = initialer((P && P.navn) || A.navn); $("#billedknapper").hidden = true; return; }
+    A.klient.storage.from("profilbilleder").createSignedUrl(P.billede, 3600).then(function (r) {
+      if (r.error || !r.data) return;
+      av.style.backgroundImage = 'url("' + r.data.signedUrl + '")'; av.classList.add("foto"); av.textContent = "";
+      $("#billedknapper").hidden = false;
+      try { sessionStorage.setItem("mn-avatar", JSON.stringify({ sti: P.billede, url: r.data.signedUrl, til: Date.now() + 50 * 60000 })); } catch (e) {}
+    });
+  }
+  // Skaleres og beskæres til et kvadrat på 256 px i browseren, så filen er lille
+  function nedskaler(fil) {
+    return new Promise(function (ok, fejl) {
+      var img = new Image(), url = URL.createObjectURL(fil);
+      img.onload = function () {
+        var s = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas");
+        c.width = c.height = 256;
+        c.getContext("2d").drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 256, 256);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? ok(b) : fejl(new Error("Kunne ikke læse billedet")); }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); fejl(new Error("Billedformatet kan ikke læses. Prøv et JPG eller PNG.")); };
+      img.src = url;
+    });
+  }
+  function gemBillede(sti) {
+    var gammel = P && P.billede;
+    return A.klient.from("profiler").update({ billede: sti }).eq("id", A.bruger.id).then(function (r) {
+      if (r.error) throw r.error;
+      if (gammel && gammel !== sti) A.klient.storage.from("profilbilleder").remove([gammel]);
+      P = Object.assign({}, P, { billede: sti });
+      try { sessionStorage.removeItem("mn-avatar"); } catch (e) {}
+      visBillede();
+    });
   }
 
-  function visAktivitet(a) {
-    a.klient.from("sidevisninger").select("sti,titel,tidspunkt", { count: "exact" })
-      .order("tidspunkt", { ascending: false }).limit(1000).then(function (r) {
-        if (r.error) { $("#seneste").innerHTML = $("#mest").innerHTML = '<li class="tom">Kunne ikke hente din aktivitet.</li>'; return; }
-        var v = r.data || [];
-        $("#t-visninger").textContent = (r.count != null ? r.count : v.length).toLocaleString("da-DK");
-        var dage = {}, uge = 0, grænse = Date.now() - 7 * 864e5;
-        v.forEach(function (x) { dage[new Date(x.tidspunkt).toDateString()] = 1; if (new Date(x.tidspunkt) > grænse) uge++; });
-        $("#t-dage").textContent = Object.keys(dage).length + (v.length === 1000 ? "+" : "");
-        $("#t-uge").textContent = uge;
+  /* ------------------------------------------------------------ eksamen */
+  function fagNavn(f) { return FAG[f] ? FAG[f].navn : f; }
+  function fyldFagValg() {
+    var sel = $("#nyeks").fag, nu = semNr(), grupper = {};
+    Object.keys(FAG).forEach(function (f) { (grupper[FAG[f].sem] = grupper[FAG[f].sem] || []).push(f); });
+    var sem = Object.keys(grupper).map(Number).sort(function (a, b) { return a - b; });
+    if (nu) sem.sort(function (a, b) { return (b === nu) - (a === nu); });   // dit semester først
+    sel.innerHTML = sem.map(function (s) {
+      return '<optgroup label="M' + s + '">' + grupper[s].map(function (f) { return '<option value="' + esc(f) + '">' + esc(FAG[f].navn) + "</option>"; }).join("") + "</optgroup>";
+    }).join("");
+  }
+  function visEksamener() {
+    var i = idag(), kommende = EKS.filter(function (e) { return e.dato >= i; });
+    var n = kommende[0];
+    if (n) {
+      var d = dageTil(n.dato);
+      $("#naeste").innerHTML = '<div class="naeste"><div class="dage">' + (d === 0 ? "I dag" : d) + (d === 0 ? "" : "<small>" + (d === 1 ? "dag" : "dage") + "</small>") + '</div><div class="hvad"><b>' + esc(fagNavn(n.fag)) + "</b><span>" +
+        new Date(n.dato + "T12:00").toLocaleDateString("da-DK", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+        (kommende.length > 1 ? " · " + (kommende.length - 1) + " eksamen" + (kommende.length > 2 ? "er" : "") + " mere" : "") + "</span></div></div>";
+    } else {
+      $("#naeste").innerHTML = '<p style="margin:0">Læg dine eksamensdatoer ind, så tæller vi ned og viser hvor klar du er.</p>';
+    }
+    $("#eksliste").innerHTML = EKS.map(function (e) {
+      var d = dageTil(e.dato);
+      return '<li class="' + (d < 0 ? "forbi" : "") + '"><span class="n">' + esc(fagNavn(e.fag)) + ' <span class="mut lille">· ' + esc(e.semester || "") + '</span></span><span class="d">' +
+        new Date(e.dato + "T12:00").toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" }) + (d >= 0 ? " · om " + d + (d === 1 ? " dag" : " dage") : " · overstået") +
+        '</span><button type="button" data-slet="' + e.id + '" aria-label="Slet eksamen i ' + esc(fagNavn(e.fag)) + '">Slet</button></li>';
+    }).join("");
+  }
+  function hentEksamener() {
+    return A.klient.from("eksamener").select("id,fag,semester,dato").order("dato").then(function (r) {
+      if (r.error) { $("#naeste").innerHTML = '<p class="mut" style="margin:0">Eksamensdatoer er ikke slået til endnu.</p>'; $("#nyeks").hidden = true; return; }
+      EKS = r.data || []; visEksamener(); visKlar();
+    });
+  }
 
-        // Seneste 8 forskellige sider
-        var set = {}, seneste = [];
-        v.forEach(function (x) { if (!springOver(x.sti) && !set[x.sti] && seneste.length < 8) { set[x.sti] = 1; seneste.push(x); } });
-        $("#seneste").innerHTML = seneste.map(function (x) {
-          return '<li><a href="' + esc(x.sti) + '"><span class="t">' + esc(titel(x)) + '</span><span class="m">' + siden(x.tidspunkt) + "</span></a></li>";
-        }).join("") || '<li class="tom">Du har ikke læst noget endnu. Start på <a href="index.html">forsiden</a>.</li>';
+  /* ------------------------------------------------------------ eksamensklar */
+  function visKlar() {
+    var nu = semNr(), medEmner = Object.keys(FAG).filter(function (f) { return (FAG[f].emner || []).some(function (e) { return e.filer.length; }); });
+    var i = idag(), eksFag = EKS.filter(function (e) { return e.dato >= i; }).map(function (e) { return e.fag; });
+    var vis = medEmner.filter(function (f) { return FAG[f].sem === nu || eksFag.indexOf(f) >= 0; });
+    $("#klar-sem").textContent = vis.length && nu ? "M" + nu : "";
+    if (!vis.length) vis = medEmner.filter(function (f) { return FAG[f].emner.some(function (e) { return e.filer.some(function (x) { return LAEST.has(x); }); }); });
+    if (!vis.length) { $("#klar").innerHTML = '<p class="mut" style="margin:0">Vælg dit semester under "Ret dine oplysninger", eller læg en eksamen ind, så ser du hvor klar du er i hvert fag.</p>'; return; }
+    $("#klar").innerHTML = vis.map(function (f) {
+      var em = FAG[f].emner.filter(function (e) { return e.filer.length; });
+      var l = em.filter(function (e) { return e.filer.some(function (x) { return LAEST.has(x); }); }).length;
+      var total = (QZ[f] || []).length, rigtige = 0;
+      QS.forEach(function (q) { if (q.sti && q.sti.indexOf("noter/" + f + "/") === 0 && !/\/quiz\.html$/.test(q.sti)) rigtige += q.rigtige || 0; });
+      var pl = em.length ? l / em.length : 0, pq = total ? Math.min(1, rigtige / total) : 0;
+      var p = Math.round(100 * (total ? (pl + pq) / 2 : pl));
+      var eks = EKS.find(function (e) { return e.fag === f && e.dato >= i; });
+      return '<div class="fag"><b>' + esc(FAG[f].navn) + '</b><span class="p">' + p + " %</span>" + barre(p) +
+        '<span class="s">' + l + " af " + em.length + " emner læst" + (total ? " · " + Math.min(rigtige, total) + " af " + total + " quizspørgsmål rigtige" : "") +
+        (eks ? " · eksamen om " + dageTil(eks.dato) + " dage" : "") + "</span></div>";
+    }).join("");
+  }
 
-        // Mest brugte 5 sider
-        var tæl = {};
-        v.forEach(function (x) { if (springOver(x.sti)) return; (tæl[x.sti] = tæl[x.sti] || { x: x, n: 0 }).n++; });
-        var mest = Object.keys(tæl).map(function (k) { return tæl[k]; }).sort(function (p, q) { return q.n - p.n; }).slice(0, 5);
-        $("#mest").innerHTML = mest.map(function (t) {
-          return '<li><a href="' + esc(t.x.sti) + '"><span class="t">' + esc(titel(t.x)) + '</span><span class="m">' + t.n + (t.n === 1 ? " gang" : " gange") + "</span></a></li>";
-        }).join("") || '<li class="tom">Ingen endnu.</li>';
+  /* ------------------------------------------------------------ aktivitet og streak */
+  var STREAK = 0;
+  function visAktivitet() {
+    A.klient.from("sidevisninger").select("sti,titel,tidspunkt").order("tidspunkt", { ascending: false }).limit(1000).then(function (r) {
+      if (r.error) { $("#seneste").innerHTML = '<li class="tom">Kunne ikke hente din aktivitet.</li>'; return; }
+      var v = r.data || [], dage = {}, uge = 0, graense = Date.now() - 7 * 864e5;
+      v.forEach(function (x) { dage[dagNoegle(x.tidspunkt)] = 1; if (new Date(x.tidspunkt) > graense) uge++; });
+      // Streak: dage i træk med læsning, der slutter i dag eller i går
+      var d = new Date(); if (!dage[dagNoegle(d)]) d.setDate(d.getDate() - 1);
+      STREAK = 0; while (dage[dagNoegle(d)]) { STREAK++; d.setDate(d.getDate() - 1); }
+      var sorteret = Object.keys(dage).sort(), laengst = 0, loeb = 0, forrige = null;
+      sorteret.forEach(function (k) { var t = new Date(k + "T12:00"); loeb = forrige && Math.round((t - forrige) / 864e5) === 1 ? loeb + 1 : 1; forrige = t; if (loeb > laengst) laengst = loeb; });
+      $("#t-streak").textContent = STREAK;
+      $("#t-dage").textContent = sorteret.length + (v.length === 1000 ? "+" : "");
+      $("#t-uge").textContent = uge;
+      $("#streak-tekst").textContent = (dage[idag()] ? "Du har læst i dag." : STREAK ? "Læs lidt i dag for at holde din streak." : "Læs lidt hver dag for at bygge en streak op.") + (laengst > 1 ? " Din længste streak er " + laengst + " dage." : "");
+      visProfil();
+      var set = {}, seneste = [];
+      v.forEach(function (x) { if (!springOver(x.sti) && !set[x.sti] && seneste.length < 6) { set[x.sti] = 1; seneste.push(x); } });
+      $("#seneste").innerHTML = seneste.map(function (x) {
+        return '<li><a href="' + esc(x.sti) + '"><span class="t">' + esc(titel(x)) + '</span><span class="m">' + siden(x.tidspunkt) + "</span></a></li>";
+      }).join("") || '<li class="tom">Du har ikke læst noget endnu. Start på <a href="index.html">forsiden</a>.</li>';
+    });
+    A.klient.from("kommentarer").select("id", { count: "exact", head: true }).eq("bruger_id", A.bruger.id).then(function (r) { $("#t-kommentarer").textContent = r.error ? "–" : r.count; });
+    A.klient.from("forslag").select("id", { count: "exact", head: true }).eq("bruger_id", A.bruger.id).then(function (r) { if (!r.error && r.count) $("#t-forslag").textContent = "(" + r.count + ")"; });
+    A.klient.from("dokumenter").select("id", { count: "exact", head: true }).eq("status", "publiceret").then(function (r) { if (!r.error && r.count > 0) $("#g-materiale").hidden = false; });
+    A.klient.from("favoritter").select("sti,titel").order("oprettet", { ascending: false }).limit(8).then(function (r) {
+      $("#fav").innerHTML = (!r.error && r.data.length) ? r.data.map(function (f) { return '<li><a href="' + esc(f.sti) + '"><span class="t">' + esc(f.titel || f.sti) + "</span></a></li>"; }).join("")
+        : '<li class="tom">Ingen favoritter endnu. Tryk på stjernen i bunden af en side for at gemme den.</li>';
+    });
+  }
+
+  /* ------------------------------------------------------------ svage spørgsmål */
+  function visSvage() {
+    A.klient.from("quizsvar").select("sti,nr,spoergsmaal,rigtigt,tidspunkt").order("tidspunkt", { ascending: false }).limit(2000).then(function (r) {
+      if (r.error) { $("#svage").innerHTML = '<li class="mut">Quizhistorik er ikke slået til endnu.</li>'; return; }
+      var g = {};
+      r.data.forEach(function (x) {
+        var k = x.sti + "#" + x.nr, s = g[k] || (g[k] = { sti: x.sti, q: x.spoergsmaal, n: 0, forkert: 0, senest: null });
+        s.n++; if (!x.rigtigt) s.forkert++; if (s.senest === null) s.senest = x.rigtigt;
       });
-
-    a.klient.from("kommentarer").select("id", { count: "exact", head: true }).eq("bruger_id", a.bruger.id).then(function (r) {
-      $("#t-kommentarer").textContent = r.error ? "–" : r.count;
-    });
-    a.klient.from("forslag").select("id", { count: "exact", head: true }).eq("bruger_id", a.bruger.id).then(function (r) {
-      if (!r.error && r.count) $("#t-forslag").textContent = "(" + r.count + ")";
-    });
-    a.klient.from("dokumenter").select("id", { count: "exact", head: true }).eq("status", "publiceret").then(function (r) {
-      if (!r.error && r.count > 0) $("#g-materiale").hidden = false;
+      var l = Object.keys(g).map(function (k) { return g[k]; }).filter(function (s) { return s.forkert > 0; })
+        .sort(function (a, b) { return (b.forkert - a.forkert) || (b.forkert / b.n - a.forkert / a.n) || (a.senest - b.senest); }).slice(0, 8);
+      var emne = {};
+      Object.keys(QZ).forEach(function (f) { QZ[f].forEach(function (x) { emne[x.u] = x.e; }); });
+      $("#svage").innerHTML = l.map(function (s) {
+        var m = /^noter\/([a-z0-9]+)\//.exec(s.sti), f = m && FAG[m[1]];
+        return '<li><span class="q">' + esc(s.q || "Spørgsmål") + '</span><span class="f">Forkert ' + s.forkert + " af " + s.n + '</span><span class="e">' + esc((f ? f.navn + " · " : "") + (emne[s.sti] || "")) +
+          (s.senest ? " · rigtigt sidste gang" : "") + '</span><a href="' + esc(s.sti) + '?vis=quiz">Tag quizzen igen ›</a></li>';
+      }).join("") || '<li class="mut" style="list-style:none">Ingen forkerte svar endnu' + (r.data.length ? ". Flot!" : ". Tag en quiz under et emne, så samler vi dem du har svært ved her.") + "</li>";
     });
   }
 
-  function start(a) {
-    $("#logud").onclick = a.logUd;
-    var profil = null;
-    a.klient.from("profiler").select("*").eq("id", a.bruger.id).maybeSingle().then(function (r) {
-      if (r.error) besked($("#fejl"), "Kunne ikke hente din profil: " + r.error.message, false);
-      profil = r.data;
-      visProfil(a, profil);
-    });
-    visAktivitet(a);
+  /* ------------------------------------------------------------ underviser */
+  function visUnderviser() {
+    var u = P && P.underviser, boks = $("#underviser-boks");
+    $("#underviser-sek").hidden = !P || (P.er_admin && !u);
+    if (u === "godkendt") boks.innerHTML = '<p style="margin:0 0 .8rem">Du er godkendt som underviser og kan lægge materiale op til de studerende.</p><a class="knap lille" href="underviser.html">Upload materiale</a>';
+    else if (u === "afventer") boks.innerHTML = '<p style="margin:0">Din ansøgning om at blive underviser venter på at Martin godkender den.' + (P.underviser_info ? ' <span class="mut">(' + esc(P.underviser_info) + ")</span>" : "") + "</p>";
+    else boks.innerHTML = (u === "afvist" ? '<p style="margin:0 0 .8rem" class="mut">Din sidste ansøgning blev ikke godkendt. Du kan søge igen.</p>' : '<p style="margin:0 0 .8rem">Underviser du på en maskinmesterskole? Så kan du søge om at lægge materiale op til de studerende. Martin godkender alle undervisere.</p>') +
+      '<form id="ansoeg"><label>Hvilke fag underviser du i?<input name="info" maxlength="300" required placeholder="Fx Elektroteknik 2 på Fredericia Maskinmesterskole"></label><div class="knapper"><button class="knap lille" type="submit">Søg om at blive underviser</button></div><p class="besked" id="ansoeg-besked" hidden></p></form>';
+    var f = $("#ansoeg");
+    if (f) f.onsubmit = function (e) {
+      e.preventDefault();
+      A.klient.rpc("anmod_underviser", { info: f.info.value.trim() }).then(function (r) {
+        if (r.error) return besked($("#ansoeg-besked"), "Kunne ikke sende: " + r.error.message, false);
+        P = Object.assign({}, P, { underviser: r.data || "afventer", underviser_info: f.info.value.trim() });
+        visProfil();
+      });
+    };
+  }
 
+  /* ------------------------------------------------------------ start */
+  function start(a) {
+    A = a;
+    $("#logud").onclick = a.logUd;
+    var nyt = null; try { nyt = localStorage.getItem("mn-nyt-semester"); } catch (e) {}
+    if (nyt) {
+      $("#fejring-tekst").textContent = nyt === "Færdig" ? "Tillykke! Du er færdig med uddannelsen." : "Tillykke med eksamen! Du er rykket til " + nyt + ".";
+      $("#fejring").hidden = false;
+      $("#fejring-luk").onclick = function () { $("#fejring").hidden = true; try { localStorage.removeItem("mn-nyt-semester"); } catch (e) {} };
+    }
+    var profil = a.klient.from("profiler").select("*").eq("id", a.bruger.id).maybeSingle().then(function (r) {
+      if (r.error) besked($("#fejl"), "Kunne ikke hente din profil: " + r.error.message, false);
+      P = r.data; visProfil(); visBillede();
+    });
+    var data = Promise.all([hentJson("fag.json"), hentJson("quiz.json")]).then(function (x) { FAG = x[0]; QZ = x[1]; });
+    var laest = a.klient.from("laest").select("sti").then(function (r) { if (!r.error) LAEST = new Set(r.data.map(function (x) { return x.sti; })); });
+    var qs = a.klient.from("quizstatus").select("sti,rigtige,besvaret,antal").then(function (r) { if (!r.error) QS = r.data; });
+    Promise.all([profil, data]).then(function () { fyldFagValg(); return Promise.all([laest, qs]); }).then(function () { hentEksamener(); visKlar(); visSvage(); });
+    visAktivitet();
+
+    // Billede
+    $("#avatar").onclick = function () { $("#billedfil").click(); };
+    $("#billedfil").onchange = function () {
+      var fil = this.files[0]; this.value = ""; if (!fil) return;
+      nedskaler(fil).then(function (blob) {
+        var sti = a.bruger.id + "/" + Date.now() + ".jpg";
+        return a.klient.storage.from("profilbilleder").upload(sti, blob, { contentType: "image/jpeg" }).then(function (r) { if (r.error) throw r.error; return gemBillede(sti); });
+      }).catch(function (e) { besked($("#fejl"), "Kunne ikke gemme billedet: " + (e.message || e), false); });
+    };
+    $("#fjern-billede").onclick = function () {
+      var gammel = P && P.billede; if (!gammel) return;
+      gemBillede(null).catch(function (e) { besked($("#fejl"), "Kunne ikke fjerne billedet: " + e.message, false); });
+    };
+
+    // Eksamen
+    $("#nyeks").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target, fag = f.fag.value, d = f.dato.value;
+      if (!fag || !d) return;
+      a.klient.from("eksamener").insert({ bruger_id: a.bruger.id, fag: fag, semester: FAG[fag] ? "M" + FAG[fag].sem : null, dato: d }).then(function (r) {
+        if (r.error) return besked($("#eks-besked"), "Kunne ikke gemme: " + r.error.message, false);
+        $("#eks-besked").hidden = true; f.dato.value = ""; hentEksamener();
+      });
+    };
+    $("#eksliste").onclick = function (e) {
+      var b = e.target.closest("button[data-slet]"); if (!b) return;
+      a.klient.from("eksamener").delete().eq("id", +b.dataset.slet).then(function (r) { if (r.error) return besked($("#eks-besked"), "Kunne ikke slette: " + r.error.message, false); hentEksamener(); });
+    };
+    $("#auto").onchange = function () {
+      var v = this.checked;
+      a.klient.from("profiler").update({ auto_semester: v }).eq("id", a.bruger.id).then(function (r) {
+        if (r.error) { besked($("#eks-besked"), "Kunne ikke gemme: " + r.error.message, false); return; }
+        P = Object.assign({}, P, { auto_semester: v });
+        if (v) { try { sessionStorage.removeItem("mn-semtjek"); } catch (e) {} }
+      });
+    };
+
+    // Oplysninger
     $("#form").onsubmit = function (e) {
       e.preventDefault();
-      var f = e.target, data = { navn: f.navn.value.trim().slice(0, 80), skole: f.skole.value || null, semester: f.semester.value || null };
-      if (!data.navn) return besked($("#gem-besked"), "Skriv dit navn.", false);
+      var f = e.target, ny = { navn: f.navn.value.trim().slice(0, 80), skole: f.skole.value || null, semester: f.semester.value || null };
+      if (!ny.navn) return besked($("#gem-besked"), "Skriv dit navn.", false);
       $("#gem").disabled = true;
-      a.klient.from("profiler").update(data).eq("id", a.bruger.id).then(function (r) {
+      a.klient.from("profiler").update(ny).eq("id", a.bruger.id).then(function (r) {
         if (r.error) { $("#gem").disabled = false; return besked($("#gem-besked"), "Kunne ikke gemme: " + r.error.message, false); }
-        // Navnet i hjørnet kommer fra login-oplysningerne, så de opdateres også
-        return a.klient.auth.updateUser({ data: { navn: data.navn, skole: data.skole, semester: data.semester } }).then(function () {
+        return a.klient.auth.updateUser({ data: { navn: ny.navn, skole: ny.skole, semester: ny.semester } }).then(function () {
           $("#gem").disabled = false;
-          a.navn = data.navn;
-          profil = Object.assign({}, profil, data);
-          visProfil(a, profil);
+          a.navn = ny.navn;
+          P = Object.assign({}, P, ny);
+          document.activeElement && document.activeElement.blur();
+          visProfil(); fyldFagValg(); visKlar();
           besked($("#gem-besked"), "Gemt.", true);
         });
       });
@@ -280,6 +565,26 @@ summary{cursor:pointer;font-weight:600;padding:.6rem 0}
         if (r.error) return besked($("#kode-besked"), "Kunne ikke skifte adgangskode: " + r.error.message, false);
         f.reset();
         besked($("#kode-besked"), "Din adgangskode er skiftet.", true);
+      });
+    };
+
+    // Slet profil
+    var sf = $("#slet-form");
+    sf.ord.oninput = function () { $("#slet-knap").disabled = this.value.trim().toUpperCase() !== "SLET"; };
+    sf.onsubmit = function (e) {
+      e.preventDefault();
+      if (sf.ord.value.trim().toUpperCase() !== "SLET") return;
+      $("#slet-knap").disabled = true;
+      var st = a.klient.storage;
+      // Filer i Storage kan ikke slettes fra SQL: billede og egne upublicerede filer slettes her først
+      var filer = Promise.all([
+        st.from("profilbilleder").list(a.bruger.id).then(function (r) { var l = (r.data || []).map(function (x) { return a.bruger.id + "/" + x.name; }); return l.length ? st.from("profilbilleder").remove(l) : null; }),
+        a.klient.from("dokumenter").select("fil_sti").eq("bruger_id", a.bruger.id).neq("status", "publiceret").then(function (r) { var l = (r.data || []).map(function (x) { return x.fil_sti; }).filter(Boolean); return l.length ? st.from("undervisning").remove(l) : null; }),
+      ]).catch(function () {});
+      filer.then(function () { return a.klient.rpc("slet_min_profil"); }).then(function (r) {
+        if (r && r.error) { $("#slet-knap").disabled = false; return besked($("#slet-besked"), "Kunne ikke slette: " + r.error.message, false); }
+        try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+        a.klient.auth.signOut().finally(function () { location.replace("login.html?slettet=1"); });
       });
     };
   }

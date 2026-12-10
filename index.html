@@ -1032,6 +1032,18 @@ rute();
     document.getElementById("konto-navn").textContent = a.navn;
     var d = String(a.navn || "").trim().split(/[\s@.]+/).filter(Boolean);
     document.getElementById("konto-avatar").textContent = ((d[0] || "?")[0] + (d.length > 1 ? d[d.length - 1][0] : "")).toUpperCase();
+    // Profilbillede (profil.html): signeret link gemmes i sessionStorage i ca. en time
+    function foto(url) { var i = document.getElementById("konto-avatar"); i.style.background = 'center/cover url("' + url + '")'; i.textContent = ""; }
+    var gemt = null; try { gemt = JSON.parse(sessionStorage.getItem("mn-avatar")); } catch (e) {}
+    if (gemt && gemt.til > Date.now()) foto(gemt.url);
+    else a.klient.from("profiler").select("billede").eq("id", a.bruger.id).maybeSingle().then(function (r) {
+      var sti = !r.error && r.data && r.data.billede; if (!sti) return;
+      a.klient.storage.from("profilbilleder").createSignedUrl(sti, 3600).then(function (s) {
+        if (s.error || !s.data) return;
+        foto(s.data.signedUrl);
+        try { sessionStorage.setItem("mn-avatar", JSON.stringify({ sti: sti, url: s.data.signedUrl, til: Date.now() + 50 * 60000 })); } catch (e) {}
+      });
+    });
     document.getElementById("konto-ud").onclick = a.logUd;
     document.getElementById("konto").hidden = false;
     document.body.classList.add("har-konto");
