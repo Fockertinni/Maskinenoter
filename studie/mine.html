@@ -65,7 +65,6 @@
 
   <h2>Indstillinger</h2>
   <div class="kort indst">
-    <div class="linje"><span>Udseende på noterne</span><div class="seg" id="tema" role="group" aria-label="Tema"><button type="button" data-t="moerk">Mørkt</button><button type="button" data-t="lys">Lyst</button></div></div>
     <div class="linje" id="applinje" hidden><span>Hav siden som app på telefonen, også uden net</span><button class="knap stille" id="install">Installér som app</button></div>
     <div class="linje"><span>Fandt du en fejl, eller savner du noget?</span><button class="knap stille" id="fejl">Skriv til Martin</button></div>
     <div class="linje" id="udlinje" hidden><span id="hvem"></span><button class="knap stille" id="logud">Log ud</button></div>
@@ -175,10 +174,8 @@
   }
   $("fav").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; const f = S.D.fav[+b.dataset.i]; S.saetFav(f.sti, f.titel, false); });
   function tegnIndst() {
-    document.querySelectorAll("#tema button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === S.tema()));
     $("applinje").hidden = !S.kanInstallere();
   }
-  $("tema").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.saetTema(b.dataset.t); tegnIndst(); });
   $("install").addEventListener("click", () => S.installer());
   $("fejl").addEventListener("click", () => S.aabnFejl());
   $("logud").addEventListener("click", () => window.mnAuth && window.mnAuth.logUd());

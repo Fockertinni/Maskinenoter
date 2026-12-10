@@ -1,7 +1,7 @@
 /* Maskinenoter: studieværktøjer på alle sider.
    Hentes automatisk af auth/vagt.js, så ingen sider skal rettes for at få dem.
 
-   - Studiebar nederst til venstre: søg, gem som favorit, markér som læst, "Fandt du en fejl?", lyst/mørkt, Profil
+   - Studiebar nederst til venstre: søg, gem som favorit, markér som læst, "Fandt du en fejl?", Profil
    - Søgning i alle noter (studie/data/soeg.json, bygges af studie/byg.py)
    - Fremskridt (tabellen laest), favoritter (favoritter) og quizsvar (quizstatus + quizsvar) gemmes på profilen i Supabase
    - Forsiden får "Fortsæt hvor du slap", favoritter, fremskridt pr. fag og genveje til eksamenstilstand, flashcards og formelsamling
@@ -48,34 +48,9 @@
   document.addEventListener("mn-auth", function (e) { var l = authLoefter; authLoefter = []; l.forEach(function (fn) { fn(e.detail); }); });
   function uid() { return window.mnAuth && window.mnAuth.bruger && window.mnAuth.bruger.id; }
 
-  /* ------------------------------------------------------------------ tema (lyst/mørkt) */
-  // Gemmes i browseren og på profilen. Forsiden er altid mørk (det er dens design).
-  var TEMA = lsGet("mn-s-tema", "moerk");
-  function anvendTema() {
-    if (ER_INDEX) return;
-    var lys = TEMA === "lys", r = document.documentElement;
-    var oensket = lys ? "light" : "dark";
-    if (r.dataset.theme !== oensket) r.dataset.theme = oensket;
-    var links = document.querySelectorAll('link[href*="hav.css"]');
-    for (var i = 0; i < links.length; i++) links[i].disabled = lys;
-    var m = document.querySelector('meta[name="color-scheme"]'); if (m) m.content = lys ? "light" : "dark";
-  }
-  anvendTema();
-  if (!ER_INDEX) {
-    // siderne sætter selv data-theme="dark" lige efter hav.css; det overstyres, hvis man har valgt lyst
-    new MutationObserver(function () { if (TEMA === "lys") anvendTema(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"], childList: true, subtree: true });
-    klar(anvendTema);
-  }
-  function saetTema(t) {
-    TEMA = t; lsSet("mn-s-tema", t); anvendTema(); tegnBar();
-    medAuth(function (a) { a.klient.from("studiedata").upsert({ bruger_id: a.bruger.id, noegle: "tema", data: { tema: t }, opdateret: new Date().toISOString() }).then(function () {}); });
-  }
-  medAuth(function (a) {
-    a.klient.from("studiedata").select("data").eq("noegle", "tema").maybeSingle().then(function (r) {
-      var t = r && r.data && r.data.data && r.data.data.tema;
-      if (t && t !== TEMA) { TEMA = t; lsSet("mn-s-tema", t); anvendTema(); tegnBar(); }
-    });
-  });
+  /* ------------------------------------------------------------------ tema */
+  // Lyst/mørkt er fjernet: alle sider står i det normale mørke tema. Et gammelt valg ryddes væk.
+  try { localStorage.removeItem("mn-s-tema"); } catch (e) {}
 
   /* ------------------------------------------------------------------ data: læst og favoritter */
   var D = { laest: new Set(lsGet("mn-s-laest", [])), fav: lsGet("mn-s-fav", []) };
@@ -498,7 +473,6 @@ body.mn-har-bar{padding-bottom:64px}\
       h += '<button type="button" data-a="laest" aria-pressed="' + erLaest(FIL) + '" title="Markér siden som læst">' + ik("flueben") + '<span class="lbl">' + (erLaest(FIL) ? "Læst" : "Markér læst") + "</span></button>";
     }
     h += '<button type="button" data-a="fejl" title="Fandt du en fejl? Skriv til Martin">' + ik("flag") + '<span class="lbl">Fejl?</span></button>';
-    if (!ER_INDEX) h += '<button type="button" data-a="tema" title="' + (TEMA === "lys" ? "Skift til mørkt" : "Skift til lyst") + '" aria-label="' + (TEMA === "lys" ? "Skift til mørkt" : "Skift til lyst") + '">' + ik(TEMA === "lys" ? "maane" : "sol") + "</button>";
     if (FIL !== "profil.html") h += '<a href="' + ROD + 'profil.html" title="Din profil: fremskridt, eksamener, quizresultater og favoritter">' + ik("person") + '<span class="lbl">Profil</span></a>';
     bar.innerHTML = h;
     var mini = (ER_LAB || innerWidth < 600) && !baraaben;
@@ -516,7 +490,6 @@ body.mn-har-bar{padding-bottom:64px}\
       if (a === "mere") { baraaben = true; tegnBar(); var f = bar.querySelector('[data-a="soeg"]'); if (f) f.focus(); }
       else if (a === "soeg") aabnSoeg();
       else if (a === "fejl") aabnFejl();
-      else if (a === "tema") saetTema(TEMA === "lys" ? "moerk" : "lys");
       else if (a === "fav") { var ja = !erFav(sti); saetFav(sti, titel(), ja); toast(ja ? "Gemt som favorit. Du finder den på forsiden." : "Fjernet fra favoritter"); }
       else if (a === "laest") { var j = !erLaest(FIL); saetLaest(FIL, j); toast(j ? "Markeret som læst" : "Ikke længere markeret som læst"); }
     });
@@ -681,7 +654,7 @@ body.mn-har-bar{padding-bottom:64px}\
   window.mnStudie = {
     ROD: ROD, ik: ik, esc: esc, lsGet: lsGet, lsSet: lsSet, medAuth: medAuth, hentJson: hentJson, toast: toast,
     D: D, erLaest: erLaest, saetLaest: saetLaest, erFav: erFav, saetFav: saetFav, hentServer: hentServer, lyt: function (fn) { lyttere.push(fn); },
-    aabnSoeg: aabnSoeg, aabnFejl: aabnFejl, saetTema: saetTema, tema: function () { return TEMA; }, hentSidste: hentSidste, gemOffline: gemOffline,
+    aabnSoeg: aabnSoeg, aabnFejl: aabnFejl, hentSidste: hentSidste, gemOffline: gemOffline,
     installer: installer, kanInstallere: function () { return !erInstalleret() && (!!installEvt || erIOS()); },
   };
   klar(function () {
