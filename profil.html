@@ -421,7 +421,7 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     var u = P && P.underviser, boks = $("#underviser-boks");
     $("#underviser-sek").hidden = !P || (P.er_admin && !u);
     if (u === "godkendt") boks.innerHTML = '<p style="margin:0 0 .8rem">Du er godkendt som underviser og kan lægge materiale op til de studerende.</p><a class="knap lille" href="underviser.html">Upload materiale</a>';
-    else if (u === "afventer") boks.innerHTML = '<p style="margin:0">Din ansøgning om at blive underviser venter på at Martin godkender den.' + (P.underviser_info ? ' <span class="mut">(' + esc(P.underviser_info) + ")</span>" : "") + "</p>";
+    else if (u === "afventer") boks.innerHTML = '<p style="margin:0">Din ansøgning om at blive underviser venter på godkendelse.' + (P.underviser_info ? ' <span class="mut">(' + esc(P.underviser_info) + ")</span>" : "") + "</p>";
     else boks.innerHTML = (u === "afvist" ? '<p style="margin:0 0 .8rem" class="mut">Din sidste ansøgning blev ikke godkendt. Du kan søge igen.</p>' : '<p style="margin:0 0 .8rem">Underviser du på en maskinmesterskole? Så kan du søge om at lægge materiale op til de studerende.</p>') +
       '<form id="ansoeg"><label>Hvilke fag underviser du i?<input name="info" maxlength="300" required placeholder="Fx Elektroteknik 2 på Fredericia Maskinmesterskole"></label><div class="knapper"><button class="knap lille" type="submit">Søg om underviser profil</button></div><p class="besked" id="ansoeg-besked" hidden></p></form>';
     var f = $("#ansoeg");

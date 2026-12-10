@@ -70,14 +70,14 @@ progress{width:100%;accent-color:var(--accent)}
   <div class="top"><a href="index.html">‹ Maskinenoter</a><a href="materiale.html">Materiale fra undervisere</a></div>
   <p class="kicker">Til undervisere</p>
   <h1>Del materiale med de studerende</h1>
-  <p class="under">Upload slides, opgaver, formelsamlinger eller andet materiale. Martin gennemser alt, før det bliver vist for de studerende på siden.</p>
+  <p class="under">Upload slides, opgaver, formelsamlinger eller andet materiale. Alt bliver gennemset, før det bliver vist for de studerende på siden.</p>
 
   <p class="besked" id="status-besked" hidden></p>
 
   <!-- Ikke underviser endnu: anmod -->
   <form id="anmod" hidden>
     <div>
-      <label for="info">Hvilke fag underviser du i, og hvor?<span class="hj">Martin bruger det til at genkende dig, før han godkender profilen.</span></label>
+      <label for="info">Hvilke fag underviser du i, og hvor?<span class="hj">Det bruges til at genkende dig, før profilen bliver godkendt.</span></label>
       <input id="info" maxlength="300" required placeholder="Fx Elektroteknik 2 på Teknika">
     </div>
     <button class="knap" type="submit">Bed om underviseradgang</button>
@@ -124,7 +124,7 @@ progress{width:100%;accent-color:var(--accent)}
     </div>
     <progress id="fremdrift" hidden></progress>
     <p class="besked" id="besked" hidden></p>
-    <button class="knap" id="send" type="submit">Upload til Martin</button>
+    <button class="knap" id="send" type="submit">Upload</button>
   </form>
 
   <section id="mine-sektion" hidden>
@@ -138,7 +138,7 @@ progress{width:100%;accent-color:var(--accent)}
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var STATUS = { afventer: "Venter på Martin", publiceret: "Vises for studerende", afvist: "Ikke med" };
+  var STATUS = { afventer: "Venter på godkendelse", publiceret: "Vises for studerende", afvist: "Ikke med" };
   var MAKS = 50 * 1024 * 1024;
   var BUCKET = "undervisning";
   var k, mig;
@@ -168,7 +168,7 @@ progress{width:100%;accent-color:var(--accent)}
       $("#upload").hidden = false; $("#mine-sektion").hidden = false;
       mine();
     } else if (p.underviser === "afventer") {
-      status("Tak! Martin har fået besked og godkender din underviserprofil hurtigst muligt. Så kan du uploade her. Indtil da kan du bruge siden som alle andre.", "ok");
+      status("Tak! Din underviserprofil bliver godkendt hurtigst muligt. Så kan du uploade her. Indtil da kan du bruge siden som alle andre.", "ok");
       $("#mine-sektion").hidden = false; mine();
     } else {
       if (p.underviser === "afvist") status("Din anmodning blev ikke godkendt. Skriv gerne lidt mere om hvem du er, og prøv igen.", "fejl");
@@ -220,7 +220,7 @@ progress{width:100%;accent-color:var(--accent)}
       });
     }).then(function () {
       $("#upload").reset(); vælg(null);
-      besked("Uploadet. Martin kigger på det, før det bliver vist for de studerende.", true);
+      besked("Uploadet. Det bliver gennemset, før det bliver vist for de studerende.", true);
       mine();
     }).catch(function (err) {
       var m = (err && err.message) || String(err);
