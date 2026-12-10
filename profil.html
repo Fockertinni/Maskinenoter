@@ -30,7 +30,8 @@ h1{margin:.15rem 0 .2rem;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1;lett
 .maerker{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 .maerke{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.1rem .6rem;background:#2b3a4c;color:#cfd9e3}
 .maerke.ok{background:#1e4a2e;color:var(--ok)}.maerke.fejl{background:#4a2420;color:var(--fejl)}.maerke.admin{background:#4a3420;color:var(--accent)}
-.maerke.streak{background:#4a3420;color:#ffc58a}
+.streak{display:inline-flex;align-items:center;gap:.15em;margin-left:.45em;padding:.08em .45em .08em .3em;border-radius:999px;background:#4a3420;color:#ffb36b;font-size:.62em;font-weight:750;vertical-align:.18em;letter-spacing:0;font-variant-numeric:tabular-nums}
+.streak svg{width:.95em;height:.95em}
 .billedknapper{display:flex;gap:.8rem;margin-top:.4rem;font-size:.85rem}
 .billedknapper button{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;font:inherit;text-decoration:underline}
 h2{font-size:1.2rem;margin:2.6rem 0 1rem}
@@ -67,8 +68,6 @@ h2 small{font-weight:500;color:var(--muted);font-size:.85rem;margin-left:.4rem}
 @media (max-width:560px){.eks li{flex-wrap:wrap;gap:.1rem .8rem}.eks li .n{flex-basis:100%}.eks li .d{flex:1;font-size:.88rem;white-space:normal}}
 .nyeks{display:grid;grid-template-columns:1fr 170px auto;gap:.6rem;margin-top:1rem;align-items:end}
 @media (max-width:560px){.nyeks{grid-template-columns:1fr 1fr}.nyeks .knap{grid-column:1/-1}}
-.auto{display:flex;gap:.6rem;align-items:flex-start;margin-top:1rem;font-size:.92rem;color:var(--muted);cursor:pointer;font-weight:400}
-.auto input{width:18px;height:18px;margin:.15rem 0 0;accent-color:var(--accent);flex:none}
 /* Eksamensklar */
 .klar{display:grid;gap:.6rem}
 .klar .fag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center}
@@ -127,7 +126,7 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     </div>
     <div>
       <p class="kicker">Min profil</p>
-      <h1 id="navn">Henter …</h1>
+      <h1><span id="navn">Henter …</span><span class="streak" id="streak" hidden></span></h1>
       <p class="under" id="info"></p>
       <div class="maerker" id="maerker"></div>
       <div class="billedknapper" id="billedknapper" hidden><button type="button" id="fjern-billede">Fjern billede</button></div>
@@ -147,7 +146,6 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
         <button class="knap" type="submit">Tilføj</button>
       </form>
       <p class="besked" id="eks-besked" hidden style="margin-top:.8rem"></p>
-      <label class="auto"><input type="checkbox" id="auto"><span>Ryk mig automatisk til næste semester, når alle eksamener i mit semester er overstået. Læg derfor alle semesterets eksamener ind.</span></label>
     </div>
   </section>
 
@@ -158,41 +156,9 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
   </section>
 
   <section>
-    <h2>Din aktivitet</h2>
-    <div class="tal">
-      <div><b id="t-streak">–</b><span>dage i træk</span></div>
-      <div><b id="t-dage">–</b><span>dage du har læst</span></div>
-      <div><b id="t-uge">–</b><span>sider de sidste 7 dage</span></div>
-      <div><b id="t-kommentarer">–</b><span>spørgsmål og svar</span></div>
-    </div>
-    <p class="mut lille" id="streak-tekst"></p>
-  </section>
-
-  <section>
     <h2>Øv dig på det du svarer forkert på</h2>
     <ul class="svage" id="svage"><li class="mut">Henter …</li></ul>
     <div class="knapper" style="margin-top:.8rem"><a class="knap sek lille" href="studie/oev.html">Eksamenstilstand på tid</a><a class="knap sek lille" href="studie/kort.html">Flashcards</a></div>
-  </section>
-
-  <section>
-    <h2>Fortsæt hvor du slap</h2>
-    <ul class="liste" id="seneste"><li class="tom">Henter …</li></ul>
-  </section>
-
-  <section>
-    <h2>Favoritter</h2>
-    <ul class="liste" id="fav"><li class="tom">Henter …</li></ul>
-  </section>
-
-  <section>
-    <h2>Genveje</h2>
-    <div class="genveje">
-      <a href="studie/mine.html">Mit studie (fremskridt og quizzer)</a>
-      <a href="foreslaa.html">Mine forslag <span class="mut" id="t-forslag"></span></a>
-      <a href="materiale.html" id="g-materiale" hidden>Materiale fra undervisere</a>
-      <a href="underviser.html" id="g-upload" hidden>Upload materiale</a>
-      <a href="admin.html" id="g-admin" hidden>Admin: brugere</a>
-    </div>
   </section>
 
   <section id="underviser-sek" hidden>
@@ -301,7 +267,6 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     if (P && P.underviser === "godkendt") m.push('<span class="maerke ok">Underviser</span>');
     else if (P && P.underviser === "afventer") m.push('<span class="maerke">Underviser · afventer godkendelse</span>');
     else m.push('<span class="maerke">Studerende</span>');
-    if (STREAK >= 2) m.push('<span class="maerke streak">' + STREAK + " dage i træk</span>");
     $("#maerker").innerHTML = m.join("");
     var f = $("#form");
     if (document.activeElement && f.contains(document.activeElement)) return;
@@ -309,9 +274,6 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     f.email.value = A.bruger.email || "";
     f.skole.value = (P && P.skole) || "";
     f.semester.value = (P && P.semester) || "";
-    $("#auto").checked = !P || P.auto_semester !== false;
-    $("#g-admin").hidden = !(P && P.er_admin);
-    $("#g-upload").hidden = !(P && P.underviser === "godkendt");
     $("#slet-boks").hidden = !!(P && P.er_admin);
     visUnderviser();
   }
@@ -409,35 +371,21 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     }).join("");
   }
 
-  /* ------------------------------------------------------------ aktivitet og streak */
-  var STREAK = 0;
-  function visAktivitet() {
-    A.klient.from("sidevisninger").select("sti,titel,tidspunkt").order("tidspunkt", { ascending: false }).limit(1000).then(function (r) {
-      if (r.error) { $("#seneste").innerHTML = '<li class="tom">Kunne ikke hente din aktivitet.</li>'; return; }
-      var v = r.data || [], dage = {}, uge = 0, graense = Date.now() - 7 * 864e5;
-      v.forEach(function (x) { dage[dagNoegle(x.tidspunkt)] = 1; if (new Date(x.tidspunkt) > graense) uge++; });
-      // Streak: dage i træk med læsning, der slutter i dag eller i går
-      var d = new Date(); if (!dage[dagNoegle(d)]) d.setDate(d.getDate() - 1);
-      STREAK = 0; while (dage[dagNoegle(d)]) { STREAK++; d.setDate(d.getDate() - 1); }
-      var sorteret = Object.keys(dage).sort(), laengst = 0, loeb = 0, forrige = null;
-      sorteret.forEach(function (k) { var t = new Date(k + "T12:00"); loeb = forrige && Math.round((t - forrige) / 864e5) === 1 ? loeb + 1 : 1; forrige = t; if (loeb > laengst) laengst = loeb; });
-      $("#t-streak").textContent = STREAK;
-      $("#t-dage").textContent = sorteret.length + (v.length === 1000 ? "+" : "");
-      $("#t-uge").textContent = uge;
-      $("#streak-tekst").textContent = (dage[idag()] ? "Du har læst i dag." : STREAK ? "Læs lidt i dag for at holde din streak." : "Læs lidt hver dag for at bygge en streak op.") + (laengst > 1 ? " Din længste streak er " + laengst + " dage." : "");
-      visProfil();
-      var set = {}, seneste = [];
-      v.forEach(function (x) { if (!springOver(x.sti) && !set[x.sti] && seneste.length < 6) { set[x.sti] = 1; seneste.push(x); } });
-      $("#seneste").innerHTML = seneste.map(function (x) {
-        return '<li><a href="' + esc(x.sti) + '"><span class="t">' + esc(titel(x)) + '</span><span class="m">' + siden(x.tidspunkt) + "</span></a></li>";
-      }).join("") || '<li class="tom">Du har ikke læst noget endnu. Start på <a href="index.html">forsiden</a>.</li>';
-    });
-    A.klient.from("kommentarer").select("id", { count: "exact", head: true }).eq("bruger_id", A.bruger.id).then(function (r) { $("#t-kommentarer").textContent = r.error ? "–" : r.count; });
-    A.klient.from("forslag").select("id", { count: "exact", head: true }).eq("bruger_id", A.bruger.id).then(function (r) { if (!r.error && r.count) $("#t-forslag").textContent = "(" + r.count + ")"; });
-    A.klient.from("dokumenter").select("id", { count: "exact", head: true }).eq("status", "publiceret").then(function (r) { if (!r.error && r.count > 0) $("#g-materiale").hidden = false; });
-    A.klient.from("favoritter").select("sti,titel").order("oprettet", { ascending: false }).limit(8).then(function (r) {
-      $("#fav").innerHTML = (!r.error && r.data.length) ? r.data.map(function (f) { return '<li><a href="' + esc(f.sti) + '"><span class="t">' + esc(f.titel || f.sti) + "</span></a></li>"; }).join("")
-        : '<li class="tom">Ingen favoritter endnu. Tryk på stjernen i bunden af en side for at gemme den.</li>';
+  /* ------------------------------------------------------------ streak ved navnet */
+  var FLAMME = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.2-1.4 5-3 6.8C7.4 10.6 6 12.4 6 15a6 6 0 0 0 12 0c0-2.4-1.1-4.2-2.3-5.6-.3 1.4-1 2.4-2.1 2.9.4-3.7-.6-7.6-1.6-10.3Z"/></svg>';
+  function visStreak() {
+    A.klient.from("sidevisninger").select("tidspunkt").order("tidspunkt", { ascending: false }).limit(1000).then(function (r) {
+      if (r.error) return;
+      var dage = {};
+      (r.data || []).forEach(function (x) { dage[dagNoegle(x.tidspunkt)] = 1; });
+      // Dage i træk med læsning, der slutter i dag eller i går
+      var d = new Date(), n = 0; if (!dage[dagNoegle(d)]) d.setDate(d.getDate() - 1);
+      while (dage[dagNoegle(d)]) { n++; d.setDate(d.getDate() - 1); }
+      var el = $("#streak");
+      el.innerHTML = FLAMME + n;
+      el.title = n + (n === 1 ? " dag" : " dage") + " i træk med læsning" + (dage[idag()] ? "" : ". Læs lidt i dag for at holde den.");
+      el.setAttribute("aria-label", el.title);
+      el.hidden = false;
     });
   }
 
@@ -499,7 +447,7 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     var laest = a.klient.from("laest").select("sti").then(function (r) { if (!r.error) LAEST = new Set(r.data.map(function (x) { return x.sti; })); });
     var qs = a.klient.from("quizstatus").select("sti,rigtige,besvaret,antal").then(function (r) { if (!r.error) QS = r.data; });
     Promise.all([profil, data]).then(function () { fyldFagValg(); return Promise.all([laest, qs]); }).then(function () { hentEksamener(); visKlar(); visSvage(); });
-    visAktivitet();
+    visStreak();
 
     // Billede
     $("#avatar").onclick = function () { $("#billedfil").click(); };
@@ -528,14 +476,6 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     $("#eksliste").onclick = function (e) {
       var b = e.target.closest("button[data-slet]"); if (!b) return;
       a.klient.from("eksamener").delete().eq("id", +b.dataset.slet).then(function (r) { if (r.error) return besked($("#eks-besked"), "Kunne ikke slette: " + r.error.message, false); hentEksamener(); });
-    };
-    $("#auto").onchange = function () {
-      var v = this.checked;
-      a.klient.from("profiler").update({ auto_semester: v }).eq("id", a.bruger.id).then(function (r) {
-        if (r.error) { besked($("#eks-besked"), "Kunne ikke gemme: " + r.error.message, false); return; }
-        P = Object.assign({}, P, { auto_semester: v });
-        if (v) { try { sessionStorage.removeItem("mn-semtjek"); } catch (e) {} }
-      });
     };
 
     // Oplysninger
