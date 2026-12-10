@@ -66,8 +66,9 @@ h2 small{font-weight:500;color:var(--muted);font-size:.85rem;margin-left:.4rem}
 .eks button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem}
 .eks button:hover{color:var(--fejl)}
 @media (max-width:560px){.eks li{flex-wrap:wrap;gap:.1rem .8rem}.eks li .n{flex-basis:100%}.eks li .d{flex:1;font-size:.88rem;white-space:normal}}
-.nyeks{display:grid;grid-template-columns:1fr 170px auto;gap:.6rem;margin-top:1rem;align-items:end}
-@media (max-width:560px){.nyeks{grid-template-columns:1fr 1fr}.nyeks .knap{grid-column:1/-1}}
+.eks li input[type=date]{width:auto;min-width:0;padding:.4rem .6rem;font-size:.92rem;background:var(--bg)}
+.eks li .d{min-width:6.5rem;text-align:right}
+.eks h3{margin:1rem 0 .2rem;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 /* Eksamensklar */
 .klar{display:grid;gap:.6rem}
 .klar .fag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center}
@@ -140,11 +141,6 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     <div class="kort">
       <div id="naeste"><p class="mut" style="margin:0">Henter …</p></div>
       <ul class="eks" id="eksliste"></ul>
-      <form class="nyeks" id="nyeks">
-        <label>Fag<select name="fag" required></select></label>
-        <label>Dato<input type="date" name="dato" required></label>
-        <button class="knap" type="submit">Tilføj</button>
-      </form>
       <p class="besked" id="eks-besked" hidden style="margin-top:.8rem"></p>
     </div>
   </section>
@@ -318,15 +314,8 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
 
   /* ------------------------------------------------------------ eksamen */
   function fagNavn(f) { return FAG[f] ? FAG[f].navn : f; }
-  function fyldFagValg() {
-    var sel = $("#nyeks").fag, nu = semNr(), grupper = {};
-    Object.keys(FAG).forEach(function (f) { (grupper[FAG[f].sem] = grupper[FAG[f].sem] || []).push(f); });
-    var sem = Object.keys(grupper).map(Number).sort(function (a, b) { return a - b; });
-    if (nu) sem.sort(function (a, b) { return (b === nu) - (a === nu); });   // dit semester først
-    sel.innerHTML = sem.map(function (s) {
-      return '<optgroup label="M' + s + '">' + grupper[s].map(function (f) { return '<option value="' + esc(f) + '">' + esc(FAG[f].navn) + "</option>"; }).join("") + "</optgroup>";
-    }).join("");
-  }
+  function fyldFagValg() { if (EKS_KLAR) visEksamener(); }
+  var EKS_KLAR = false;
   function visEksamener() {
     var i = idag(), kommende = EKS.filter(function (e) { return e.dato >= i; });
     var n = kommende[0];
@@ -338,17 +327,31 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     } else {
       $("#naeste").innerHTML = '<p style="margin:0">Læg dine eksamensdatoer ind, så tæller vi ned og viser hvor klar du er.</p>';
     }
-    $("#eksliste").innerHTML = EKS.map(function (e) {
+    // Fagene i dit semester står klar: du vælger bare datoen
+    var nu = semNr(), semNavn = "M" + nu;
+    var fagISem = nu ? Object.keys(FAG).filter(function (f) { return FAG[f].sem === nu; }) : [];
+    var h = "";
+    if (!nu) h = '<li class="mut" style="border-top:0">Vælg dit semester under "Ret dine oplysninger", så står dine fag klar her.</li>';
+    h += fagISem.map(function (f) {
+      var e = EKS.find(function (x) { return x.fag === f && x.semester === semNavn; }), d = e ? dageTil(e.dato) : null;
+      return '<li class="' + (e && d < 0 ? "forbi" : "") + '"><span class="n">' + esc(FAG[f].navn) + '</span>' +
+        '<input type="date" data-fag="' + esc(f) + '"' + (e ? ' data-id="' + e.id + '" value="' + e.dato + '"' : "") + ' aria-label="Eksamensdato i ' + esc(FAG[f].navn) + '">' +
+        '<span class="d">' + (e ? (d > 0 ? "om " + d + (d === 1 ? " dag" : " dage") : d === 0 ? "i dag" : "overstået") : "") + "</span></li>";
+    }).join("");
+    // Eksamener fra andre semestre (fx tidligere eller reeksamen) kan stadig slettes
+    var andre = EKS.filter(function (e) { return !(e.semester === semNavn && fagISem.indexOf(e.fag) >= 0); });
+    if (andre.length) h += "<h3>Andre eksamener</h3>" + andre.map(function (e) {
       var d = dageTil(e.dato);
       return '<li class="' + (d < 0 ? "forbi" : "") + '"><span class="n">' + esc(fagNavn(e.fag)) + ' <span class="mut lille">· ' + esc(e.semester || "") + '</span></span><span class="d">' +
-        new Date(e.dato + "T12:00").toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" }) + (d >= 0 ? " · om " + d + (d === 1 ? " dag" : " dage") : " · overstået") +
+        new Date(e.dato + "T12:00").toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" }) +
         '</span><button type="button" data-slet="' + e.id + '" aria-label="Slet eksamen i ' + esc(fagNavn(e.fag)) + '">Slet</button></li>';
     }).join("");
+    $("#eksliste").innerHTML = h;
   }
   function hentEksamener() {
     return A.klient.from("eksamener").select("id,fag,semester,dato").order("dato").then(function (r) {
-      if (r.error) { $("#naeste").innerHTML = '<p class="mut" style="margin:0">Eksamensdatoer er ikke slået til endnu.</p>'; $("#nyeks").hidden = true; return; }
-      EKS = r.data || []; visEksamener(); visKlar();
+      if (r.error) { $("#naeste").innerHTML = '<p class="mut" style="margin:0">Eksamensdatoer er ikke slået til endnu.</p>'; $("#eksliste").hidden = true; return; }
+      EKS = r.data || []; EKS_KLAR = true; visEksamener(); visKlar();
     });
   }
 
@@ -467,13 +470,16 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     };
 
     // Eksamen
-    $("#nyeks").onsubmit = function (e) {
-      e.preventDefault();
-      var f = e.target, fag = f.fag.value, d = f.dato.value;
-      if (!fag || !d) return;
-      a.klient.from("eksamener").insert({ bruger_id: a.bruger.id, fag: fag, semester: FAG[fag] ? "M" + FAG[fag].sem : null, dato: d }).then(function (r) {
+    $("#eksliste").onchange = function (e) {
+      var inp = e.target; if (!inp.matches("input[data-fag]")) return;
+      var fag = inp.dataset.fag, id = inp.dataset.id ? +inp.dataset.id : null, d = inp.value, k = a.klient.from("eksamener");
+      var p = !d ? (id ? k.delete().eq("id", id) : null)
+        : id ? k.update({ dato: d }).eq("id", id)
+        : k.insert({ bruger_id: a.bruger.id, fag: fag, semester: "M" + FAG[fag].sem, dato: d });
+      if (!p) return;
+      p.then(function (r) {
         if (r.error) return besked($("#eks-besked"), "Kunne ikke gemme: " + r.error.message, false);
-        $("#eks-besked").hidden = true; f.dato.value = ""; hentEksamener();
+        $("#eks-besked").hidden = true; hentEksamener();
       });
     };
     $("#eksliste").onclick = function (e) {
