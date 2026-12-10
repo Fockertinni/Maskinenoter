@@ -57,3 +57,14 @@ Koden ligger i `faelles/faelles.js`, som `auth/vagt.js` henter efter login. En s
 - **Profilbillede**: skaleres til 256x256 i browseren og lægges i den private Storage-mappe `profilbilleder/<bruger-id>/`.
 - **Underviser**: brugere kan søge om underviseradgang fra profilen (`anmod_underviser`).
 - **Slet min profil**: `slet_min_profil()` sletter login og alt tilhørende. Admin kan ikke slette sig selv.
+
+## Oplæsning i eksamenstilstand (10. dec 2026)
+
+`studie/oplaes.js` læser spørgsmål og svarmuligheder op i `studie/oev.html`. Den studerende slår det til og fra selv (gemmes i browseren).
+Uden opsætning bruges browserens egen danske stemme. For en bedre stemme:
+
+1. Kør `2026-12-10-oplaesning.sql` i SQL Editor (opretter en privat Storage-bucket til lydfilerne).
+2. Edge Functions > Deploy a new function > Via Editor, navn `oplaesning`, indsæt `supabase/functions/oplaesning/index.ts`.
+3. Sæt én af tjenesterne som secret: `GOOGLE_TTS_KEY` (Google Cloud Text-to-Speech, stemme da-DK-Chirp3-HD-Aoede) eller `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION` (Azure, stemme da-DK-ChristelNeural).
+
+Hver tekst laves kun én gang og gemmes derefter, så forbruget holder sig langt inde i gratiskvoten.
