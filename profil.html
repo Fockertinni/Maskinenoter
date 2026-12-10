@@ -183,11 +183,11 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
             <option>Anden</option>
           </select>
         </label>
-        <label>Semester
+        <label id="semester-felt">Semester
           <select name="semester">
             <option value="">Vælg</option>
             <option>M1</option><option>M2</option><option>M3</option><option>M4</option><option>M5</option>
-            <option>M6</option><option>M7</option><option>M8</option><option>M9</option><option>Færdig</option><option>Andet</option><option>Underviser</option>
+            <option>M6</option><option>M7</option><option>M8</option><option>M9</option><option>Færdig</option><option>Andet</option>
           </select>
         </label>
       </div>
@@ -274,6 +274,9 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     f.email.value = A.bruger.email || "";
     f.skole.value = (P && P.skole) || "";
     f.semester.value = (P && P.semester) || "";
+    // Undervisere vælger ikke semester (de har "Underviser" fra tilmeldingen)
+    var erU = !!(P && P.semester === "Underviser");
+    $("#semester-felt").hidden = erU;
     $("#slet-boks").hidden = !!(P && P.er_admin);
     visUnderviser();
   }
@@ -481,7 +484,7 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     // Oplysninger
     $("#form").onsubmit = function (e) {
       e.preventDefault();
-      var f = e.target, ny = { navn: f.navn.value.trim().slice(0, 80), skole: f.skole.value || null, semester: f.semester.value || null };
+      var f = e.target, ny = { navn: f.navn.value.trim().slice(0, 80), skole: f.skole.value || null, semester: P && P.semester === "Underviser" ? "Underviser" : (f.semester.value || null) };
       if (!ny.navn) return besked($("#gem-besked"), "Skriv dit navn.", false);
       $("#gem").disabled = true;
       a.klient.from("profiler").update(ny).eq("id", a.bruger.id).select("semester").then(function (r) {
