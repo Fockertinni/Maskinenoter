@@ -115,3 +115,11 @@ Knappen "Eksamensforberedelse" på semestersiden trækker tilfældigt (uden gent
 - Elektroteknik 2: en af labøvelserne 1-8 (emner med `el2Lab`).
 - Driftsøkonomi: et af 10 øve-eksamenssæt med facit. Rettes i `noter/kilde/eksamenssaet_drift.py`, kør den for at lave `noter/drift/eksamenssaet.json`.
 - PA1: en af 10 PLC-opgaver i samme form som eksamen 2024. Rettes i `noter/kilde/eksamenssaet_pa1.py` → `noter/pa1/eksamensopgaver.json`.
+
+## Studieværktøjer (søg, fremskridt, favoritter, eksamenstilstand, flashcards, app)
+
+- `studie/studie.js` hentes automatisk af `auth/vagt.js` på alle sider. Den giver studiebaren nederst til højre (søg, gem som favorit, markér som læst, "Fandt du en fejl?", lyst/mørkt, Min side), søgningen (tast `/`), "Fortsæt hvor du slap", favoritter og fremskridt på forsiden, og den gemmer quizsvar på profilen.
+- Sider i `studie/`: `mine.html` (Min side), `oev.html` (eksamenstilstand på tid, `?fag=el2&kun=fejl`), `kort.html` (flashcards), `formelsamling.html` (samlet formelsamling til print/PDF, `?fag=el2` eller `?fag=alle`).
+- `studie/data/*.json` (søgeindeks, quizbank, flashcards, formler, fag) bygges af `python3 studie/byg.py` (kræver `pip install beautifulsoup4`). Den køres automatisk til sidst i `noter/kilde/byg.py`. Ændres PA1-sider, labs eller fag i `index.html` på anden vis, så kør den bagefter.
+- Appen: `manifest.webmanifest`, `sw.js` (nettet først, gemt kopi offline) og ikoner i `studie/ikon/`.
+- Database: `supabase/migrationer/02-studie.sql` (tabellerne `laest`, `favoritter`, `quizstatus`, `studiedata`). Fejlknappen skriver i `fejlmeldinger` og quizzerne i `quizsvar`, som laves af `01-overvaagning.sql`.

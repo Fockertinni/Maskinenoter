@@ -10,6 +10,11 @@
   var ROD = mig.src.replace(/auth\/vagt\.js(\?.*)?$/, "");   // sidens rod, fx https://maskinenoter.dk/
   var STIL_ID = "mn-skjul";
 
+  // Studieværktøjer (søg, favoritter, læst, fejlknap, tema, app): studie/studie.js
+  var studie = document.createElement("script");
+  studie.src = ROD + "studie/studie.js";
+  document.head.appendChild(studie);
+
   // Skjul siden med det samme (før noget tegnes)
   var stil = document.createElement("style");
   stil.id = STIL_ID;
@@ -61,6 +66,7 @@
       var klient = window.supabase.createClient(cfg.url, cfg.anonKey);
       return klient.auth.getSession().then(function (r) {
         var session = r.data && r.data.session;
+        if (!session && !navigator.onLine) { clearTimeout(nød); vis(); return; }  // offline (installeret app): vis den gemte side
         if (!session) { tilLogin(); return; }
         clearTimeout(nød);
         var bruger = session.user;
@@ -76,6 +82,18 @@
           : hent(ROD + "rediger/rediger.js").then(function () { return window.mnRediger && window.mnRediger.klar; });
         Promise.race([rettelser.catch(function () {}), new Promise(function (ok) { setTimeout(ok, 1500); })]).then(vis);
         log(klient, bruger);
+        // Ryk automatisk til næste semester, når alle eksamener i dit semester er overstået (én gang pr. besøg)
+        try {
+          if (!sessionStorage.getItem("mn-semtjek")) {
+            sessionStorage.setItem("mn-semtjek", "1");
+            klient.rpc("tjek_semester").then(function (r) {
+              if (r.error || !r.data) return;
+              try { localStorage.setItem("mn-nyt-semester", r.data); } catch (e) {}
+              var t = r.data === "Færdig" ? "Tillykke! Du er færdig med uddannelsen." : "Tillykke med eksamen! Du er rykket til " + r.data + ".";
+              if (window.mnStudie && window.mnStudie.toast) window.mnStudie.toast(t);
+            });
+          }
+        } catch (e) {}
         window.addEventListener("hashchange", function () { log(klient, bruger); });
         klient.auth.onAuthStateChange(function (hændelse) { if (hændelse === "SIGNED_OUT") tilLogin(); });
         document.dispatchEvent(new CustomEvent("mn-auth", { detail: window.mnAuth }));

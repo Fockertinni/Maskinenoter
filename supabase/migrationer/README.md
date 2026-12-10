@@ -8,6 +8,7 @@
 | `2026-12-05-undervisere.sql` | Underviserprofiler, upload af dokumenter (Supabase Storage) og godkendelse. Kun admin kan godkende undervisere og publicere dokumenter. |
 | `2026-12-05-maskinmester-botten.sql` | Maskinmester-botten: dagligt loft og forbrugslog. Se `bot/GUIDE.md` for hele opsætningen. |
 | `2026-12-07-slet-brugere.sql` | Admin kan slette brugerprofiler (studerende og undervisere) med alt tilhørende. |
+| `2026-12-10-profil.sql` | Profilsiden: studiefunktionerne (læst, favoritter, quizstatus, studiedata, quizsvar, fejlmeldinger), eksamensdatoer, automatisk semesterskift, profilbillede og slet min profil. Indeholder også det fra `02-studie.sql`, så den ene fil er nok. |
 | `2026-12-08-rediger-side.sql` | Admin retter tekster, sletter bokse og opretter nye bokse direkte på siderne. Alle ser ændringerne. |
 
 ## Fællesskab (2026-11-30-faellesskab.sql)
@@ -44,3 +45,14 @@ Koden ligger i `faelles/faelles.js`, som `auth/vagt.js` henter efter login. En s
 - **Slettede bokse** skjules for alle. Mens du redigerer, ses de svagt med rød stiplet kant, og de kan gendannes.
 - **Gemmes** i tabellen `side_rettelser`, én række pr. ændring. Filerne på GitHub ændres ikke. Ændres en side senere, så den rettede boks ikke kan findes, bruges ændringen ikke, og den står under "ikke fundet" i redigeringen.
 - Koden ligger i `rediger/rediger.js`, som `auth/vagt.js` henter efter login. En side kan slå det fra med `data-rediger="nej"` på vagt.js-tagget.
+
+## Profil (2026-12-10-profil.sql)
+
+- **Profil-knappen**: avataren med initialer (eller profilbillede) øverst til højre på forsiden og "Profil" i studiebaren fører til `profil.html`.
+- **Eksamen**: brugeren lægger sine eksamensdatoer ind (tabellen `eksamener`). Profilen tæller ned til den næste og viser "eksamensklar" pr. fag: halvt emner markeret som læst, halvt quizspørgsmål svaret rigtigt.
+- **Automatisk semesterskift**: `auth/vagt.js` kalder `tjek_semester()` én gang pr. besøg. Når alle eksamener i brugerens semester ligger før i dag, rykkes semesteret én op (M9 bliver "Færdig"). Kan slås fra på profilen (`profiler.auto_semester`).
+- **Quizhistorik**: de spørgsmål man oftest svarer forkert på, fra `quizsvar`.
+- **Streak**: dage i træk med sidevisninger (regnes i browseren).
+- **Profilbillede**: skaleres til 256x256 i browseren og lægges i den private Storage-mappe `profilbilleder/<bruger-id>/`.
+- **Underviser**: brugere kan søge om underviseradgang fra profilen (`anmod_underviser`).
+- **Slet min profil**: `slet_min_profil()` sletter login og alt tilhørende. Admin kan ikke slette sig selv.
