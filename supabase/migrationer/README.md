@@ -9,6 +9,7 @@
 | `2026-12-05-maskinmester-botten.sql` | Maskinmester-botten: dagligt loft og forbrugslog. Se `bot/GUIDE.md` for hele opsætningen. |
 | `2026-12-07-slet-brugere.sql` | Admin kan slette brugerprofiler (studerende og undervisere) med alt tilhørende. |
 | `2026-12-10-profil.sql` | Profilsiden: studiefunktionerne (læst, favoritter, quizstatus, studiedata, quizsvar, fejlmeldinger), eksamensdatoer, automatisk semesterskift, profilbillede og slet min profil. Indeholder også det fra `02-studie.sql`, så den ene fil er nok. |
+| `2026-12-10-semester.sql` | Et semester man selv har rettet, bliver ikke rykket tilbage af det automatiske semesterskift (`profiler.semester_sat`). Kør efter `2026-12-10-profil.sql`. |
 | `2026-12-08-rediger-side.sql` | Admin retter tekster, sletter bokse og opretter nye bokse direkte på siderne. Alle ser ændringerne. |
 
 ## Fællesskab (2026-11-30-faellesskab.sql)

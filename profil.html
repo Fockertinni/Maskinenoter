@@ -484,18 +484,22 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
       var f = e.target, ny = { navn: f.navn.value.trim().slice(0, 80), skole: f.skole.value || null, semester: f.semester.value || null };
       if (!ny.navn) return besked($("#gem-besked"), "Skriv dit navn.", false);
       $("#gem").disabled = true;
-      a.klient.from("profiler").update(ny).eq("id", a.bruger.id).then(function (r) {
-        if (r.error) { $("#gem").disabled = false; return besked($("#gem-besked"), "Kunne ikke gemme: " + r.error.message, false); }
-        return a.klient.auth.updateUser({ data: { navn: ny.navn, skole: ny.skole, semester: ny.semester } }).then(function () {
-          $("#gem").disabled = false;
-          a.navn = ny.navn;
-          P = Object.assign({}, P, ny);
-          document.activeElement && document.activeElement.blur();
-          visProfil(); fyldFagValg(); visKlar();
-          besked($("#gem-besked"), "Gemt.", true);
-        });
+      a.klient.from("profiler").update(ny).eq("id", a.bruger.id).select("semester").then(function (r) {
+        $("#gem").disabled = false;
+        if (r.error) return besked($("#gem-besked"), "Kunne ikke gemme: " + r.error.message, false);
+        if (!r.data || !r.data.length) return besked($("#gem-besked"), "Ændringen blev ikke gemt. Log ud og ind igen, og prøv igen.", false);
+        a.navn = ny.navn;
+        P = Object.assign({}, P, ny);
+        try { if (ny.semester) localStorage.setItem("mn-semester", ny.semester); else localStorage.removeItem("mn-semester"); } catch (e) {}
+        // Navnet i hjørnet kommer fra login-oplysningerne. Det opdateres i baggrunden.
+        a.klient.auth.updateUser({ data: { navn: ny.navn, skole: ny.skole, semester: ny.semester } }).catch(function () {});
+        if (document.activeElement) document.activeElement.blur();
+        visProfil(); fyldFagValg(); visKlar();
+        besked($("#gem-besked"), "Gemt." + (ny.semester ? " Du står nu på " + ny.semester + "." : ""), true);
       });
     };
+
+    $("#form").skole.onchange = $("#form").semester.onchange = function () { $("#form").requestSubmit(); };
 
     $("#kode-form").onsubmit = function (e) {
       e.preventDefault();
