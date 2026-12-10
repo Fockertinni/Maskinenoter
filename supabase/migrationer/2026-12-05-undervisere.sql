@@ -6,7 +6,7 @@
 --
 -- Sådan hænger det sammen:
 --   1. Når man opretter en profil, kan man vælge "Underviser". Så står profilen som
---      'afventer', til Martin (admin) godkender den på admin-undervisning.html.
+--      'afventer', til admin godkender den på admin-undervisning.html.
 --      Ingen kan gøre sig selv til underviser: kun admin kan godkende.
 --   2. Godkendte undervisere kan uploade filer på underviser.html. Filerne ligger i en
 --      privat Storage-mappe ('undervisning') og kan kun ses af underviseren selv og admin.

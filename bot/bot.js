@@ -162,7 +162,7 @@
     }
     function tegn() {
       log.innerHTML = "";
-      var hej = boble("bot", "Hej! Jeg er **Maskinmester-botten**. Spørg mig om " + FAG[fag] + ", så svarer jeg ud fra Martins noter og linker til emnerne.");
+      var hej = boble("bot", "Hej! Jeg er **Maskinmester-botten**. Spørg mig om " + FAG[fag] + ", så svarer jeg ud fra noterne på siden og linker til emnerne.");
       if (!historik.length) {
         var f = document.createElement("div");
         f.className = "mnb-forslag";

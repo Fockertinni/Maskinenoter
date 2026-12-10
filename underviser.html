@@ -240,7 +240,7 @@ progress{width:100%;accent-color:var(--accent)}
         var li = document.createElement("li");
         li.innerHTML = '<div class="h"><b>' + esc(d.titel) + '</b><span class="status ' + d.status + '">' + STATUS[d.status] + "</span></div>" +
           '<div class="m">' + esc(d.fil_navn) + " · " + mb(d.stoerrelse) + (d.fag ? " · " + esc(d.fag) : "") + " · " + new Date(d.oprettet).toLocaleDateString("da-DK") + "</div>" +
-          (d.admin_svar ? '<p class="svar"><b>Martin:</b> ' + esc(d.admin_svar) + "</p>" : "") +
+          (d.admin_svar ? '<p class="svar"><b>Svar:</b> ' + esc(d.admin_svar) + "</p>" : "") +
           '<div class="handl"><button data-hent>Åbn</button>' + (d.status !== "publiceret" ? '<button class="nej" data-slet>Slet</button>' : "") + "</div>";
         $("[data-hent]", li).onclick = function () {
           k.storage.from(BUCKET).createSignedUrl(d.fil_sti, 300).then(function (s) { if (s.data) window.open(s.data.signedUrl, "_blank", "noopener"); });

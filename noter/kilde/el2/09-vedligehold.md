@@ -7,7 +7,7 @@ intro: Selvstudie. Korrektiv, forebyggende og tilstandsbaseret vedligehold, term
 
 > **Kilder**
 > Selvstudie med obligatorisk opgave · UV10 og UV3
-> UV3 og UV10 var ikke med i Martins materiale, så afsnittet bygger på kursets emneliste og standardteori. Tjek det mod UV-materialet.
+> UV3 og UV10 var ikke med i materialet, så afsnittet bygger på kursets emneliste og standardteori. Tjek det mod UV-materialet.
 
 I stedet for at udskifte eller efterse til faste tider **måles udstyrets faktiske tilstand, og der gribes ind, når målingerne viser en udvikling.** Det sparer unødige stop og fanger fejl, før de bliver til havari.
 

@@ -1,5 +1,5 @@
 # M5 Driftsøkonomi
-Martins noter til faget, fra Maskinenoter.dk.
+Noter til faget, fra Maskinenoter.dk.
 
 ## Emne: Virksomheden og årsregnskabet
 Side: noter/drift/regnskab.html

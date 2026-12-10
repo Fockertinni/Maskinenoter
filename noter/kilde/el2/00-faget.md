@@ -6,7 +6,7 @@ intro: Hvad faget kræver til eksamen, de ni sikkerhedsregler i stærkstrømslab
 # Noter
 
 > **Kilder**
-> Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne · Martins samlede noter
+> Studieplan for M5 Elektroteknik 2 · sikkerhedsinstruktionen i labvejledningerne · de samlede noter
 
 M5 Elektroteknik 2 (10 ECTS) afsluttes med en **individuel mundtlig fremlæggelse på baggrund af en praktisk prøve i stærkstrømslaboratoriet**. Derfor skal sikkerhedsreglerne og udstyret sidde på rygraden, ikke kun teorien.
 

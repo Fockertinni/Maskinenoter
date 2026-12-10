@@ -1,5 +1,5 @@
 # M5 Forbrændingsmotoranlæg
-Martins noter til faget, fra Maskinenoter.dk.
+Noter til faget, fra Maskinenoter.dk.
 
 ## Emne: Motoropbygning og stempelringe
 Side: noter/forb/opbygning.html

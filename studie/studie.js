@@ -163,7 +163,7 @@
     var gammel = {}, ny = {};
     try { gammel = JSON.parse(gammelTekst || "{}") || {}; } catch (e) {}
     try { ny = JSON.parse(nyTekst || "{}") || {}; } catch (e) {}
-    // én række i quizsvar pr. spørgsmål, der lige er blevet færdigt (til Martins quizstatistik)
+    // én række i quizsvar pr. spørgsmål, der lige er blevet færdigt (til quizstatistikken)
     var QUIZ = glob("QUIZ"), NOGLE = glob("NOGLE");
     if (k === NOGLE && Array.isArray(QUIZ) && !ny.vurd) {
       var raekker = [];
