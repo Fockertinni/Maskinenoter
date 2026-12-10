@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="auth/vagt.js" data-bot="nej"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Min profil · Maskinenoter</title>
+<style>
+:root{--bg:#0a131c;--surface:#122130;--hover:#182a3c;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;--fejl:#ff8a7a;--ok:#6fd08c;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(90% 70% at 70% 0%,#14283b,var(--bg) 70%) fixed var(--bg);color:var(--fg);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+.top{display:flex;justify-content:space-between;gap:1rem;margin-bottom:2rem}
+.top a{color:var(--muted);text-decoration:none}.top a:hover{color:var(--fg)}
+.kicker{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hoved{display:flex;gap:1.1rem;align-items:center;margin-bottom:2rem}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#0a131c;font-weight:750;font-size:1.6rem;letter-spacing:-.02em}
+h1{margin:.15rem 0 .2rem;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.under{color:var(--muted);margin:0;font-size:.95rem;overflow-wrap:anywhere}
+.maerker{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.maerke{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.1rem .6rem;background:#2b3a4c;color:#cfd9e3}
+.maerke.ok{background:#1e4a2e;color:var(--ok)}.maerke.fejl{background:#4a2420;color:var(--fejl)}.maerke.admin{background:#4a3420;color:var(--accent)}
+h2{font-size:1.2rem;margin:2.6rem 0 1rem}
+.tal{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.tal div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
+.tal b{display:block;font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.tal span{color:var(--muted);font-size:.82rem}
+@media (max-width:560px){.tal{grid-template-columns:1fr 1fr}}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.liste li{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.liste a{display:flex;justify-content:space-between;gap:.8rem;padding:.7rem 1rem;color:var(--fg);text-decoration:none;border-radius:12px}
+.liste a:hover{background:var(--hover)}
+.liste .m{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.liste .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.liste li.tom{padding:.7rem 1rem;color:var(--muted)}
+.genveje{display:flex;flex-wrap:wrap;gap:.5rem}
+.genveje a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;color:var(--fg);text-decoration:none;font-size:.95rem}
+.genveje a:hover{background:var(--hover)}
+form{display:grid;gap:1rem}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:520px){.to{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.95rem}
+label input,label select{margin-top:.35rem}
+input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;width:100%}
+input:focus,select:focus{outline:0;border-color:var(--accent)}
+input:disabled{color:var(--muted)}
+.hj{display:block;color:var(--muted);font-weight:400;font-size:.85rem;margin-top:.25rem}
+.knapper{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.knap{font:inherit;font-weight:650;background:var(--accent);color:#0a131c;border:0;border-radius:10px;padding:.7rem 1.3rem;cursor:pointer}
+.knap.sek{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.knap:disabled{opacity:.5;cursor:default}
+.besked{border-radius:12px;padding:.8rem 1rem;border:1px solid var(--line);background:var(--surface);margin:0}
+.besked.ok{border-color:#2b6b41;color:var(--ok)}
+.besked.fejl{border-color:#6a2c26;color:var(--fejl)}
+.muted{color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem}
+details[open]{padding-bottom:1rem}
+summary{cursor:pointer;font-weight:600;padding:.6rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">‹ Maskinenoter</a><a href="javascript:history.back()">Tilbage</a></div>
+
+  <div class="hoved">
+    <div class="avatar" id="avatar" aria-hidden="true">?</div>
+    <div>
+      <p class="kicker">Min profil</p>
+      <h1 id="navn">Henter …</h1>
+      <p class="under" id="info"></p>
+      <div class="maerker" id="maerker"></div>
+    </div>
+  </div>
+
+  <p class="besked fejl" id="fejl" hidden></p>
+
+  <section>
+    <h2>Din aktivitet</h2>
+    <div class="tal">
+      <div><b id="t-visninger">–</b><span>sidevisninger</span></div>
+      <div><b id="t-dage">–</b><span>dage du har læst</span></div>
+      <div><b id="t-uge">–</b><span>sider de sidste 7 dage</span></div>
+      <div><b id="t-kommentarer">–</b><span>spørgsmål og svar</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fortsæt hvor du slap</h2>
+    <ul class="liste" id="seneste"><li class="tom">Henter …</li></ul>
+  </section>
+
+  <section>
+    <h2>Dine mest brugte sider</h2>
+    <ul class="liste" id="mest"><li class="tom">Henter …</li></ul>
+  </section>
+
+  <section>
+    <h2>Genveje</h2>
+    <div class="genveje" id="genveje">
+      <a href="foreslaa.html">Mine forslag <span class="muted" id="t-forslag"></span></a>
+      <a href="materiale.html" id="g-materiale" hidden>Materiale fra undervisere</a>
+      <a href="underviser.html" id="g-upload" hidden>Upload materiale</a>
+      <a href="admin.html" id="g-admin" hidden>Admin: brugere</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ret dine oplysninger</h2>
+    <form id="form">
+      <label>Navn<input name="navn" autocomplete="name" required maxlength="80"></label>
+      <label>E-mail<input name="email" disabled><span class="hj">E-mailen bruges til login og kan ikke ændres her.</span></label>
+      <div class="to">
+        <label>Skole
+          <select name="skole">
+            <option value="">Vælg</option>
+            <option>Aarhus Maskinmesterskole</option>
+            <option>Fredericia Maskinmesterskole</option>
+            <option>Teknika (København)</option>
+            <option>MARTEC (Frederikshavn)</option>
+            <option>SIMAC (Svendborg)</option>
+            <option>Anden</option>
+          </select>
+        </label>
+        <label>Semester
+          <select name="semester">
+            <option value="">Vælg</option>
+            <option>M1</option><option>M2</option><option>M3</option><option>M4</option><option>M5</option>
+            <option>M6</option><option>M7</option><option>M8</option><option>M9</option><option>Færdig</option><option>Andet</option><option>Underviser</option>
+          </select>
+        </label>
+      </div>
+      <div class="knapper"><button class="knap" type="submit" id="gem">Gem ændringer</button></div>
+      <p class="besked" id="gem-besked" hidden></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Konto</h2>
+    <details>
+      <summary>Skift adgangskode</summary>
+      <form id="kode-form">
+        <label>Ny adgangskode (mindst 8 tegn)<input type="password" name="kode" autocomplete="new-password" minlength="8" required></label>
+        <label>Gentag ny adgangskode<input type="password" name="kode2" autocomplete="new-password" minlength="8" required></label>
+        <div class="knapper"><button class="knap" type="submit">Skift adgangskode</button></div>
+        <p class="besked" id="kode-besked" hidden></p>
+      </form>
+    </details>
+    <div class="knapper" style="margin-top:1rem"><button class="knap sek" type="button" id="logud">Log ud</button></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function initialer(navn) {
+    var d = String(navn || "").trim().split(/[\s@.]+/).filter(Boolean);
+    return ((d[0] || "?")[0] + (d.length > 1 ? d[d.length - 1][0] : "")).toUpperCase();
+  }
+  function besked(el, tekst, ok) { el.textContent = tekst; el.className = "besked " + (ok ? "ok" : "fejl"); el.hidden = false; }
+  function dato(t) { return new Date(t).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" }); }
+  function siden(t) {
+    var min = Math.round((Date.now() - new Date(t)) / 60000);
+    if (min < 1) return "lige nu";
+    if (min < 60) return min + " min siden";
+    var timer = Math.round(min / 60);
+    if (timer < 24) return timer + (timer === 1 ? " time" : " timer") + " siden";
+    var dage = Math.round(timer / 24);
+    if (dage < 30) return dage + (dage === 1 ? " dag" : " dage") + " siden";
+    return dato(t);
+  }
+  // Pæn titel: "Trefaset · Maskinenoter" -> "Trefaset"
+  function titel(v) { return (v.titel || v.sti || "").replace(/\s*[·|–-]\s*Maskinenoter\s*$/i, "") || v.sti; }
+  // Sider der ikke skal foreslås som "fortsæt" (profilen selv, admin, login)
+  function springOver(sti) { return /^(profil|login|admin[\w-]*)\.html/.test(sti); }
+
+  function visProfil(a, p) {
+    var navn = (p && p.navn) || a.navn || a.bruger.email;
+    $("#navn").textContent = navn;
+    $("#avatar").textContent = initialer(navn);
+    var dele = [];
+    if (p && p.skole) dele.push(p.skole);
+    if (p && p.semester && p.semester !== "Underviser") dele.push(p.semester);
+    if (p && p.oprettet) dele.push("medlem siden " + dato(p.oprettet));
+    $("#info").textContent = dele.join(" · ");
+    var m = [];
+    if (p && p.er_admin) m.push('<span class="maerke admin">Admin</span>');
+    if (p && p.underviser === "godkendt") m.push('<span class="maerke ok">Underviser</span>');
+    else if (p && p.underviser === "afventer") m.push('<span class="maerke">Underviser · afventer godkendelse</span>');
+    else if (p && p.underviser === "afvist") m.push('<span class="maerke fejl">Underviser · ikke godkendt</span>');
+    else m.push('<span class="maerke">Studerende</span>');
+    $("#maerker").innerHTML = m.join("");
+    var f = $("#form");
+    f.navn.value = navn;
+    f.email.value = a.bruger.email || "";
+    f.skole.value = (p && p.skole) || "";
+    f.semester.value = (p && p.semester) || "";
+    if (p && p.er_admin) $("#g-admin").hidden = false;
+    if (p && p.underviser === "godkendt") $("#g-upload").hidden = false;
+  }
+
+  function visAktivitet(a) {
+    a.klient.from("sidevisninger").select("sti,titel,tidspunkt", { count: "exact" })
+      .order("tidspunkt", { ascending: false }).limit(1000).then(function (r) {
+        if (r.error) { $("#seneste").innerHTML = $("#mest").innerHTML = '<li class="tom">Kunne ikke hente din aktivitet.</li>'; return; }
+        var v = r.data || [];
+        $("#t-visninger").textContent = (r.count != null ? r.count : v.length).toLocaleString("da-DK");
+        var dage = {}, uge = 0, grænse = Date.now() - 7 * 864e5;
+        v.forEach(function (x) { dage[new Date(x.tidspunkt).toDateString()] = 1; if (new Date(x.tidspunkt) > grænse) uge++; });
+        $("#t-dage").textContent = Object.keys(dage).length + (v.length === 1000 ? "+" : "");
+        $("#t-uge").textContent = uge;
+
+        // Seneste 8 forskellige sider
+        var set = {}, seneste = [];
+        v.forEach(function (x) { if (!springOver(x.sti) && !set[x.sti] && seneste.length < 8) { set[x.sti] = 1; seneste.push(x); } });
+        $("#seneste").innerHTML = seneste.map(function (x) {
+          return '<li><a href="' + esc(x.sti) + '"><span class="t">' + esc(titel(x)) + '</span><span class="m">' + siden(x.tidspunkt) + "</span></a></li>";
+        }).join("") || '<li class="tom">Du har ikke læst noget endnu. Start på <a href="index.html">forsiden</a>.</li>';
+
+        // Mest brugte 5 sider
+        var tæl = {};
+        v.forEach(function (x) { if (springOver(x.sti)) return; (tæl[x.sti] = tæl[x.sti] || { x: x, n: 0 }).n++; });
+        var mest = Object.keys(tæl).map(function (k) { return tæl[k]; }).sort(function (p, q) { return q.n - p.n; }).slice(0, 5);
+        $("#mest").innerHTML = mest.map(function (t) {
+          return '<li><a href="' + esc(t.x.sti) + '"><span class="t">' + esc(titel(t.x)) + '</span><span class="m">' + t.n + (t.n === 1 ? " gang" : " gange") + "</span></a></li>";
+        }).join("") || '<li class="tom">Ingen endnu.</li>';
+      });
+
+    a.klient.from("kommentarer").select("id", { count: "exact", head: true }).eq("bruger_id", a.bruger.id).then(function (r) {
+      $("#t-kommentarer").textContent = r.error ? "–" : r.count;
+    });
+    a.klient.from("forslag").select("id", { count: "exact", head: true }).eq("bruger_id", a.bruger.id).then(function (r) {
+      if (!r.error && r.count) $("#t-forslag").textContent = "(" + r.count + ")";
+    });
+    a.klient.from("dokumenter").select("id", { count: "exact", head: true }).eq("status", "publiceret").then(function (r) {
+      if (!r.error && r.count > 0) $("#g-materiale").hidden = false;
+    });
+  }
+
+  function start(a) {
+    $("#logud").onclick = a.logUd;
+    var profil = null;
+    a.klient.from("profiler").select("*").eq("id", a.bruger.id).maybeSingle().then(function (r) {
+      if (r.error) besked($("#fejl"), "Kunne ikke hente din profil: " + r.error.message, false);
+      profil = r.data;
+      visProfil(a, profil);
+    });
+    visAktivitet(a);
+
+    $("#form").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target, data = { navn: f.navn.value.trim().slice(0, 80), skole: f.skole.value || null, semester: f.semester.value || null };
+      if (!data.navn) return besked($("#gem-besked"), "Skriv dit navn.", false);
+      $("#gem").disabled = true;
+      a.klient.from("profiler").update(data).eq("id", a.bruger.id).then(function (r) {
+        if (r.error) { $("#gem").disabled = false; return besked($("#gem-besked"), "Kunne ikke gemme: " + r.error.message, false); }
+        // Navnet i hjørnet kommer fra login-oplysningerne, så de opdateres også
+        return a.klient.auth.updateUser({ data: { navn: data.navn, skole: data.skole, semester: data.semester } }).then(function () {
+          $("#gem").disabled = false;
+          a.navn = data.navn;
+          profil = Object.assign({}, profil, data);
+          visProfil(a, profil);
+          besked($("#gem-besked"), "Gemt.", true);
+        });
+      });
+    };
+
+    $("#kode-form").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target;
+      if (f.kode.value !== f.kode2.value) return besked($("#kode-besked"), "De to adgangskoder er ikke ens.", false);
+      a.klient.auth.updateUser({ password: f.kode.value }).then(function (r) {
+        if (r.error) return besked($("#kode-besked"), "Kunne ikke skifte adgangskode: " + r.error.message, false);
+        f.reset();
+        besked($("#kode-besked"), "Din adgangskode er skiftet.", true);
+      });
+    };
+  }
+
+  if (window.mnAuth) start(window.mnAuth);
+  else document.addEventListener("mn-auth", function (e) { start(e.detail); });
+  setTimeout(function () {
+    if (!window.mnAuth && !(window.MN_AUTH && window.MN_AUTH.url)) besked($("#fejl"), "Login er ikke sat op endnu.", false);
+  }, 1500);
+})();
+</script>
+</body>
+</html>

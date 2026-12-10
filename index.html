@@ -178,12 +178,16 @@ a.quiet.eks { color: var(--fg); border-color: var(--accent); }
 .konto span { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .konto a, .konto button { font: inherit; color: var(--fg); background: var(--glass); border: 0; border-radius: 999px; padding: .25rem .7rem; cursor: pointer; text-decoration: none; }
 .konto a:hover, .konto button:hover { background: var(--hover); }
+.konto a.profil { display: flex; align-items: center; gap: .45rem; padding: .2rem .7rem .2rem .2rem; }
+.konto a.profil i { font-style: normal; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent, #f08a35); color: #0a131c; font-weight: 750; font-size: .72rem; letter-spacing: -.02em; }
 @media (max-width: 720px) {
   .konto { padding: .25rem; } .konto span { display: none; }
-  .har-konto .topbar .wrap { padding-right: 100px; }
-  .har-konto.er-admin .topbar .wrap { padding-right: 180px; }
-  .har-konto.har-materiale .topbar .wrap { padding-right: 190px; }
-  .har-konto.er-admin.har-materiale .topbar .wrap { padding-right: 270px; }
+  .konto a.profil { padding: .2rem; }
+  .konto #konto-ud { display: none; }   /* på mobil logger man ud inde på profilen */
+  .har-konto .topbar .wrap { padding-right: 70px; }
+  .har-konto.er-admin .topbar .wrap { padding-right: 150px; }
+  .har-konto.har-materiale .topbar .wrap { padding-right: 160px; }
+  .har-konto.er-admin.har-materiale .topbar .wrap { padding-right: 240px; }
 }
 </style>
 </head>
@@ -217,7 +221,7 @@ a.quiet.eks { color: var(--fg); border-color: var(--accent); }
   </header>
   <main class="wrap screen" id="screen"></main>
 </div>
-<div class="konto" id="konto" hidden><span id="konto-navn"></span><a id="konto-materiale" href="materiale.html" hidden>Materiale</a><a id="konto-admin" href="admin.html" hidden>Brugere</a><button type="button" id="konto-ud">Log ud</button></div>
+<div class="konto" id="konto" hidden><a id="konto-profil" class="profil" href="profil.html" title="Min profil"><i id="konto-avatar" aria-hidden="true"></i><span id="konto-navn"></span></a><a id="konto-materiale" href="materiale.html" hidden>Materiale</a><a id="konto-admin" href="admin.html" hidden>Brugere</a><button type="button" id="konto-ud">Log ud</button></div>
 <a class="gennemse" id="gennemse" href="?gennemse=nej" hidden>Gennemsyn: du ser også skjult indhold · Slå fra</a>
 
 <script>
@@ -1021,6 +1025,8 @@ rute();
 (function () {
   function vis(a) {
     document.getElementById("konto-navn").textContent = a.navn;
+    var d = String(a.navn || "").trim().split(/[\s@.]+/).filter(Boolean);
+    document.getElementById("konto-avatar").textContent = ((d[0] || "?")[0] + (d.length > 1 ? d[d.length - 1][0] : "")).toUpperCase();
     document.getElementById("konto-ud").onclick = a.logUd;
     document.getElementById("konto").hidden = false;
     document.body.classList.add("har-konto");
