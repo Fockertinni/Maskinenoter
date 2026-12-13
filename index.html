@@ -487,7 +487,7 @@ const SEMESTRE = [
           dele: pa1("sikkerhed") },
       ] },
     { id: "forb", navn: "Forbrændingsmotoranlæg", ikon: "motoranlaeg", quiz: "noter/forb/quiz.html",
-      traek: { type: "spm", data: "noter/forb/eksamen2026-spm.json", svar: "noter/forb/eksamen2026.html",
+      traek: { type: "spm", data: "noter/forb/eksamen2026-spm.json", svar: "noter/forb/eksamen2026.html", mock: true,
                tekst: "Træk et tilfældigt af de 30 prøvespørgsmål til eksamen 2026. Forbered dig, svar højt, og se så svarene." },
       laeringsmaal: "https://www.teknikaqms.dk/showpage.php?pageid=485875",
       emner: [
@@ -1008,7 +1008,7 @@ function traekSide(s, f) {
           <p class="lille">Du har trukket spørgsmål ${esc(g.nr)} af ${liste.length}</p>
           <h2>${esc(g.titel)}</h2>
           <ol>${g.spm.map(k => `<li><b>${esc(k.nr)}</b><span>${k.q}</span></li>`).join("")}</ol>
-          <div class="links">${igen}<a href="${f.traek.svar}#${encodeURIComponent(g.spm[0].nr)}">${svg("kort")}Se svarene</a></div>${status}`;
+          <div class="links">${igen}${f.traek.mock ? `<a href="studie/mock.html?fag=${f.id}&spm=${encodeURIComponent(g.nr)}">${svg("eksamen")}Mock-eksamen med censor</a>` : ""}<a href="${f.traek.svar}#${encodeURIComponent(g.spm[0].nr)}">${svg("kort")}Se svarene</a></div>${status}`;
       }
       boks.classList.remove("ny"); void boks.offsetWidth; boks.classList.add("ny");
       $("#traek-igen").addEventListener("click", tegn);

@@ -62,3 +62,13 @@ Botten læser `bot/kontekst/<fag>.md`. Filerne bygges automatisk, når noterne b
 - `bot/bot.js` hentes af `auth/vagt.js` efter login. Den vises på `noter/<fag>/`, `modeller/el2/` og på forsiden, når man har klikket ind på et fag (`#m5-el2` osv.). Slå fra på en side med `data-bot="nej"` på vagt.js-tagget.
 - `supabase/functions/maskinmester-botten/index.ts`: tjekker login, kalder `bot_status()` (loft), henter noterne, spørger Claude med prompt caching, logger i `bot_forbrug` med service role.
 - Valgfrie secrets: `BOT_MODEL` (standard `claude-haiku-5-5`), `MN_SIDE_URL` (standard `https://maskinenoter.dk`).
+
+## Mock-eksamen (botten som censor)
+
+Siden `studie/mock.html?fag=forb` er en øve-eksamen til den mundtlige prøve. Den studerende trækker et prøvespørgsmål, får forberedelsestid med stikord, fremlægger sit svar (skrevet eller talt ind med mikrofonen), svarer på 4 opfølgende spørgsmål og får karakter på 7-trinsskalaen med feedback. Censors spørgsmål kan læses op (samme oplæsning som eksamenstilstanden).
+
+- Den bruger samme Edge Function (`maskinmester-botten`) med `tilstand: "censor"`. Ingen ny SQL og ingen nye secrets.
+- Censor ser prøvespørgsmålet med modelsvar fra noterne (afsnittet "Eksamen 2026" i `bot/kontekst/forb.md`) men afslører det ikke.
+- Hver tur tæller som ét spørgsmål i dagens loft. En hel prøve er 5 kald (4 opfølgende spørgsmål + karakter), så med loftet 20 kan en studerende tage 4 prøver om dagen. Loftet rettes på admin-bot.html.
+- I admin-bot.html står prøverne med stien `mock-eksamen/forb/<nr>`.
+- Nyt fag: tilføj en linje i `MOCK` i både `studie/mock.html` og `supabase/functions/maskinmester-botten/index.ts`, og `mock: true` på fagets `traek` i index.html.
