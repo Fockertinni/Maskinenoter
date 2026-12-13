@@ -2,6 +2,7 @@
 <html lang="da">
 <head>
 <script src="auth/vagt.js"></script>
+<script src="studie/oplaes.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Mine noter og modeller fra maskinmesteruddannelsen.">
@@ -138,6 +139,11 @@ a.quiet.eks { color: var(--fg); border-color: var(--accent); }
 .traek details ul { color: var(--muted); }
 @media print { .shiphead, .sship, .back, .traek .links, .traek .status, .intro, .screen > h1 { display: none !important; } .traek { border: 0; box-shadow: none; padding: 0; } #app.side .screen { padding-left: 0; } }
 .traek .status { margin: 1.1rem 0 0; color: var(--muted); font-size: .85rem; }
+.traek .oplaes { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; }
+.traek .oplaes button { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: 600 .82rem/1.2 var(--sans, inherit); cursor: pointer; }
+.traek .oplaes button[aria-pressed="true"], .traek .oplaes button.spiller { color: var(--accent); border-color: var(--accent); }
+.traek .oplaes svg { width: 15px; height: 15px; }
+@media print { .traek .oplaes { display: none !important; } }
 .back { display: inline-block; margin-top: 2rem; color: var(--accent); text-decoration: none; font-weight: 500; }
 .back:hover { text-decoration: underline; }
 
@@ -928,6 +934,32 @@ function traekEn(f, liste, s) {
   try { localStorage.setItem(nogle, JSON.stringify({ rest, sidst: id })); } catch (e) {}
   return { valgt: liste.find(x => x.id === id), tilbage: rest.length };
 }
+/* Oplæsning af det trukne spørgsmål (studie/oplaes.js, samme til/fra som i eksamenstilstand) */
+const HOEJTTALER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function traekTale(boks) {
+  const k = boks.cloneNode(true);
+  k.querySelectorAll(".links, .status, .oplaes, details, button, p.lille").forEach(x => x.remove());
+  k.querySelectorAll("li > b").forEach(b => { b.textContent = "Spørgsmål " + b.textContent.trim().split(".").pop() + ": "; });
+  k.querySelectorAll("h2, h3, p, li").forEach(x => x.append(". "));
+  return window.mnOplaes.tekstFraHtml(k.innerHTML).replace(/([.:!?])\s*\.(\s|$)/g, "$1$2").replace(/\s+\./g, ".");
+}
+function traekOplaes(boks) {
+  const O = window.mnOplaes; if (!O) return;
+  const bar = document.createElement("div"); bar.className = "oplaes";
+  bar.innerHTML = `<button type="button" class="til" aria-pressed="false"></button><button type="button" class="laes" hidden></button>`;
+  const status = boks.querySelector(".status"); if (status) boks.insertBefore(bar, status); else boks.append(bar);
+  const til = bar.querySelector(".til"), laes = bar.querySelector(".laes");
+  const tegn = (t) => {
+    const paa = O.slaaetTil(); til.setAttribute("aria-pressed", paa); til.innerHTML = HOEJTTALER + "Oplæsning: " + (paa ? "til" : "fra");
+    laes.hidden = !paa; const sp = t === "spiller" || t === "henter"; laes.classList.toggle("spiller", sp);
+    laes.textContent = t === "henter" ? "Henter ..." : sp ? "Stop" : "Læs op igen";
+  };
+  til.addEventListener("click", () => { O.saet(!O.slaaetTil()); tegn(); if (O.slaaetTil()) O.laes(traekTale(boks)); });
+  laes.addEventListener("click", () => { if (laes.classList.contains("spiller")) O.stop(); else O.laes(traekTale(boks)); });
+  if (!traekOplaes.lytter) { traekOplaes.lytter = true; O.paaTilstand(t => { const b = document.querySelector(".traek .oplaes"); if (b && b.__tegn) b.__tegn(t); }); }
+  bar.__tegn = tegn; tegn();
+  if (O.slaaetTil()) O.laes(traekTale(boks)); else O.stop();
+}
 function traekSide(s, f) {
   const fra = `m${s.n}-eksamen-${f.id}`;
   const erLab = f.traek.type === "lab";
@@ -980,6 +1012,7 @@ function traekSide(s, f) {
       }
       boks.classList.remove("ny"); void boks.offsetWidth; boks.classList.add("ny");
       $("#traek-igen").addEventListener("click", tegn);
+      traekOplaes(boks);
     };
     tegn();
   }).catch(() => { boks.innerHTML = `<p class="lille">Spørgsmålene kunne ikke hentes. Prøv at genindlæse siden.</p>`; });
@@ -1035,7 +1068,7 @@ function rute() {
   const e = f.emner.find(x => x.id === emneId);
   return e ? emneSide(s, f, e) : fagSide(s, f);
 }
-window.addEventListener("hashchange", () => { rute(); window.scrollTo(0, 0); });
+window.addEventListener("hashchange", () => { if (window.mnOplaes) mnOplaes.stop(); rute(); window.scrollTo(0, 0); });
 rute();
 </script>
 
