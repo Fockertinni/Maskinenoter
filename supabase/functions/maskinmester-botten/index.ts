@@ -10,6 +10,12 @@
 // SUPABASE_URL, SUPABASE_ANON_KEY og SUPABASE_SERVICE_ROLE_KEY sætter Supabase selv.
 //
 // Kræver supabase/migrationer/2026-12-05-maskinmester-botten.sql (lofter og forbrugslog).
+//
+// To tilstande (feltet "tilstand" i forespørgslen):
+//   "chat"    (standard) almindelige spørgsmål fra chatknappen (bot/bot.js)
+//   "censor"  mock-eksamen (studie/mock.html): botten er eksaminator og censor ved den mundtlige prøve.
+//             trin "samtale" giver et opfølgende spørgsmål, trin "bedoem" giver karakter på 7-trinsskalaen.
+//             Hver tur tæller som ét spørgsmål i loftet og logges med sti "mock-eksamen/<fag>/<nr>".
 
 import Anthropic from "npm:@anthropic-ai/sdk@1";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -66,7 +72,98 @@ Sådan svarer du:
 Noter til faget:`;
 }
 
+// ---------- Mock-eksamen ----------
+// Fag med mock-eksamen og hvor prøvespørgsmålene med svar står i fagets noter (bot/kontekst/<fag>.md).
+// Nyt fag: tilføj en linje her og i MOCK i studie/mock.html.
+const MOCK: Record<string, { emne: string; proeve: string }> = {
+  forb: { emne: "Eksamen 2026", proeve: "mundtlig prøve i Forbrændingsmotoranlæg (M5) på maskinmesteruddannelsen" },
+};
+
+// Finder ét prøvespørgsmål med underspørgsmål og modelsvar i noterne, fx "## 7 · To-takts dieselmotoren"
+function proeveSpoergsmaal(kontekst: string, fag: string, nr: string): string | null {
+  const start = kontekst.indexOf(`## Emne: ${MOCK[fag].emne}`);
+  if (start < 0) return null;
+  const del = kontekst.slice(start);
+  const m = del.match(new RegExp(`^## ${nr.replace(/[^0-9a-z]/gi, "")} · .*$`, "m"));
+  if (!m || m.index === undefined) return null;
+  const rest = del.slice(m.index);
+  const slut = rest.slice(3).search(/^## (\d+ · |Emne: )/m);
+  return (slut < 0 ? rest : rest.slice(0, slut + 3)).replace(/^sider:.*$/m, "").trim();
+}
+
+function censorInstruks(fag: string) {
+  return `Du er eksaminator og censor ved en ${MOCK[fag].proeve}. Det er en øve-eksamen (mock-eksamen) på Maskinenoter.dk.
+
+Sådan foregår prøven:
+- Den studerende har trukket ét prøvespørgsmål med underspørgsmål og starter med at fremlægge sit svar. Derefter stiller du opfølgende spørgsmål, som en eksaminator gør til en mundtlig eksamen.
+- Du får prøvespørgsmålet og modelsvaret fra noterne herunder. Modelsvaret er kun til dig. Afslør det aldrig og ret ikke den studerende undervejs. Det er en eksamen, ikke undervisning.
+
+Sådan stiller du spørgsmål:
+- Skriv på dansk, kort og mundtligt, som når man taler ved bordet. Højst 2-3 sætninger og kun ét spørgsmål ad gangen.
+- Kvitter kort og neutralt for svaret ("Okay.", "Godt, tak."), uden at sige om det var rigtigt.
+- Spørg ind til det, der manglede eller var uklart i svaret, eller til underspørgsmål, den studerende ikke kom ind på. Bed om begrundelser, sammenhænge og praktiske eksempler fra maskinrummet ("Hvad sker der, hvis ...", "Hvorfor ...", "Hvordan vil du opdage det om bord?").
+- Er der en beregning i spørgsmålet, så bed den studerende forklare fremgangsmåden og formlen, og eventuelt regne den.
+- Svarer den studerende godt, så gå et niveau dybere. Kører den studerende fast, så stil et lettere spørgsmål, der kan hjælpe videre.
+- Hold dig til det trukne spørgsmål og det, der naturligt hænger sammen med det i faget.
+- Ingen markdown-overskrifter, ingen lister og ingen formler i LaTeX. Teksten bliver måske læst højt.
+
+Fagets noter står ovenfor. Det trukne prøvespørgsmål med modelsvar står herunder.`;
+}
+
+function bedoemInstruks(fag: string) {
+  return `Du er censor ved en ${MOCK[fag].proeve}. Det er en øve-eksamen på Maskinenoter.dk. Prøven er slut, og du skal give karakter og feedback.
+
+Bedøm efter 7-trinsskalaen ud fra hele samtalen og sammenlign med modelsvaret fra noterne:
+- 12: fremragende, demonstrerer udtømmende opfyldelse af målene, ingen eller få uvæsentlige mangler.
+- 10: fortrinlig, omfattende opfyldelse med nogle mindre væsentlige mangler.
+- 7: god, opfylder målene med en del mangler.
+- 4: jævn, en mindre grad af opfyldelse med adskillige væsentlige mangler.
+- 02: tilstrækkelig, den minimalt acceptable grad af opfyldelse.
+- 00: utilstrækkelig, ikke den minimalt acceptable grad.
+- -3: helt uacceptabel.
+
+Regler:
+- Bedøm kun det, den studerende faktisk har sagt. Det, censor har sagt, tæller ikke.
+- Faglig korrekthed, forståelse af sammenhænge, brug af fagudtryk, og hvor godt underspørgsmålene blev dækket, vægter mest.
+- Har den studerende kun skrevet meget lidt, så giv en lav karakter og sig det ærligt.
+- Skriv på dansk, direkte til den studerende ("du"), konkret og venligt. Henvis til konkrete ting fra svaret.
+- I "mangler" skal du nævne de vigtigste faglige punkter fra modelsvaret, som manglede eller var forkerte, med den korrekte forklaring kort.
+- Ingen markdown i felterne, kun almindelig tekst.
+
+Fagets noter står ovenfor. Det trukne prøvespørgsmål med modelsvar står herunder.`;
+}
+
+const KARAKTERER = ["12", "10", "7", "4", "02", "00", "-3"];
+const BEDOEM_SKEMA = {
+  type: "object",
+  properties: {
+    karakter: { type: "string", enum: KARAKTERER },
+    begrundelse: { type: "string", description: "2-4 sætninger om hvorfor karakteren blev denne" },
+    godt: { type: "array", items: { type: "string" }, description: "2-4 ting den studerende gjorde godt" },
+    mangler: { type: "array", items: { type: "string" }, description: "2-5 faglige mangler eller fejl med den korrekte forklaring" },
+    tip: { type: "string", description: "Ét konkret råd til næste gang" },
+  },
+  required: ["karakter", "begrundelse", "godt", "mangler", "tip"],
+  additionalProperties: false,
+};
+
 type Historik = { rolle: "bruger" | "bot"; tekst: string };
+
+// Samtalen skal starte med brugeren og skifte mellem de to
+function somBeskeder(h: Historik[], antal: number, maks: number) {
+  const liste = h
+    .filter((x) => x && (x.rolle === "bruger" || x.rolle === "bot") && typeof x.tekst === "string" && x.tekst.trim())
+    .slice(-antal)
+    .map((x) => ({ role: x.rolle === "bruger" ? "user" as const : "assistant" as const, content: x.tekst.slice(0, maks) }));
+  while (liste.length && liste[0].role !== "user") liste.shift();
+  const ud: { role: "user" | "assistant"; content: string }[] = [];
+  for (const x of liste) {
+    const sidste = ud[ud.length - 1];
+    if (sidste && sidste.role === x.role) sidste.content += "\n\n" + x.content;
+    else ud.push({ ...x });
+  }
+  return ud;
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -82,28 +179,40 @@ Deno.serve(async (req) => {
   const { data: u } = await brugerKlient.auth.getUser(auth.replace(/^Bearer\s+/i, ""));
   if (!u?.user) return svar({ fejl: "Du skal være logget ind." }, 401);
 
-  // 2. Tjek spørgsmålet
-  let body: { fag?: string; sti?: string; spoergsmaal?: string; historik?: Historik[] };
+  // 2. Tjek forespørgslen
+  let body: { tilstand?: string; trin?: string; nr?: string; fag?: string; sti?: string; spoergsmaal?: string; historik?: Historik[] };
   try { body = await req.json(); } catch { return svar({ fejl: "Ugyldig forespørgsel" }, 400); }
   const fag = String(body.fag || "");
-  const spoergsmaal = String(body.spoergsmaal || "").trim();
-  const sti = String(body.sti || "").slice(0, 300);
   if (!FAG[fag]) return svar({ fejl: "Ukendt fag" }, 400);
-  if (!spoergsmaal || spoergsmaal.length > 1500) return svar({ fejl: "Spørgsmålet skal være mellem 1 og 1500 tegn." }, 400);
-  const historik = (Array.isArray(body.historik) ? body.historik : [])
-    .filter((h) => h && (h.rolle === "bruger" || h.rolle === "bot") && typeof h.tekst === "string" && h.tekst.trim())
-    .slice(-8)
-    .map((h) => ({ role: h.rolle === "bruger" ? "user" as const : "assistant" as const, content: h.tekst.slice(0, 4000) }));
-  // Samtalen skal starte med brugeren og skifte mellem de to
-  while (historik.length && historik[0].role !== "user") historik.shift();
-  const beskeder: { role: "user" | "assistant"; content: string }[] = [];
-  for (const h of historik) {
-    const sidste = beskeder[beskeder.length - 1];
-    if (sidste && sidste.role === h.role) sidste.content += "\n\n" + h.content;
-    else beskeder.push({ ...h });
+  const censor = body.tilstand === "censor";
+  const bedoem = censor && body.trin === "bedoem";
+  const nr = String(body.nr || "").replace(/[^0-9a-z]/gi, "").slice(0, 6);
+  const historik = Array.isArray(body.historik) ? body.historik : [];
+
+  let beskeder: { role: "user" | "assistant"; content: string }[];
+  let spoergsmaal: string, sti: string;
+  if (censor) {
+    if (!MOCK[fag]) return svar({ fejl: "Der er ingen mock-eksamen i dette fag endnu." }, 400);
+    if (!nr) return svar({ fejl: "Mangler spørgsmålets nummer." }, 400);
+    beskeder = somBeskeder(historik, 30, 6000);
+    if (!beskeder.length) return svar({ fejl: "Start med at svare på spørgsmålet." }, 400);
+    if (!bedoem && beskeder[beskeder.length - 1].role !== "user") return svar({ fejl: "Mangler dit svar." }, 400);
+    const sidsteSvar = [...beskeder].reverse().find((b) => b.role === "user")!.content;
+    spoergsmaal = (bedoem ? "[Bedømmelse] " : "") + sidsteSvar.slice(0, 1500);
+    sti = `mock-eksamen/${fag}/${nr}`;
+    if (bedoem) {
+      // Hele prøven sendes som én udskrift, og censor svarer med karakter og feedback
+      const udskrift = beskeder.map((b) => (b.role === "user" ? "STUDERENDE: " : "EKSAMINATOR: ") + b.content).join("\n\n");
+      beskeder = [{ role: "user", content: `Her er udskriften af prøven:\n\n${udskrift}\n\nGiv nu karakter og feedback.` }];
+    }
+  } else {
+    spoergsmaal = String(body.spoergsmaal || "").trim();
+    sti = String(body.sti || "").slice(0, 300);
+    if (!spoergsmaal || spoergsmaal.length > 1500) return svar({ fejl: "Spørgsmålet skal være mellem 1 og 1500 tegn." }, 400);
+    beskeder = somBeskeder(historik, 8, 4000);
+    if (beskeder.length && beskeder[beskeder.length - 1].role === "user") beskeder.pop();
+    beskeder.push({ role: "user", content: spoergsmaal });
   }
-  if (beskeder.length && beskeder[beskeder.length - 1].role === "user") beskeder.pop();
-  beskeder.push({ role: "user", content: spoergsmaal });
 
   // 3. Dagligt loft (tælles i databasen, dansk tid)
   const { data: st, error: stFejl } = await brugerKlient.rpc("bot_status");
@@ -123,21 +232,41 @@ Deno.serve(async (req) => {
   try {
     const kontekst = await noter(fag);
     const claude = new Anthropic({ apiKey: apiNoegle });
+    let system;
+    if (censor) {
+      const proeve = proeveSpoergsmaal(kontekst, fag, nr);
+      if (!proeve) return svar({ fejl: `Fandt ikke spørgsmål ${nr} i noterne.` }, 400);
+      system = [
+        // Noterne først, så de caches på tværs af alle prøver i faget
+        { type: "text" as const, text: kontekst, cache_control: { type: "ephemeral" as const } },
+        { type: "text" as const, text: (bedoem ? bedoemInstruks(fag) : censorInstruks(fag)) + "\n\n" + proeve },
+      ];
+    } else {
+      system = [
+        { type: "text" as const, text: instruks(fag) },
+        // Noterne er ens for alle spørgsmål i faget, så de caches (billigere og hurtigere)
+        { type: "text" as const, text: kontekst, cache_control: { type: "ephemeral" as const } },
+      ];
+    }
     const r = await claude.messages.create({
       model: MODEL,
-      max_tokens: 4000,
-      output_config: { effort: "low" },
-      system: [
-        { type: "text", text: instruks(fag) },
-        // Noterne er ens for alle spørgsmål i faget, så de caches (billigere og hurtigere)
-        { type: "text", text: kontekst, cache_control: { type: "ephemeral" } },
-      ],
+      max_tokens: bedoem ? 6000 : 4000,
+      output_config: bedoem
+        ? { effort: "medium", format: { type: "json_schema", schema: BEDOEM_SKEMA } }
+        : { effort: "low" },
+      system,
       messages: beskeder,
     });
 
     let tekst = r.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("").trim();
-    if (r.stop_reason === "refusal" || !tekst) tekst = "Det kan jeg desværre ikke svare på. Prøv at spørge på en anden måde.";
-    if (r.stop_reason === "max_tokens") tekst += "\n\n(Svaret blev for langt og er kortet af. Spørg gerne mere præcist.)";
+    let resultat: unknown = null;
+    if (bedoem) {
+      try { resultat = JSON.parse(tekst); } catch { resultat = null; }
+      if (r.stop_reason === "refusal" || !resultat) throw new Error("Bedømmelsen kunne ikke læses (" + r.stop_reason + ")");
+    } else {
+      if (r.stop_reason === "refusal" || !tekst) tekst = "Det kan jeg desværre ikke svare på. Prøv at spørge på en anden måde.";
+      if (r.stop_reason === "max_tokens") tekst += "\n\n(Svaret blev for langt og er kortet af. Spørg gerne mere præcist.)";
+    }
 
     const brug = r.usage;
     const cacheSkrevet = brug.cache_creation_input_tokens || 0;
@@ -150,7 +279,8 @@ Deno.serve(async (req) => {
       pris_usd: pris, varighed_ms: Date.now() - start,
     });
 
-    return svar({ svar: tekst, brugt: status.brugt_i_dag + 1, loft: status.loft_pr_bruger });
+    const taeller = { brugt: status.brugt_i_dag + 1, loft: status.loft_pr_bruger };
+    return svar(bedoem ? { bedoemmelse: resultat, ...taeller } : { svar: tekst, ...taeller });
   } catch (e) {
     const besked = e instanceof Error ? e.message : String(e);
     console.error("Maskinmester-botten:", besked);

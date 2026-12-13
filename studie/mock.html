@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="../auth/vagt.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Mock-eksamen · Maskinenoter</title>
+<link rel="stylesheet" href="../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
+<link rel="stylesheet" href="studie.css">
+<script src="oplaes.js"></script>
+<style>
+/* Mock-eksamen: Maskinmester-botten er eksaminator og censor ved den mundtlige prøve */
+.opsaet { display: grid; gap: 1.3rem; margin-top: 1.6rem; }
+.opsaet .valg p { margin: 0 0 .5rem; font-weight: 600; font-size: .92rem; }
+.ur { font-weight: 700; font-size: 1.05rem; padding: .3rem .7rem; border-radius: 999px; background: var(--hover); color: var(--fg); }
+.ur.lav { background: var(--bad-bg); color: var(--bad); }
+.oplaesKnap { font: 600 .8rem/1 var(--sans); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .65rem; cursor: pointer; }
+.oplaesKnap[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.spmkort { margin-top: 1.4rem; }
+.spmkort .nr { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.spmkort h2 { margin: .3rem 0 .8rem; font-size: 1.4rem; }
+.spmkort ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+.spmkort li { display: grid; grid-template-columns: 2.8rem 1fr; gap: .3rem; line-height: 1.45; }
+.spmkort li b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.spmkort details summary { cursor: pointer; font-weight: 600; }
+.stikord { width: 100%; min-height: 9rem; margin-top: .6rem; font: 1rem/1.5 var(--sans); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .85rem; resize: vertical; }
+.log { display: grid; gap: .8rem; margin-top: 1.4rem; }
+.b { max-width: 88%; padding: .8rem 1rem; border-radius: 16px; line-height: 1.5; white-space: pre-wrap; }
+.b .hvem { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .25rem; }
+.b.censor { background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.b.mig { justify-self: end; background: var(--soft); border: 1px solid var(--line); border-bottom-right-radius: 4px; }
+.b.taenker { color: var(--muted); }
+.b.taenker span { animation: blink 1.2s infinite; }
+.b.taenker span:nth-child(3) { animation-delay: .2s; } .b.taenker span:nth-child(4) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .2; } 40% { opacity: 1; } }
+.fejl { padding: .7rem 1rem; border-radius: 12px; background: var(--bad-bg); color: var(--bad); font-size: .95rem; }
+.svar { margin-top: 1.2rem; }
+.svar textarea { width: 100%; min-height: 8rem; font: 1rem/1.5 var(--sans); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; resize: vertical; }
+.svar textarea:focus { border-color: var(--accent); outline: none; }
+.svar .raekke { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .7rem; }
+.svar .raekke .info { margin-left: auto; color: var(--muted); font-size: .88rem; }
+.mik.optager { background: var(--bad); color: #fff; }
+.mik svg, .knap svg { width: 18px; height: 18px; }
+.afslut { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.resultat .karakter { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.resultat .stort { font-size: clamp(3.4rem, 10vw, 5rem); font-weight: 750; letter-spacing: -.04em; line-height: 1; color: var(--accent); }
+.resultat .ord { font-size: 1.2rem; font-weight: 600; }
+.resultat h3 { margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
+.resultat ul { margin: 0; padding-left: 1.2rem; }
+.resultat li { margin: .3rem 0; }
+.resultat .tip { margin-top: 1.4rem; padding: .9rem 1rem; border-radius: 14px; background: var(--soft); border-left: 4px solid var(--accent); }
+.resultat .knapper { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.resultat details { margin-top: 1.4rem; }
+.resultat details summary { cursor: pointer; font-weight: 600; }
+.forbehold { margin-top: 1.2rem; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); }
+td:last-child, th:last-child { text-align: right; }
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="tilbage" id="tilbage" href="../index.html">‹ Maskinenoter</a>
+  <div class="hoejre"><button type="button" class="oplaesKnap" id="oplaesKnap" aria-pressed="false" title="Slå oplæsning af censors spørgsmål til eller fra">Oplæsning: fra</button><span id="taeller"></span><span class="ur" id="ur" hidden></span></div>
+</div></header>
+<main>
+  <p class="kicker">Mock-eksamen</p>
+  <h1 id="h1">Mundtlig eksamen</h1>
+
+  <!-- 1. Opsætning -->
+  <section id="s-start">
+    <p class="intro" id="intro"></p>
+    <div class="opsaet kort">
+      <div class="valg">
+        <p>Forberedelsestid</p>
+        <div class="seg" role="group" aria-label="Forberedelsestid" id="forbValg">
+          <button type="button" data-k="0" aria-pressed="false">Ingen</button>
+          <button type="button" data-k="5" aria-pressed="false">5 min</button>
+          <button type="button" data-k="10" aria-pressed="true">10 min</button>
+          <button type="button" data-k="15" aria-pressed="false">15 min</button>
+        </div>
+        <p class="mut lille" style="margin:.5rem 0 0;font-weight:400">Du ser spørgsmålet og kan skrive stikord, mens uret tæller ned. Du kan altid starte før tid.</p>
+      </div>
+      <div class="valg">
+        <p>Oplæsning</p>
+        <div class="seg" role="group" aria-label="Oplæsning" id="oplaesValg">
+          <button type="button" data-k="fra" aria-pressed="true">Fra</button>
+          <button type="button" data-k="til" aria-pressed="false">Til</button>
+        </div>
+        <p class="mut lille" style="margin:.5rem 0 0;font-weight:400">Når oplæsning er slået til, læser censor sine spørgsmål højt med en dansk stemme.</p>
+      </div>
+      <div class="knapper"><button class="knap" id="start">Træk spørgsmål</button><span class="mut lille" id="startinfo"></span></div>
+    </div>
+    <div id="historik"></div>
+  </section>
+
+  <!-- 2. Forberedelse -->
+  <section id="s-forb" hidden>
+    <div class="spmkort kort" id="forbSpm"></div>
+    <div class="kort" style="margin-top:1rem">
+      <b>Dine stikord</b> <span class="mut lille">(kun til dig, de bliver ikke sendt til censor)</span>
+      <textarea class="stikord" id="stikord" placeholder="Skriv de punkter, du vil komme ind på …"></textarea>
+    </div>
+    <div class="afslut"><button class="knap" id="klar">Jeg er klar, start eksamen</button><span class="mut lille" id="forbInfo"></span></div>
+  </section>
+
+  <!-- 3. Eksamen -->
+  <section id="s-proeve" hidden>
+    <div class="spmkort kort" id="proeveSpm"></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form class="svar" id="svarForm">
+      <textarea id="felt" maxlength="6000" aria-label="Dit svar" placeholder="Skriv dit svar, eller tryk på mikrofonen og sig det højt …"></textarea>
+      <div class="raekke">
+        <button type="submit" class="knap" id="send">Send svar</button>
+        <button type="button" class="knap stille mik" id="mik" hidden></button>
+        <span class="info" id="runde"></span>
+      </div>
+    </form>
+    <div class="afslut">
+      <button type="button" class="knap stille" id="afslut">Afslut og få karakter</button>
+      <span class="mut lille">Censor giver karakter, når du afslutter, eller efter de opfølgende spørgsmål.</span>
+    </div>
+  </section>
+
+  <!-- 4. Resultat -->
+  <section id="s-resultat" class="resultat" hidden></section>
+</main>
+<script>
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ls = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+               set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  // Fag med mock-eksamen. Nyt fag: tilføj her og i MOCK i supabase/functions/maskinmester-botten/index.ts
+  const MOCK = {
+    forb: { navn: "Forbrændingsmotoranlæg", sem: 5, data: "../noter/forb/eksamen2026-spm.json", svar: "../noter/forb/eksamen2026.html",
+            hvad: "de 30 prøvespørgsmål til eksamen 2026" },
+  };
+  const OPFOELG = 4;   // antal opfølgende spørgsmål fra censor, før der gives karakter
+  const KARAKTER_ORD = { "12": "Fremragende", "10": "Fortrinlig", "7": "God", "4": "Jævn", "02": "Tilstrækkelig", "00": "Utilstrækkelig", "-3": "Helt uacceptabel" };
+
+  const fag = MOCK[q.get("fag")] ? q.get("fag") : "forb";
+  const F = MOCK[fag];
+  const K_TRAEK = `mn-mock-${fag}-traek`, K_HIST = `mn-mock-${fag}-hist`, K_NU = `mn-mock-${fag}-nu`;
+  $("h1").textContent = F.navn;
+  document.title = `Mock-eksamen · ${F.navn} · Maskinenoter`;
+  $("tilbage").href = `../index.html#m${F.sem}-eksamen-${fag}`;
+  $("tilbage").textContent = "‹ Eksamensforberedelse";
+  $("intro").textContent = `Øv dig til den mundtlige eksamen med Maskinmester-botten som eksaminator og censor. Du trækker et af ${F.hvad}, fremlægger dit svar på skrift eller med stemmen, svarer på ${OPFOELG} opfølgende spørgsmål og får til sidst en karakter på 7-trinsskalaen med feedback.`;
+
+  /* ---------- tilstand ---------- */
+  let SPM = [], P = null, venter = false, urTimer = null;
+  // P = { nr, start, forbSlut, historik: [{rolle:"bruger"|"bot", tekst}], slut, bedoemmelse }
+  function gemNu() { try { if (P && !P.bedoemmelse) sessionStorage.setItem(K_NU, JSON.stringify(P)); else sessionStorage.removeItem(K_NU); } catch (e) {} }
+  const spmFor = nr => SPM.find(g => String(g.nr) === String(nr));
+
+  function vis(id) { ["s-start", "s-forb", "s-proeve", "s-resultat"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+
+  function traek() {
+    const ids = SPM.map(g => String(g.nr));
+    const st = ls.get(K_TRAEK, {});
+    let rest = (st.rest || []).filter(id => ids.includes(id));
+    if (!rest.length) rest = ids.filter(id => id !== st.sidst);
+    if (!rest.length) rest = ids.slice();
+    const id = rest[Math.floor(Math.random() * rest.length)];
+    ls.set(K_TRAEK, { rest: rest.filter(x => x !== id), sidst: id });
+    return id;
+  }
+
+  function spmHtml(g, aaben) {
+    const liste = `<ol>${g.spm.map(k => `<li><b>${esc(k.nr)}</b><span>${esc(k.q)}</span></li>`).join("")}</ol>`;
+    return `<div class="nr">Spørgsmål ${esc(g.nr)} af ${SPM.length}</div><h2>${esc(g.titel)}</h2>` +
+      (aaben ? liste : `<details open><summary>Underspørgsmål</summary>${liste}</details>`);
+  }
+
+  /* ---------- oplæsning ---------- */
+  const O = window.mnOplaes;
+  let oplaesTil = O ? O.slaaetTil() : false;
+  function tegnOplaes() {
+    document.querySelectorAll("#oplaesValg button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.k === "til") === oplaesTil));
+    const k = $("oplaesKnap"); k.hidden = !O; k.setAttribute("aria-pressed", oplaesTil); k.textContent = "Oplæsning: " + (oplaesTil ? "til" : "fra");
+  }
+  function saetOplaes(til) { oplaesTil = til; if (O) O.saet(til); tegnOplaes(); }
+  function laes(t) { if (O && oplaesTil) O.laes(t); }
+  $("oplaesValg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) saetOplaes(b.dataset.k === "til"); });
+  $("oplaesKnap").addEventListener("click", () => saetOplaes(!oplaesTil));
+  tegnOplaes();
+
+  /* ---------- forberedelsestid ---------- */
+  let forbMin = ls.get("mn-mock-forbtid", 10);
+  function tegnForbValg() { document.querySelectorAll("#forbValg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.k === forbMin)); }
+  $("forbValg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; forbMin = +b.dataset.k; ls.set("mn-mock-forbtid", forbMin); tegnForbValg(); });
+  tegnForbValg();
+
+  function startUr(slut, naarSlut) {
+    clearInterval(urTimer);
+    const ur = $("ur"); ur.hidden = false;
+    const tik = () => {
+      const s = Math.max(0, Math.round((slut - Date.now()) / 1000));
+      ur.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      ur.classList.toggle("lav", s <= 60);
+      if (!s) { clearInterval(urTimer); naarSlut(); }
+    };
+    tik(); urTimer = setInterval(tik, 1000);
+  }
+  function stopUr() { clearInterval(urTimer); $("ur").hidden = true; }
+
+  /* ---------- historik over tidligere prøver ---------- */
+  function tegnHistorik() {
+    const l = ls.get(K_HIST, []).slice(-10).reverse();
+    $("historik").innerHTML = l.length ? `<h2>Dine seneste mock-eksamener</h2><div class="kort"><table><tr><th>Dato</th><th>Spørgsmål</th><th>Karakter</th></tr>${l.map(h =>
+      `<tr><td>${new Date(h.t).toLocaleDateString("da-DK", { day: "numeric", month: "short" })}</td><td>${esc(h.nr)} · ${esc(h.titel)}</td><td><b>${esc(h.karakter)}</b></td></tr>`).join("")}</table></div>` : "";
+  }
+
+  /* ---------- flow ---------- */
+  function nyProeve(nr) {
+    if (O) O.stop();
+    P = { nr: String(nr), start: null, historik: [], forbSlut: forbMin ? Date.now() + forbMin * 60000 : 0 };
+    $("stikord").value = "";
+    gemNu();
+    if (P.forbSlut) visForb(); else startEksamen();
+  }
+  function visForb() {
+    const g = spmFor(P.nr);
+    $("forbSpm").innerHTML = spmHtml(g, true);
+    $("forbInfo").textContent = "Forberedelsestiden tæller ned øverst.";
+    vis("s-forb");
+    startUr(P.forbSlut, startEksamen);
+  }
+  function startEksamen() {
+    stopUr();
+    P.forbSlut = 0; P.start = P.start || Date.now();
+    gemNu();
+    vis("s-proeve");
+    tegnProeve();
+    if (!P.historik.length) laes(velkomst());
+    $("felt").focus();
+  }
+  function velkomst() {
+    const g = spmFor(P.nr);
+    return `Velkommen til. Du har trukket spørgsmål ${g.nr}, ${g.titel}. Værsgo, du må gerne starte med at fremlægge dit svar.`;
+  }
+  function antalOpfoelg() { return P.historik.filter(h => h.rolle === "bot").length; }
+
+  function boble(rolle, tekst) {
+    const d = document.createElement("div");
+    d.className = "b " + (rolle === "bot" ? "censor" : "mig");
+    d.innerHTML = `<span class="hvem">${rolle === "bot" ? "Censor" : "Dig"}</span>`;
+    d.appendChild(document.createTextNode(tekst));
+    $("log").appendChild(d);
+    return d;
+  }
+  function tegnProeve() {
+    const g = spmFor(P.nr);
+    $("proeveSpm").innerHTML = spmHtml(g, false);
+    const stik = $("stikord").value.trim();
+    if (stik) $("proeveSpm").insertAdjacentHTML("beforeend", `<details style="margin-top:.8rem"><summary>Dine stikord</summary><p style="white-space:pre-wrap;margin:.5rem 0 0">${esc(stik)}</p></details>`);
+    $("log").innerHTML = "";
+    boble("bot", velkomst());
+    P.historik.forEach(h => boble(h.rolle, h.tekst));
+    tegnRunde();
+  }
+  function tegnRunde() {
+    const n = antalOpfoelg();
+    $("runde").textContent = !P.historik.length ? "Start med din fremlæggelse" : `Opfølgende spørgsmål ${Math.min(n, OPFOELG)} af ${OPFOELG}`;
+    $("send").textContent = n >= OPFOELG ? "Send svar og få karakter" : "Send svar";
+  }
+
+  function fejlTekst(r) {
+    const e = r && r.error, ctx = e && e.context;
+    if (ctx && typeof ctx.json === "function")
+      return ctx.json().then(d => { if (d && d.loft) visTaeller(d.brugt, d.loft); return (d && d.fejl) || "Censor kunne ikke svare lige nu."; }, () => "Censor kunne ikke svare lige nu.");
+    return Promise.resolve(/fetch|network/i.test(e && e.message || "") ? "Ingen forbindelse. Tjek dit net." : "Censor er ikke klar endnu. Prøv igen senere.");
+  }
+  function visTaeller(brugt, loft) { $("taeller").textContent = loft && loft < 100000 ? `${brugt} af ${loft} i dag` : ""; }
+  function visFejl(t) { const f = document.createElement("div"); f.className = "fejl"; f.textContent = t; $("log").appendChild(f); f.scrollIntoView({ block: "nearest" }); }
+
+  function kald(body) {
+    const a = window.mnAuth;
+    if (!a || !a.klient) return Promise.reject(new Error("ikke logget ind"));
+    return a.klient.functions.invoke("maskinmester-botten", { body: Object.assign({ tilstand: "censor", fag, nr: P.nr, historik: P.historik }, body) });
+  }
+
+  function sendSvar(e) {
+    if (e) e.preventDefault();
+    const tekst = $("felt").value.trim();
+    if (!tekst || venter) return;
+    stopDiktat();
+    if (O) O.stop();
+    P.historik.push({ rolle: "bruger", tekst });
+    gemNu();
+    $("felt").value = "";
+    boble("bruger", tekst);
+    if (antalOpfoelg() >= OPFOELG) return bedoem();
+    saetVenter(true);
+    const t = boble("bot", ""); t.classList.add("taenker"); t.innerHTML = '<span class="hvem">Censor</span>Tænker<span>.</span><span>.</span><span>.</span>';
+    t.scrollIntoView({ block: "nearest" });
+    kald({ trin: "samtale" }).then(r => {
+      t.remove();
+      if (r.error || !r.data || !r.data.svar) return fejlTekst(r).then(b => { fortryd(tekst); visFejl(b); });
+      P.historik.push({ rolle: "bot", tekst: r.data.svar });
+      gemNu();
+      boble("bot", r.data.svar).scrollIntoView({ block: "nearest" });
+      visTaeller(r.data.brugt, r.data.loft);
+      laes(r.data.svar);
+    }, () => { t.remove(); fortryd(tekst); visFejl("Ingen forbindelse til censor. Prøv igen."); })
+      .then(() => { saetVenter(false); tegnRunde(); $("felt").focus(); });
+  }
+  // Ved fejl: tag svaret tilbage i feltet, så man kan sende igen
+  function fortryd(tekst) {
+    P.historik.pop(); gemNu();
+    const sidste = $("log").querySelector(".b.mig:last-of-type");
+    if (sidste) sidste.remove();
+    $("felt").value = tekst;
+  }
+  function saetVenter(v) { venter = v; $("send").disabled = v; $("afslut").disabled = v; }
+
+  function bedoem() {
+    if (venter) return;
+    if (!P.historik.some(h => h.rolle === "bruger")) { visFejl("Du skal svare på spørgsmålet, før censor kan give karakter."); return; }
+    stopDiktat();
+    if (O) O.stop();
+    saetVenter(true);
+    const t = boble("bot", ""); t.classList.add("taenker"); t.innerHTML = '<span class="hvem">Censor</span>Votérer<span>.</span><span>.</span><span>.</span>';
+    t.scrollIntoView({ block: "nearest" });
+    kald({ trin: "bedoem" }).then(r => {
+      t.remove();
+      if (r.error || !r.data || !r.data.bedoemmelse) return fejlTekst(r).then(visFejl);
+      P.bedoemmelse = r.data.bedoemmelse; P.slut = Date.now();
+      visTaeller(r.data.brugt, r.data.loft);
+      const g = spmFor(P.nr), hist = ls.get(K_HIST, []);
+      hist.push({ t: P.slut, nr: g.nr, titel: g.titel, karakter: P.bedoemmelse.karakter });
+      ls.set(K_HIST, hist.slice(-50));
+      gemNu();
+      visResultat();
+    }, () => { t.remove(); visFejl("Ingen forbindelse til censor. Prøv igen."); })
+      .then(() => saetVenter(false));
+  }
+
+  function visResultat() {
+    const b = P.bedoemmelse, g = spmFor(P.nr);
+    const liste = l => `<ul>${(l || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    const min = P.start ? Math.max(1, Math.round((P.slut - P.start) / 60000)) : null;
+    $("s-resultat").innerHTML = `
+      <div class="kort" style="margin-top:1.4rem">
+        <p class="mut lille" style="margin:0">Spørgsmål ${esc(g.nr)} · ${esc(g.titel)}${min ? ` · ${min} min` : ""}</p>
+        <div class="karakter"><span class="stort">${esc(b.karakter)}</span><span class="ord">${esc(KARAKTER_ORD[b.karakter] || "")}</span></div>
+        <p>${esc(b.begrundelse)}</p>
+        <h3>Det gjorde du godt</h3>${liste(b.godt)}
+        <h3>Det manglede</h3>${liste(b.mangler)}
+        <div class="tip"><b>Til næste gang:</b> ${esc(b.tip)}</div>
+        <div class="knapper">
+          <button class="knap" id="igen">Ny mock-eksamen</button>
+          <a class="knap stille" href="${F.svar}#${encodeURIComponent(g.spm[0].nr)}">Se modelsvaret</a>
+        </div>
+        <details><summary>Se hele samtalen</summary><div class="log">${[{ rolle: "bot", tekst: velkomst() }].concat(P.historik).map(h =>
+          `<div class="b ${h.rolle === "bot" ? "censor" : "mig"}"><span class="hvem">${h.rolle === "bot" ? "Censor" : "Dig"}</span>${esc(h.tekst)}</div>`).join("")}</div></details>
+        <p class="mut lille forbehold">Karakteren er et bud fra Maskinmester-botten ud fra noterne og kan tage fejl. Brug den som pejling, ikke som facit.</p>
+      </div>`;
+    vis("s-resultat");
+    $("igen").addEventListener("click", () => { P = null; gemNu(); tegnHistorik(); vis("s-start"); });
+    laes(`Du får ${b.karakter}. ${b.begrundelse}`);
+  }
+
+  $("svarForm").addEventListener("submit", sendSvar);
+  $("felt").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) sendSvar(e); });
+  $("afslut").addEventListener("click", () => {
+    if ($("felt").value.trim() && !confirm("Du har et svar, der ikke er sendt. Vil du afslutte uden det?")) return;
+    $("felt").value = ""; bedoem();
+  });
+  $("klar").addEventListener("click", startEksamen);
+  let forvalgt = null;   // spørgsmål trukket på forhånd på Eksamensforberedelse (?spm=7)
+  $("start").addEventListener("click", () => { const nr = forvalgt || traek(); forvalgt = null; $("startinfo").textContent = ""; $("start").textContent = "Træk spørgsmål"; nyProeve(nr); });
+
+  /* ---------- tale til tekst (browserens egen genkendelse, dansk) ---------- */
+  const Genkend = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const MIK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  let gk = null, foer = "";
+  function tegnMik(on) { $("mik").classList.toggle("optager", on); $("mik").innerHTML = MIK + (on ? " Stop optagelse" : " Tal dit svar"); }
+  function stopDiktat() { if (gk) { const g = gk; gk = null; try { g.stop(); } catch (e) {} tegnMik(false); } }
+  if (Genkend) {
+    $("mik").hidden = false; tegnMik(false);
+    $("mik").addEventListener("click", () => {
+      if (gk) return stopDiktat();
+      if (O) O.stop();
+      const g = new Genkend();
+      g.lang = "da-DK"; g.continuous = true; g.interimResults = true;
+      foer = $("felt").value.replace(/\s*$/, "");
+      let fast = "";
+      g.onresult = ev => {
+        let midl = "";
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) fast += (fast ? " " : "") + t.trim(); else midl += t;
+        }
+        $("felt").value = [foer, fast, midl.trim()].filter(Boolean).join(" ");
+      };
+      g.onerror = ev => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") visFejl("Browseren må ikke bruge mikrofonen. Giv adgang i browserens indstillinger, eller skriv dit svar."); };
+      g.onend = () => { if (gk === g) { gk = null; tegnMik(false); } };
+      gk = g; tegnMik(true);
+      try { g.start(); } catch (e) { gk = null; tegnMik(false); }
+    });
+  }
+
+  /* ---------- start ---------- */
+  fetch(F.data).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+    SPM = data;
+    tegnHistorik();
+    let gemt = null;
+    try { gemt = JSON.parse(sessionStorage.getItem(K_NU)); } catch (e) {}
+    if (gemt && spmFor(gemt.nr) && !gemt.bedoemmelse) {   // genindlæst midt i en prøve
+      P = gemt;
+      if (P.forbSlut && P.forbSlut > Date.now()) visForb(); else startEksamen();
+    } else if (q.get("spm") && spmFor(q.get("spm"))) {
+      forvalgt = String(q.get("spm"));
+      const g = spmFor(forvalgt);
+      $("startinfo").textContent = `Du har trukket spørgsmål ${g.nr}: ${g.titel}.`;
+      $("start").textContent = "Start med dette spørgsmål";
+    }
+  }, () => { $("s-start").innerHTML = '<p class="fejl" style="margin-top:1.4rem">Spørgsmålene kunne ikke hentes. Prøv at genindlæse siden.</p>'; });
+
+  function hentStatus() {
+    const a = window.mnAuth;
+    if (a && a.klient) a.klient.rpc("bot_status").then(r => { const s = r.data && r.data[0]; if (s) visTaeller(s.brugt_i_dag, s.loft_pr_bruger); });
+  }
+  if (window.mnAuth) hentStatus(); else document.addEventListener("mn-auth", hentStatus);
+})();
+</script>
+</body>
+</html>
