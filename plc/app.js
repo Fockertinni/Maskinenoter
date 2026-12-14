@@ -13,25 +13,44 @@
   gemt.klaret = gemt.klaret || {}; // opgave-id -> ISO-tid
   const gemLokalt = () => { try { localStorage.setItem(NOEGLE, JSON.stringify(gemt)); } catch (e) {} };
 
-  // Program <-> kompakt lagring (neutral text pr. rung)
-  // Ladder gemmes som neutral text pr. rung, de andre sprog som deres kilde-objekt
+  // Program <-> kompakt lagring. Ladder gemmes som neutral text pr. rung, de andre sprog som deres kilde-objekt.
+  // En opgave kan have flere rutiner (niveau 6): opgave.rutiner = [{ navn, sprog }]. Ellers én MainRoutine.
+  const rutineDefs = o => o.rutiner || [{ navn: "MainRoutine", sprog: o.sprog || "ladder" }];
+  const loesningAf = (o, navn) => o.rutiner ? o.loesning[navn] : o.loesning;
+  const rutineTilLager = r => r.sprog === "ladder"
+    ? { navn: r.navn, sprog: r.sprog, rungs: r.kilde.rungs.map(x => ({ k: x.kommentar || "", t: L.rungTekst(x) })) }
+    : { navn: r.navn, sprog: r.sprog, kilde: r.kilde };
   function tilLager(p) {
-    const r = p.rutiner[0], l = { tags: p.tags, alias: p.alias || {}, sprog: r.sprog };
-    if (r.sprog === "ladder") l.rungs = r.kilde.rungs.map(x => ({ k: x.kommentar || "", t: L.rungTekst(x) }));
-    else l.kilde = r.kilde;
+    const l = { tags: p.tags, alias: p.alias || {}, sprog: p.rutiner[0].sprog };
+    if (p.rutiner.length === 1) Object.assign(l, rutineTilLager(p.rutiner[0]));
+    else l.rutiner = p.rutiner.map(rutineTilLager);
+    delete l.navn;
     return l;
   }
-  function fraLager(l, sprog) {
-    sprog = (l && l.sprog) || sprog || "ladder";
-    let kilde;
+  function rutineFraLager(x, sprog) {
     if (sprog === "ladder") {
-      const rungs = ((l && l.rungs) || []).map(r => { let el = []; try { el = L.fraTekst(r.t); } catch (e) {} return { kommentar: r.k || "", el }; });
-      kilde = { rungs: rungs.length ? rungs : [{ kommentar: "", el: [] }] };
-    } else kilde = (l && l.kilde) || PLC.sprog[sprog].tom();
-    return { tags: (l && l.tags) || [], alias: Object.assign({}, l && l.alias), rutiner: [{ navn: "MainRoutine", sprog, kilde }] };
+      const rungs = ((x && x.rungs) || []).map(r => { let el = []; try { el = L.fraTekst(r.t); } catch (e) {} return { kommentar: r.k || "", el }; });
+      return { rungs: rungs.length ? rungs : [{ kommentar: "", el: [] }] };
+    }
+    return (x && x.kilde) || PLC.sprog[sprog].tom();
   }
-  const tomtProgram = sprog => fraLager(null, sprog);
-  const sprogAf = () => PLC.sprog[program.rutiner[0].sprog];
+  // Startprogrammet: tomt, eller et program med fejl i (fejlfindingsopgaver har opgave.start)
+  function startKilde(o, d) {
+    const st = o.start && (o.rutiner ? o.start[d.navn] : o.start);
+    return st != null ? LOESNING[d.sprog].kilde(st) : rutineFraLager(null, d.sprog);
+  }
+  function fraLager(l, o) {
+    const defs = rutineDefs(o);
+    const gemte = l ? (l.rutiner || [{ navn: defs[0].navn, sprog: l.sprog || "ladder", rungs: l.rungs, kilde: l.kilde }]) : [];
+    const rutiner = defs.map(d => {
+      const x = gemte.find(g => g.navn === d.navn && (g.sprog || "ladder") === d.sprog);
+      return { navn: d.navn, sprog: d.sprog, kilde: x ? rutineFraLager(x, d.sprog) : startKilde(o, d) };
+    });
+    return { tags: (l && l.tags) || [], alias: Object.assign({}, l && l.alias), rutiner };
+  }
+  let aktivR = 0;
+  const rutine = () => program.rutiner[aktivR];
+  const sprogAf = () => PLC.sprog[rutine().sprog];
 
   /* ---------- Supabase ---------- */
   let sb = null;
@@ -83,8 +102,8 @@
     anlaeg = new KLASSE[navn]($("#anlaeg"));
     $("#anlaeg-navn").innerHTML = `${esc(N.ANLAEG[navn].navn)} <span>${esc(N.ANLAEG[navn].under)}</span>`;
   }
-  let program = tomtProgram();
-  const onAendring = kilde => { program.rutiner[0].kilde = kilde; programAendret(); };
+  let program = { tags: [], alias: {}, rutiner: [{ navn: "MainRoutine", sprog: "ladder", kilde: { rungs: [{ kommentar: "", el: [] }] } }] };
+  const onAendring = kilde => { rutine().kilde = kilde; programAendret(); };
   const EDITORER = {
     ladder: new PLC.LadderEditor({ el: $("#ladder"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
     fbd: new PLC.FbdEditor({ el: $("#fbd"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
@@ -97,13 +116,15 @@
   function synkTags() {
     const findes = n => !!ctrl.tags.find(n) || program.tags.some(t => t.navn.toLowerCase() === n.toLowerCase());
     const typeAf = n => { const t = ctrl.tags.find(n) || program.tags.find(x => x.navn.toLowerCase() === n.toLowerCase()); return t ? t.type : null; };
-    for (const t of sprogAf().nyeTags(program.rutiner[0].kilde, findes, typeAf)) program.tags.push({ navn: t.navn, type: t.type, beskrivelse: "" });
+    for (const r of program.rutiner)
+      for (const t of PLC.sprog[r.sprog].nyeTags(r.kilde, findes, typeAf)) program.tags.push({ navn: t.navn, type: t.type, beskrivelse: "" });
   }
   function indlaes() {
     synkTags();
     const res = ctrl.indlaes(program);
     const før = JSON.stringify(editor.fejl);
-    editor.fejl = res.fejl;
+    editor.fejl = res.fejl.filter(f => !f.rutine || f.rutine === rutine().navn);
+    tegnRutiner(res);
     if (før !== JSON.stringify(res.fejl)) editor.tegn();
     tegnFejl(res);
     tegnTags();
@@ -160,7 +181,7 @@
   /* ---------- Fejlvindue (som Errors-vinduet i Studio 5000) ---------- */
   function tegnFejl(res) {
     const el = $("#fejlvindue");
-    const linje = (f, type) => `<li class="${type}"><b>${type === "fejl" ? "Fejl" : "Advarsel"}</b>${f.linje != null ? ` · Linje ${f.linje}` : f.rung != null ? ` · Rung ${f.rung}` : f.blok && !/^(oref|tran)/.test(f.blok) ? ` · ${esc(String(f.blok).split(".")[0])}` : ""}: ${esc(f.tekst)}</li>`;
+    const linje = (f, type) => `<li class="${type}"><b>${type === "fejl" ? "Fejl" : "Advarsel"}</b>${program.rutiner.length > 1 && f.rutine ? ` · ${esc(f.rutine)}` : ""}${f.linje != null ? ` · Linje ${f.linje}` : f.rung != null ? ` · Rung ${f.rung}` : f.blok && !/^(oref|tran)/.test(f.blok) ? ` · ${esc(String(f.blok).split(".")[0])}` : ""}: ${esc(f.tekst)}</li>`;
     const fault = ctrl.fault ? `<div class="fv-hoved fault"><b>Major fault:</b> ${esc(ctrl.fault)}. Controlleren er stoppet, og udgangene er slukket. Ret programmet og tryk "Ryd fejl og kør".</div>` : "";
     el.innerHTML = fault + (res.fejl.length || res.advarsler.length
       ? `<div class="fv-hoved">Verificering: ${res.fejl.length} fejl, ${res.advarsler.length} ${res.advarsler.length === 1 ? "advarsel" : "advarsler"}${res.fejl.length ? ". Ændringen hentes først ned i controlleren, når fejlene er rettet. Indtil da kører den sidste fejlfri version" : ""}</div><ul>${res.fejl.map(f => linje(f, "fejl")).join("")}${res.advarsler.map(f => linje(f, "adv")).join("")}</ul>`
@@ -179,7 +200,7 @@
     }
     // FBD: også udgangene på blokke, der lige er sat ind (før tagget er oprettet)
     const fbdKilder = bool.slice();
-    if (program.rutiner[0].sprog === "fbd") for (const b of program.rutiner[0].kilde.blokke || []) for (const m of PLC.BLOKKE[b.op].ud) if (m !== "ACC" && !fbdKilder.includes(b.id + "." + m)) fbdKilder.push(b.id + "." + m);
+    for (const r of program.rutiner) if (r.sprog === "fbd") for (const b of r.kilde.blokke || []) for (const m of PLC.BLOKKE[b.op].ud) if (m !== "ACC" && !fbdKilder.includes(b.id + "." + m)) fbdKilder.push(b.id + "." + m);
     const opt = l => l.map(n => `<option value="${esc(n)}">`).join("");
     $("#datalister").innerHTML = `<datalist id="dl-BOOL">${opt(bool)}</datalist><datalist id="dl-FBD">${opt(fbdKilder)}</datalist>
       <datalist id="dl-TIMER">${opt(tags.filter(t => t.type === "TIMER").map(t => t.navn))}</datalist>
@@ -188,7 +209,7 @@
   }
   function brugteTags() {
     const brugt = new Set();
-    sprogAf().mapRefs(JSON.parse(JSON.stringify(program.rutiner[0].kilde)), a => { brugt.add(String(a).split(".")[0].toLowerCase()); return a; });
+    for (const r of program.rutiner) PLC.sprog[r.sprog].mapRefs(JSON.parse(JSON.stringify(r.kilde)), a => { brugt.add(String(a).split(".")[0].toLowerCase()); return a; });
     return brugt;
   }
   function tegnTags() {
@@ -269,9 +290,9 @@
   /* ---------- Omdøb tags (også I/O-alias, som i Studio 5000) ---------- */
   const kanonNavn = t => (IO().find(s => s.adresse === t.adresse) || t).navn;
   const nuNavn = navn => { const s = IO().find(x => x.navn === navn); return (s && program.alias[s.adresse]) || navn; };
-  function erstatNavn(kilde, gammel, ny) {
+  function erstatNavn(kilde, gammel, ny, sprog) {
     const g = gammel.toLowerCase();
-    sprogAf().mapRefs(kilde, v => {
+    (sprog ? PLC.sprog[sprog] : sprogAf()).mapRefs(kilde, v => {
       const l = v.toLowerCase();
       if (l === g) return ny;
       if (l.startsWith(g + ".")) return ny + v.slice(gammel.length);
@@ -301,6 +322,7 @@
       ctrl.tags.omdoeb(t, ny);   // behold værdien
     }
     // Alle steder i programmet, der bruger tagget, får det nye navn (som i Studio 5000)
+    program.rutiner.forEach((r, i) => { if (i !== aktivR) erstatNavn(r.kilde, før, ny, r.sprog); });
     const k = JSON.parse(JSON.stringify(editor.kilde));
     erstatNavn(k, før, ny);
     editor.fortryd = []; editor.gentag = [];
@@ -380,19 +402,12 @@
     const o = N.OPGAVER.find(x => x.id === id) || N.OPGAVER[0];
     aktiv = o;
     try { history.replaceState(null, "", "#" + o.id); } catch (e) {}
-    const sprog = o.sprog || "ladder";
-    const lager = gemt.prog[o.id] && (gemt.prog[o.id].sprog || "ladder") === sprog ? gemt.prog[o.id] : null;
-    program = lager ? fraLager(lager, sprog) : tomtProgram(sprog);
+    program = fraLager(gemt.prog[o.id] || null, o);
+    historik = [];
     skiftAnlaeg(o.anlaeg || "motor");
     ctrl.nulstil(); ctrl.koerer = true; ctrl.rutiner = [];
     anlaeg.nulstil(); anlaeg.byg();
-    editor = EDITORER[sprog];
-    for (const [k, e] of Object.entries(EDITORER)) e.el.hidden = k !== sprog;
-    document.querySelectorAll("[data-vaerktoej]").forEach(v => { v.hidden = v.dataset.vaerktoej !== sprog; });
-    $("#rutine-sprog").textContent = `(${PLC.sprog[sprog].navn})`;
-    editor.fejl = [];
-    editor.saet(program.rutiner[0].kilde);
-    program.rutiner[0].kilde = JSON.parse(JSON.stringify(editor.kilde));
+    visRutine(0, true);
     indlaes();
     tegnNiveauer(); tegnListe();
     $("#opgave").innerHTML = `
@@ -420,25 +435,27 @@
     $("#vis-loesning").addEventListener("click", () => {
       const el = $("#loesning");
       if (el.innerHTML) { el.innerHTML = ""; return; }
-      const LS = LOESNING[o.sprog || "ladder"];
+      const defs = rutineDefs(o), flere = defs.length > 1;
       el.innerHTML = `<div class="loesning"><b>Løsningsforslag</b>
-        ${LS.vis(o)}
+        ${defs.map(d => `${flere ? `<h4>${esc(d.navn)} <small>(${esc(PLC.sprog[d.sprog].navn)})</small></h4>` : ""}${LOESNING[d.sprog].vis(loesningAf(o, d.navn))}`).join("")}
         <p>${esc(o.forklaring)}</p>
-        <p class="lille">${LS.note} Der er altid flere rigtige løsninger.</p>
+        <p class="lille">${flere ? "" : LOESNING[defs[0].sprog].note + " "}Der er altid flere rigtige løsninger.</p>
         <button type="button" id="indlaes-loesning">Hent løsningen ind i editoren</button></div>`;
       $("#indlaes-loesning").addEventListener("click", () => {
-        editor.gem();
-        editor.kilde = LOESNING[o.sprog || "ladder"].kilde(o);
         // Løsningen bruger standardnavnene. Har man omdøbt I/O, bruges ens egne navne.
-        for (const s of IO()) { const ny = program.alias[s.adresse]; if (ny) erstatNavn(editor.kilde, s.navn, ny); }
+        const hent = d => { const k = LOESNING[d.sprog].kilde(loesningAf(o, d.navn)); for (const s of IO()) { const ny = program.alias[s.adresse]; if (ny) erstatNavn(k, s.navn, ny, d.sprog); } return k; };
+        rutineDefs(o).forEach((d, i) => { if (i !== aktivR) program.rutiner[i].kilde = hent(d); });
+        editor.gem();
+        editor.kilde = hent(rutineDefs(o)[aktivR]);
         editor.valgt = startValg();
         editor.aendret();
       });
     });
     $("#nulstil-prog").addEventListener("click", () => {
       if (!confirm("Slet dit program til denne opgave og start forfra? (Du kan fortryde med Ctrl+Z)")) return;
+      rutineDefs(o).forEach((d, i) => { if (i !== aktivR) program.rutiner[i].kilde = startKilde(o, d); });
       editor.gem();
-      editor.kilde = sprogAf().tom();
+      editor.kilde = startKilde(o, rutineDefs(o)[aktivR]);
       program.tags = [];
       program.alias = {};
       tegnIoTabel();
@@ -450,28 +467,55 @@
     if (fraServer) tegnTags();
   }
 
+  /* ---------- Rutiner (faner, når en opgave har flere programmer) ---------- */
+  let historik = [];   // fortryd-historik pr. rutine
+  function visRutine(i, ny) {
+    if (!ny) historik[aktivR] = { fortryd: editor.fortryd, gentag: editor.gentag };
+    aktivR = i;
+    const r = rutine();
+    editor = EDITORER[r.sprog];
+    for (const [k, e] of Object.entries(EDITORER)) e.el.hidden = k !== r.sprog;
+    document.querySelectorAll("[data-vaerktoej]").forEach(v => { v.hidden = v.dataset.vaerktoej !== r.sprog; });
+    editor.fejl = (ctrl.fejl || []).filter(f => !f.rutine || f.rutine === r.navn);
+    editor.saet(r.kilde);
+    r.kilde = JSON.parse(JSON.stringify(editor.kilde));
+    const h = historik[i];
+    if (h) { editor.fortryd = h.fortryd; editor.gentag = h.gentag; }
+    tegnRutiner();
+  }
+  function tegnRutiner(res) {
+    const fejl = (res || ctrl).fejl || [];
+    const el = $("#rutine-faner");
+    if (program.rutiner.length === 1) {
+      el.innerHTML = `<span class="vindue-navn">MainProgram · <b>MainRoutine</b> <small>(${esc(PLC.sprog[rutine().sprog].navn)})</small></span>`;
+      return;
+    }
+    el.innerHTML = program.rutiner.map((r, i) => `<button type="button" class="rfane${i === aktivR ? " aktiv" : ""}${fejl.some(f => f.rutine === r.navn) ? " fejl" : ""}" data-rutine="${i}" title="Program ${esc(r.navn)} · ${esc(PLC.sprog[r.sprog].navn)}"><b>${esc(r.navn)}</b> <small>${esc(PLC.sprog[r.sprog].navn)}</small></button>`).join("");
+  }
+  $("#rutine-faner").addEventListener("click", e => { const b = e.target.closest("[data-rutine]"); if (b && +b.dataset.rutine !== aktivR) visRutine(+b.dataset.rutine); });
+
   // Opgaven øverst, mens man arbejder på den. Listen øverst igen, når den er klaret
   function placerOpgave() { document.querySelector(".opgave-kol").classList.toggle("igang", !gemt.klaret[aktiv.id]); }
   const startValg = () => editor === EDITORER.ladder ? { type: "rung", r: 0 } : { type: "ingen" };
   const LOESNING = {
     ladder: {
-      kilde: o => ({ rungs: o.loesning.map(([k, t]) => ({ kommentar: k, el: L.fraTekst(t) })) }),
-      vis: o => `<ol start="0">${o.loesning.map(([k, t]) => `<li><span class="lk">${esc(k)}</span><code>${esc(t)}</code></li>`).join("")}</ol>`,
+      kilde: l => ({ rungs: l.map(([k, t]) => ({ kommentar: k, el: L.fraTekst(t) })) }),
+      vis: l => `<ol start="0">${l.map(([k, t]) => `<li><span class="lk">${esc(k)}</span><code>${esc(t)}</code></li>`).join("")}</ol>`,
       note: "Rungs er skrevet som tekst, ligesom når du dobbeltklikker på en rung i Studio 5000.",
     },
     sfc: {
-      kilde: o => PLC.sfc.fraTekst(o.loesning),
-      vis: o => `<pre class="kode">${esc(o.loesning.trim())}</pre>`,
+      kilde: l => PLC.sfc.fraTekst(l),
+      vis: l => `<pre class="kode">${esc(String(l).trim())}</pre>`,
       note: "Diagrammet er skrevet som tekst: STEP er et trin med dets actions under, og TRAN er en transition med sin betingelse. Du kan også indsætte teksten under \"Diagram som tekst\".",
     },
     st: {
-      kilde: o => ({ tekst: o.loesning }),
-      vis: o => `<pre class="kode">${esc(o.loesning.trim())}</pre>`,
+      kilde: l => ({ tekst: l }),
+      vis: l => `<pre class="kode">${esc(String(l).trim())}</pre>`,
       note: "Linjer, der starter med //, er kommentarer.",
     },
     fbd: {
-      kilde: o => PLC.fbd.fraTekst(o.loesning),
-      vis: o => `<pre class="kode">${esc(o.loesning.trim())}</pre>`,
+      kilde: l => PLC.fbd.fraTekst(l),
+      vis: l => `<pre class="kode">${esc(String(l).trim())}</pre>`,
       note: "Diagrammet er skrevet som tekst: hver linje er en blok med sine indgange, og de sidste linjer er udgangene (OREF).",
     },
   };

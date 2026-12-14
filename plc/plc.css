@@ -412,3 +412,12 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .sfc-check{color:var(--s-fg)}
 .sfc-bet-felt input{width:320px;max-width:60vw}
 .prop-felt select{font:.84rem var(--mono);padding:3px;border:1px solid #9aa4b1;border-radius:3px;background:#fff;color:var(--s-fg)}
+/* Faner for programmerne, når en opgave har flere (niveau 6) */
+.rutine-faner{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-right:auto}
+.rfane{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:3px 10px 4px;border:1px solid #9aa4b1;border-bottom-width:3px;border-radius:4px 4px 0 0;background:linear-gradient(#eef1f5,#dde2e8);color:var(--s-fg);cursor:pointer;font-size:.8rem;line-height:1.15}
+.rfane small{font-size:.66rem;color:var(--s-muted)}
+.rfane.aktiv{background:#fff;border-bottom-color:var(--s-sel-line)}
+.rfane.fejl b{color:var(--s-err)}
+.rfane.fejl b::after{content:" ●";font-size:.7em}
+.loesning h4{margin:10px 0 4px;font-size:.9rem}
+.loesning h4 small{font-weight:500;color:var(--muted)}
