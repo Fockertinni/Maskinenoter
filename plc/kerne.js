@@ -6,15 +6,19 @@
 (function (root) {
   "use strict";
 
+  // Datatyper. Strukturer (TIMER, COUNTER og funktionsblokkenes typer) har medlemmer, fx T1.DN.
+  // Funktionsblokkene (FBD_TIMER osv.) lægges til af blokke.js, så FBD og ST kan dele dem.
   const TYPER = ["BOOL", "DINT", "REAL", "TIMER", "COUNTER"];
   const MEDLEMMER = {
     TIMER:   { PRE: "DINT", ACC: "DINT", EN: "BOOL", TT: "BOOL", DN: "BOOL" },
     COUNTER: { PRE: "DINT", ACC: "DINT", CU: "BOOL", CD: "BOOL", DN: "BOOL", OV: "BOOL", UN: "BOOL" },
   };
   function startVaerdi(type) {
-    if (type === "TIMER") return { PRE: 0, ACC: 0, EN: 0, TT: 0, DN: 0 };
-    if (type === "COUNTER") return { PRE: 0, ACC: 0, CU: 0, CD: 0, DN: 0, OV: 0, UN: 0 };
-    return 0;
+    const m = MEDLEMMER[type];
+    if (!m) return 0;
+    const v = {};
+    for (const k of Object.keys(m)) v[k] = 0;
+    return v;
   }
   // Logix-regler for tagnavne: bogstav eller _ først, kun bogstaver/tal/_, højst 40 tegn, ikke __ eller _ til sidst
   function gyldigtNavn(n) {
@@ -63,11 +67,12 @@
       if (hel) return { tag: hel, medlem: null, type: hel.type };
       const p = sti.lastIndexOf(".");
       if (p > 0) {
-        const basis = this.find(sti.slice(0, p)), m = sti.slice(p + 1).toUpperCase();
+        const basis = this.find(sti.slice(0, p)), mm = sti.slice(p + 1).toUpperCase();
         if (basis) {
-          const mt = MEDLEMMER[basis.type] && MEDLEMMER[basis.type][m];
-          if (!mt) return { fejl: `${basis.navn} er ${basis.type} og har ikke medlemmet .${sti.slice(p + 1)}` };
-          return { tag: basis, medlem: m, type: mt };
+          const ms = MEDLEMMER[basis.type] || {};
+          const m = Object.keys(ms).find(k => k.toUpperCase() === mm);
+          if (!m) return { fejl: `${basis.navn} er ${basis.type} og har ikke medlemmet .${sti.slice(p + 1)}` };
+          return { tag: basis, medlem: m, type: ms[m] };
         }
       }
       return { fejl: `Tagget "${sti}" findes ikke`, ukendt: true };

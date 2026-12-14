@@ -38,12 +38,12 @@
 
   <section class="studio" aria-label="Ladder-editor">
     <div class="studio-titel">
-      <span class="vindue-navn">MainProgram · <b>MainRoutine</b> <small>(Ladder)</small></span>
+      <span class="vindue-navn">MainProgram · <b>MainRoutine</b> <small id="rutine-sprog">(Ladder)</small></span>
       <span id="ctrl-tilstand" class="tilstand run">Rem Run</span>
       <button type="button" id="ctrl-skift">Skift til Program</button>
       <button type="button" id="ctrl-genstart" title="Nulstil alle tags og anlægget">Genstart</button>
     </div>
-    <div class="vaerktoej" id="vaerktoej" role="toolbar" aria-label="Instruktioner">
+    <div class="vaerktoej" id="vaerktoej" data-vaerktoej="ladder" role="toolbar" aria-label="Instruktioner">
       <div class="vt-gruppe"><span class="vt-navn">Rung</span>
         <button type="button" id="vt-rung" title="Ny rung under den valgte"><svg viewBox="0 0 30 18"><path d="M2 1v16M28 1v16M2 9h26"/></svg>Rung</button>
         <button type="button" id="vt-gren" title="Gren (BST): læg den valgte instruktion i en gren"><svg viewBox="0 0 30 18"><path d="M1 4h28M6 4v10h18V4"/></svg>Gren</button>
@@ -70,8 +70,21 @@
         <button type="button" id="vt-gentag" title="Gentag (Ctrl+Y)"><svg viewBox="0 0 30 18"><path d="M21 4l5 4-5 4M26 8H12q-7 0-7 5"/></svg>Gentag</button>
       </div>
     </div>
+    <div class="vaerktoej" id="vaerktoej-fbd" data-vaerktoej="fbd" role="toolbar" aria-label="Funktionsblokke" hidden>
+      <div class="vt-gruppe"><span class="vt-navn">Udgang</span>
+        <button type="button" id="fbd-oref" title="OREF: skriv en ledning til et tag"><svg viewBox="0 0 30 18"><path d="M1 9h6M7 3h15l6 6-6 6H7z"/></svg>OREF</button>
+      </div>
+      <div class="vt-gruppe"><span class="vt-navn">Boolsk</span><button type="button" data-fbd-op="BAND"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>BAND</button><button type="button" data-fbd-op="BOR"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>BOR</button><button type="button" data-fbd-op="BXOR"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>BXOR</button><button type="button" data-fbd-op="BNOT"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>BNOT</button></div>
+      <div class="vt-gruppe"><span class="vt-navn">Flanke / hukommelse</span><button type="button" data-fbd-op="OSRI"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>OSRI</button><button type="button" data-fbd-op="OSFI"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>OSFI</button><button type="button" data-fbd-op="SETD"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>SETD</button><button type="button" data-fbd-op="RESD"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>RESD</button></div>
+      <div class="vt-gruppe"><span class="vt-navn">Timer / Counter</span><button type="button" data-fbd-op="TONR"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>TONR</button><button type="button" data-fbd-op="TOFR"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>TOFR</button><button type="button" data-fbd-op="RTOR"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>RTOR</button><button type="button" data-fbd-op="CTUD"><svg viewBox="0 0 30 18"><rect x="5" y="1" width="20" height="16" rx="1"/></svg>CTUD</button></div>
+      <div class="vt-gruppe"><span class="vt-navn">Rediger</span>
+        <button type="button" data-fortryd title="Fortryd (Ctrl+Z)"><svg viewBox="0 0 30 18"><path d="M9 4L4 8l5 4M4 8h14q7 0 7 5"/></svg>Fortryd</button>
+        <button type="button" data-gentag title="Gentag (Ctrl+Y)"><svg viewBox="0 0 30 18"><path d="M21 4l5 4-5 4M26 8H12q-7 0-7 5"/></svg>Gentag</button>
+      </div>
+    </div>
     <div class="egenskaber" id="egenskaber"></div>
     <div class="ladder" id="ladder" tabindex="0" aria-label="Ladder-diagram"></div>
+    <div class="ladder fbd" id="fbd" tabindex="0" aria-label="Function Block-diagram" hidden></div>
     <div class="fejlvindue" id="fejlvindue" aria-live="polite"></div>
     <div class="tags-vindue">
       <div class="tv-hoved"><b>Controller Tags</b>
@@ -95,9 +108,12 @@
 
 <script src="kerne.js"></script>
 <script src="ladder.js"></script>
+<script src="blokke.js"></script>
+<script src="fbd.js"></script>
 <script src="niveauer.js"></script>
 <script src="anlaeg.js"></script>
 <script src="editor.js"></script>
+<script src="fbd-editor.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

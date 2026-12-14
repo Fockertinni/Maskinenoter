@@ -253,6 +253,14 @@
     return [...ud.values()].map(t => ({ navn: t.navn, type: t.type || "TIMER" }));
   }
 
-  PLC.sprog.ladder = { kompiler };
+  function mapRefs(kilde, fn) {
+    for (const el of alleInstr(kilde)) {
+      const d = INSTR[el.op];
+      el.a = el.a.map((a, k) => (d && d.args[k] && d.args[k].t === "tal") || !a ? a : fn(String(a)));
+    }
+  }
+  const ops = kilde => alleInstr(kilde).map(i => i.op);
+  const tom = () => ({ rungs: [{ kommentar: "", el: [] }] });
+  PLC.sprog.ladder = { kompiler, nyeTags, mapRefs, ops, tom, navn: "Ladder" };
   PLC.ladder = { INSTR, erUd, slutterMedUd, tilTekst, rungTekst, fraTekst, alleInstr, nyeTags };
 })(typeof window !== "undefined" ? window : globalThis);
