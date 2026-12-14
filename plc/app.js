@@ -14,12 +14,24 @@
   const gemLokalt = () => { try { localStorage.setItem(NOEGLE, JSON.stringify(gemt)); } catch (e) {} };
 
   // Program <-> kompakt lagring (neutral text pr. rung)
-  const tilLager = p => ({ tags: p.tags, alias: p.alias || {}, rungs: p.rutiner[0].kilde.rungs.map(r => ({ k: r.kommentar || "", t: L.rungTekst(r) })) });
-  function fraLager(l) {
-    const rungs = ((l && l.rungs) || []).map(r => { let el = []; try { el = L.fraTekst(r.t); } catch (e) {} return { kommentar: r.k || "", el }; });
-    return { tags: (l && l.tags) || [], alias: Object.assign({}, l && l.alias), rutiner: [{ navn: "MainRoutine", sprog: "ladder", kilde: { rungs: rungs.length ? rungs : [{ kommentar: "", el: [] }] } }] };
+  // Ladder gemmes som neutral text pr. rung, de andre sprog som deres kilde-objekt
+  function tilLager(p) {
+    const r = p.rutiner[0], l = { tags: p.tags, alias: p.alias || {}, sprog: r.sprog };
+    if (r.sprog === "ladder") l.rungs = r.kilde.rungs.map(x => ({ k: x.kommentar || "", t: L.rungTekst(x) }));
+    else l.kilde = r.kilde;
+    return l;
   }
-  const tomtProgram = () => fraLager(null);
+  function fraLager(l, sprog) {
+    sprog = (l && l.sprog) || sprog || "ladder";
+    let kilde;
+    if (sprog === "ladder") {
+      const rungs = ((l && l.rungs) || []).map(r => { let el = []; try { el = L.fraTekst(r.t); } catch (e) {} return { kommentar: r.k || "", el }; });
+      kilde = { rungs: rungs.length ? rungs : [{ kommentar: "", el: [] }] };
+    } else kilde = (l && l.kilde) || PLC.sprog[sprog].tom();
+    return { tags: (l && l.tags) || [], alias: Object.assign({}, l && l.alias), rutiner: [{ navn: "MainRoutine", sprog, kilde }] };
+  }
+  const tomtProgram = sprog => fraLager(null, sprog);
+  const sprogAf = () => PLC.sprog[program.rutiner[0].sprog];
 
   /* ---------- Supabase ---------- */
   let sb = null;
@@ -49,7 +61,7 @@
       venter.delete(id);
       const l = gemt.prog[id];
       const række = { bruger_id: sb.bruger.id, opgave: id, klaret: !!gemt.klaret[id], klaret_tid: gemt.klaret[id] || null,
-                      program: l ? { tags: l.tags, alias: l.alias || {}, rungs: l.rungs } : null, opdateret: new Date().toISOString() };
+                      program: l ? Object.assign({}, l, { tid: undefined }) : null, opdateret: new Date().toISOString() };
       sb.klient.from("plc_fremskridt").upsert(række, { onConflict: "bruger_id,opgave" })
         .then(r => { if (r.error) console.warn("PLC: kunne ikke gemme", r.error.message); });
     };
@@ -61,15 +73,17 @@
   const ctrl = new PLC.Controller(N.MOTOR_IO);
   const anlaeg = new PLC.MotorAnlaeg($("#anlaeg"));
   let program = tomtProgram();
-  const editor = new PLC.LadderEditor({
-    el: $("#ladder"), props: $("#egenskaber"), tags: () => ctrl.tags,
-    onAendring: kilde => { program.rutiner[0].kilde = kilde; programAendret(); },
-  });
+  const onAendring = kilde => { program.rutiner[0].kilde = kilde; programAendret(); };
+  const EDITORER = {
+    ladder: new PLC.LadderEditor({ el: $("#ladder"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
+    fbd: new PLC.FbdEditor({ el: $("#fbd"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
+  };
+  let editor = EDITORER.ladder;
   let aktiv = N.OPGAVER[0];
 
   function synkTags() {
     const findes = n => !!ctrl.tags.find(n) || program.tags.some(t => t.navn.toLowerCase() === n.toLowerCase());
-    for (const t of L.nyeTags(program.rutiner[0].kilde, findes)) program.tags.push({ navn: t.navn, type: t.type, beskrivelse: "" });
+    for (const t of sprogAf().nyeTags(program.rutiner[0].kilde, findes)) program.tags.push({ navn: t.navn, type: t.type, beskrivelse: "" });
   }
   function indlaes() {
     synkTags();
@@ -122,7 +136,7 @@
   /* ---------- Fejlvindue (som Errors-vinduet i Studio 5000) ---------- */
   function tegnFejl(res) {
     const el = $("#fejlvindue");
-    const linje = (f, type) => `<li class="${type}"><b>${type === "fejl" ? "Fejl" : "Advarsel"}</b>${f.rung != null ? ` · Rung ${f.rung}` : ""}: ${esc(f.tekst)}</li>`;
+    const linje = (f, type) => `<li class="${type}"><b>${type === "fejl" ? "Fejl" : "Advarsel"}</b>${f.rung != null ? ` · Rung ${f.rung}` : f.blok && !/^oref/.test(f.blok) ? ` · ${esc(String(f.blok).split(".")[0])}` : ""}: ${esc(f.tekst)}</li>`;
     el.innerHTML = res.fejl.length || res.advarsler.length
       ? `<div class="fv-hoved">Verificering: ${res.fejl.length} fejl, ${res.advarsler.length} ${res.advarsler.length === 1 ? "advarsel" : "advarsler"}${res.fejl.length ? ". Ændringen hentes først ned i controlleren, når fejlene er rettet. Indtil da kører den sidste fejlfri version" : ""}</div><ul>${res.fejl.map(f => linje(f, "fejl")).join("")}${res.advarsler.map(f => linje(f, "adv")).join("")}</ul>`
       : `<div class="fv-hoved ok">Verificering: 0 fejl, 0 advarsler</div>`;
@@ -135,17 +149,21 @@
     const bool = [];
     for (const t of tags) {
       if (t.type === "BOOL") bool.push(t.navn);
+      else if (PLC.BLOK_UD && PLC.BLOK_UD[t.type]) { for (const m of PLC.BLOK_UD[t.type]) if (m !== "ACC") bool.push(t.navn + "." + m); }
       else if (PLC.MEDLEMMER[t.type]) for (const [m, mt] of Object.entries(PLC.MEDLEMMER[t.type])) if (mt === "BOOL") bool.push(t.navn + "." + m);
     }
+    // FBD: også udgangene på blokke, der lige er sat ind (før tagget er oprettet)
+    const fbdKilder = bool.slice();
+    if (program.rutiner[0].sprog === "fbd") for (const b of program.rutiner[0].kilde.blokke || []) for (const m of PLC.BLOKKE[b.op].ud) if (m !== "ACC" && !fbdKilder.includes(b.id + "." + m)) fbdKilder.push(b.id + "." + m);
     const opt = l => l.map(n => `<option value="${esc(n)}">`).join("");
-    $("#datalister").innerHTML = `<datalist id="dl-BOOL">${opt(bool)}</datalist>
+    $("#datalister").innerHTML = `<datalist id="dl-BOOL">${opt(bool)}</datalist><datalist id="dl-FBD">${opt(fbdKilder)}</datalist>
       <datalist id="dl-TIMER">${opt(tags.filter(t => t.type === "TIMER").map(t => t.navn))}</datalist>
       <datalist id="dl-COUNTER">${opt(tags.filter(t => t.type === "COUNTER").map(t => t.navn))}</datalist>
       <datalist id="dl-TIMER-COUNTER">${opt(tags.filter(t => t.type === "TIMER" || t.type === "COUNTER").map(t => t.navn))}</datalist>`;
   }
   function brugteTags() {
     const brugt = new Set();
-    for (const el of L.alleInstr(program.rutiner[0].kilde)) for (const a of el.a) if (a) brugt.add(String(a).split(".")[0].toLowerCase());
+    sprogAf().mapRefs(JSON.parse(JSON.stringify(program.rutiner[0].kilde)), a => { brugt.add(String(a).split(".")[0].toLowerCase()); return a; });
     return brugt;
   }
   function tegnTags() {
@@ -178,6 +196,9 @@
       else if (t.type === "TIMER" || t.type === "COUNTER") {
         const bits = t.type === "TIMER" ? ["EN", "TT", "DN"] : ["CU", "CD", "DN"];
         h = `<span class="acc">${t.v.ACC} / ${t.v.PRE}</span> ${bits.map(b => `<span class="flag${t.v[b] ? " til" : ""}">${b}</span>`).join("")}`;
+      } else if (PLC.BLOK_UD && PLC.BLOK_UD[t.type]) {
+        const ud = PLC.BLOK_UD[t.type];
+        h = (ud.includes("ACC") ? `<span class="acc">${t.v.ACC} / ${t.v.PRE}</span> ` : "") + ud.filter(b => b !== "ACC").map(b => `<span class="flag${t.v[b] ? " til" : ""}">${b}</span>`).join("");
       } else h = String(t.v);
       if (td.innerHTML !== h) td.innerHTML = h;
     }
@@ -214,11 +235,11 @@
   const nuNavn = navn => { const s = N.MOTOR_IO.find(x => x.navn === navn); return (s && program.alias[s.adresse]) || navn; };
   function erstatNavn(kilde, gammel, ny) {
     const g = gammel.toLowerCase();
-    for (const el of L.alleInstr(kilde)) el.a = el.a.map(a => {
-      const v = String(a || ""), l = v.toLowerCase();
+    sprogAf().mapRefs(kilde, v => {
+      const l = v.toLowerCase();
       if (l === g) return ny;
       if (l.startsWith(g + ".")) return ny + v.slice(gammel.length);
-      return a;
+      return v;
     });
   }
   function tegnIoTabel() {
@@ -278,6 +299,14 @@
     // Træk en instruktion fra værktøjslinjen direkte ind på en rung
     b.addEventListener("pointerdown", e => { if (e.button === 0) editor.startTraek(e, { type: "ny", op: b.dataset.op, navn: b.dataset.op }); });
   });
+  document.querySelectorAll("[data-fbd-op]").forEach(b => {
+    const d = PLC.BLOKKE[b.dataset.fbdOp];
+    b.title = `${b.dataset.fbdOp} · ${d.navn}\n${d.dansk}`;
+    b.addEventListener("click", () => editor.indsaet(b.dataset.fbdOp));
+  });
+  $("#fbd-oref").addEventListener("click", () => editor.nyUdgang());
+  document.querySelectorAll("[data-fortryd]").forEach(b => b.addEventListener("click", () => editor.fortrydEn()));
+  document.querySelectorAll("[data-gentag]").forEach(b => b.addEventListener("click", () => editor.gentagEn()));
   $("#vt-rung").addEventListener("click", () => editor.nyRung(editor.valgt ? editor.valgt.r : null));
   $("#vt-gren").addEventListener("click", () => editor.gren());
   $("#vt-ben").addEventListener("click", () => editor.nytBen());
@@ -312,9 +341,15 @@
     const o = N.OPGAVER.find(x => x.id === id) || N.OPGAVER[0];
     aktiv = o;
     try { history.replaceState(null, "", "#" + o.id); } catch (e) {}
-    program = gemt.prog[o.id] ? fraLager(gemt.prog[o.id]) : tomtProgram();
+    const sprog = o.sprog || "ladder";
+    const lager = gemt.prog[o.id] && (gemt.prog[o.id].sprog || "ladder") === sprog ? gemt.prog[o.id] : null;
+    program = lager ? fraLager(lager, sprog) : tomtProgram(sprog);
     ctrl.nulstil(); ctrl.koerer = true; ctrl.rutiner = [];
     anlaeg.nulstil(); anlaeg.byg();
+    editor = EDITORER[sprog];
+    for (const [k, e] of Object.entries(EDITORER)) e.el.hidden = k !== sprog;
+    document.querySelectorAll("[data-vaerktoej]").forEach(v => { v.hidden = v.dataset.vaerktoej !== sprog; });
+    $("#rutine-sprog").textContent = `(${PLC.sprog[sprog].navn})`;
     editor.fejl = [];
     editor.saet(program.rutiner[0].kilde);
     program.rutiner[0].kilde = JSON.parse(JSON.stringify(editor.kilde));
@@ -345,34 +380,49 @@
     $("#vis-loesning").addEventListener("click", () => {
       const el = $("#loesning");
       if (el.innerHTML) { el.innerHTML = ""; return; }
+      const LS = LOESNING[o.sprog || "ladder"];
       el.innerHTML = `<div class="loesning"><b>Løsningsforslag</b>
-        <ol start="0">${o.loesning.map(([k, t]) => `<li><span class="lk">${esc(k)}</span><code>${esc(t)}</code></li>`).join("")}</ol>
+        ${LS.vis(o)}
         <p>${esc(o.forklaring)}</p>
-        <p class="lille">Rungs er skrevet som tekst, ligesom når du dobbeltklikker på en rung i Studio 5000. Der er altid flere rigtige løsninger.</p>
+        <p class="lille">${LS.note} Der er altid flere rigtige løsninger.</p>
         <button type="button" id="indlaes-loesning">Hent løsningen ind i editoren</button></div>`;
       $("#indlaes-loesning").addEventListener("click", () => {
         editor.gem();
-        editor.kilde = { rungs: o.loesning.map(([k, t]) => ({ kommentar: k, el: L.fraTekst(t) })) };
+        editor.kilde = LOESNING[o.sprog || "ladder"].kilde(o);
         // Løsningen bruger standardnavnene. Har man omdøbt I/O, bruges ens egne navne.
         for (const s of N.MOTOR_IO) { const ny = program.alias[s.adresse]; if (ny) erstatNavn(editor.kilde, s.navn, ny); }
-        editor.valgt = { type: "rung", r: 0 };
+        editor.valgt = startValg();
         editor.aendret();
       });
     });
     $("#nulstil-prog").addEventListener("click", () => {
       if (!confirm("Slet dit program til denne opgave og start forfra? (Du kan fortryde med Ctrl+Z)")) return;
       editor.gem();
-      editor.kilde = { rungs: [{ kommentar: "", el: [] }] };
+      editor.kilde = sprogAf().tom();
       program.tags = [];
       program.alias = {};
       tegnIoTabel();
-      editor.valgt = { type: "rung", r: 0 };
+      editor.valgt = startValg();
       editor.aendret();
     });
     $("#koer-test").addEventListener("click", koerTest);
     tegnIoTabel();
     if (fraServer) tegnTags();
   }
+
+  const startValg = () => editor === EDITORER.ladder ? { type: "rung", r: 0 } : { type: "ingen" };
+  const LOESNING = {
+    ladder: {
+      kilde: o => ({ rungs: o.loesning.map(([k, t]) => ({ kommentar: k, el: L.fraTekst(t) })) }),
+      vis: o => `<ol start="0">${o.loesning.map(([k, t]) => `<li><span class="lk">${esc(k)}</span><code>${esc(t)}</code></li>`).join("")}</ol>`,
+      note: "Rungs er skrevet som tekst, ligesom når du dobbeltklikker på en rung i Studio 5000.",
+    },
+    fbd: {
+      kilde: o => PLC.fbd.fraTekst(o.loesning),
+      vis: o => `<pre class="kode">${esc(o.loesning.trim())}</pre>`,
+      note: "Diagrammet er skrevet som tekst: hver linje er en blok med sine indgange, og de sidste linjer er udgangene (OREF).",
+    },
+  };
 
   function koerTest() {
     synkTags();

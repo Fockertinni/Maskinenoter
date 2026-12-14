@@ -30,7 +30,8 @@
       intro: "Her lærer du de første ladder-instruktioner: XIC, XIO og OTE. Du bygger AND og OR med serie og grene, og til sidst den klassiske start/stop med selvhold og gensidig spærring." },
     { n: 2, navn: "Ladder videre", kort: "Latch, one-shot, timere og tællere", klar: true,
       intro: "Nu kommer hukommelsen ind: OTL og OTU, flanker med ONS, timerne TON, TOF og RTO og tællerne CTU med RES. Det er de byggeklodser, næsten alle eksamensopgaver bruger." },
-    { n: 3, navn: "Function Block (FBD)", kort: "Samme logik i funktionsblokke", klar: false },
+    { n: 3, navn: "Function Block (FBD)", kort: "Samme logik i funktionsblokke", klar: true,
+      intro: "De samme opgaver som i ladder, men nu i funktionsblokke. Blokkene udføres i dataflow-rækkefølge, og ledningerne viser, hvor signalet går hen. IREF er et tag, der læses ind, og OREF er et tag, der skrives ud." },
     { n: 4, navn: "Structured Text (ST)", kort: "IF, CASE, variabler og analoge værdier", klar: false },
     { n: 5, navn: "Sequential Function Chart (SFC)", kort: "Trin, transitioner og actions i ladder/ST", klar: false },
     { n: 6, navn: "Flere programmer samtidig", kort: "SFC, ladder og ST side om side", klar: false },
@@ -304,6 +305,63 @@
       ] },
   ];
 
+  /* ---------- Niveau 3: FBD. Samme anlæg og samme testcases som i ladder ---------- */
+  const fra = id => OPGAVER.find(o => o.id === id);
+  const fbd = (id, base, o) => OPGAVER.push(Object.assign({ id, niveau: 3, sprog: "fbd", io: fra(base).io, test: fra(base).test }, o));
+  fbd("3-1", "1-4", { titel: "BAND: to betingelser",
+    historie: "Samme jog som i opgave 1.4, nu i FBD: båndet må kun køre, mens S1 Start holdes inde OG nøglekontakten S5 Driftklar står på til.",
+    krav: ["Motor_K1 er 1, når både Start_PB og Klar_SW er 1", "Programmet er lavet i FBD med en BAND-blok"], krævInstr: ["BAND"],
+    hints: ["Klik på BAND i værktøjslinjen. Skriv Start_PB i In1 og Klar_SW i In2. Tomme indgange på en BAND tæller som 1.",
+            "Vælg blokken og klik på OREF. Skriv Motor_K1 som tag. Så skrives BAND_01.Out til motoren i hvert scan."],
+    loesning: "BAND_01 := BAND(In1 := Start_PB, In2 := Klar_SW);\nMotor_K1 := BAND_01.Out;",
+    forklaring: "BAND er AND: Out er 1, når alle forbundne indgange er 1. En OREF skriver ledningens værdi til et tag, ligesom en OTE i ladder." });
+  fbd("3-2", "1-5", { titel: "BOR og BNOT: en OR med en NC-kontakt",
+    historie: "Som opgave 1.5: den røde lampe H2 lyser ved lampetest S4 ELLER når termorelæet F2 er udløst. Termorelæet er NC, så Motor_OL er 0, når det er udløst. I FBD er der ingen XIO, så du vender signalet med BNOT.",
+    krav: ["Lamp_Fault = Test_PB ELLER IKKE Motor_OL", "Programmet bruger BOR og BNOT"], krævInstr: ["BOR", "BNOT"],
+    hints: ["BNOT_01 med In = Motor_OL giver 1, når termorelæet er udløst.", "BOR_01: In1 = Test_PB, In2 = BNOT_01.Out. Træk en ledning fra BNOT_01's udgang (●) til BOR_01's In2."],
+    loesning: "BNOT_01 := BNOT(In := Motor_OL);\nBOR_01 := BOR(In1 := Test_PB, In2 := BNOT_01.Out);\nLamp_Fault := BOR_01.Out;",
+    forklaring: "BNOT svarer til XIO i ladder. BOR er en gren: Out er 1, når mindst én indgang er 1." });
+  fbd("3-3", "1-6", { titel: "Selvhold i FBD",
+    historie: "Start/stop med selvhold som i opgave 1.6. I FBD laves selvholdet ved at føre motorens eget tag tilbage ind i en BOR sammen med startknappen.",
+    krav: ["Kort tryk på Start_PB starter Motor_K1, og den bliver kørende", "Stop_PB eller Motor_OL = 0 stopper motoren", "Lamp_Run lyser, når motoren kører"],
+    hints: ["BOR_01: In1 = Start_PB, In2 = Motor_K1 (selvholdet).", "BAND_01: In1 = BOR_01.Out, In2 = Stop_PB, In3 = Motor_OL. To OREF'er fra BAND_01.Out: Motor_K1 og Lamp_Run."],
+    loesning: "BOR_01 := BOR(In1 := Start_PB, In2 := Motor_K1);\nBAND_01 := BAND(In1 := BOR_01.Out, In2 := Stop_PB, In3 := Motor_OL);\nMotor_K1 := BAND_01.Out;\nLamp_Run := BAND_01.Out;",
+    forklaring: "Motor_K1 læses som IREF med værdien fra sidste scan. Det er præcis det samme som XIC(Motor_K1) i grenen i ladder." });
+  fbd("3-4", "2-1", { titel: "RESD: reset-dominant hukommelse",
+    historie: "Start/stop som i opgave 2.1, men med blokken RESD (Reset Dominant). Set starter motoren, og Reset stopper den. Holder man både start og stop, skal stop vinde, og det er netop det, RESD gør.",
+    krav: ["Start_PB sætter motoren", "Stop_PB eller et udløst termorelæ nulstiller den", "Stop vinder, hvis begge holdes", "Programmet bruger RESD"], krævInstr: ["RESD"],
+    hints: ["Reset skal være 1, når stop trykkes ELLER termorelæet er udløst. Det er IKKE (Stop_PB OG Motor_OL): BAND efterfulgt af BNOT.",
+            "RESD_01: Set = Start_PB, Reset = BNOT_01.Out. OREF Motor_K1 og Lamp_Run fra RESD_01.Out."],
+    loesning: "BAND_01 := BAND(In1 := Stop_PB, In2 := Motor_OL);\nBNOT_01 := BNOT(In := BAND_01.Out);\nRESD_01 := RESD(Set := Start_PB, Reset := BNOT_01.Out);\nMotor_K1 := RESD_01.Out;\nLamp_Run := RESD_01.Out;",
+    forklaring: "RESD svarer til OTL/OTU, hvor OTU står sidst. SETD er det modsatte: der vinder Set. Til motorer vil man altid have, at stop vinder." });
+  fbd("3-5", "2-2", { titel: "OSRI: én knap til og fra",
+    historie: "Toggle-opgaven fra 2.2 i FBD. OSRI (One Shot Rising) giver en puls i ét scan, når knappen trykkes. BXOR vender motoren, når pulsen kommer.",
+    krav: ["Hvert tryk på Start_PB skifter Motor_K1", "Kun ét skift pr. tryk", "Programmet bruger OSRI"], krævInstr: ["OSRI"],
+    hints: ["OSRI_01: InputBit = Start_PB. Udgangen hedder OutputBit.", "BXOR_01: In1 = OSRI_01.OutputBit, In2 = Motor_K1. Out er motorens nye værdi: den vender kun, når pulsen er 1."],
+    loesning: "OSRI_01 := OSRI(InputBit := Start_PB);\nBXOR_01 := BXOR(In1 := OSRI_01.OutputBit, In2 := Motor_K1);\nMotor_K1 := BXOR_01.Out;\nLamp_Run := BXOR_01.Out;",
+    forklaring: "XOR med 1 vender en bit, og XOR med 0 lader den være. Pulsen fra OSRI er kun 1 i ét scan, så motoren vender præcis én gang pr. tryk." });
+  fbd("3-6", "2-3", { titel: "TONR: advarsel før start",
+    historie: "Hornet før start fra opgave 2.3, nu med TONR (Timer On Delay with Reset). Et kort tryk på S1 starter 3 s advarsel, derefter kører motoren. Stop eller termorelæ stopper alt.",
+    krav: ["Horn i 3 s efter start, derefter Motor_K1", "Stop_PB eller Motor_OL = 0 stopper horn og motor", "Programmet bruger TONR"], krævInstr: ["TONR"],
+    hints: ["Hold start-ordren i en RESD som i opgave 3.4.", "TONR_01: TimerEnable = RESD_01.Out, PRE = 3000. Motor_K1 = TONR_01.DN.",
+            "Horn = RESD_01.Out OG IKKE TONR_01.DN (BNOT og BAND)."],
+    loesning: "BAND_01 := BAND(In1 := Stop_PB, In2 := Motor_OL);\nBNOT_01 := BNOT(In := BAND_01.Out);\nRESD_01 := RESD(Set := Start_PB, Reset := BNOT_01.Out);\nTONR_01 := TONR(TimerEnable := RESD_01.Out, PRE := 3000);\nBNOT_02 := BNOT(In := TONR_01.DN);\nBAND_02 := BAND(In1 := RESD_01.Out, In2 := BNOT_02.Out);\nHorn := BAND_02.Out;\nMotor_K1 := TONR_01.DN;",
+    forklaring: "TONR virker som TON i ladder, men har en ekstra Reset-indgang. ACC vises ved blokken, mens den tæller." });
+  fbd("3-7", "2-6", { titel: "CTUD: tæl kasser",
+    historie: "Kasse-tælleren fra 2.6 i FBD. Båndet startes med S1 og stoppes med S0. Efter 5 kasser forbi B1 stopper båndet, og den gule lampe lyser. S3 Reset nulstiller tælleren, og båndet kan ikke startes, før det er sket.",
+    krav: ["CTUD tæller kasser på Box_Eye, Reset_PB nulstiller", "Ved 5 kasser: Motor_K1 stopper og Lamp_Info lyser", "Programmet bruger CTUD"], krævInstr: ["CTUD"],
+    hints: ["CTUD_01: CUEnable = Box_Eye, Reset = Reset_PB, PRE = 5. Lamp_Info = CTUD_01.DN.",
+            "Båndet: RESD med Set = Start_PB. Reset skal være 1 ved stop, termorelæ ELLER fuld palle: BOR(IKKE(Stop_PB OG Motor_OL), CTUD_01.DN)."],
+    loesning: "CTUD_01 := CTUD(CUEnable := Box_Eye, Reset := Reset_PB, PRE := 5);\nBAND_01 := BAND(In1 := Stop_PB, In2 := Motor_OL);\nBNOT_01 := BNOT(In := BAND_01.Out);\nBOR_01 := BOR(In1 := BNOT_01.Out, In2 := CTUD_01.DN);\nRESD_01 := RESD(Set := Start_PB, Reset := BOR_01.Out);\nMotor_K1 := RESD_01.Out;\nLamp_Info := CTUD_01.DN;",
+    forklaring: "CTUD tæller op på flanken af CUEnable og ned på flanken af CDEnable. Fordi Reset på RESD vinder, kan båndet ikke startes, så længe tælleren er fuld." });
+  fbd("3-8", "2-5", { titel: "Blinklys med to TONR",
+    historie: "Blinklyset fra 2.5 i FBD: den røde lampe H2 blinker 0,5 s til og 0,5 s fra, så længe termorelæet er udløst.",
+    krav: ["Lamp_Fault blinker ca. 1 gang i sekundet, mens Motor_OL = 0", "Lamp_Fault er slukket, når Motor_OL = 1"], krævInstr: ["TONR"],
+    hints: ["TONR_01 tæller, når F2 er udløst og TONR_02 ikke er færdig. TONR_02 tæller, når TONR_01 er færdig.",
+            "Her går en ledning baglæns (TONR_02.DN tilbage til starten). Så bruger blokken værdien fra sidste scan, ligesom i ladder."],
+    loesning: "BNOT_01 := BNOT(In := Motor_OL);\nBNOT_02 := BNOT(In := TONR_02.DN);\nBAND_01 := BAND(In1 := BNOT_01.Out, In2 := BNOT_02.Out);\nTONR_01 := TONR(TimerEnable := BAND_01.Out, PRE := 500);\nTONR_02 := TONR(TimerEnable := TONR_01.DN, PRE := 500);\nBNOT_03 := BNOT(In := TONR_01.DN);\nBAND_02 := BAND(In1 := BNOT_01.Out, In2 := BNOT_03.Out);\nLamp_Fault := BAND_02.Out;",
+    forklaring: "En ledning, der går tilbage til en tidligere blok, er en løkke. Studio 5000 markerer den med en lille trekant (Assume Data Available). Simulatoren bruger automatisk værdien fra sidste scan." });
+
   /* ---------- Testcase-kører ---------- */
   function koerTest(opgave, program) {
     const c = new PLC.Controller(MOTOR_IO);
@@ -313,7 +371,7 @@
     if (res.fejl.length) return ud;
     if (opgave.krævInstr) {
       const brugt = new Set();
-      for (const r of program.rutiner) if (r.sprog === "ladder") PLC.ladder.alleInstr(r.kilde).forEach(i => brugt.add(i.op));
+      for (const r of program.rutiner) if (PLC.sprog[r.sprog]) PLC.sprog[r.sprog].ops(r.kilde).forEach(op => brugt.add(op));
       const mangler = opgave.krævInstr.filter(i => !brugt.has(i));
       if (mangler.length) { ud.trin.push({ t: "Programmet bruger " + opgave.krævInstr.join(" og "), ok: false, besked: "Mangler " + mangler.join(" og ") }); return ud; }
     }

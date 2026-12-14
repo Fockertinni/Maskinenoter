@@ -273,3 +273,39 @@ code{font:.85em/1.4 var(--mono);background:#0d1b28;border:1px solid var(--line);
 #traek-maal{position:fixed;z-index:1999;pointer-events:none;background:#1d6ae5;border-radius:2px}
 #traek-maal.felt{background:rgba(29,106,229,.18);border:2px solid #1d6ae5}
 body.traekker,body.traekker *{cursor:grabbing!important;user-select:none!important}
+/* ---------- FBD ---------- */
+.ladder[hidden],.vaerktoej[hidden]{display:none}
+.fbd{background:#fff;background-image:radial-gradient(#e3e7ec 1px,transparent 1px);background-size:16px 16px}
+.fbd-ark{display:block}
+.fbd-tom{font:13px var(--sans);fill:var(--s-muted)}
+.blok{cursor:pointer}
+.blok-krop{fill:#fff;stroke:#1b1f24;stroke-width:1.4}
+.blok.valgt .blok-krop{fill:#f0f6ff;stroke:var(--s-sel-line);stroke-width:2}
+.blok.har-fejl .blok-krop{stroke:var(--s-err);stroke-width:2}
+.blok-op{font:700 13px var(--mono);fill:#1b1f24}
+.blok-id{font:11px var(--mono);fill:#0b3d91}
+.blok-streg{stroke:#c3c9d1}
+.pin-navn{font:11px var(--sans);fill:#3a4350}
+.pin-par{font:600 11px var(--mono);fill:#0b3d91}
+.pin{fill:#1b1f24}
+.pin.ud.sand{fill:var(--s-true)}
+.pin-hit{fill:transparent;cursor:crosshair}
+[data-pinind].mål .pin-hit,.oref.mål .oref-krop{fill:rgba(29,106,229,.25);stroke:var(--s-sel-line)}
+.pin-vaerdi{font:600 11px var(--mono);fill:#0b3d91}
+.ledning{fill:none;stroke:#1b1f24;stroke-width:1.5}
+.ledning.sand{stroke:var(--s-true);stroke-width:2.6}
+.ledning-kort{stroke:#1b1f24;stroke-width:1.5}
+.ledning-traek{fill:none;stroke:var(--s-sel-line);stroke-width:2;stroke-dasharray:5 4;pointer-events:none}
+.iref rect{fill:#f4f6f9;stroke:#6b7684}
+.iref text,.oref text{font:600 11.5px var(--mono);fill:#0b3d91}
+.iref.sand rect{fill:#d5f5d6;stroke:var(--s-true)}
+.iref.ukendt text,.oref.ukendt text{fill:var(--s-err)}
+.oref{cursor:pointer}
+.oref-krop{fill:#f4f6f9;stroke:#6b7684}
+.oref.sand .oref-krop{fill:#d5f5d6;stroke:var(--s-true)}
+.oref.valgt .oref-krop{stroke:var(--s-sel-line);stroke-width:2}
+.prop-felt textarea{font:.82rem/1.4 var(--mono);width:100%;padding:4px 6px;border:1px solid #9aa4b1;border-radius:3px;background:#fff;color:var(--s-fg);resize:vertical}
+pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:pre}
+.fbd-tekst{width:100%;font-size:.8rem}
+.fbd-tekst summary{cursor:pointer;color:var(--s-muted)}
+.fbd-tekst textarea{font:.8rem/1.4 var(--mono);width:100%;margin:6px 0 4px;padding:4px 6px;border:1px solid #9aa4b1;border-radius:3px;background:#fff;color:var(--s-fg);resize:vertical}
