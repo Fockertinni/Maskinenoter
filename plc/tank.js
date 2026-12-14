@@ -130,11 +130,11 @@
           <text x="${(T.x0 + T.x1) / 2}" y="${T.y0 + 30}" class="tank-pct" text-anchor="middle" data-pct>20 %</text>
           <text x="${(T.x0 + T.x1) / 2}" y="${T.y0 + 48}" class="tank-temp" text-anchor="middle" data-temp>20 °C</text>
           <!-- LSHH ved 95 % -->
-          <path d="M${T.x0} ${yAf(95)}h-14" class="instr-linje"/><circle cx="${T.x0 - 26}" cy="${yAf(95)}" r="12" class="instr" data-lshh/><text x="${T.x0 - 26}" y="${yAf(95) + 3}" class="instr-t" text-anchor="middle">LSHH</text>
+          <path d="M${T.x0} ${yAf(95)}h-14" class="instr-linje"/><circle cx="${T.x0 - 26}" cy="${yAf(95)}" r="12" class="instr-cirkel" data-lshh/><text x="${T.x0 - 26}" y="${yAf(95) + 3}" class="instr-t" text-anchor="middle">LSHH</text>
           <!-- LT1 og TT1 -->
-          <path d="M${T.x1 + 26} ${T.y0 + 20}h20" class="instr-linje"/><circle cx="${T.x1 + 60}" cy="${T.y0 + 20}" r="14" class="instr"/><text x="${T.x1 + 60}" y="${T.y0 + 18}" class="instr-t" text-anchor="middle">LT</text><text x="${T.x1 + 60}" y="${T.y0 + 27}" class="instr-t" text-anchor="middle">1</text>
+          <path d="M${T.x1 + 26} ${T.y0 + 20}h20" class="instr-linje"/><circle cx="${T.x1 + 60}" cy="${T.y0 + 20}" r="14" class="instr-cirkel"/><text x="${T.x1 + 60}" y="${T.y0 + 18}" class="instr-t" text-anchor="middle">LT</text><text x="${T.x1 + 60}" y="${T.y0 + 27}" class="instr-t" text-anchor="middle">1</text>
           <text x="${T.x1 + 80}" y="${T.y0 + 24}" class="mrk lille" data-lt-tekst></text>
-          <path d="M${T.x1} ${T.y1 - 40}h46" class="instr-linje"/><circle cx="${T.x1 + 60}" cy="${T.y1 - 40}" r="14" class="instr"/><text x="${T.x1 + 60}" y="${T.y1 - 42}" class="instr-t" text-anchor="middle">TT</text><text x="${T.x1 + 60}" y="${T.y1 - 33}" class="instr-t" text-anchor="middle">1</text>
+          <path d="M${T.x1} ${T.y1 - 40}h46" class="instr-linje"/><circle cx="${T.x1 + 60}" cy="${T.y1 - 40}" r="14" class="instr-cirkel"/><text x="${T.x1 + 60}" y="${T.y1 - 42}" class="instr-t" text-anchor="middle">TT</text><text x="${T.x1 + 60}" y="${T.y1 - 33}" class="instr-t" text-anchor="middle">1</text>
           <text x="${T.x1 + 80}" y="${T.y1 - 36}" class="mrk lille" data-tt-tekst></text>
           <!-- Forbrug (håndventil) og afløb V2 -->
           <path d="M${T.x1 - 30} ${T.y1}V246H492" class="roer" data-roer="v2"/>
