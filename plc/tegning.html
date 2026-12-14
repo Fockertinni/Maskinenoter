@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="../auth/vagt.js" data-bot="nej"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Tegneværktøj · funktionsdiagram og styrestrømsskema · PA1 · Maskinenoter</title>
+<link rel="stylesheet" href="../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
+<link rel="stylesheet" href="tegning.css">
+</head>
+<body>
+<header class="tg-top">
+  <a class="tilbage" href="../index.html#m5-pa1-plc">‹ PLC og Studio 5000</a>
+  <h1>Tegneværktøj <span>funktionsdiagram og styrestrømsskema</span></h1>
+  <a class="til-sim" href="index.html">PLC-simulator ›</a>
+</header>
+
+<div class="tg-bar">
+  <nav class="tg-faner" role="tablist" aria-label="Værktøj">
+    <button type="button" role="tab" data-fane="funk" id="fane-funk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4v-3h5v3h9M3 13h7v-3h4v3h7M3 20h2v-3h9v3h7"/></svg>
+      <span><b>Funktionsdiagram</b><small>steps, transitioner og signaler</small></span></button>
+    <button type="button" role="tab" data-fane="styr" id="fane-styr">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3.5h20M2 20.5h20M5 9h14v6H5zM8 3.5V9M16 15v5.5"/></svg>
+      <span><b>Styrestrømsskema</b><small>PLC, indgange og udgange</small></span></button>
+  </nav>
+  <div class="tg-projekt">
+    <label for="projekt-valg">Projekt</label>
+    <select id="projekt-valg"></select>
+    <button type="button" id="projekt-ny" title="Nyt tomt projekt">Nyt</button>
+    <button type="button" id="projekt-omdoeb" title="Omdøb projektet">Omdøb</button>
+    <button type="button" id="projekt-slet" title="Slet projektet">Slet</button>
+    <span class="skil"></span>
+    <button type="button" id="projekt-gem" title="Gem projektet som fil, så du kan dele det eller åbne det på en anden computer">Gem fil</button>
+    <button type="button" id="projekt-aabn" title="Åbn et projekt fra en fil">Åbn fil</button>
+    <input type="file" id="projekt-fil" accept=".json,application/json" hidden>
+  </div>
+</div>
+
+<main class="tg-grid">
+  <!-- ================= Funktionsdiagram: sidepanel ================= -->
+  <aside class="tg-side" data-side="funk">
+    <section class="kort">
+      <h2>Diagram</h2>
+      <div class="diagram-chips" id="diagram-chips"></div>
+      <label class="felt"><span>Titel</span><input id="funk-titel" placeholder="Fx Påfyldning af tank" autocomplete="off"></label>
+      <div class="knaprk">
+        <button type="button" id="funk-import" title="Hent indgange og udgange fra styrestrømsskemaet">⇩ Hent I/O fra styrestrømsskema</button>
+      </div>
+      <p class="lille" id="funk-import-info"></p>
+    </section>
+    <section class="kort">
+      <h2><i class="prik ind"></i>Indgange <small id="antal-ind"></small></h2>
+      <div class="liste" id="liste-ind"></div>
+      <button type="button" class="tilfoej" data-tilfoej="ind">+ Indgang</button>
+    </section>
+    <section class="kort">
+      <h2><i class="prik ud"></i>Udgange <small id="antal-ud"></small></h2>
+      <div class="liste" id="liste-ud"></div>
+      <button type="button" class="tilfoej" data-tilfoej="ud">+ Udgang</button>
+    </section>
+    <section class="kort">
+      <h2><i class="prik trin"></i>Steps og transitioner</h2>
+      <div class="liste trinliste" id="liste-trin"></div>
+      <button type="button" class="tilfoej" id="trin-tilfoej">+ Step</button>
+      <label class="tjek"><input type="checkbox" id="funk-retur"> Sidste transition går tilbage til Step0</label>
+      <div class="knaprk">
+        <button type="button" id="funk-fordel" title="Giv alle steps lige mange tidsfelter">Fordel felterne ligeligt</button>
+      </div>
+    </section>
+    <details class="vejledning">
+      <summary>Sådan tegner du</summary>
+      <ul>
+        <li>Klik i et felt på en signallinje for at sætte signalet høj (1) eller lav (0). Træk med musen for at male flere felter.</li>
+        <li>Dobbeltklik i et felt for at sætte hele steppet på den linje.</li>
+        <li>Hvert step har et antal tidsfelter. Transitionen er betingelsen for at gå videre til næste step, fx <code>S1</code> eller <code>B2·¬B3</code>.</li>
+        <li>Tegn styrestrømsskemaet først, og hent så indgange og udgange herover med ét klik.</li>
+        <li>Alt gemmes automatisk i din browser. Brug <b>Gem fil</b>, hvis du vil dele projektet.</li>
+      </ul>
+    </details>
+  </aside>
+
+  <!-- ================= Styrestrømsskema: sidepanel ================= -->
+  <aside class="tg-side" data-side="styr" hidden>
+    <section class="kort">
+      <h2>Moduler</h2>
+      <div class="liste" id="liste-moduler"></div>
+      <div class="knaprk tre">
+        <button type="button" data-modul="ind">+ Inputkort</button>
+        <button type="button" data-modul="ud">+ Outputkort</button>
+        <button type="button" data-modul="plc">+ PLC (ind + ud)</button>
+      </div>
+    </section>
+    <section class="kort" id="valgt-kort" hidden>
+      <h2>Valgt komponent <small id="valgt-adr"></small></h2>
+      <div id="valgt"></div>
+    </section>
+    <section class="kort">
+      <h2>Symboler</h2>
+      <p class="lille" id="palet-hjaelp">Vælg et symbol og klik på en ind- eller udgang i skemaet. Du kan også trække symbolet derhen.</p>
+      <div id="palet"></div>
+    </section>
+  </aside>
+
+  <!-- ================= Tegnefladen ================= -->
+  <section class="studio" aria-label="Tegneflade">
+    <div class="studio-titel">
+      <span class="vindue-navn" id="vindue-navn"></span>
+      <span class="zoom">
+        <button type="button" id="zoom-ud" title="Zoom ud">−</button>
+        <span id="zoom-tal">100 %</span>
+        <button type="button" id="zoom-ind" title="Zoom ind">+</button>
+      </span>
+    </div>
+    <div class="vaerktoej" role="toolbar" aria-label="Værktøjer">
+      <div class="vt-gruppe"><span class="vt-navn">Rediger</span>
+        <button type="button" id="vt-fortryd" title="Fortryd (Ctrl+Z)"><svg viewBox="0 0 30 18"><path d="M9 4L4 8l5 4M4 8h14q7 0 7 5"/></svg>Fortryd</button>
+        <button type="button" id="vt-gentag" title="Gentag (Ctrl+Y)"><svg viewBox="0 0 30 18"><path d="M21 4l5 4-5 4M26 8H12q-7 0-7 5"/></svg>Gentag</button>
+        <button type="button" id="vt-slet" data-kun="styr" title="Slet den valgte komponent (Delete)"><svg viewBox="0 0 30 18"><path d="M9 3l12 12M21 3L9 15"/></svg>Slet</button>
+        <button type="button" id="vt-ryd" data-kun="funk" title="Sæt alle signaler til 0"><svg viewBox="0 0 30 18"><path d="M2 13h6V5h8v8h12M4 16h22" /></svg>Ryd signaler</button>
+      </div>
+      <div class="vt-gruppe" data-kun="funk"><span class="vt-navn">Visning</span>
+        <button type="button" id="vt-gitter" aria-pressed="true" title="Vis eller skjul tidsgitteret"><svg viewBox="0 0 30 18"><path d="M3 2v14M9 2v14M15 2v14M21 2v14M27 2v14M1 6h28M1 12h28"/></svg>Gitter</button>
+      </div>
+      <div class="vt-gruppe"><span class="vt-navn">Del</span>
+        <button type="button" id="vt-billede" title="Vis tegningen som billede, som du kan hente eller kopiere"><svg viewBox="0 0 30 18"><rect x="4" y="2" width="22" height="14"/><path d="M4 14l7-6 5 4 3-2 7 5"/></svg>Vis billede</button>
+        <button type="button" id="vt-print" title="Udskriv tegningen"><svg viewBox="0 0 30 18"><path d="M8 7V2h14v5M8 13H4V7h22v6h-4M8 10h14v7H8z"/></svg>Udskriv</button>
+      </div>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="flade" id="flade" tabindex="0"></div>
+  </section>
+</main>
+
+<div class="billede-bag" id="billede-bag" hidden>
+  <div class="billede-vindue" role="dialog" aria-modal="true" aria-labelledby="billede-titel">
+    <div class="bv-top"><b id="billede-titel">Billede af tegningen</b><button type="button" id="billede-luk" aria-label="Luk">×</button></div>
+    <div class="bv-krop"><img id="billede-img" alt="Tegningen som billede"></div>
+    <div class="bv-knapper">
+      <a id="billede-png" class="hoved" download="tegning.png">Hent PNG</a>
+      <a id="billede-svg" download="tegning.svg">Hent SVG</a>
+      <button type="button" id="billede-kopier">Kopiér billede</button>
+      <span class="lille" id="billede-info"></span>
+    </div>
+  </div>
+</div>
+
+<script src="symboler.js"></script>
+<script src="tegning.js"></script>
+</body>
+</html>

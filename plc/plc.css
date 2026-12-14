@@ -13,6 +13,8 @@ button{font:inherit}
 .plc-top h1 span{font-size:.9rem;font-weight:500;color:var(--muted);margin-left:6px}
 .tilbage{color:var(--muted);text-decoration:none;font-size:.9rem}
 .tilbage:hover{color:var(--fg)}
+.til-tegning{margin-left:auto;color:var(--muted);text-decoration:none;font-size:.9rem}
+.til-tegning:hover{color:var(--fg)}
 
 /* Niveauer */
 .niveauer{display:flex;gap:8px;overflow-x:auto;padding:8px 20px 12px;scrollbar-width:thin}
