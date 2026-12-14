@@ -32,6 +32,16 @@
       if (t.adresse) this.adr.set(t.adresse.toLowerCase(), t);
       return t;
     }
+    // Nyt navn til et tag (I/O-tags beholder adressen, så anlægget stadig er koblet til)
+    omdoeb(t, ny) {
+      if (!t || !gyldigtNavn(ny)) return false;
+      const findes = this.map.get(ny.toLowerCase());
+      if (findes && findes !== t) return false;
+      this.map.delete(t.navn.toLowerCase());
+      t.navn = ny;
+      this.map.set(ny.toLowerCase(), t);
+      return true;
+    }
     slet(navn) {
       const t = this.find(navn);
       if (!t || t.fast) return false;
@@ -74,6 +84,9 @@
       this.io = io || [];
       this.tags = new Tags();
       for (const s of this.io) this.tags.opret(s.navn, "BOOL", { adresse: s.adresse, retning: s.retning, beskrivelse: s.tekst, fast: true });
+      // Anlæg og testcases kender I/O ved standardnavnet (fx Start_PB). Det slås op via adressen,
+      // så det virker, selvom brugeren har omdøbt tagget.
+      this.kanon = new Map(this.io.map(s => [s.navn.toLowerCase(), s.adresse]));
       this.rutiner = [];
       this.tid = 0;
       this.scans = 0;
@@ -82,6 +95,14 @@
       this.advarsler = [];
     }
     // Sæt brugerens tags (de faste I/O-tags røres ikke). Eksisterende værdier bevares, hvis typen er den samme.
+    ioTag(navn) { const a = this.kanon.get(String(navn).toLowerCase()); return a ? this.tags.find(a) : null; }
+    // alias: { "Local:1:I.Data.1": "S1_Start" } = brugerens egne navne til I/O
+    saetAlias(alias) {
+      for (const s of this.io) {
+        const t = this.tags.find(s.adresse), ønsket = (alias && alias[s.adresse]) || s.navn;
+        if (t.navn !== ønsket && !this.tags.omdoeb(t, ønsket)) this.tags.omdoeb(t, s.navn);
+      }
+    }
     saetTags(liste) {
       const ny = new Set();
       for (const d of liste || []) {
@@ -97,6 +118,7 @@
     }
     // Verificér og kompilér alle rutiner. Returnerer { fejl, advarsler }. Ved fejl kører de gamle rutiner ikke videre.
     indlaes(program) {
+      this.saetAlias(program.alias);
       this.saetTags(program.tags);
       const fejl = [], adv = [], kompileret = [];
       const ctx = { tags: this.tags, skrevet: new Map() };
@@ -117,8 +139,8 @@
       if (!fejl.length) this.rutiner = kompileret;
       return { fejl, advarsler: adv };
     }
-    saetInd(navn, v) { const t = this.tags.find(navn); if (t && t.retning === "ind") t.v = v ? 1 : 0; }
-    laesBit(navn) { const r = this.tags.ref(navn); return r.fejl ? 0 : this.tags.laes(r); }
+    saetInd(navn, v) { const t = this.ioTag(navn) || this.tags.find(navn); if (t && t.retning === "ind") t.v = v ? 1 : 0; }
+    laesBit(navn) { const io = this.ioTag(navn); if (io) return io.v; const r = this.tags.ref(navn); return r.fejl ? 0 : this.tags.laes(r); }
     // Én scan: læs input-billedet (sat udefra), kør alle rutiner i rækkefølge, udgangene ligger klar i tags.
     scan(dt) {
       this.tid += dt;
@@ -132,7 +154,7 @@
     }
     // Kør tiden frem i faste skridt (bruges af testcases)
     koerTid(ms, skridt = 10) { for (let t = 0; t < ms; t += skridt) this.scan(Math.min(skridt, ms - t)); }
-    udgange() { const u = {}; for (const s of this.io) if (s.retning === "ud") u[s.navn] = this.tags.find(s.navn).v; return u; }
+    udgange() { const u = {}; for (const s of this.io) if (s.retning === "ud") u[s.navn] = this.tags.find(s.adresse).v; return u; }
     nulstil() { this.tags.nulstil(); this.tid = 0; this.scans = 0; }
   }
 
