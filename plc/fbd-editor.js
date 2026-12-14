@@ -268,6 +268,7 @@
     }
 
     tegnProps() {
+      if (this.el.hidden) return;
       const v = this.valgt, P = this.props;
       if (v.type === "blok") {
         const b = this.kilde.blokke[v.i], d = BL[b.op];

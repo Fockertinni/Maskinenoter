@@ -52,7 +52,7 @@
   class Fejl extends Error { constructor(tekst, linje) { super(tekst); this.linje = linje; } }
   const vis = tk => tk.t === "eof" ? "slutningen af programmet" : `"${tk.raa || tk.v}"`;
 
-  function parse(src) {
+  function parse(src, o) {
     const tk = lex(src).filter(x => x.t !== "kom");
     let p = 0;
     const se = () => tk[p], naeste = () => tk[p++];
@@ -224,6 +224,13 @@
       throw new Fejl(`Forventede en værdi eller et tag, men fandt ${vis(x)}`, x.linje);
     }
 
+    // Kun et udtryk (bruges til transitioner i SFC)
+    if (o && o.udtryk) {
+      if (se().t === "eof") throw new Fejl("Mangler en betingelse", se().linje);
+      const e = udtryk();
+      if (se().t !== "eof") throw new Fejl(se().v === ";" ? "En betingelse skal ikke slutte med ;" : `Forstår ikke ${vis(se())} i betingelsen`, se().linje);
+      return e;
+    }
     const prog = [];
     while (se().t !== "eof") {
       const x = se();
@@ -256,7 +263,7 @@
   function kompilerTekst(tekst, ctx, o = {}) {
     const fejl = [], advarsler = [], tags = ctx.tags;
     let prog;
-    try { prog = parse(tekst); }
+    try { prog = parse(tekst, o); }
     catch (e) { if (!(e instanceof Fejl)) throw e; fejl.push({ linje: e.linje, tekst: e.message }); return { fejl, advarsler, koer: () => {} }; }
 
     const F = (linje, tekst) => { fejl.push({ linje, tekst }); };
@@ -399,6 +406,7 @@
       }
       return c => { for (const f of fs) { const r = f(c); if (r) return r; } };
     }
+    if (o.udtryk) { const f = bet(prog, "transitionen"); return { fejl, advarsler, koer: () => f(), prog }; }
     const koer = s(prog);
     if (!prog.some(x => x.k !== "tom") && !o.tomOk) advarsler.push({ tekst: "Rutinen er tom" });
     return { fejl, advarsler, koer: c => { koer(c); }, prog };
@@ -495,5 +503,7 @@
   const tom = () => ({ tekst: "" });
 
   PLC.sprog.st = { kompiler, nyeTags, mapRefs, ops, tom, navn: "Structured Text" };
-  PLC.st = { lex, parse, kompilerTekst, mapTekst, opsTekst, gaetTags, NOEGLEORD, FUNKTIONER, KALD };
+  // Typegæt for et udtryk (transition): pak det ind i en IF
+  const somProg = (e) => [{ k: "if", grene: [{ bet: e, krop: [] }], ellers: null, linje: e.linje }];
+  PLC.st = { somProg, lex, parse, kompilerTekst, mapTekst, opsTekst, gaetTags, NOEGLEORD, FUNKTIONER, KALD };
 })(typeof window !== "undefined" ? window : globalThis);

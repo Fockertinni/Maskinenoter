@@ -374,3 +374,41 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .skyder output{font:600 .78rem var(--mono);color:var(--fg);min-width:4.5em;text-align:right}
 .skyder input[type=range]{width:100%}
 .tank-knapper button{align-self:end;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+
+/* ---------- SFC ---------- */
+.sfc{background:#fff;background-image:radial-gradient(#e3e7ec 1px,transparent 1px);background-size:16px 16px}
+.sfc-ark{display:block}
+.sfc-boks{fill:#fff;stroke:#1b1f24;stroke-width:1.6}
+.sfc-init{fill:none;stroke:#1b1f24;stroke-width:1.2}
+.sfc-navn{font:700 13px var(--mono);fill:var(--s-fg)}
+.sfc-tid{font:10.5px var(--mono);fill:var(--s-muted)}
+.sfc-trin{cursor:pointer}
+.sfc-trin.aktiv .sfc-boks{fill:#c9f2cc;stroke:var(--s-true);stroke-width:2.4}
+.sfc-trin.aktiv .sfc-tid{fill:#0d6d14;font-weight:700}
+.sfc-trin.valgt .sfc-boks,.sfc-trin.valgt .sfc-akt{stroke:var(--s-sel-line);stroke-width:2.4}
+.sfc-trin.fejl .sfc-boks,.sfc-trin.fejl .sfc-akt{stroke:var(--s-err)}
+.sfc-linje{stroke:#1b1f24;stroke-width:1.5}
+.sfc-akt{fill:#fbfcfd;stroke:#1b1f24;stroke-width:1.2}
+.sfc-akt-skille{stroke:#1b1f24;stroke-width:1}
+.sfc-q{font:700 11px var(--mono);fill:#0b3fd6}
+.sfc-st{font:11.5px var(--mono);fill:var(--s-fg)}
+.sfc-tom{fill:#9aa4b1;font-style:italic}
+.sfc-tran{cursor:pointer}
+.sfc-tran-hit{fill:transparent}
+.sfc-tran.valgt .sfc-tran-hit{fill:var(--s-sel)}
+.sfc-bar{stroke:#1b1f24;stroke-width:3.5}
+.sfc-tran.fejl .sfc-bar{stroke:var(--s-err)}
+.sfc-tran.fejl .sfc-bet{fill:var(--s-err)}
+.sfc-bet{font:11.5px var(--mono);fill:var(--s-fg)}
+.sfc-hop{fill:#1b1f24}
+.sfc-hop-t{font:700 11px var(--mono);fill:#a35a00}
+.sfc-actions{width:100%;display:grid;gap:4px}
+.sfc-action{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;align-items:start}
+.sfc-action select{font:700 .8rem var(--mono);padding:3px;border:1px solid #9aa4b1;border-radius:3px;background:#fff;color:#0b3fd6}
+.sfc-action textarea{font:.82rem/1.4 var(--mono);padding:3px 6px;border:1px solid #9aa4b1;border-radius:3px;background:#fff;color:var(--s-fg);resize:vertical;min-height:26px}
+.sfc-action button{border:1px solid #c3cad3;background:#fff;border-radius:3px;cursor:pointer;color:var(--s-err);font-weight:700;padding:2px 8px}
+.sfc-ingen,.sfc-q-hjaelp{font-size:.76rem;color:var(--s-muted)}
+.sfc-q-hjaelp{width:100%}
+.sfc-check{color:var(--s-fg)}
+.sfc-bet-felt input{width:320px;max-width:60vw}
+.prop-felt select{font:.84rem var(--mono);padding:3px;border:1px solid #9aa4b1;border-radius:3px;background:#fff;color:var(--s-fg)}

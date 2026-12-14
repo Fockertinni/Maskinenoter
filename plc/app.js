@@ -88,6 +88,7 @@
   const EDITORER = {
     ladder: new PLC.LadderEditor({ el: $("#ladder"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
     fbd: new PLC.FbdEditor({ el: $("#fbd"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
+    sfc: new PLC.SfcEditor({ el: $("#sfc"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring, omdoeb: (g, n) => omdoeb(g, n) }),
     st: new PLC.StEditor({ el: $("#st"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
   };
   let editor = EDITORER.ladder;
@@ -159,7 +160,7 @@
   /* ---------- Fejlvindue (som Errors-vinduet i Studio 5000) ---------- */
   function tegnFejl(res) {
     const el = $("#fejlvindue");
-    const linje = (f, type) => `<li class="${type}"><b>${type === "fejl" ? "Fejl" : "Advarsel"}</b>${f.linje != null ? ` · Linje ${f.linje}` : f.rung != null ? ` · Rung ${f.rung}` : f.blok && !/^oref/.test(f.blok) ? ` · ${esc(String(f.blok).split(".")[0])}` : ""}: ${esc(f.tekst)}</li>`;
+    const linje = (f, type) => `<li class="${type}"><b>${type === "fejl" ? "Fejl" : "Advarsel"}</b>${f.linje != null ? ` · Linje ${f.linje}` : f.rung != null ? ` · Rung ${f.rung}` : f.blok && !/^(oref|tran)/.test(f.blok) ? ` · ${esc(String(f.blok).split(".")[0])}` : ""}: ${esc(f.tekst)}</li>`;
     const fault = ctrl.fault ? `<div class="fv-hoved fault"><b>Major fault:</b> ${esc(ctrl.fault)}. Controlleren er stoppet, og udgangene er slukket. Ret programmet og tryk "Ryd fejl og kør".</div>` : "";
     el.innerHTML = fault + (res.fejl.length || res.advarsler.length
       ? `<div class="fv-hoved">Verificering: ${res.fejl.length} fejl, ${res.advarsler.length} ${res.advarsler.length === 1 ? "advarsel" : "advarsler"}${res.fejl.length ? ". Ændringen hentes først ned i controlleren, når fejlene er rettet. Indtil da kører den sidste fejlfri version" : ""}</div><ul>${res.fejl.map(f => linje(f, "fejl")).join("")}${res.advarsler.map(f => linje(f, "adv")).join("")}</ul>`
@@ -223,7 +224,8 @@
       } else if (PLC.BLOK_UD && PLC.BLOK_UD[t.type]) {
         const ud = PLC.BLOK_UD[t.type];
         h = (ud.includes("ACC") ? `<span class="acc">${t.v.ACC} / ${t.v.PRE}</span> ` : "") + ud.filter(b => b !== "ACC").map(b => `<span class="flag${t.v[b] ? " til" : ""}">${b}</span>`).join("");
-      } else if (t.type === "REAL") h = `<span class="acc">${(Math.round(t.v * 100) / 100).toString().replace(".", ",")}</span>`;
+      } else if (t.type === "SFC_STEP") h = `<span class="flag${t.v.X ? " til" : ""}">X</span> <span class="acc">T ${Math.round(t.v.T)}</span>${t.v.PRE ? ` <span class="flag${t.v.DN ? " til" : ""}">DN</span>` : ""}`;
+      else if (t.type === "REAL") h = `<span class="acc">${(Math.round(t.v * 100) / 100).toString().replace(".", ",")}</span>`;
       else h = `<span class="acc">${t.v}</span>`;
       if (td.innerHTML !== h) td.innerHTML = h;
     }
@@ -339,6 +341,7 @@
     b.addEventListener("click", () => editor.indsaet(b.dataset.fbdOp));
   });
   $("#fbd-oref").addEventListener("click", () => editor.nyUdgang());
+  document.querySelectorAll("[data-sfc]").forEach(b => b.addEventListener("click", () => editor.indsaet(b.dataset.sfc)));
   document.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => editor.indsaet(b.dataset.st)));
   document.querySelectorAll("[data-fortryd]").forEach(b => b.addEventListener("click", () => editor.fortrydEn()));
   document.querySelectorAll("[data-gentag]").forEach(b => b.addEventListener("click", () => editor.gentagEn()));
@@ -455,6 +458,11 @@
       kilde: o => ({ rungs: o.loesning.map(([k, t]) => ({ kommentar: k, el: L.fraTekst(t) })) }),
       vis: o => `<ol start="0">${o.loesning.map(([k, t]) => `<li><span class="lk">${esc(k)}</span><code>${esc(t)}</code></li>`).join("")}</ol>`,
       note: "Rungs er skrevet som tekst, ligesom når du dobbeltklikker på en rung i Studio 5000.",
+    },
+    sfc: {
+      kilde: o => PLC.sfc.fraTekst(o.loesning),
+      vis: o => `<pre class="kode">${esc(o.loesning.trim())}</pre>`,
+      note: "Diagrammet er skrevet som tekst: STEP er et trin med dets actions under, og TRAN er en transition med sin betingelse. Du kan også indsætte teksten under \"Diagram som tekst\".",
     },
     st: {
       kilde: o => ({ tekst: o.loesning }),
