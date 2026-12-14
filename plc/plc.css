@@ -363,8 +363,8 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .tank-temp{font:600 12px var(--mono);fill:#ffd9b0;paint-order:stroke;stroke:#0d1114;stroke-width:3px}
 .skala{stroke:#7b8794;stroke-width:1.5}
 .skala-t{font:9px var(--mono);fill:#8994a0}
-.instr{fill:#20262c;stroke:#c3cad3;stroke-width:1.5}
-.instr.fejl{fill:#7a1712;stroke:#ff6b5e}
+.instr-cirkel{fill:#20262c;stroke:#c3cad3;stroke-width:1.5}
+.instr-cirkel.fejl{fill:#7a1712;stroke:#ff6b5e}
 .instr-t{font:700 7.5px var(--mono);fill:#dfe6ec}
 .instr-linje{stroke:#8994a0;stroke-width:1.5;stroke-dasharray:3 2}
 .mrk.lille{font-size:10px}
@@ -422,3 +422,5 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .loesning h4{margin:10px 0 4px;font-size:.9rem}
 .loesning h4 small{font-weight:500;color:var(--muted)}
 .fejl-note{border-left:3px solid #ff8a5c;background:rgba(255,138,92,.1);padding:6px 10px;border-radius:0 8px 8px 0;font-size:.9rem}
+.tagnavn{fill:#000}
+.alias{fill:#3a414a}
