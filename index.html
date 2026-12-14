@@ -467,6 +467,9 @@ const SEMESTRE = [
                tekst: "Træk en tilfældig af 10 øve-eksamensopgaver i samme form som eksamen 2024: én PLC-opgave på 4 timer, hver med sin egen case." },
       laeringsmaal: "https://www.teknikaqms.dk/showpage.php?pageid=485841",
       emner: [
+        { id: "simulator", navn: "PLC-simulator", ikon: "simulation",
+          intro: "Byg ladder-programmer i Studio 5000-stil og prøv dem af på et motoranlæg med transportbånd. Niveau 1 og 2: kontakter, selvhold, latch, one-shot, timere og tællere, med testcases til hver opgave.",
+          dele: { simulation: "plc/index.html" } },
         { id: "plc", navn: "PLC og Studio 5000", ikon: "plc",
           intro: "Om faget og eksamen, PC'en og den virtuelle maskine, hvad en PLC er, scan-cyklussen, emulatoren og Studio 5000.",
           dele: pa1("plc") },

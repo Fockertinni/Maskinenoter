@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="../auth/vagt.js" data-bot="nej"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>PLC-simulator · PA1 · Maskinenoter</title>
+<link rel="stylesheet" href="../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
+<link rel="stylesheet" href="plc.css">
+</head>
+<body>
+<header class="plc-top">
+  <a class="tilbage" href="../index.html#m5-pa1">‹ Procesanalyse og automation 1</a>
+  <h1>PLC-simulator <span>Ladder i Studio 5000-stil</span></h1>
+</header>
+
+<nav class="niveauer" id="niveauer" aria-label="Niveauer"></nav>
+
+<main class="plc-grid">
+  <aside class="opgave-kol">
+    <div id="niv-intro" class="niv-intro"></div>
+    <ol class="opgaveliste" id="opgaveliste"></ol>
+    <section class="opgave" id="opgave"></section>
+    <details class="vejledning">
+      <summary>Sådan bruger du simulatoren</summary>
+      <ul>
+        <li>Klik på et rungnummer for at vælge rungen. Klik så på en instruktion i værktøjslinjen, fx <b>XIC</b>, for at sætte den bagerst på rungen.</li>
+        <li>Er en instruktion valgt, sættes den nye ind lige efter den. Skriv tagget i feltet over ladderen. Et nyt navn bliver automatisk oprettet som tag.</li>
+        <li><b>Gren</b> lægger den valgte instruktion i en gren med et tomt ben under. Vælg det tomme ben (+) og sæt en instruktion ind. <b>Nyt ben</b> giver grenen et ben mere.</li>
+        <li>Du kan også skrive en hel rung som tekst, fx <code>[XIC(Start_PB),XIC(Motor_K1)]XIC(Stop_PB)OTE(Motor_K1);</code></li>
+        <li>Programmet kører hele tiden (Rem Run), og ændringer slår igennem med det samme. Grøn markering viser sande instruktioner, ligesom online i Studio 5000.</li>
+        <li>Tryk på knapperne i betjeningspanelet med musen. De er trykknapper, så de er kun inde, mens du holder.</li>
+        <li>Genveje: Delete sletter, Ctrl+Z fortryder, Ctrl+Y gentager, Alt+← / Alt+→ flytter en instruktion.</li>
+      </ul>
+    </details>
+  </aside>
+
+  <section class="studio" aria-label="Ladder-editor">
+    <div class="studio-titel">
+      <span class="vindue-navn">MainProgram · <b>MainRoutine</b> <small>(Ladder)</small></span>
+      <span id="ctrl-tilstand" class="tilstand run">Rem Run</span>
+      <button type="button" id="ctrl-skift">Skift til Program</button>
+      <button type="button" id="ctrl-genstart" title="Nulstil alle tags og anlægget">Genstart</button>
+    </div>
+    <div class="vaerktoej" id="vaerktoej" role="toolbar" aria-label="Instruktioner">
+      <div class="vt-gruppe"><span class="vt-navn">Rung</span>
+        <button type="button" id="vt-rung" title="Ny rung under den valgte"><svg viewBox="0 0 30 18"><path d="M2 1v16M28 1v16M2 9h26"/></svg>Rung</button>
+        <button type="button" id="vt-gren" title="Gren (BST): læg den valgte instruktion i en gren"><svg viewBox="0 0 30 18"><path d="M1 4h28M6 4v10h18V4"/></svg>Gren</button>
+        <button type="button" id="vt-ben" title="Nyt ben i grenen"><svg viewBox="0 0 30 18"><path d="M6 2v14M24 2v14M6 8h18M6 15h18"/></svg>Nyt ben</button>
+      </div>
+      <div class="vt-gruppe"><span class="vt-navn">Bit</span>
+        <button type="button" data-op="XIC"><svg viewBox="0 0 30 18"><path d="M1 9h10M19 9h10M11 2v14M19 2v14"/></svg>XIC</button>
+        <button type="button" data-op="XIO"><svg viewBox="0 0 30 18"><path d="M1 9h10M19 9h10M11 2v14M19 2v14M12 16l6-14"/></svg>XIO</button>
+        <button type="button" data-op="OTE"><svg viewBox="0 0 30 18"><path d="M1 9h8M21 9h8M11 2Q6 9 11 16M19 2Q24 9 19 16"/></svg>OTE</button>
+        <button type="button" data-op="OTL"><svg viewBox="0 0 30 18"><path d="M1 9h8M21 9h8M11 2Q6 9 11 16M19 2Q24 9 19 16M13.5 5v8h4"/></svg>OTL</button>
+        <button type="button" data-op="OTU"><svg viewBox="0 0 30 18"><path d="M1 9h8M21 9h8M11 2Q6 9 11 16M19 2Q24 9 19 16M13 5v5q2 4 4 0V5"/></svg>OTU</button>
+        <button type="button" data-op="ONS"><svg viewBox="0 0 30 18"><path d="M1 9h6M23 9h6M7 4h16v10H7z"/></svg>ONS</button>
+      </div>
+      <div class="vt-gruppe"><span class="vt-navn">Timer / Counter</span>
+        <button type="button" data-op="TON"><svg viewBox="0 0 30 18"><path d="M1 5h5M24 5h5M6 1h18v16H6z"/></svg>TON</button>
+        <button type="button" data-op="TOF"><svg viewBox="0 0 30 18"><path d="M1 5h5M24 5h5M6 1h18v16H6z"/></svg>TOF</button>
+        <button type="button" data-op="RTO"><svg viewBox="0 0 30 18"><path d="M1 5h5M24 5h5M6 1h18v16H6z"/></svg>RTO</button>
+        <button type="button" data-op="CTU"><svg viewBox="0 0 30 18"><path d="M1 5h5M24 5h5M6 1h18v16H6z"/></svg>CTU</button>
+        <button type="button" data-op="CTD"><svg viewBox="0 0 30 18"><path d="M1 5h5M24 5h5M6 1h18v16H6z"/></svg>CTD</button>
+        <button type="button" data-op="RES"><svg viewBox="0 0 30 18"><path d="M1 9h5M24 9h5M9 2Q3 9 9 16M21 2Q27 9 21 16"/></svg>RES</button>
+      </div>
+      <div class="vt-gruppe"><span class="vt-navn">Rediger</span>
+        <button type="button" id="vt-fortryd" title="Fortryd (Ctrl+Z)"><svg viewBox="0 0 30 18"><path d="M9 4L4 8l5 4M4 8h14q7 0 7 5"/></svg>Fortryd</button>
+        <button type="button" id="vt-gentag" title="Gentag (Ctrl+Y)"><svg viewBox="0 0 30 18"><path d="M21 4l5 4-5 4M26 8H12q-7 0-7 5"/></svg>Gentag</button>
+      </div>
+    </div>
+    <div class="egenskaber" id="egenskaber"></div>
+    <div class="ladder" id="ladder" tabindex="0" aria-label="Ladder-diagram"></div>
+    <div class="fejlvindue" id="fejlvindue" aria-live="polite"></div>
+    <div class="tags-vindue">
+      <div class="tv-hoved"><b>Controller Tags</b>
+        <form id="nyt-tag" class="nyt-tag">
+          <input id="nyt-tag-navn" placeholder="Nyt tag" autocomplete="off" spellcheck="false" aria-label="Navn på nyt tag">
+          <select id="nyt-tag-type" aria-label="Datatype"><option>BOOL</option><option>TIMER</option><option>COUNTER</option><option>DINT</option></select>
+          <button type="submit">Opret</button>
+        </form>
+      </div>
+      <div class="nyt-tag-fejl" id="nyt-tag-fejl" aria-live="polite"></div>
+      <div class="tagtabel" id="tagtabel"></div>
+    </div>
+  </section>
+
+  <section class="anlaeg-kol" aria-label="Anlæg">
+    <h2 class="anlaeg-titel">Motoranlæg <span>transportbånd med M1</span></h2>
+    <div id="anlaeg" class="anlaeg"></div>
+  </section>
+</main>
+<div id="datalister" hidden></div>
+
+<script src="kerne.js"></script>
+<script src="ladder.js"></script>
+<script src="niveauer.js"></script>
+<script src="anlaeg.js"></script>
+<script src="editor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
