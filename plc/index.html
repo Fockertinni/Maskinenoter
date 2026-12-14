@@ -90,10 +90,23 @@
         <button type="button" data-gentag title="Gentag (Ctrl+Y)"><svg viewBox="0 0 30 18"><path d="M21 4l5 4-5 4M26 8H12q-7 0-7 5"/></svg>Gentag</button>
       </div>
     </div>
+    <div class="vaerktoej" id="vaerktoej-sfc" data-vaerktoej="sfc" role="toolbar" aria-label="SFC" hidden>
+      <div class="vt-gruppe"><span class="vt-navn">Diagram</span>
+        <button type="button" data-sfc="trin" title="Nyt trin under det valgte"><svg viewBox="0 0 30 18"><rect x="8" y="2" width="14" height="10"/><path d="M15 12v6"/></svg>Trin</button>
+        <button type="button" data-sfc="gren" title="Selektiv gren: en transition mere fra det valgte trin"><svg viewBox="0 0 30 18"><path d="M8 2v4M8 6h14M8 6v12M22 6v12M4 12h8M18 12h8"/></svg>Gren</button>
+        <button type="button" data-sfc="action" title="Ny N-action på det valgte trin"><svg viewBox="0 0 30 18"><rect x="2" y="4" width="26" height="10"/><path d="M8 4v10"/></svg>Action</button>
+        <button type="button" data-sfc="slet" title="Slet det valgte (Delete)"><svg viewBox="0 0 30 18"><path d="M9 3l12 12M21 3L9 15"/></svg>Slet</button>
+      </div>
+      <div class="vt-gruppe"><span class="vt-navn">Rediger</span>
+        <button type="button" data-fortryd title="Fortryd (Ctrl+Z)"><svg viewBox="0 0 30 18"><path d="M9 4L4 8l5 4M4 8h14q7 0 7 5"/></svg>Fortryd</button>
+        <button type="button" data-gentag title="Gentag (Ctrl+Y)"><svg viewBox="0 0 30 18"><path d="M21 4l5 4-5 4M26 8H12q-7 0-7 5"/></svg>Gentag</button>
+      </div>
+    </div>
     <div class="egenskaber" id="egenskaber"></div>
     <div class="ladder" id="ladder" tabindex="0" aria-label="Ladder-diagram"></div>
     <div class="ladder fbd" id="fbd" tabindex="0" aria-label="Function Block-diagram" hidden></div>
     <div class="ladder st" id="st" hidden></div>
+    <div class="ladder sfc" id="sfc" tabindex="0" aria-label="Sequential Function Chart" hidden></div>
     <div class="fejlvindue" id="fejlvindue" aria-live="polite"></div>
     <div class="tags-vindue">
       <div class="tv-hoved"><b>Controller Tags</b>
@@ -120,12 +133,14 @@
 <script src="blokke.js"></script>
 <script src="fbd.js"></script>
 <script src="st.js"></script>
+<script src="sfc.js"></script>
 <script src="niveauer.js"></script>
 <script src="anlaeg.js"></script>
 <script src="tank.js"></script>
 <script src="editor.js"></script>
 <script src="fbd-editor.js"></script>
 <script src="st-editor.js"></script>
+<script src="sfc-editor.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

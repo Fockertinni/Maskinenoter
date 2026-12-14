@@ -124,7 +124,7 @@
         this.ta.value = this.kilde.tekst;
         try { this.ta.selectionStart = this.ta.selectionEnd = Math.min(p, this.ta.value.length); } catch (e) {}
       }
-      if (this.props) this.props.innerHTML = `<div class="st-tip">Skriv dit program i ST herunder. Nye navn oprettes som tags, og typen gættes ud fra brugen (fx bliver <code>SP := 60.0;</code> en REAL). Værdierne til højre viser live, hvad tagsene i hver linje er.</div>`;
+      if (this.props && !this.el.hidden) this.props.innerHTML = `<div class="st-tip">Skriv dit program i ST herunder. Nye navn oprettes som tags, og typen gættes ud fra brugen (fx bliver <code>SP := 60.0;</code> en REAL). Værdierne til højre viser live, hvad tagsene i hver linje er.</div>`;
       this.tegnHl();
     }
     tegnHl() {

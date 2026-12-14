@@ -527,6 +527,7 @@
 
     /* ---------- Egenskabslinje ---------- */
     tegnProps() {
+      if (this.el.hidden) return;   // en skjult editor må ikke overskrive egenskabsfeltet
       const v = this.valgt, P = this.props;
       if (v.type === "el") {
         const el = this.hent(v.r, v.p);
