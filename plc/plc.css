@@ -194,7 +194,7 @@ code{font:.85em/1.4 var(--mono);background:#0d1b28;border:1px solid var(--line);
 .anlaeg-titel{margin:0 0 8px;font-size:1.05rem}
 .anlaeg-titel span{font-weight:500;color:var(--muted);font-size:.85rem;margin-left:4px}
 .anlaeg{display:grid;gap:10px}
-.rack{display:flex;gap:4px;padding:6px;background:#1a1f24;border:1px solid #2f3843;border-radius:8px;overflow-x:auto}
+.rack{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:#1a1f24;border:1px solid #2f3843;border-radius:8px;overflow-x:auto}
 .rack-mod{flex:1 1 auto;background:#2b323a;border:1px solid #3c4652;border-radius:4px;padding:4px 6px;font-size:.66rem;color:#b9c3cd;min-width:0}
 .rack-mod b{display:block;font-size:.66rem;letter-spacing:.04em;color:#dfe6ec;margin-bottom:3px;white-space:nowrap}
 .rack-mod.cpu{flex:0 0 auto;display:flex;flex-direction:column;gap:2px}
@@ -313,3 +313,64 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .opgave-kol.igang{display:flex;flex-direction:column}
 .opgave-kol.igang .opgave{order:-1}
 @media (max-width:1350px) and (min-width:901px){.opgave-kol.igang{display:grid}}
+
+/* ---------- Structured Text-editor ---------- */
+#vaerktoej-st button{font:600 .74rem/1 var(--mono);padding:6px 7px;min-width:0}
+.st-tip{font-size:.8rem;color:var(--s-muted);line-height:1.35}
+.st-tip code{font:.78rem var(--mono);background:#e6eaf0;padding:0 3px;border-radius:3px;color:var(--s-fg)}
+.ladder.st{padding:0}
+.st-ed{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(120px,32%);min-height:260px;font:13px/20px var(--mono)}
+.st-gutter{background:#eef1f5;border-right:1px solid #d5dae2;padding:8px 0;text-align:right;color:#8a94a0;user-select:none}
+.st-gutter span{display:block;padding:0 8px 0 10px;height:20px}
+.st-gutter span.fejl{background:#fbd6d3;color:var(--s-err);font-weight:700;cursor:help}
+.st-omr{position:relative;overflow-x:auto;overflow-y:hidden}
+.st-hl,.st-tekst{margin:0;padding:8px 10px;font:inherit;white-space:pre;tab-size:2;letter-spacing:0;border:0;box-sizing:border-box;min-width:100%}
+.st-hl{position:absolute;inset:0 auto auto 0;pointer-events:none;color:var(--s-fg)}
+.st-tekst{position:relative;display:block;resize:none;background:transparent;color:transparent;caret-color:#111;outline:none;overflow:hidden}
+.st-tekst::selection{background:rgba(29,106,229,.25);color:transparent}
+.st-fejllinje{background:#fde3e1;text-decoration:underline wavy var(--s-err);text-decoration-skip-ink:none}
+.k-kw{color:#0b3fd6;font-weight:700}.k-op{color:#0b3fd6}.k-kom{color:#2b8a3e;font-style:italic}.k-tal{color:#a3369c}.k-fb{color:#a35a00;font-weight:700}.k-fejl{color:var(--s-err);background:#fde3e1}
+.st-live{border-left:1px solid #e1e5ea;background:#fafbfc;padding:8px 6px;overflow:hidden;color:#5b6470;font-size:11px}
+.st-live div{height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:6px;align-items:center}
+.st-live .lv{display:inline-flex;gap:3px;align-items:center;background:#eef1f5;border-radius:3px;padding:0 4px;line-height:16px}
+.st-live .lv i{font-style:normal;color:#8a94a0;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.st-live .lv.til{background:#d7f5d9;color:#0d6d14}
+@media (max-width:700px){.st-ed{grid-template-columns:auto minmax(0,1fr)}.st-live{display:none}}
+.tagtabel select{font:.78rem var(--mono);padding:1px 2px;border:1px solid #c3cad3;border-radius:3px;background:#fff;color:var(--s-fg)}
+.fv-hoved.fault{background:#fbd6d3;color:#8d1510}
+
+/* ---------- Tankanlægget ---------- */
+.analog{display:inline-flex;flex-direction:column;align-items:flex-start;font:600 .62rem var(--mono);color:#8994a0;background:#1f252b;border-radius:3px;padding:1px 4px;min-width:52px}
+.analog b{color:#7fd3ff;font-size:.72rem}
+.tank{width:100%;height:auto;display:block}
+.roer{fill:none;stroke:#7b8794;stroke-width:6;stroke-linejoin:round}
+.roer.flyder{stroke:#3d8fd1;stroke-dasharray:8 6;animation:flyd .6s linear infinite}
+@keyframes flyd{to{stroke-dashoffset:-14}}
+.pumpe{fill:#2b323a;stroke:#9aa4b1;stroke-width:2}
+.pumpe-pil{fill:none;stroke:#9aa4b1;stroke-width:2}
+[data-pumpe].til .pumpe{fill:#1f6e2c;stroke:#5fe07a}
+[data-pumpe].til .pumpe-pil{stroke:#5fe07a}
+.ventil{fill:#2b323a;stroke:#9aa4b1;stroke-width:2}
+.ventil.aaben{fill:#1f5f8f;stroke:#7fd3ff}
+.aktuator{stroke:#9aa4b1;stroke-width:2;fill:none}
+.aktuator-hus,.spole{fill:#2b323a;stroke:#9aa4b1;stroke-width:1.5}
+.spole.til{fill:#c9a400;stroke:#ffd23e}
+.tank-krop{fill:#151a1f}
+.tank-kant{fill:none;stroke:#9aa4b1;stroke-width:3}
+.varme{fill:none;stroke:#5b6470;stroke-width:3;stroke-linejoin:round}
+.varme.til{stroke:#ff5a3c;filter:drop-shadow(0 0 4px #ff5a3c)}
+.tank-pct{font:700 18px var(--sans);fill:#fff;paint-order:stroke;stroke:#0d1114;stroke-width:3px}
+.tank-temp{font:600 12px var(--mono);fill:#ffd9b0;paint-order:stroke;stroke:#0d1114;stroke-width:3px}
+.skala{stroke:#7b8794;stroke-width:1.5}
+.skala-t{font:9px var(--mono);fill:#8994a0}
+.instr{fill:#20262c;stroke:#c3cad3;stroke-width:1.5}
+.instr.fejl{fill:#7a1712;stroke:#ff6b5e}
+.instr-t{font:700 7.5px var(--mono);fill:#dfe6ec}
+.instr-linje{stroke:#8994a0;stroke-width:1.5;stroke-dasharray:3 2}
+.mrk.lille{font-size:10px}
+.tank-knapper{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 12px;padding:6px 4px 2px;font-size:.8rem;color:var(--muted)}
+.skyder{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.skyder span{grid-column:1/-1;display:flex;gap:5px;align-items:center}
+.skyder output{font:600 .78rem var(--mono);color:var(--fg);min-width:4.5em;text-align:right}
+.skyder input[type=range]{width:100%}
+.tank-knapper button{align-self:end;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
