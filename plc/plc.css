@@ -309,3 +309,7 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .fbd-tekst{width:100%;font-size:.8rem}
 .fbd-tekst summary{cursor:pointer;color:var(--s-muted)}
 .fbd-tekst textarea{font:.8rem/1.4 var(--mono);width:100%;margin:6px 0 4px;padding:4px 6px;border:1px solid #9aa4b1;border-radius:3px;background:#fff;color:var(--s-fg);resize:vertical}
+/* Mens en opgave ikke er klaret, står opgaveteksten øverst og listen under. Når den er klaret, kommer listen tilbage øverst */
+.opgave-kol.igang{display:flex;flex-direction:column}
+.opgave-kol.igang .opgave{order:-1}
+@media (max-width:1350px) and (min-width:901px){.opgave-kol.igang{display:grid}}

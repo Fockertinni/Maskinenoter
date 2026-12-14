@@ -329,6 +329,7 @@
     visOpgave((op.find(o => !gemt.klaret[o.id]) || op[0]).id);
   });
   function tegnListe() {
+    placerOpgave();
     const niv = N.NIVEAUER.find(n => n.n === aktiv.niveau);
     $("#niv-intro").innerHTML = `<h2>Niveau ${niv.n} · ${esc(niv.navn)}</h2><p>${esc(niv.intro)}</p>`;
     $("#opgaveliste").innerHTML = N.OPGAVER.filter(o => o.niveau === aktiv.niveau).map(o =>
@@ -410,6 +411,8 @@
     if (fraServer) tegnTags();
   }
 
+  // Opgaven øverst, mens man arbejder på den. Listen øverst igen, når den er klaret
+  function placerOpgave() { document.querySelector(".opgave-kol").classList.toggle("igang", !gemt.klaret[aktiv.id]); }
   const startValg = () => editor === EDITORER.ladder ? { type: "rung", r: 0 } : { type: "ingen" };
   const LOESNING = {
     ladder: {
