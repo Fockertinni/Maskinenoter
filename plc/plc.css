@@ -267,3 +267,9 @@ code{font:.85em/1.4 var(--mono);background:#0d1b28;border:1px solid var(--line);
 .tn-input{font:600 .8rem var(--mono);width:150px;padding:1px 4px;border:1px solid var(--s-sel-line);border-radius:3px;color:var(--s-fg);background:#fff}
 .tagtabel .std{display:block;font-size:.68rem;color:var(--s-muted);font-weight:400}
 .io-tabel .std{display:block;font-size:.7rem;color:var(--muted)}
+/* Træk og slip */
+.instr,.gren-hit,.rung-nr{touch-action:none}
+.traek-spoegelse{position:fixed;z-index:2000;pointer-events:none;padding:3px 9px;border-radius:4px;background:#1d6ae5;color:#fff;font:600 12px var(--mono);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#traek-maal{position:fixed;z-index:1999;pointer-events:none;background:#1d6ae5;border-radius:2px}
+#traek-maal.felt{background:rgba(29,106,229,.18);border:2px solid #1d6ae5}
+body.traekker,body.traekker *{cursor:grabbing!important;user-select:none!important}

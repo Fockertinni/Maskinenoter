@@ -274,7 +274,9 @@
   document.querySelectorAll("#vaerktoej [data-op]").forEach(b => {
     const d = L.INSTR[b.dataset.op];
     if (d) b.title = `${b.dataset.op} · ${d.navn}\n${d.dansk}`;
-    b.addEventListener("click", () => editor.indsaet(b.dataset.op));
+    b.addEventListener("click", () => { if (!editor.netTrukket) editor.indsaet(b.dataset.op); });
+    // Træk en instruktion fra værktøjslinjen direkte ind på en rung
+    b.addEventListener("pointerdown", e => { if (e.button === 0) editor.startTraek(e, { type: "ny", op: b.dataset.op, navn: b.dataset.op }); });
   });
   $("#vt-rung").addEventListener("click", () => editor.nyRung(editor.valgt ? editor.valgt.r : null));
   $("#vt-gren").addEventListener("click", () => editor.gren());

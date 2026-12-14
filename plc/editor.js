@@ -33,7 +33,19 @@
       this.valgt = { type: "rung", r: 0 };
       this.fortryd = []; this.gentag = [];
       this.fejl = [];
-      this.el.addEventListener("click", e => this.klik(e));
+      this.el.addEventListener("click", e => { if (this.netTrukket) { this.netTrukket = false; return; } this.klik(e); });
+      // Træk og slip: instruktioner, grene og rungs kan flyttes med musen
+      this.el.addEventListener("pointerdown", e => {
+        if (e.button !== 0) return;
+        const g = e.target.closest("[data-p],[data-rung]");
+        if (!g) return;
+        const r = +g.closest("[data-r]").dataset.r;
+        if (g.dataset.p != null) {
+          const p = g.dataset.p.split(",").filter(x => x !== "").map(Number);
+          const el = this.hent(r, p);
+          if (el) this.startTraek(e, { type: "el", el, navn: el.op === "BR" ? "Gren" : el.op + (el.a && el.a[0] ? " " + el.a[0] : "") });
+        } else this.startTraek(e, { type: "rung", r, navn: "Rung " + r });
+      });
       this.el.addEventListener("dblclick", e => { const g = e.target.closest("[data-p]"); if (g) { this.klik(e); const f = this.props.querySelector("input[data-arg]"); if (f) { f.focus(); f.select(); } } });
       this.ro = new ResizeObserver(() => { const w = this.el.clientWidth; if (Math.abs(w - (this.sidstW || 0)) > 4) { this.sidstW = w; this.tegn(); } });
       this.ro.observe(this.el);
@@ -69,9 +81,7 @@
     indsaet(op) {
       const d = I[op];
       if (!d) return;
-      const ny = { op, a: d.args.map(a => a.t === "tal" ? "0" : "") };
-      if (op === "TON" || op === "TOF" || op === "RTO") ny.a[1] = "1000";
-      if (op === "CTU" || op === "CTD") ny.a[1] = "5";
+      const ny = this.nyInstr(op);
       const v = this.valgt;
       this.gem();
       let s, i;
@@ -201,6 +211,150 @@
       if (e.key === "ArrowLeft" && e.altKey) { this.flyt(-1); return true; }
       if (e.key === "ArrowRight" && e.altKey) { this.flyt(1); return true; }
       return false;
+    }
+
+    /* ---------- Træk og slip ----------
+       hvad: { type: "el", el } (flyt), { type: "ny", op } (fra værktøjslinjen) eller { type: "rung", r } */
+    startTraek(e, hvad) {
+      const x0 = e.clientX, y0 = e.clientY;
+      let i_gang = false, spoegelse = null, mål = null;
+      const flyt = ev => {
+        if (!i_gang) {
+          if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return;
+          i_gang = true;
+          spoegelse = document.createElement("div");
+          spoegelse.className = "traek-spoegelse";
+          spoegelse.textContent = hvad.navn;
+          document.body.appendChild(spoegelse);
+          document.body.classList.add("traekker");
+        }
+        ev.preventDefault();
+        spoegelse.style.left = ev.clientX + 12 + "px";
+        spoegelse.style.top = ev.clientY + 8 + "px";
+        mål = this.findMål(ev.clientX, ev.clientY, hvad);
+        this.visMål(mål);
+        // Rul ladderen, når man trækker mod kanten
+        const b = this.el.getBoundingClientRect();
+        if (ev.clientY > b.bottom - 30) this.el.scrollTop += 12; else if (ev.clientY < b.top + 30 && ev.clientY > b.top - 40) this.el.scrollTop -= 12;
+      };
+      const slut = ev => {
+        removeEventListener("pointermove", flyt);
+        removeEventListener("pointerup", slut);
+        removeEventListener("pointercancel", afbryd);
+        if (!i_gang) return;
+        spoegelse.remove(); document.body.classList.remove("traekker"); this.visMål(null);
+        this.netTrukket = true; setTimeout(() => { this.netTrukket = false; }, 0);
+        if (mål) this.slip(hvad, mål);
+      };
+      const afbryd = () => { mål = null; slut(); };
+      addEventListener("pointermove", flyt);
+      addEventListener("pointerup", slut);
+      addEventListener("pointercancel", afbryd);
+    }
+    findMål(x, y, hvad) {
+      const b = this.el.getBoundingClientRect();
+      if (x < b.left || x > b.right || y < b.top || y > b.bottom) return null;
+      const under = document.elementFromPoint(x, y);
+      const rungEl = under && under.closest("[data-r]");
+      if (hvad.type === "rung") {
+        const alle = [...this.el.querySelectorAll("[data-r]")];
+        let før = alle.length;
+        for (const [i, d] of alle.entries()) { const rb = d.getBoundingClientRect(); if (y < rb.top + rb.height / 2) { før = i; break; } }
+        return { type: "rung", før };
+      }
+      if (!rungEl) return null;
+      const r = +rungEl.dataset.r;
+      const slot = under.closest("[data-s]");
+      if (slot) return { type: "slot", r, p: slot.dataset.s.split(",").filter(x => x !== "").map(Number), node: slot };
+      const g = under.closest("[data-p]");
+      if (g) {
+        const p = g.dataset.p.split(",").filter(x => x !== "").map(Number);
+        const gb = g.getBoundingClientRect();
+        const efter = x > gb.left + gb.width / 2;
+        return { type: "ved", r, p: p.slice(0, -1).concat(p[p.length - 1] + (efter ? 1 : 0)), node: g, efter };
+      }
+      return { type: "ende", r, node: rungEl };
+    }
+    visMål(m) {
+      let st = document.getElementById("traek-maal");
+      if (!m) { if (st) st.remove(); return; }
+      if (!st) { st = document.createElement("div"); st.id = "traek-maal"; document.body.appendChild(st); }
+      const lb = this.el.getBoundingClientRect();
+      let x, y, w, h;
+      if (m.type === "rung") {
+        const alle = [...this.el.querySelectorAll("[data-r]")];
+        const ref = alle[m.før] || this.el.querySelector(".rung-slut");
+        const rb = ref.getBoundingClientRect();
+        x = lb.left; y = rb.top - 2; w = lb.width; h = 4;
+      } else if (m.type === "ved") {
+        const gb = m.node.getBoundingClientRect();
+        x = (m.efter ? gb.right : gb.left) - 2; y = gb.top + 4; w = 4; h = gb.height - 8;
+      } else {
+        const gb = m.node.getBoundingClientRect();
+        if (m.type === "ende") { x = gb.right - 30; y = gb.top + 8; w = 4; h = Math.min(gb.height - 16, 60); }
+        else { x = gb.left; y = gb.top + 6; w = gb.width; h = gb.height - 12; }
+      }
+      Object.assign(st.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+      st.className = m.type === "slot" ? "felt" : "";
+    }
+    indeholder(el, serie) {   // ligger serien inde i grenen el?
+      if (!el || el.op !== "BR") return false;
+      return el.ben.some(b => b === serie || b.some(x => this.indeholder(x, serie)));
+    }
+    findSti(el) {
+      const søg = (s, sti) => {
+        for (let i = 0; i < s.length; i++) {
+          if (s[i] === el) return sti.concat(i);
+          if (s[i].op === "BR") for (let b = 0; b < s[i].ben.length; b++) { const f = søg(s[i].ben[b], sti.concat(i, b)); if (f) return f; }
+        }
+        return null;
+      };
+      for (let r = 0; r < this.kilde.rungs.length; r++) { const p = søg(this.kilde.rungs[r].el, []); if (p) return { r, p }; }
+      return null;
+    }
+    slip(hvad, m) {
+      if (hvad.type === "rung") {
+        const rs = this.kilde.rungs;
+        let til = m.før;
+        if (til === hvad.r || til === hvad.r + 1) return;
+        this.gem();
+        const [rung] = rs.splice(hvad.r, 1);
+        if (til > hvad.r) til--;
+        rs.splice(til, 0, rung);
+        this.valgt = { type: "rung", r: til };
+        return this.aendret();
+      }
+      let serie, idx;
+      if (m.type === "slot") { serie = this.serie(m.r, m.p); idx = serie ? serie.length : 0; }
+      else if (m.type === "ved") { serie = this.serie(m.r, m.p.slice(0, -1)); idx = m.p[m.p.length - 1]; }
+      else { serie = this.kilde.rungs[m.r].el; idx = serie.length; }
+      if (!serie) return;
+      let el;
+      if (hvad.type === "ny") {
+        this.gem();
+        el = this.nyInstr(hvad.op);
+      } else {
+        el = hvad.el;
+        if (this.indeholder(el, serie)) return;               // en gren kan ikke flyttes ind i sig selv
+        const fra = this.findSti(el);
+        if (!fra) return;
+        const fraSerie = this.serie(fra.r, fra.p.slice(0, -1)), fraIdx = fra.p[fra.p.length - 1];
+        if (fraSerie === serie && (idx === fraIdx || idx === fraIdx + 1)) return;   // samme plads
+        this.gem();
+        fraSerie.splice(fraIdx, 1);
+        if (fraSerie === serie && idx > fraIdx) idx--;
+      }
+      serie.splice(idx, 0, el);
+      const ny = this.findSti(el);
+      this.valgt = ny ? { type: "el", r: ny.r, p: ny.p } : this.valgt;
+      this.aendret();
+    }
+    nyInstr(op) {
+      const d = I[op];
+      const ny = { op, a: d.args.map(a => a.t === "tal" ? "0" : "") };
+      if (op === "TON" || op === "TOF" || op === "RTO") ny.a[1] = "1000";
+      if (op === "CTU" || op === "CTD") ny.a[1] = "5";
+      return ny;
     }
 
     /* ---------- Klik ---------- */
