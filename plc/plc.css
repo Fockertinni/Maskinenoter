@@ -262,3 +262,8 @@ code{font:.85em/1.4 var(--mono);background:#0d1b28;border:1px solid var(--line);
 .advarsel{padding:8px 11px;border-radius:8px;background:rgba(240,122,112,.12);border:1px solid rgba(240,122,112,.5);color:#ffd0cb;font-size:.85rem}
 .traad,.gren-lod,.skinne,.instr .sym,.boks-ramme,.boks-op,.boks-titel,.boks-felt,.boks-vaerdi,.boks-streg,.bit-oval,.bit-navn{pointer-events:none}
 .tagtabel .tv{white-space:nowrap}
+.tn-knap{border:none;background:none;padding:0;font:inherit;color:inherit;cursor:text;text-align:left;border-bottom:1px dashed transparent}
+.tn-knap:hover{border-bottom-color:#0b3d91}
+.tn-input{font:600 .8rem var(--mono);width:150px;padding:1px 4px;border:1px solid var(--s-sel-line);border-radius:3px;color:var(--s-fg);background:#fff}
+.tagtabel .std{display:block;font-size:.68rem;color:var(--s-muted);font-weight:400}
+.io-tabel .std{display:block;font-size:.7rem;color:var(--muted)}

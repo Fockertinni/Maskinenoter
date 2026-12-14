@@ -14,10 +14,10 @@
   const gemLokalt = () => { try { localStorage.setItem(NOEGLE, JSON.stringify(gemt)); } catch (e) {} };
 
   // Program <-> kompakt lagring (neutral text pr. rung)
-  const tilLager = p => ({ tags: p.tags, rungs: p.rutiner[0].kilde.rungs.map(r => ({ k: r.kommentar || "", t: L.rungTekst(r) })) });
+  const tilLager = p => ({ tags: p.tags, alias: p.alias || {}, rungs: p.rutiner[0].kilde.rungs.map(r => ({ k: r.kommentar || "", t: L.rungTekst(r) })) });
   function fraLager(l) {
     const rungs = ((l && l.rungs) || []).map(r => { let el = []; try { el = L.fraTekst(r.t); } catch (e) {} return { kommentar: r.k || "", el }; });
-    return { tags: (l && l.tags) || [], rutiner: [{ navn: "MainRoutine", sprog: "ladder", kilde: { rungs: rungs.length ? rungs : [{ kommentar: "", el: [] }] } }] };
+    return { tags: (l && l.tags) || [], alias: Object.assign({}, l && l.alias), rutiner: [{ navn: "MainRoutine", sprog: "ladder", kilde: { rungs: rungs.length ? rungs : [{ kommentar: "", el: [] }] } }] };
   }
   const tomtProgram = () => fraLager(null);
 
@@ -49,7 +49,7 @@
       venter.delete(id);
       const l = gemt.prog[id];
       const række = { bruger_id: sb.bruger.id, opgave: id, klaret: !!gemt.klaret[id], klaret_tid: gemt.klaret[id] || null,
-                      program: l ? { tags: l.tags, rungs: l.rungs } : null, opdateret: new Date().toISOString() };
+                      program: l ? { tags: l.tags, alias: l.alias || {}, rungs: l.rungs } : null, opdateret: new Date().toISOString() };
       sb.klient.from("plc_fremskridt").upsert(række, { onConflict: "bruger_id,opgave" })
         .then(r => { if (r.error) console.warn("PLC: kunne ikke gemme", r.error.message); });
     };
@@ -154,13 +154,14 @@
       const io = !!t.retning;
       const v = `<td class="tv" data-tag="${esc(t.navn)}"></td>`;
       return `<tr class="${io ? "io" : ""}${!io && !brugt.has(t.navn.toLowerCase()) ? " ubrugt" : ""}">
-        <td class="tn">${esc(t.navn)}</td>${v}<td class="tt">${t.type}</td>
+        <td class="tn"><button type="button" class="tn-knap" data-omdoeb="${esc(t.navn)}" title="Klik for at give tagget et nyt navn">${esc(t.navn)}</button>${io && t.navn !== kanonNavn(t) ? `<small class="std">standard: ${esc(kanonNavn(t))}</small>` : ""}</td>${v}<td class="tt">${t.type}</td>
         <td class="tb">${io ? `<span class="adr">${esc(t.adresse)}</span> ${esc(t.beskrivelse)}` : (!brugt.has(t.navn.toLowerCase()) ? "Bruges ikke" : "")}</td>
         <td class="tx">${io || brugt.has(t.navn.toLowerCase()) ? "" : `<button type="button" data-slet-tag="${esc(t.navn)}" title="Slet tag" aria-label="Slet ${esc(t.navn)}">×</button>`}</td></tr>`;
     };
     const alle = ctrl.tags.liste();
     const egne = alle.filter(t => !t.retning).sort((a, b) => a.navn.localeCompare(b.navn));
-    const io = alle.filter(t => t.retning && (aktiv.io || []).some(n => n.toLowerCase() === t.navn.toLowerCase()));
+    const opgAdr = new Set((aktiv.io || []).map(n => (N.MOTOR_IO.find(s => s.navn === n) || {}).adresse));
+    const io = alle.filter(t => t.retning && opgAdr.has(t.adresse));
     const andreIo = alle.filter(t => t.retning && !io.includes(t));
     $("#tagtabel").innerHTML = `<table><thead><tr><th>Navn</th><th>Værdi</th><th>Type</th><th>Alias for / beskrivelse</th><th></th></tr></thead>
       <tbody><tr class="gruppe"><td colspan="5">Dine tags</td></tr>${egne.map(række).join("") || '<tr class="tom"><td colspan="5">Ingen endnu. Skriv et nyt navn i en instruktion, så oprettes tagget automatisk.</td></tr>'}
@@ -206,6 +207,67 @@
     $("#nyt-tag-navn").value = "";
     indlaes(); editor.tegn();
     gemt.prog[aktiv.id] = Object.assign(tilLager(program), { tid: new Date().toISOString() }); gemLokalt(); gemServer(aktiv.id);
+  });
+
+  /* ---------- Omdøb tags (også I/O-alias, som i Studio 5000) ---------- */
+  const kanonNavn = t => (N.MOTOR_IO.find(s => s.adresse === t.adresse) || t).navn;
+  const nuNavn = navn => { const s = N.MOTOR_IO.find(x => x.navn === navn); return (s && program.alias[s.adresse]) || navn; };
+  function erstatNavn(kilde, gammel, ny) {
+    const g = gammel.toLowerCase();
+    for (const el of L.alleInstr(kilde)) el.a = el.a.map(a => {
+      const v = String(a || ""), l = v.toLowerCase();
+      if (l === g) return ny;
+      if (l.startsWith(g + ".")) return ny + v.slice(gammel.length);
+      return a;
+    });
+  }
+  function tegnIoTabel() {
+    const el = $("#io-tabel");
+    if (!el) return;
+    el.innerHTML = "<tbody>" + aktiv.io.map(n => { const s = N.MOTOR_IO.find(x => x.navn === n), nu = nuNavn(n);
+      return `<tr><td><code>${esc(nu)}</code>${nu !== n ? `<small class="std">${esc(n)}</small>` : ""}</td><td>${s.retning === "ind" ? "Ind" : "Ud"}</td><td>${esc(s.tekst)}</td></tr>`; }).join("") + "</tbody>";
+  }
+  function omdoeb(gammel, ny) {
+    const t = ctrl.tags.find(gammel);
+    if (!t) return "Tagget findes ikke";
+    ny = ny.trim();
+    if (ny === t.navn) return null;
+    if (!PLC.gyldigtNavn(ny)) return "Ugyldigt navn. Brug bogstaver, tal og _, start med et bogstav. Ingen mellemrum og ingen æ, ø eller å.";
+    const anden = ctrl.tags.find(ny);
+    if (anden && anden !== t) return `Der findes allerede et tag, der hedder ${anden.navn}.`;
+    const før = t.navn;
+    if (t.retning) {
+      if (ny === kanonNavn(t)) delete program.alias[t.adresse]; else program.alias[t.adresse] = ny;
+    } else {
+      const d = program.tags.find(x => x.navn.toLowerCase() === før.toLowerCase());
+      if (d) d.navn = ny;
+      ctrl.tags.omdoeb(t, ny);   // behold værdien
+    }
+    // Alle steder i programmet, der bruger tagget, får det nye navn (som i Studio 5000)
+    const k = JSON.parse(JSON.stringify(editor.kilde));
+    erstatNavn(k, før, ny);
+    editor.fortryd = []; editor.gentag = [];
+    editor.kilde = k;
+    editor.aendret();
+    tegnIoTabel();
+    return null;
+  }
+  $("#tagtabel").addEventListener("click", e => {
+    const b = e.target.closest("[data-omdoeb]");
+    if (!b) return;
+    const gammel = b.dataset.omdoeb, td = b.parentNode;
+    td.innerHTML = `<input class="tn-input" value="${esc(gammel)}" spellcheck="false" autocomplete="off" aria-label="Nyt navn til ${esc(gammel)}">`;
+    const f = td.querySelector("input");
+    f.focus(); f.select();
+    let færdig = false;
+    const gem = annuller => {
+      if (færdig) return; færdig = true;
+      const fejl = annuller ? null : omdoeb(gammel, f.value);
+      $("#nyt-tag-fejl").textContent = fejl || "";
+      tegnTags();
+    };
+    f.addEventListener("keydown", ev => { if (ev.key === "Enter") gem(false); if (ev.key === "Escape") gem(true); });
+    f.addEventListener("blur", () => gem(false));
   });
 
   /* ---------- Værktøjslinje ---------- */
@@ -256,13 +318,12 @@
     program.rutiner[0].kilde = JSON.parse(JSON.stringify(editor.kilde));
     indlaes();
     tegnNiveauer(); tegnListe();
-    const ioRk = o.io.map(n => { const s = N.MOTOR_IO.find(x => x.navn === n); return `<tr><td><code>${s.navn}</code></td><td>${s.retning === "ind" ? "Ind" : "Ud"}</td><td>${esc(s.tekst)}</td></tr>`; }).join("");
     $("#opgave").innerHTML = `
       <div class="opg-kicker">Opgave ${o.id.replace("-", ".")}${gemt.klaret[o.id] ? ' · <span class="klaret-maerke">✓ Klaret</span>' : ""}</div>
       <h2>${esc(o.titel)}</h2>
       <p>${esc(o.historie)}</p>
       <h3>Programmet skal</h3><ul class="krav">${o.krav.map(k => `<li>${esc(k)}</li>`).join("")}</ul>
-      <h3>I/O</h3><div class="tw"><table class="io-tabel"><tbody>${ioRk}</tbody></table></div>
+      <h3>I/O</h3><div class="tw"><table class="io-tabel" id="io-tabel"></table></div>
       <div class="opg-knapper">
         <button type="button" class="hoved" id="koer-test">Kør testcases</button>
         <button type="button" id="vis-hint">Hint</button>
@@ -290,6 +351,8 @@
       $("#indlaes-loesning").addEventListener("click", () => {
         editor.gem();
         editor.kilde = { rungs: o.loesning.map(([k, t]) => ({ kommentar: k, el: L.fraTekst(t) })) };
+        // Løsningen bruger standardnavnene. Har man omdøbt I/O, bruges ens egne navne.
+        for (const s of N.MOTOR_IO) { const ny = program.alias[s.adresse]; if (ny) erstatNavn(editor.kilde, s.navn, ny); }
         editor.valgt = { type: "rung", r: 0 };
         editor.aendret();
       });
@@ -299,10 +362,13 @@
       editor.gem();
       editor.kilde = { rungs: [{ kommentar: "", el: [] }] };
       program.tags = [];
+      program.alias = {};
+      tegnIoTabel();
       editor.valgt = { type: "rung", r: 0 };
       editor.aendret();
     });
     $("#koer-test").addEventListener("click", koerTest);
+    tegnIoTabel();
     if (fraServer) tegnTags();
   }
 
