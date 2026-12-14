@@ -498,7 +498,7 @@ body.mn-har-bar{padding-bottom:64px}\
 
   /* ------------------------------------------------------------------ forsiden (index.html) */
   function SEM() { return glob("SEMESTRE") || []; }
-  var DELE_ORDEN = ["eksamen", "kort", "noter", "formler", "labnoter", "simulation", "modeller", "forstaaelse", "quiz"];
+  var DELE_ORDEN = ["eksamen", "kort", "noter", "formler", "labnoter", "simulation", "tegning", "modeller", "forstaaelse", "quiz"];
   function emneFiler(e) {
     var ud = [];
     DELE_ORDEN.concat(Object.keys(e.dele || {})).forEach(function (k) { var u = e.dele && e.dele[k]; if (u) { u = filAf(u); if (ud.indexOf(u) < 0) ud.push(u); } });

@@ -470,7 +470,7 @@ const SEMESTRE = [
       emner: [
         { id: "plc", navn: "PLC og Studio 5000", ikon: "plc",
           intro: "Om faget og eksamen, PC'en og den virtuelle maskine, hvad en PLC er, scan-cyklussen, emulatoren og Studio 5000.",
-          dele: { ...pa1("plc"), simulation: "plc/index.html" } },
+          dele: { ...pa1("plc"), simulation: "plc/index.html", tegning: "plc/tegning.html" } },
         { id: "relae", navn: "Relæteknik og boolsk logik", ikon: "relae",
           intro: "NO- og NC-kontakter, hoved- og styrestrøm, holdekreds, gensidig spærring og AND, OR og NOT i ladder.",
           dele: pa1("relae") },
@@ -601,7 +601,7 @@ const SEMESTRE = [
    Frigiv quizzen for et helt fag: skriv  frigivet: ["quiz"]  på faget.
    Se alt (også det skjulte):      åbn siden med  ?gennemse  bagerst i adressen. ?gennemse=nej slår det fra igen.
    ===================================================================== */
-const FRIGIVET = ["eksamen", "kort", "noter", "formler", "simulation", "modeller", "forstaaelse", "quiz"];
+const FRIGIVET = ["eksamen", "kort", "noter", "formler", "simulation", "tegning", "modeller", "forstaaelse", "quiz"];
 const GENNEMSE = (() => {
   const q = new URLSearchParams(location.search).get("gennemse");
   try {
@@ -625,7 +625,7 @@ if (GENNEMSE) addEventListener("DOMContentLoaded", () => { $("#gennemse").hidden
 const DELE = [
   ["eksamen", "Alt du skal bruge til eksamen"],
   ["kort", "Prøvespørgsmål med svar"],
-  ["noter", "Noter"], ["formler", "Formler"], ["labnoter", "Labnoter"], ["simulation", "Simulation"],
+  ["noter", "Noter"], ["formler", "Formler"], ["labnoter", "Labnoter"], ["simulation", "Simulation"], ["tegning", "Tegneværktøj"],
   ["modeller", "Modeller"], ["forstaaelse", "Forståelse"], ["quiz", "Quiz"],
 ];
 
@@ -704,6 +704,7 @@ const IKON = {
   formler: '<path d="M17 4.5H7l6 7.5-6 7.5h10"/>',
   labnoter: '<path d="M9.5 2.5h5M10.5 2.5v6L5 19a1.7 1.7 0 0 0 1.5 2.5h11A1.7 1.7 0 0 0 19 19l-5.5-10.5v-6"/><path d="M7.5 15h9"/>',
   simulation: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  tegning: '<path d="M2.5 4h19M2.5 20h19M6 9h12v6H6zM9 4v5M15 15v5"/>',
   modeller: '<path d="M12 2.5 4 7v10l8 4.5 8-4.5V7l-8-4.5Z"/><path d="M4 7l8 4.5L20 7M12 11.5v10"/>',
   forstaaelse: '<path d="M9 18h6M10 21.5h4M12 2.5a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 2.5Z"/>',
   termometer: '<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 9v7.5"/><path d="M16.5 6h2M16.5 9h2M16.5 12h2"/>',
@@ -716,7 +717,7 @@ const IKON = {
   quiz: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.6"/>',
 };
 const FARVE = { el: "el", energi: "energi", motoranlaeg: "motor", auto: "auto", oekonomi: "oekonomi", ledelse: "ledelse", studie: "studie",
-  vaerksted: "vaerksted", praktik: "praktik", koel: "koel", noter: "noter", formler: "formler", eksamen: "eksamen", kort: "eksamen", labnoter: "labnoter", simulation: "simulation",
+  vaerksted: "vaerksted", praktik: "praktik", koel: "koel", noter: "noter", formler: "formler", eksamen: "eksamen", kort: "eksamen", labnoter: "labnoter", simulation: "simulation", tegning: "modeller",
   modeller: "modeller", forstaaelse: "forstaaelse", quiz: "quiz" };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[k] || IKON.studie}</svg>`;
 const farve = (ikon, fallback) => `var(--c-${FARVE[ikon] || fallback || "studie"})`;
