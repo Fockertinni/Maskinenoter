@@ -421,3 +421,4 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .rfane.fejl b::after{content:" ●";font-size:.7em}
 .loesning h4{margin:10px 0 4px;font-size:.9rem}
 .loesning h4 small{font-weight:500;color:var(--muted)}
+.fejl-note{border-left:3px solid #ff8a5c;background:rgba(255,138,92,.1);padding:6px 10px;border-radius:0 8px 8px 0;font-size:.9rem}

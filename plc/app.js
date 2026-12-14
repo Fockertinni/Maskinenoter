@@ -114,7 +114,7 @@
   let aktiv = N.OPGAVER[0];
 
   function synkTags() {
-    const findes = n => !!ctrl.tags.find(n) || program.tags.some(t => t.navn.toLowerCase() === n.toLowerCase());
+    const findes = n => { const t = ctrl.tags.find(n); return !!(t && t.fast) || program.tags.some(t => t.navn.toLowerCase() === n.toLowerCase()); }
     const typeAf = n => { const t = ctrl.tags.find(n) || program.tags.find(x => x.navn.toLowerCase() === n.toLowerCase()); return t ? t.type : null; };
     for (const r of program.rutiner)
       for (const t of PLC.sprog[r.sprog].nyeTags(r.kilde, findes, typeAf)) program.tags.push({ navn: t.navn, type: t.type, beskrivelse: "" });
@@ -414,6 +414,7 @@
       <div class="opg-kicker">Opgave ${o.id.replace("-", ".")}${gemt.klaret[o.id] ? ' · <span class="klaret-maerke">✓ Klaret</span>' : ""}</div>
       <h2>${esc(o.titel)}</h2>
       <p>${esc(o.historie)}</p>
+      ${o.start ? `<p class="fejl-note">Programmet ligger allerede i editoren, men der er en fejl i det. Kør testcases og prøv anlægget for at finde den. "Start forfra" henter det oprindelige program med fejlen.</p>` : ""}
       <h3>Programmet skal</h3><ul class="krav">${o.krav.map(k => `<li>${esc(k)}</li>`).join("")}</ul>
       <h3>I/O</h3><div class="tw"><table class="io-tabel" id="io-tabel"></table></div>
       <div class="opg-knapper">
