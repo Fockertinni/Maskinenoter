@@ -61,7 +61,8 @@
       intro: "En sekvens tegnet som trin og transitioner. Kun de aktive trin kører deres actions, og en transition flytter sekvensen videre, når betingelsen er sand. Actions og betingelser skrives i ST, ligesom i Studio 5000. En N-action slukker sine BOOL-udgange igen, når trinnet forlades." },
     { n: 6, navn: "Flere programmer samtidig", kort: "SFC, ladder, ST og FBD side om side", klar: true,
       intro: "I et rigtigt projekt er styringen delt i flere programmer: en sekvens, alarmer, regulering og lamper. De kører alle i hvert scan, i rækkefølgen fra venstre mod højre i fanerne, og de deler controllerens tags. Skriver to programmer til samme udgang, vinder det, der kører sidst." },
-    { n: 7, navn: "Eksamen og fejlfinding", kort: "Find fejlen og løs hele anlæg", klar: false },
+    { n: 7, navn: "Eksamen og fejlfinding", kort: "Find fejlen og løs hele anlæg", klar: true,
+      intro: "Først fejlfinding: programmet i editoren virker næsten, men der er en fejl. Kør testcases, prøv anlægget, se på de grønne markeringer og find fejlen. Til sidst to eksamensopgaver, hvor du selv bygger et helt anlæg fra bunden." },
   ];
 
   /* ---------- Opgaver ----------
@@ -616,6 +617,67 @@
         { t: "Niveau 25 % og Stop: alt slukker", saet: { Level_LT: 25 }, puls: "Stop_PB", forvent: { Pump_P1: 0, Lamp_Run: 0, Lamp_Info: 0 } },
         { t: "Start med LSHH udløst: anlægget starter ikke", saet: { Level_HH: 0 }, puls: "Start_PB", forvent: { Lamp_Run: 0, Pump_P1: 0 } },
       ] },
+
+    /* ================= NIVEAU 7: eksamensopgaver ================= */
+    { id: "7-7", niveau: 7, sprog: "ladder", titel: "Eksamen: palletering på båndet",
+      historie: "Byg hele styringen til transportbåndet. Båndet må kun køre med S5 Driftklar. Start og stop med selvhold. Fotocellen tæller kasser, og efter 3 kasser er pallen fuld: båndet holder pause i 2 s (H3 lyser), tælleren nulstilles, og båndet kører videre af sig selv. Udløser termorelæet F2, stopper båndet, H2 lyser, og hornet tuder, til der trykkes Reset. S4 er lampetest og tænder alle tre lamper.",
+      krav: ["Motor_K1 med selvhold på Start_PB. Stop_PB, Motor_OL = 0 og Klar_SW = 0 stopper", "CTU tæller Box_Eye. Ved 3: pause i 2 s med Lamp_Info, så RES og videre", "Lamp_Run lyser, når motoren kører", "Motor_OL = 0: Lamp_Fault lyser, og Horn tuder til Reset_PB", "Motoren starter ikke igen af sig selv efter et stop", "Test_PB tænder Lamp_Run, Lamp_Info og Lamp_Fault"],
+      io: ["Stop_PB", "Start_PB", "Reset_PB", "Test_PB", "Klar_SW", "Motor_OL", "Box_Eye", "Motor_K1", "Lamp_Run", "Lamp_Info", "Lamp_Fault", "Horn"],
+      hints: ["Lav selvholdet på en intern bit, fx Drift, og lad Motor_K1 være Drift og ikke pause. Så kører båndet videre efter pausen.",
+              "Pausen: XIC(C_Kasser.DN)TON(T_Pause,2000,0); og XIC(T_Pause.DN)RES(C_Kasser);. Lampetest er en gren med XIC(Test_PB) parallelt med hver lampes betingelse."],
+      loesning: [["Drift med selvhold", "[XIC(Start_PB),XIC(Drift)]XIC(Stop_PB)XIC(Motor_OL)XIC(Klar_SW)OTE(Drift);"],
+                 ["Tæl kasser", "XIC(Box_Eye)CTU(C_Kasser,3,0);"],
+                 ["Pause, når pallen er fuld", "XIC(C_Kasser.DN)TON(T_Pause,2000,0);"],
+                 ["Ny palle: nulstil tælleren", "XIC(T_Pause.DN)RES(C_Kasser);"],
+                 ["Motoren: drift og ikke pause", "XIC(Drift)XIO(C_Kasser.DN)OTE(Motor_K1);"],
+                 ["H1 drift (og lampetest)", "[XIC(Motor_K1),XIC(Test_PB)]OTE(Lamp_Run);"],
+                 ["H3 pause (og lampetest)", "[XIC(Drift)XIC(C_Kasser.DN),XIC(Test_PB)]OTE(Lamp_Info);"],
+                 ["H2 termorelæ (og lampetest)", "[XIO(Motor_OL),XIC(Test_PB)]OTE(Lamp_Fault);"],
+                 ["Hornet starter, når F2 udløser", "XIO(Motor_OL)ONS(OL_Flanke)OTL(Horn);"],
+                 ["Reset stopper hornet", "XIC(Reset_PB)OTU(Horn);"]],
+      forklaring: "Opgaven er bygget af de byggeklodser, du har brugt i niveau 1 og 2: selvhold, tæller, timer, one-shot og latch. Til eksamen hjælper det at dele opgaven op i rungs med en kommentar til hver, ligesom her.",
+      test: [
+        { t: "Uden Driftklar kan båndet ikke starte", puls: "Start_PB", forvent: { Motor_K1: 0 } },
+        { t: "Driftklar og Start: båndet kører, H1 lyser", saet: { Klar_SW: 1 }, puls: "Start_PB", forvent: { Motor_K1: 1, Lamp_Run: 1 } },
+        { t: "To kasser: båndet kører stadig", puls: "Box_Eye", forvent: { Motor_K1: 1 } },
+        { t: "", puls: "Box_Eye", forvent: { Motor_K1: 1 } },
+        { t: "Tredje kasse: pause, H3 lyser", puls: "Box_Eye", forvent: { Motor_K1: 0, Lamp_Info: 1, Lamp_Run: 0 } },
+        { t: "Efter 2 s: båndet kører igen af sig selv", vent: 2000, forvent: { Motor_K1: 1, Lamp_Info: 0 } },
+        { t: "Lampetest: alle tre lamper lyser", saet: { Test_PB: 1 }, forvent: { Lamp_Run: 1, Lamp_Info: 1, Lamp_Fault: 1 } },
+        { t: "Slip lampetest", saet: { Test_PB: 0 }, forvent: { Lamp_Fault: 0, Lamp_Info: 0 } },
+        { t: "F2 udløser: båndet stopper, H2 lyser, hornet tuder", saet: { Motor_OL: 0 }, forvent: { Motor_K1: 0, Lamp_Fault: 1, Horn: 1 } },
+        { t: "Reset: hornet stopper, H2 lyser stadig", puls: "Reset_PB", forvent: { Horn: 0, Lamp_Fault: 1 } },
+        { t: "F2 OK: båndet starter ikke af sig selv", saet: { Motor_OL: 1 }, forvent: { Motor_K1: 0, Lamp_Fault: 0 } },
+        { t: "Start, og så Stop", puls: "Start_PB", forvent: { Motor_K1: 1 } },
+        { t: "", puls: "Stop_PB", forvent: { Motor_K1: 0 } },
+      ].map(x => x.t ? x : Object.assign(x, { t: "Endnu en kasse: båndet kører stadig" })) },
+    { id: "7-8", niveau: 7, anlaeg: "tank", sprog: "sfc", titel: "Eksamen: batch med alarm",
+      rutiner: [{ navn: "Sekvens", sprog: "sfc" }, { navn: "Alarm", sprog: "st" }],
+      historie: "Byg en hel batch på tankanlægget i to programmer. Sekvens (SFC): Klar → Start → Fyld (P1) til over 80 % → Varm (E1) til over 60 °C → Hold i 3 s (H3) → Tøm (V2) til under 5 % → Klar. H1 lyser i alle trin undtagen Klar. Alarm (ST): overløbsvagten LSHH eller over 90 °C låser en alarm med H2 og horn. Alarmen stopper pumpen og varmen og sender sekvensen tilbage til Klar fra Fyld, Varm og Hold (tømning fortsætter). Reset stopper hornet og kvitterer alarmen, når fejlen er væk. Der kan ikke startes under alarm.",
+      krav: ["Sekvens: Klar → Fyld → Varm → Hold (3 s) → Tøm → Klar", "Lamp_Run i Fyld, Varm, Hold og Tøm. Lamp_Info i Hold", "Alarm (ST): Level_HH = 0 eller Temp_TT > 90 låser Alarm, Lamp_Fault og Horn", "Alarm slukker Pump_P1 og Heater_E1 og sender Fyld, Varm og Hold til Klar", "Reset_PB stopper Horn og kvitterer Alarm, når fejlen er væk", "Start virker ikke under alarm"],
+      io: ["Stop_PB", "Start_PB", "Reset_PB", "Level_HH", "Level_LT", "Temp_TT", "Pump_P1", "Heater_E1", "Valve_V2", "Lamp_Run", "Lamp_Info", "Lamp_Fault", "Horn"],
+      hints: ["Giv Fyld, Varm og Hold en ekstra transition til Klar med betingelsen Alarm. Sæt den til venstre, så den har forrang.",
+              "Alarm-programmet kører efter Sekvens, så IF Alarm THEN Pump_P1 := 0; Heater_E1 := 0; END_IF; slukker med det samme, i samme scan."],
+      loesning: {
+        Sekvens: "STEP Klar INITIAL\nTRAN Klar -> Fyld: Start_PB AND NOT Alarm\nSTEP Fyld\n  N: Pump_P1 := 1; Lamp_Run := 1;\nTRAN Fyld -> Klar: Alarm\nTRAN Fyld -> Varm: Level_LT > 80.0\nSTEP Varm\n  N: Heater_E1 := 1; Lamp_Run := 1;\nTRAN Varm -> Klar: Alarm\nTRAN Varm -> Hold: Temp_TT > 60.0\nSTEP Hold PRE=3000\n  N: Lamp_Run := 1; Lamp_Info := 1;\nTRAN Hold -> Klar: Alarm\nTRAN Hold -> Toem: Hold.DN\nSTEP Toem\n  N: Valve_V2 := 1; Lamp_Run := 1;\nTRAN Toem -> Klar: Level_LT < 5.0",
+        Alarm: "// Alarmen kommer\nIF (NOT Level_HH OR Temp_TT > 90.0) AND NOT Alarm THEN\n  Alarm := 1;\n  Horn := 1;\nEND_IF;\n\n// Kvittering\nIF Reset_PB THEN\n  Horn := 0;\n  IF Level_HH AND Temp_TT <= 90.0 THEN Alarm := 0; END_IF;\nEND_IF;\n\nLamp_Fault := Alarm;\nIF Alarm THEN\n  Pump_P1 := 0;\n  Heater_E1 := 0;\nEND_IF;",
+      },
+      forklaring: "Sådan er mange rigtige anlæg bygget: sekvensen i SFC, så man kan se, hvor processen er, og alarmer og spærringer i et separat program, der kører bagefter og altid har det sidste ord over udgangene.",
+      test: [
+        { t: "Klar: alt slukket", saet: { Level_LT: 10, Temp_TT: 20 }, forvent: { Pump_P1: 0, Heater_E1: 0, Valve_V2: 0, Lamp_Run: 0, Lamp_Fault: 0 } },
+        { t: "Start: Fyld", puls: "Start_PB", forvent: { Pump_P1: 1, Lamp_Run: 1 } },
+        { t: "Niveau 85 %: Varm", saet: { Level_LT: 85 }, forvent: { Pump_P1: 0, Heater_E1: 1 } },
+        { t: "62 °C: Hold, H3 lyser", saet: { Temp_TT: 62 }, forvent: { Heater_E1: 0, Lamp_Info: 1, Lamp_Run: 1 } },
+        { t: "Efter 3 s: Tøm", vent: 3000, forvent: { Valve_V2: 1, Lamp_Info: 0 } },
+        { t: "Niveau 3 %: Klar", saet: { Level_LT: 3 }, forvent: { Valve_V2: 0, Lamp_Run: 0 } },
+        { t: "Ny batch: Fyld", puls: "Start_PB", forvent: { Pump_P1: 1 } },
+        { t: "95 °C: alarm, horn, pumpen stopper, tilbage til Klar", saet: { Temp_TT: 95 }, forvent: { Lamp_Fault: 1, Horn: 1, Pump_P1: 0, Lamp_Run: 0 } },
+        { t: "Start under alarm: intet sker", puls: "Start_PB", forvent: { Pump_P1: 0, Lamp_Run: 0 } },
+        { t: "Reset ved 95 °C: hornet stopper, alarmen bliver", puls: "Reset_PB", forvent: { Horn: 0, Lamp_Fault: 1 } },
+        { t: "50 °C og Reset: alarmen forsvinder", saet: { Temp_TT: 50 }, puls: "Reset_PB", forvent: { Lamp_Fault: 0 } },
+        { t: "Start virker igen", puls: "Start_PB", forvent: { Pump_P1: 1, Lamp_Run: 1 } },
+        { t: "LSHH udløser: alarm og Klar", saet: { Level_HH: 0 }, forvent: { Lamp_Fault: 1, Horn: 1, Pump_P1: 0, Lamp_Run: 0 } },
+      ] },
 ];
 
   /* ---------- Niveau 3: FBD. Samme anlæg og samme testcases som i ladder ---------- */
@@ -676,7 +738,55 @@
     forklaring: "En ledning, der går tilbage til en tidligere blok, er en løkke. Studio 5000 markerer den med en lille trekant (Assume Data Available). Simulatoren bruger automatisk værdien fra sidste scan." });
 
   /* ---------- Testcase-kører ---------- */
-  OPGAVER.sort((a, b) => a.niveau - b.niveau);   // FBD-opgaverne lægges til til sidst
+  // Fejlfinding: samme I/O, test og løsning som en tidligere opgave, men editoren starter med et program med fejl
+  const fejlfind = (id, base, o) => { const b = fra(base);
+    OPGAVER.push(Object.assign({ id, niveau: 7, sprog: b.sprog, anlaeg: b.anlaeg, rutiner: b.rutiner, io: b.io, test: b.test, krav: b.krav, loesning: b.loesning, krævInstr: b.krævInstr }, o)); };
+  fejlfind("7-1", "1-7", { titel: "Fejlfinding: Q1 slår fra",
+    historie: "Operatøren melder, at motorværnet Q1 slår fra, hvis man trykker Bak, mens båndet kører frem. Programmet i editoren skulle styre frem og bak med gensidig spærring. Find fejlen og ret den.",
+    start: [["Frem: selvhold, stop, termorelæ og spærring mod K2", "[XIC(Start_PB),XIC(Motor_K1)]XIC(Stop_PB)XIC(Motor_OL)XIO(Motor_K2)OTE(Motor_K1);"],
+            ["Bak: selvhold, stop og termorelæ", "[XIC(Rev_PB),XIC(Motor_K2)]XIC(Stop_PB)XIC(Motor_OL)OTE(Motor_K2);"],
+            ["Grøn lampe: kører en af vejene", "[XIC(Motor_K1),XIC(Motor_K2)]OTE(Lamp_Run);"]],
+    hints: ["Start motoren frem, og hold øje med rung 1, mens du trykker S2 Bak. Hvad forhindrer K2 i at trække?", "Spærringen skal være i begge rungs. Rung 1 mangler XIO(Motor_K1)."],
+    forklaring: "Bak-rungen manglede spærringen XIO(Motor_K1), så K2 kunne trække, mens K1 var trukket. To kontaktorer på samme tid kortslutter to faser, og så slår motorværnet fra. I et rigtigt anlæg laves spærringen også med hjælpekontakter i kontaktorerne." });
+  fejlfind("7-2", "2-3", { titel: "Fejlfinding: ingen advarsel før start",
+    historie: "Hornet skal tude i 3 sekunder, før motoren starter. Men nu starter motoren med det samme, og hornet siger ingenting. Find fejlen.",
+    start: [["Start-ordre med selvhold på en intern bit", "[XIC(Start_PB),XIC(Startet)]XIC(Stop_PB)XIC(Motor_OL)OTE(Startet);"],
+            ["Advarselstid 3 s", "XIC(Startet)TOF(T_Advarsel,3000,0);"],
+            ["Horn, mens timeren tæller", "XIC(Startet)XIO(T_Advarsel.DN)OTE(Horn);"],
+            ["Motoren starter, når tiden er gået", "XIC(T_Advarsel.DN)OTE(Motor_K1);"]],
+    hints: ["Se på timeren i Controller Tags, mens du trykker Start. Hvornår bliver DN 1?", "En TOF har DN = 1, så snart rungen er sand. Det er en TON, der venter."],
+    forklaring: "Timeren var en TOF (frafaldsforsinket). Dens DN bliver 1 med det samme, rungen bliver sand, og forsinkelsen kommer først, når rungen bliver falsk. Til en forsinket start skal man bruge en TON (tiltrækningsforsinket)." });
+  fejlfind("7-3", "2-6", { titel: "Fejlfinding: tælleren står stille",
+    historie: "Båndet skal stoppe efter 5 kasser, men det kører bare videre, og tælleren i Controller Tags står altid på 0. Find fejlen.",
+    start: [["Båndet: selvhold, stoppes når pallen er fuld", "[XIC(Start_PB),XIC(Motor_K1)]XIC(Stop_PB)XIC(Motor_OL)XIO(C_Kasser.DN)OTE(Motor_K1);"],
+            ["Tæl kasser ved fotocellen", "XIC(Box_Eye)CTU(C_Kasser,5,0);"],
+            ["Gul lampe: pallen er fuld", "XIC(C_Kasser.DN)OTE(Lamp_Info);"],
+            ["Reset nulstiller tælleren", "XIO(Reset_PB)RES(C_Kasser);"]],
+    hints: ["Tælleren tæller faktisk, men noget nulstiller den i det samme scan. Se på den sidste rung.", "Reset-knappen er NO. XIO(Reset_PB) er sand, når knappen IKKE er trykket."],
+    forklaring: "RES-rungen brugte XIO(Reset_PB), så tælleren blev nulstillet i hvert eneste scan, hvor Reset ikke var trykket. Med XIC(Reset_PB) nulstilles den kun, mens knappen holdes inde." });
+  fejlfind("7-4", "4-4", { titel: "Fejlfinding: pumpen klaprer",
+    historie: "Pumpen skal holde niveauet mellem 30 og 80 %, men den klaprer til og fra omkring 30 % og fylder aldrig tanken op. Find fejlen i ST-koden.",
+    start: "IF NOT Auto_SW THEN\n  Pump_P1 := 0;\nELSIF Level_LT < 30.0 THEN\n  Pump_P1 := 1;\nELSE\n  Pump_P1 := 0;\nEND_IF;",
+    hints: ["Prøv anlægget med Auto til og lidt forbrug. Hvad sker der, når niveauet når 30,1 %?", "ELSE slukker pumpen alle andre steder end under 30 %. Den skal kun slukkes over 80 %, og ellers beholde sin værdi."],
+    forklaring: "ELSE gjorde, at pumpen blev slukket, så snart niveauet var over 30 %. Der var ingen hysterese. Med ELSIF Level_LT > 80.0 slukkes den først ved 80 %, og mellem de to grænser beholder Pump_P1 sin værdi." });
+  fejlfind("7-5", "5-2", { titel: "Fejlfinding: hvilet er for kort",
+    historie: "Væsken skal hvile i 4 sekunder, før tanken tømmes, men afløbet åbner næsten med det samme. Find fejlen i SFC'en.",
+    start: "STEP Klar INITIAL\nTRAN Klar -> Fyld: Start_PB\nSTEP Fyld\n  N: Pump_P1 := 1;\nTRAN Fyld -> Hvil: Level_LT > 80.0\nSTEP Hvil\n  N: Lamp_Info := 1;\nTRAN Hvil -> Toem: Hvil.T >= 400\nSTEP Toem\n  N: Valve_V2 := 1;\nTRAN Toem -> Klar: Level_LT < 5.0",
+    hints: ["Se på trinnet Hvil, mens anlægget kører. Hvor længe er det aktivt?", ".T tæller i millisekunder. 4 sekunder er 4000."],
+    forklaring: "Transitionen ventede 400 ms i stedet for 4000 ms. Tider i Logix er næsten altid i millisekunder, både i timere (PRE) og i SFC-trin (.T og PRE)." });
+  fejlfind("7-6", "6-1", { titel: "Fejlfinding: pumpen stopper aldrig",
+    historie: "Efter en ombygning kører pumpen hele tiden, også når sekvensen står i Klar. Sekvensen ser rigtig ud. Find fejlen.",
+    start: { Sekvens: "STEP Klar INITIAL\nTRAN Klar -> Fyld: Start_PB\nSTEP Fyld\n  N: Pump_P1 := 1;\nTRAN Fyld -> Klar: Level_LT > 80.0",
+             Alarm: [["Overløb: lås alarmen", "XIO(Level_HH)OTL(Overloeb);"],
+                     ["Kvittér, når LSHH er OK igen", "XIC(Reset_PB)XIC(Level_HH)OTU(Overloeb);"],
+                     ["Hornet starter, når alarmen kommer", "XIO(Level_HH)ONS(HH_Flanke)OTL(Horn);"],
+                     ["Reset stopper hornet", "XIC(Reset_PB)OTU(Horn);"],
+                     ["Rød lampe", "XIC(Overloeb)OTE(Lamp_Fault);"],
+                     ["Spærring: pumpen må kun køre uden alarm", "XIO(Overloeb)OTE(Pump_P1);"]] },
+    hints: ["Kig på den sidste rung i programmet Alarm. Hvad gør en OTE, når rungen er sand?", "OTE skriver i hvert scan. Når der ikke er alarm, skriver den 1 til pumpen, og fordi Alarm kører efter Sekvens, vinder den."],
+    forklaring: "Spærringen var lavet med OTE. Den sætter pumpen til 1, når der ikke er alarm, og overskriver sekvensen. En spærring i et andet program må kun kunne slukke, fx med XIC(Overloeb)OTU(Pump_P1)." });
+
+  OPGAVER.sort((a, b) => a.niveau - b.niveau || a.id.localeCompare(b.id, "da", { numeric: true }));   // FBD-opgaverne lægges til til sidst
 
   function koerTest(opgave, program) {
     const A = ANLAEG[opgave.anlaeg || "motor"], IO = A.io;
