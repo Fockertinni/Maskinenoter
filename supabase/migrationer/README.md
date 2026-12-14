@@ -68,3 +68,8 @@ Uden opsætning bruges browserens egen danske stemme. For en bedre stemme:
 3. Sæt én af tjenesterne som secret: `GOOGLE_TTS_KEY` (Google Cloud Text-to-Speech, stemme da-DK-Chirp3-HD-Aoede) eller `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION` (Azure, stemme da-DK-ChristelNeural).
 
 Hver tekst laves kun én gang og gemmes derefter, så forbruget holder sig langt inde i gratiskvoten.
+
+## PLC-simulator (14. dec 2026)
+
+`plc/index.html` gemmer hver opgaves program og om den er klaret. Kør `2026-12-14-plc-simulator.sql` i SQL Editor (opretter tabellen `plc_fremskridt`, kun egne rækker). Fremskridtet vises ikke på profilsiden.
+Uden tabellen virker simulatoren stadig; så gemmes fremskridtet kun i browseren.

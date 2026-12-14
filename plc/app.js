@@ -1,0 +1,336 @@
+/* Maskinenoter PLC-simulator: siden (niveauer, opgaver, controller-loop, tags, testcases og fremskridt).
+   Fremskridt gemmes i localStorage og i Supabase-tabellen plc_fremskridt (vises ikke på profilen). */
+(function () {
+  "use strict";
+  const PLC = window.PLC, L = PLC.ladder, N = PLC.niveauer;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const NOEGLE = "mn-plc-v1";
+
+  /* ---------- Gemt tilstand ---------- */
+  let gemt = (() => { try { return JSON.parse(localStorage.getItem(NOEGLE)) || {}; } catch (e) { return {}; } })();
+  gemt.prog = gemt.prog || {};     // opgave-id -> { tags, rungs:[{k,t}], tid }
+  gemt.klaret = gemt.klaret || {}; // opgave-id -> ISO-tid
+  const gemLokalt = () => { try { localStorage.setItem(NOEGLE, JSON.stringify(gemt)); } catch (e) {} };
+
+  // Program <-> kompakt lagring (neutral text pr. rung)
+  const tilLager = p => ({ tags: p.tags, rungs: p.rutiner[0].kilde.rungs.map(r => ({ k: r.kommentar || "", t: L.rungTekst(r) })) });
+  function fraLager(l) {
+    const rungs = ((l && l.rungs) || []).map(r => { let el = []; try { el = L.fraTekst(r.t); } catch (e) {} return { kommentar: r.k || "", el }; });
+    return { tags: (l && l.tags) || [], rutiner: [{ navn: "MainRoutine", sprog: "ladder", kilde: { rungs: rungs.length ? rungs : [{ kommentar: "", el: [] }] } }] };
+  }
+  const tomtProgram = () => fraLager(null);
+
+  /* ---------- Supabase ---------- */
+  let sb = null;
+  function medAuth(fn) { if (window.mnAuth) fn(window.mnAuth); else document.addEventListener("mn-auth", () => fn(window.mnAuth), { once: true }); }
+  medAuth(a => {
+    sb = a;
+    a.klient.from("plc_fremskridt").select("opgave,klaret,klaret_tid,program,opdateret").then(r => {
+      if (r.error) { console.warn("PLC: kunne ikke hente fremskridt", r.error.message); return; }
+      let nyt = false;
+      for (const row of r.data || []) {
+        if (row.klaret && !gemt.klaret[row.opgave]) { gemt.klaret[row.opgave] = row.klaret_tid || row.opdateret; nyt = true; }
+        const lok = gemt.prog[row.opgave];
+        if (row.program && (!lok || (lok.tid || "") < (row.opdateret || ""))) {
+          gemt.prog[row.opgave] = Object.assign({}, row.program, { tid: row.opdateret });
+          nyt = true;
+          if (row.opgave === aktiv.id) visOpgave(aktiv.id, true);
+        }
+      }
+      if (nyt) { gemLokalt(); tegnNiveauer(); tegnListe(); }
+    });
+  });
+  const venter = new Map();
+  function gemServer(id, straks) {
+    if (!sb) return;
+    clearTimeout(venter.get(id));
+    const send = () => {
+      venter.delete(id);
+      const l = gemt.prog[id];
+      const række = { bruger_id: sb.bruger.id, opgave: id, klaret: !!gemt.klaret[id], klaret_tid: gemt.klaret[id] || null,
+                      program: l ? { tags: l.tags, rungs: l.rungs } : null, opdateret: new Date().toISOString() };
+      sb.klient.from("plc_fremskridt").upsert(række, { onConflict: "bruger_id,opgave" })
+        .then(r => { if (r.error) console.warn("PLC: kunne ikke gemme", r.error.message); });
+    };
+    if (straks) send(); else venter.set(id, setTimeout(send, 4000));
+  }
+  addEventListener("pagehide", () => { for (const [id, t] of venter) { clearTimeout(t); venter.set(id, null); gemServer(id, true); } });
+
+  /* ---------- Controller, anlæg og editor ---------- */
+  const ctrl = new PLC.Controller(N.MOTOR_IO);
+  const anlaeg = new PLC.MotorAnlaeg($("#anlaeg"));
+  let program = tomtProgram();
+  const editor = new PLC.LadderEditor({
+    el: $("#ladder"), props: $("#egenskaber"), tags: () => ctrl.tags,
+    onAendring: kilde => { program.rutiner[0].kilde = kilde; programAendret(); },
+  });
+  let aktiv = N.OPGAVER[0];
+
+  function synkTags() {
+    const findes = n => !!ctrl.tags.find(n) || program.tags.some(t => t.navn.toLowerCase() === n.toLowerCase());
+    for (const t of L.nyeTags(program.rutiner[0].kilde, findes)) program.tags.push({ navn: t.navn, type: t.type, beskrivelse: "" });
+  }
+  function indlaes() {
+    synkTags();
+    const res = ctrl.indlaes(program);
+    const før = JSON.stringify(editor.fejl);
+    editor.fejl = res.fejl;
+    if (før !== JSON.stringify(res.fejl)) editor.tegn();
+    tegnFejl(res);
+    tegnTags();
+    tegnDatalister();
+    return res;
+  }
+  function programAendret() {
+    indlaes();
+    gemt.prog[aktiv.id] = Object.assign(tilLager(program), { tid: new Date().toISOString() });
+    gemLokalt();
+    gemServer(aktiv.id);
+    $("#testresultat").innerHTML = "";
+  }
+
+  // Scan-loop: 10 ms scan, anlæg og visning opdateres hver frame
+  let sidst = performance.now(), tagTik = 0;
+  function loop(nu) {
+    let dt = Math.min(100, nu - sidst);
+    sidst = nu;
+    while (dt > 0) {
+      const s = Math.min(10, dt);
+      const ind = anlaeg.indgange();
+      for (const k in ind) ctrl.saetInd(k, ind[k]);
+      ctrl.scan(s);
+      anlaeg.trin(s, ctrl.udgange());
+      dt -= s;
+    }
+    anlaeg.tegn(ctrl);
+    editor.live();
+    if (++tagTik % 4 === 0) liveTags();
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- Status-bar ---------- */
+  function tegnStatus() {
+    const k = ctrl.koerer, ok = !ctrl.fejl.length;
+    $("#ctrl-tilstand").textContent = k ? (ok ? "Rem Run" : "Rem Run · ændring med fejl") : "Rem Prog";
+    $("#ctrl-tilstand").className = "tilstand " + (k ? (ok ? "run" : "fejl") : "prog");
+    $("#ctrl-skift").textContent = k ? "Skift til Program" : "Skift til Run";
+  }
+  $("#ctrl-skift").addEventListener("click", () => { ctrl.koerer = !ctrl.koerer; tegnStatus(); });
+  $("#ctrl-genstart").addEventListener("click", () => { ctrl.nulstil(); anlaeg.nulstil(); anlaeg.byg(); indlaes(); });
+
+  /* ---------- Fejlvindue (som Errors-vinduet i Studio 5000) ---------- */
+  function tegnFejl(res) {
+    const el = $("#fejlvindue");
+    const linje = (f, type) => `<li class="${type}"><b>${type === "fejl" ? "Fejl" : "Advarsel"}</b>${f.rung != null ? ` · Rung ${f.rung}` : ""}: ${esc(f.tekst)}</li>`;
+    el.innerHTML = res.fejl.length || res.advarsler.length
+      ? `<div class="fv-hoved">Verificering: ${res.fejl.length} fejl, ${res.advarsler.length} ${res.advarsler.length === 1 ? "advarsel" : "advarsler"}${res.fejl.length ? ". Ændringen hentes først ned i controlleren, når fejlene er rettet. Indtil da kører den sidste fejlfri version" : ""}</div><ul>${res.fejl.map(f => linje(f, "fejl")).join("")}${res.advarsler.map(f => linje(f, "adv")).join("")}</ul>`
+      : `<div class="fv-hoved ok">Verificering: 0 fejl, 0 advarsler</div>`;
+    tegnStatus();
+  }
+
+  /* ---------- Controller Tags ---------- */
+  function tegnDatalister() {
+    const tags = ctrl.tags.liste();
+    const bool = [];
+    for (const t of tags) {
+      if (t.type === "BOOL") bool.push(t.navn);
+      else if (PLC.MEDLEMMER[t.type]) for (const [m, mt] of Object.entries(PLC.MEDLEMMER[t.type])) if (mt === "BOOL") bool.push(t.navn + "." + m);
+    }
+    const opt = l => l.map(n => `<option value="${esc(n)}">`).join("");
+    $("#datalister").innerHTML = `<datalist id="dl-BOOL">${opt(bool)}</datalist>
+      <datalist id="dl-TIMER">${opt(tags.filter(t => t.type === "TIMER").map(t => t.navn))}</datalist>
+      <datalist id="dl-COUNTER">${opt(tags.filter(t => t.type === "COUNTER").map(t => t.navn))}</datalist>
+      <datalist id="dl-TIMER-COUNTER">${opt(tags.filter(t => t.type === "TIMER" || t.type === "COUNTER").map(t => t.navn))}</datalist>`;
+  }
+  function brugteTags() {
+    const brugt = new Set();
+    for (const el of L.alleInstr(program.rutiner[0].kilde)) for (const a of el.a) if (a) brugt.add(String(a).split(".")[0].toLowerCase());
+    return brugt;
+  }
+  function tegnTags() {
+    const brugt = brugteTags();
+    const række = t => {
+      const io = !!t.retning;
+      const v = `<td class="tv" data-tag="${esc(t.navn)}"></td>`;
+      return `<tr class="${io ? "io" : ""}${!io && !brugt.has(t.navn.toLowerCase()) ? " ubrugt" : ""}">
+        <td class="tn">${esc(t.navn)}</td>${v}<td class="tt">${t.type}</td>
+        <td class="tb">${io ? `<span class="adr">${esc(t.adresse)}</span> ${esc(t.beskrivelse)}` : (!brugt.has(t.navn.toLowerCase()) ? "Bruges ikke" : "")}</td>
+        <td class="tx">${io || brugt.has(t.navn.toLowerCase()) ? "" : `<button type="button" data-slet-tag="${esc(t.navn)}" title="Slet tag" aria-label="Slet ${esc(t.navn)}">×</button>`}</td></tr>`;
+    };
+    const alle = ctrl.tags.liste();
+    const egne = alle.filter(t => !t.retning).sort((a, b) => a.navn.localeCompare(b.navn));
+    const io = alle.filter(t => t.retning && (aktiv.io || []).some(n => n.toLowerCase() === t.navn.toLowerCase()));
+    const andreIo = alle.filter(t => t.retning && !io.includes(t));
+    $("#tagtabel").innerHTML = `<table><thead><tr><th>Navn</th><th>Værdi</th><th>Type</th><th>Alias for / beskrivelse</th><th></th></tr></thead>
+      <tbody><tr class="gruppe"><td colspan="5">Dine tags</td></tr>${egne.map(række).join("") || '<tr class="tom"><td colspan="5">Ingen endnu. Skriv et nyt navn i en instruktion, så oprettes tagget automatisk.</td></tr>'}
+      <tr class="gruppe"><td colspan="5">I/O til denne opgave</td></tr>${io.map(række).join("")}
+      <tr class="gruppe lukket" data-vis-io><td colspan="5">Øvrige I/O på anlægget (${andreIo.length}) ▸</td></tr>${andreIo.map(t => række(t).replace("<tr class=\"io", "<tr hidden class=\"io andet")).join("")}</tbody></table>`;
+    liveTags();
+  }
+  function liveTags() {
+    for (const td of document.querySelectorAll("#tagtabel td.tv")) {
+      const t = ctrl.tags.find(td.dataset.tag);
+      if (!t) continue;
+      let h;
+      if (t.type === "BOOL") h = `<button type="button" class="bit${t.v ? " til" : ""}" ${t.retning === "ind" ? "disabled title=\"Kommer fra anlægget\"" : 'title="Klik for at ændre værdien"'} data-skift="${esc(t.navn)}">${t.v}</button>`;
+      else if (t.type === "TIMER" || t.type === "COUNTER") {
+        const bits = t.type === "TIMER" ? ["EN", "TT", "DN"] : ["CU", "CD", "DN"];
+        h = `<span class="acc">${t.v.ACC} / ${t.v.PRE}</span> ${bits.map(b => `<span class="flag${t.v[b] ? " til" : ""}">${b}</span>`).join("")}`;
+      } else h = String(t.v);
+      if (td.innerHTML !== h) td.innerHTML = h;
+    }
+  }
+  $("#tagtabel").addEventListener("click", e => {
+    const s = e.target.closest("[data-skift]");
+    if (s && !s.disabled) { const t = ctrl.tags.find(s.dataset.skift); if (t) t.v = t.v ? 0 : 1; liveTags(); return; }
+    const d = e.target.closest("[data-slet-tag]");
+    if (d) {
+      const n = d.dataset.sletTag;
+      program.tags = program.tags.filter(t => t.navn.toLowerCase() !== n.toLowerCase());
+      ctrl.tags.slet(n);
+      indlaes(); editor.tegn();
+      gemt.prog[aktiv.id] = Object.assign(tilLager(program), { tid: new Date().toISOString() }); gemLokalt(); gemServer(aktiv.id);
+      return;
+    }
+    const g = e.target.closest("[data-vis-io]");
+    if (g) { g.classList.toggle("lukket"); document.querySelectorAll("#tagtabel tr.andet").forEach(r => r.hidden = g.classList.contains("lukket")); }
+  });
+  $("#nyt-tag").addEventListener("submit", e => {
+    e.preventDefault();
+    const n = $("#nyt-tag-navn").value.trim(), type = $("#nyt-tag-type").value, fb = $("#nyt-tag-fejl");
+    fb.textContent = "";
+    if (!PLC.gyldigtNavn(n)) { fb.textContent = "Ugyldigt navn. Brug bogstaver, tal og _, start med et bogstav. Ingen mellemrum og ingen æ, ø eller å."; return; }
+    if (ctrl.tags.find(n)) { fb.textContent = `Der findes allerede et tag, der hedder ${n}.`; return; }
+    program.tags.push({ navn: n, type, beskrivelse: "" });
+    $("#nyt-tag-navn").value = "";
+    indlaes(); editor.tegn();
+    gemt.prog[aktiv.id] = Object.assign(tilLager(program), { tid: new Date().toISOString() }); gemLokalt(); gemServer(aktiv.id);
+  });
+
+  /* ---------- Værktøjslinje ---------- */
+  document.querySelectorAll("#vaerktoej [data-op]").forEach(b => {
+    const d = L.INSTR[b.dataset.op];
+    if (d) b.title = `${b.dataset.op} · ${d.navn}\n${d.dansk}`;
+    b.addEventListener("click", () => editor.indsaet(b.dataset.op));
+  });
+  $("#vt-rung").addEventListener("click", () => editor.nyRung(editor.valgt ? editor.valgt.r : null));
+  $("#vt-gren").addEventListener("click", () => editor.gren());
+  $("#vt-ben").addEventListener("click", () => editor.nytBen());
+  $("#vt-fortryd").addEventListener("click", () => editor.fortrydEn());
+  $("#vt-gentag").addEventListener("click", () => editor.gentagEn());
+  document.addEventListener("keydown", e => { if (!e.target.closest || !e.target.closest("#anlaeg")) { if (editor.tast(e)) e.preventDefault(); } });
+
+  /* ---------- Niveauer og opgaver ---------- */
+  function tegnNiveauer() {
+    $("#niveauer").innerHTML = N.NIVEAUER.map(n => {
+      const op = N.OPGAVER.filter(o => o.niveau === n.n), kl = op.filter(o => gemt.klaret[o.id]).length;
+      return `<button type="button" class="niv${n.n === aktiv.niveau ? " aktiv" : ""}${n.klar ? "" : " snart"}" data-niv="${n.n}" ${n.klar ? "" : "disabled"}>
+        <span class="niv-n">${n.n}</span><span class="niv-t"><b>${esc(n.navn)}</b><small>${n.klar ? `${kl} af ${op.length} klaret` : "Kommer snart"}</small></span></button>`;
+    }).join("");
+  }
+  $("#niveauer").addEventListener("click", e => {
+    const b = e.target.closest("[data-niv]");
+    if (!b || b.disabled) return;
+    const n = +b.dataset.niv, op = N.OPGAVER.filter(o => o.niveau === n);
+    visOpgave((op.find(o => !gemt.klaret[o.id]) || op[0]).id);
+  });
+  function tegnListe() {
+    const niv = N.NIVEAUER.find(n => n.n === aktiv.niveau);
+    $("#niv-intro").innerHTML = `<h2>Niveau ${niv.n} · ${esc(niv.navn)}</h2><p>${esc(niv.intro)}</p>`;
+    $("#opgaveliste").innerHTML = N.OPGAVER.filter(o => o.niveau === aktiv.niveau).map(o =>
+      `<li><button type="button" data-opg="${o.id}" class="${o.id === aktiv.id ? "aktiv" : ""}${gemt.klaret[o.id] ? " klaret" : ""}">
+        <span class="opg-nr">${o.id.replace("-", ".")}</span><span class="opg-t">${esc(o.titel)}</span><span class="opg-flueben" aria-label="${gemt.klaret[o.id] ? "Klaret" : ""}">${gemt.klaret[o.id] ? "✓" : ""}</span></button></li>`).join("");
+  }
+  $("#opgaveliste").addEventListener("click", e => { const b = e.target.closest("[data-opg]"); if (b) visOpgave(b.dataset.opg); });
+
+  function visOpgave(id, fraServer) {
+    const o = N.OPGAVER.find(x => x.id === id) || N.OPGAVER[0];
+    aktiv = o;
+    try { history.replaceState(null, "", "#" + o.id); } catch (e) {}
+    program = gemt.prog[o.id] ? fraLager(gemt.prog[o.id]) : tomtProgram();
+    ctrl.nulstil(); ctrl.koerer = true; ctrl.rutiner = [];
+    anlaeg.nulstil(); anlaeg.byg();
+    editor.fejl = [];
+    editor.saet(program.rutiner[0].kilde);
+    program.rutiner[0].kilde = JSON.parse(JSON.stringify(editor.kilde));
+    indlaes();
+    tegnNiveauer(); tegnListe();
+    const ioRk = o.io.map(n => { const s = N.MOTOR_IO.find(x => x.navn === n); return `<tr><td><code>${s.navn}</code></td><td>${s.retning === "ind" ? "Ind" : "Ud"}</td><td>${esc(s.tekst)}</td></tr>`; }).join("");
+    $("#opgave").innerHTML = `
+      <div class="opg-kicker">Opgave ${o.id.replace("-", ".")}${gemt.klaret[o.id] ? ' · <span class="klaret-maerke">✓ Klaret</span>' : ""}</div>
+      <h2>${esc(o.titel)}</h2>
+      <p>${esc(o.historie)}</p>
+      <h3>Programmet skal</h3><ul class="krav">${o.krav.map(k => `<li>${esc(k)}</li>`).join("")}</ul>
+      <h3>I/O</h3><div class="tw"><table class="io-tabel"><tbody>${ioRk}</tbody></table></div>
+      <div class="opg-knapper">
+        <button type="button" class="hoved" id="koer-test">Kør testcases</button>
+        <button type="button" id="vis-hint">Hint</button>
+        <button type="button" id="vis-loesning">Løsningsforslag</button>
+        <button type="button" id="nulstil-prog" class="diskret">Start forfra</button>
+      </div>
+      <div id="testresultat" aria-live="polite"></div>
+      <div id="hints"></div>
+      <div id="loesning"></div>`;
+    let hintN = 0;
+    $("#vis-hint").addEventListener("click", () => {
+      if (hintN >= o.hints.length) return;
+      hintN++;
+      $("#hints").innerHTML = o.hints.slice(0, hintN).map((h, i) => `<div class="hint"><b>Hint ${i + 1}</b> ${esc(h)}</div>`).join("");
+      if (hintN >= o.hints.length) $("#vis-hint").disabled = true;
+    });
+    $("#vis-loesning").addEventListener("click", () => {
+      const el = $("#loesning");
+      if (el.innerHTML) { el.innerHTML = ""; return; }
+      el.innerHTML = `<div class="loesning"><b>Løsningsforslag</b>
+        <ol start="0">${o.loesning.map(([k, t]) => `<li><span class="lk">${esc(k)}</span><code>${esc(t)}</code></li>`).join("")}</ol>
+        <p>${esc(o.forklaring)}</p>
+        <p class="lille">Rungs er skrevet som tekst, ligesom når du dobbeltklikker på en rung i Studio 5000. Der er altid flere rigtige løsninger.</p>
+        <button type="button" id="indlaes-loesning">Hent løsningen ind i editoren</button></div>`;
+      $("#indlaes-loesning").addEventListener("click", () => {
+        editor.gem();
+        editor.kilde = { rungs: o.loesning.map(([k, t]) => ({ kommentar: k, el: L.fraTekst(t) })) };
+        editor.valgt = { type: "rung", r: 0 };
+        editor.aendret();
+      });
+    });
+    $("#nulstil-prog").addEventListener("click", () => {
+      if (!confirm("Slet dit program til denne opgave og start forfra? (Du kan fortryde med Ctrl+Z)")) return;
+      editor.gem();
+      editor.kilde = { rungs: [{ kommentar: "", el: [] }] };
+      program.tags = [];
+      editor.valgt = { type: "rung", r: 0 };
+      editor.aendret();
+    });
+    $("#koer-test").addEventListener("click", koerTest);
+    if (fraServer) tegnTags();
+  }
+
+  function koerTest() {
+    synkTags();
+    const res = N.koerTest(aktiv, program);
+    const el = $("#testresultat");
+    if (res.fejl.length) {
+      el.innerHTML = `<div class="test fejlet"><b>Programmet har fejl</b><p>Ret fejlene i verificeringen under ladder-editoren, før testcases kan køre.</p></div>`;
+      return;
+    }
+    const trin = res.trin.map(t => `<li class="${t.ok ? "ok" : "nej"}"><span>${t.ok ? "✓" : "✗"}</span><div>${esc(t.t)}${t.besked ? `<small>${esc(t.besked)}</small>` : ""}</div></li>`).join("");
+    el.innerHTML = `<div class="test ${res.ok ? "bestaaet" : "fejlet"}"><b>${res.ok ? "Alle testcases bestået" : "En testcase fejlede"}</b><ol class="trin">${trin}</ol>
+      ${res.ok ? `<p>Flot! Opgaven er gemt som klaret.${naeste() ? ` <button type="button" id="naeste">Næste opgave ›</button>` : ""}</p>` : "<p>Prøv selv i anlægget til højre, og se hvad programmet gør. Testen stopper ved den første fejl.</p>"}</div>`;
+    if (res.ok) {
+      const ny = !gemt.klaret[aktiv.id];
+      gemt.klaret[aktiv.id] = gemt.klaret[aktiv.id] || new Date().toISOString();
+      gemLokalt(); gemServer(aktiv.id, true);
+      if (ny) { tegnNiveauer(); tegnListe(); const k = document.querySelector(".opg-kicker"); if (k && !k.querySelector(".klaret-maerke")) k.insertAdjacentHTML("beforeend", ' · <span class="klaret-maerke">✓ Klaret</span>'); }
+      const n = $("#naeste");
+      if (n) n.addEventListener("click", () => visOpgave(naeste().id));
+    } else gemServer(aktiv.id, true);
+  }
+  function naeste() { const i = N.OPGAVER.indexOf(aktiv); const n = N.OPGAVER[i + 1]; return n && N.NIVEAUER.find(x => x.n === n.niveau).klar ? n : null; }
+
+  /* ---------- Start ---------- */
+  const fraHash = decodeURIComponent(location.hash.slice(1));
+  visOpgave(N.OPGAVER.some(o => o.id === fraHash) ? fraHash : (N.OPGAVER.find(o => !gemt.klaret[o.id]) || N.OPGAVER[0]).id);
+  addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h !== aktiv.id && N.OPGAVER.some(o => o.id === h)) visOpgave(h); });
+  requestAnimationFrame(loop);
+})();
