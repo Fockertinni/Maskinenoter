@@ -88,7 +88,7 @@
     constructor(io) {
       this.io = io || [];
       this.tags = new Tags();
-      for (const s of this.io) this.tags.opret(s.navn, "BOOL", { adresse: s.adresse, retning: s.retning, beskrivelse: s.tekst, fast: true });
+      for (const s of this.io) this.tags.opret(s.navn, s.type || "BOOL", { adresse: s.adresse, retning: s.retning, beskrivelse: s.tekst, fast: true });
       // Anlæg og testcases kender I/O ved standardnavnet (fx Start_PB). Det slås op via adressen,
       // så det virker, selvom brugeren har omdøbt tagget.
       this.kanon = new Map(this.io.map(s => [s.navn.toLowerCase(), s.adresse]));
@@ -144,7 +144,7 @@
       if (!fejl.length) this.rutiner = kompileret;
       return { fejl, advarsler: adv };
     }
-    saetInd(navn, v) { const t = this.ioTag(navn) || this.tags.find(navn); if (t && t.retning === "ind") t.v = v ? 1 : 0; }
+    saetInd(navn, v) { const t = this.ioTag(navn) || this.tags.find(navn); if (t && t.retning === "ind") t.v = t.type === "BOOL" ? (v ? 1 : 0) : +v || 0; }
     laesBit(navn) { const io = this.ioTag(navn); if (io) return io.v; const r = this.tags.ref(navn); return r.fejl ? 0 : this.tags.laes(r); }
     // Én scan: læs input-billedet (sat udefra), kør alle rutiner i rækkefølge, udgangene ligger klar i tags.
     scan(dt) {
@@ -155,12 +155,15 @@
       }
       this.scans++;
       const ctx = { tags: this.tags, dt, tid: this.tid };
-      for (const r of this.rutiner) r.koer(ctx);
+      // En løkke, der aldrig stopper, giver en "major fault" som i Logix: controlleren går i Faulted, og udgangene slukker
+      try { for (const r of this.rutiner) r.koer(ctx); }
+      catch (e) { this.fault = e.message; this.koerer = false; }
     }
     // Kør tiden frem i faste skridt (bruges af testcases)
     koerTid(ms, skridt = 10) { for (let t = 0; t < ms; t += skridt) this.scan(Math.min(skridt, ms - t)); }
     udgange() { const u = {}; for (const s of this.io) if (s.retning === "ud") u[s.navn] = this.tags.find(s.adresse).v; return u; }
-    nulstil() { this.tags.nulstil(); this.tid = 0; this.scans = 0; }
+    ioListe() { return this.io; }
+    nulstil() { this.tags.nulstil(); this.tid = 0; this.scans = 0; this.fault = null; }
   }
 
   const PLC = root.PLC = root.PLC || {};

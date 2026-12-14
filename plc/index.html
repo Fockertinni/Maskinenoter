@@ -12,7 +12,7 @@
 <body>
 <header class="plc-top">
   <a class="tilbage" href="../index.html#m5-pa1-plc">‹ PLC og Studio 5000</a>
-  <h1>PLC-simulator <span>Ladder i Studio 5000-stil</span></h1>
+  <h1>PLC-simulator <span>i Studio 5000-stil</span></h1>
 </header>
 
 <nav class="niveauer" id="niveauer" aria-label="Niveauer"></nav>
@@ -82,15 +82,24 @@
         <button type="button" data-gentag title="Gentag (Ctrl+Y)"><svg viewBox="0 0 30 18"><path d="M21 4l5 4-5 4M26 8H12q-7 0-7 5"/></svg>Gentag</button>
       </div>
     </div>
+    <div class="vaerktoej" id="vaerktoej-st" data-vaerktoej="st" role="toolbar" aria-label="Structured Text" hidden>
+      <div class="vt-gruppe"><span class="vt-navn">Indsæt</span><button type="button" data-st=":=">:=</button><button type="button" data-st="IF">IF</button><button type="button" data-st="ELSIF">ELSIF</button><button type="button" data-st="ELSE">ELSE</button><button type="button" data-st="CASE">CASE</button><button type="button" data-st="FOR">FOR</button><button type="button" data-st="WHILE">WHILE</button><button type="button" data-st="//">// note</button></div>
+      <div class="vt-gruppe"><span class="vt-navn">Funktionsblokke</span><button type="button" data-st="TONR">TONR</button><button type="button" data-st="TOFR">TOFR</button><button type="button" data-st="RTOR">RTOR</button><button type="button" data-st="CTUD">CTUD</button><button type="button" data-st="OSRI">OSRI</button></div>
+      <div class="vt-gruppe"><span class="vt-navn">Rediger</span>
+        <button type="button" data-fortryd title="Fortryd (Ctrl+Z)"><svg viewBox="0 0 30 18"><path d="M9 4L4 8l5 4M4 8h14q7 0 7 5"/></svg>Fortryd</button>
+        <button type="button" data-gentag title="Gentag (Ctrl+Y)"><svg viewBox="0 0 30 18"><path d="M21 4l5 4-5 4M26 8H12q-7 0-7 5"/></svg>Gentag</button>
+      </div>
+    </div>
     <div class="egenskaber" id="egenskaber"></div>
     <div class="ladder" id="ladder" tabindex="0" aria-label="Ladder-diagram"></div>
     <div class="ladder fbd" id="fbd" tabindex="0" aria-label="Function Block-diagram" hidden></div>
+    <div class="ladder st" id="st" hidden></div>
     <div class="fejlvindue" id="fejlvindue" aria-live="polite"></div>
     <div class="tags-vindue">
       <div class="tv-hoved"><b>Controller Tags</b>
         <form id="nyt-tag" class="nyt-tag">
           <input id="nyt-tag-navn" placeholder="Nyt tag" autocomplete="off" spellcheck="false" aria-label="Navn på nyt tag">
-          <select id="nyt-tag-type" aria-label="Datatype"><option>BOOL</option><option>TIMER</option><option>COUNTER</option><option>DINT</option></select>
+          <select id="nyt-tag-type" aria-label="Datatype"><option>BOOL</option><option>TIMER</option><option>COUNTER</option><option>DINT</option><option>REAL</option><option>FBD_TIMER</option><option>FBD_COUNTER</option><option>FBD_ONESHOT</option></select>
           <button type="submit">Opret</button>
         </form>
       </div>
@@ -100,7 +109,7 @@
   </section>
 
   <section class="anlaeg-kol" aria-label="Anlæg">
-    <h2 class="anlaeg-titel">Motoranlæg <span>transportbånd med M1</span></h2>
+    <h2 class="anlaeg-titel" id="anlaeg-navn">Motoranlæg <span>transportbånd med M1</span></h2>
     <div id="anlaeg" class="anlaeg"></div>
   </section>
 </main>
@@ -110,10 +119,13 @@
 <script src="ladder.js"></script>
 <script src="blokke.js"></script>
 <script src="fbd.js"></script>
+<script src="st.js"></script>
 <script src="niveauer.js"></script>
 <script src="anlaeg.js"></script>
+<script src="tank.js"></script>
 <script src="editor.js"></script>
 <script src="fbd-editor.js"></script>
+<script src="st-editor.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -24,6 +24,29 @@
   ];
   const HVILE = { Stop_PB: 1, Motor_OL: 1 };   // NC-kontakter er 1, når intet sker
 
+  /* ---------- Tankanlægget (niveau 4 og frem): digitale og analoge signaler ---------- */
+  const TANK_IO = [
+    { navn: "Stop_PB",   adresse: "Local:1:I.Data.0", retning: "ind", tekst: "S0 Stop. NC: 1 når den IKKE er trykket", nc: true },
+    { navn: "Start_PB",  adresse: "Local:1:I.Data.1", retning: "ind", tekst: "S1 Start (NO)" },
+    { navn: "Reset_PB",  adresse: "Local:1:I.Data.3", retning: "ind", tekst: "S3 Reset / kvittér (NO)" },
+    { navn: "Auto_SW",   adresse: "Local:1:I.Data.5", retning: "ind", tekst: "S5 Nøglekontakt Auto (1 = til)" },
+    { navn: "Level_HH",  adresse: "Local:1:I.Data.6", retning: "ind", tekst: "LSHH Overløbsvagt. NC: 1 = OK, 0 = tanken er over 95 %", nc: true },
+    { navn: "Level_LT",  adresse: "Local:3:I.Ch0Data", retning: "ind", type: "REAL", tekst: "LT1 Niveau i tanken, 0-100 %" },
+    { navn: "Temp_TT",   adresse: "Local:3:I.Ch1Data", retning: "ind", type: "REAL", tekst: "TT1 Temperatur i tanken, °C" },
+    { navn: "Pump_P1",   adresse: "Local:2:O.Data.0", retning: "ud",  tekst: "P1 Fødepumpe (fylder tanken)" },
+    { navn: "Valve_V2",  adresse: "Local:2:O.Data.1", retning: "ud",  tekst: "V2 Afløbsventil (tømmer tanken)" },
+    { navn: "Lamp_Run",  adresse: "Local:2:O.Data.2", retning: "ud",  tekst: "H1 Grøn lampe, drift" },
+    { navn: "Lamp_Fault",adresse: "Local:2:O.Data.3", retning: "ud",  tekst: "H2 Rød lampe, alarm" },
+    { navn: "Lamp_Info", adresse: "Local:2:O.Data.4", retning: "ud",  tekst: "H3 Gul lampe, info" },
+    { navn: "Horn",      adresse: "Local:2:O.Data.5", retning: "ud",  tekst: "P2 Horn" },
+    { navn: "Heater_E1", adresse: "Local:2:O.Data.6", retning: "ud",  tekst: "E1 Varmelegeme i tanken" },
+    { navn: "Valve_FCV", adresse: "Local:4:O.Ch0Data", retning: "ud", type: "REAL", tekst: "FCV1 Reguleringsventil på tilløbet, 0-100 % åben" },
+  ];
+  const ANLAEG = {
+    motor: { io: MOTOR_IO, hvile: { Stop_PB: 1, Motor_OL: 1 }, navn: "Motoranlæg", under: "transportbånd med M1" },
+    tank:  { io: TANK_IO, hvile: { Stop_PB: 1, Level_HH: 1, Level_LT: 20, Temp_TT: 20 }, navn: "Tankanlæg", under: "niveau og temperatur med analoge signaler" },
+  };
+
   /* ---------- Niveauer ---------- */
   const NIVEAUER = [
     { n: 1, navn: "Ladder basis", kort: "Kontakter, spoler, AND, OR og selvhold", klar: true,
@@ -32,7 +55,8 @@
       intro: "Nu kommer hukommelsen ind: OTL og OTU, flanker med ONS, timerne TON, TOF og RTO og tællerne CTU med RES. Det er de byggeklodser, næsten alle eksamensopgaver bruger." },
     { n: 3, navn: "Function Block (FBD)", kort: "Samme logik i funktionsblokke", klar: true,
       intro: "De samme opgaver som i ladder, men nu i funktionsblokke. Blokkene udføres i dataflow-rækkefølge, og ledningerne viser, hvor signalet går hen. IREF er et tag, der læses ind, og OREF er et tag, der skrives ud." },
-    { n: 4, navn: "Structured Text (ST)", kort: "IF, CASE, variabler og analoge værdier", klar: false },
+    { n: 4, navn: "Structured Text (ST)", kort: "IF, CASE, variabler og analoge værdier", klar: true,
+      intro: "Nu skriver du programmet som tekst. Et nyt anlæg venter: en tank med pumpe, afløb, varmelegeme og analoge signaler for niveau og temperatur. Husk: i ST beholder et tag sin værdi, indtil du giver det en ny. Det er ikke som OTE, der skrives i hvert scan." },
     { n: 5, navn: "Sequential Function Chart (SFC)", kort: "Trin, transitioner og actions i ladder/ST", klar: false },
     { n: 6, navn: "Flere programmer samtidig", kort: "SFC, ladder og ST side om side", klar: false },
     { n: 7, navn: "Eksamen og fejlfinding", kort: "Find fejlen og løs hele anlæg", klar: false },
@@ -303,7 +327,141 @@
         { t: "Efter ca. 10,2 s samlet drift: servicelampen lyser", vent: 1200, forvent: { Motor_K1: 1, Lamp_Info: 1 } },
         { t: "S3 Reset: lampen slukker, motoren kører videre", puls: "Reset_PB", forvent: { Motor_K1: 1, Lamp_Info: 0 } },
       ] },
-  ];
+  
+    /* ================= NIVEAU 4: Structured Text på tankanlægget ================= */
+    { id: "4-1", niveau: 4, sprog: "st", anlaeg: "tank", titel: "Dine første linjer ST",
+      historie: "Velkommen til tankanlægget. Den grønne lampe H1 skal lyse, når nøglekontakten S5 står på Auto, og den gule H3 skal lyse, når den IKKE gør.",
+      krav: ["Lamp_Run er 1, når Auto_SW er 1", "Lamp_Info er 1, når Auto_SW er 0"],
+      io: ["Auto_SW", "Lamp_Run", "Lamp_Info"],
+      hints: ["En linje i ST hedder en tildeling: Tag := udtryk; Husk semikolon til sidst.",
+              "Lamp_Run := Auto_SW; giver lampen samme værdi som kontakten. Til den gule bruger du NOT."],
+      loesning: "Lamp_Run := Auto_SW;\nLamp_Info := NOT Auto_SW;",
+      forklaring: "Hver linje udføres i hvert scan, oppefra og ned. Lamp_Run får kontaktens værdi, og NOT vender den om til Lamp_Info. Det svarer til en rung med XIC og en med XIO.",
+      test: [
+        { t: "Auto fra: H3 lyser, H1 er slukket", saet: { Auto_SW: 0 }, forvent: { Lamp_Run: 0, Lamp_Info: 1 } },
+        { t: "Auto til: H1 lyser, H3 er slukket", saet: { Auto_SW: 1 }, forvent: { Lamp_Run: 1, Lamp_Info: 0 } },
+        { t: "Auto fra igen", saet: { Auto_SW: 0 }, forvent: { Lamp_Run: 0, Lamp_Info: 1 } },
+      ] },
+    { id: "4-2", niveau: 4, sprog: "st", anlaeg: "tank", titel: "Start/stop af pumpen med selvhold",
+      historie: "Fødepumpen P1 skal startes med et kort tryk på S1 Start og stoppes med S0 Stop (NC). Den grønne lampe H1 viser, at pumpen kører. Skriv selvholdet som én linje med AND og OR.",
+      krav: ["Et kort tryk på Start_PB starter Pump_P1, og den bliver ved med at køre", "Stop_PB (NC, 0 når trykket) stopper pumpen", "Lamp_Run følger Pump_P1"],
+      io: ["Stop_PB", "Start_PB", "Pump_P1", "Lamp_Run"],
+      hints: ["Den samme logik som rungen [XIC(Start_PB),XIC(Pump_P1)]XIC(Stop_PB)OTE(Pump_P1);",
+              "Parenteser bestemmer rækkefølgen: AND binder stærkere end OR. Pump_P1 := (Start_PB OR Pump_P1) AND Stop_PB;"],
+      loesning: "// Selvhold: Start ELLER pumpen kører allerede, OG stop er ikke trykket\nPump_P1 := (Start_PB OR Pump_P1) AND Stop_PB;\nLamp_Run := Pump_P1;",
+      forklaring: "Uden parentesen ville AND blive regnet først, og så ville Start kunne starte pumpen, selvom Stop holdes inde. I ST er det parenteserne, der gør det samme som en gren i ladder.",
+      test: [
+        { t: "Pumpen står stille fra start", vent: 100, forvent: { Pump_P1: 0, Lamp_Run: 0 } },
+        { t: "Kort tryk på S1: pumpen starter og bliver ved", puls: "Start_PB", vent: 300, forvent: { Pump_P1: 1, Lamp_Run: 1 } },
+        { t: "Tryk på S0: pumpen stopper", puls: "Stop_PB", vent: 200, forvent: { Pump_P1: 0, Lamp_Run: 0 } },
+        { t: "Hold Stop inde og tryk Start: pumpen må ikke starte", saet: { Stop_PB: 0, Start_PB: 1 }, vent: 200, forvent: { Pump_P1: 0 } },
+        { t: "Slip begge", saet: { Stop_PB: 1, Start_PB: 0 }, vent: 200, forvent: { Pump_P1: 0 } },
+      ] },
+    { id: "4-3", niveau: 4, sprog: "st", anlaeg: "tank", titel: "IF og ELSIF: niveauvisning",
+      historie: "Lamperne skal vise niveauet fra niveautransmitteren LT1 (Level_LT, 0-100 %). Under 20 % lyser den gule H3 (lavt). Over 90 % lyser den røde H2 (højt). Ellers lyser den grønne H1. Der må kun lyse én lampe ad gangen.",
+      krav: ["Level_LT < 20: kun Lamp_Info", "Level_LT > 90: kun Lamp_Fault", "Ellers: kun Lamp_Run"],
+      io: ["Level_LT", "Lamp_Run", "Lamp_Fault", "Lamp_Info"],
+      hints: ["IF Level_LT < 20.0 THEN ... ELSIF Level_LT > 90.0 THEN ... ELSE ... END_IF;",
+              "Et tag beholder sin værdi i ST. Sæt derfor alle tre lamper i hver gren, ellers bliver en gammel lampe ved med at lyse."],
+      loesning: "IF Level_LT < 20.0 THEN\n  Lamp_Info := 1;\n  Lamp_Run := 0;\n  Lamp_Fault := 0;\nELSIF Level_LT > 90.0 THEN\n  Lamp_Info := 0;\n  Lamp_Run := 0;\n  Lamp_Fault := 1;\nELSE\n  Lamp_Info := 0;\n  Lamp_Run := 1;\n  Lamp_Fault := 0;\nEND_IF;",
+      forklaring: "Kun én gren i en IF udføres. Fordi tags beholder deres værdi, skal hver gren sætte alle lamper. Man kan også slukke alle tre før IF og så kun tænde den rigtige inde i IF.",
+      test: [
+        { t: "Niveau 10 %: kun H3", saet: { Level_LT: 10 }, forvent: { Lamp_Info: 1, Lamp_Run: 0, Lamp_Fault: 0 } },
+        { t: "Niveau 50 %: kun H1", saet: { Level_LT: 50 }, forvent: { Lamp_Info: 0, Lamp_Run: 1, Lamp_Fault: 0 } },
+        { t: "Niveau 95 %: kun H2", saet: { Level_LT: 95 }, forvent: { Lamp_Info: 0, Lamp_Run: 0, Lamp_Fault: 1 } },
+        { t: "Niveau 19,5 %: kun H3", saet: { Level_LT: 19.5 }, forvent: { Lamp_Info: 1, Lamp_Run: 0, Lamp_Fault: 0 } },
+        { t: "Niveau 90 % (grænsen): kun H1", saet: { Level_LT: 90 }, forvent: { Lamp_Info: 0, Lamp_Run: 1, Lamp_Fault: 0 } },
+      ] },
+    { id: "4-4", niveau: 4, sprog: "st", anlaeg: "tank", titel: "Hysterese: fyld tanken automatisk",
+      historie: "Når S5 står på Auto, skal tanken holde sig selv fyldt. Pumpen P1 starter, når niveauet kommer under 30 %, og stopper først igen over 80 %. Mellem de to grænser bliver pumpen ved med det, den gjorde. Uden Auto står pumpen stille.",
+      krav: ["Auto og Level_LT < 30: Pump_P1 starter", "Level_LT > 80: Pump_P1 stopper", "Mellem 30 og 80 ændres pumpen ikke (hysterese)", "Auto_SW = 0: pumpen står stille"],
+      io: ["Auto_SW", "Level_LT", "Pump_P1"],
+      hints: ["Det er netop, fordi et tag beholder sin værdi i ST, at hysterese er nem: du sætter kun pumpen ved grænserne.",
+              "IF Level_LT < 30.0 THEN Pump_P1 := 1; ELSIF Level_LT > 80.0 THEN Pump_P1 := 0; END_IF; Tænk så på, hvordan Auto skal stoppe den."],
+      loesning: "IF NOT Auto_SW THEN\n  Pump_P1 := 0;\nELSIF Level_LT < 30.0 THEN\n  Pump_P1 := 1;\nELSIF Level_LT > 80.0 THEN\n  Pump_P1 := 0;\nEND_IF;\n// Mellem 30 og 80 sker der ingenting, så pumpen beholder sin tilstand",
+      forklaring: "Hysterese giver to grænser, så pumpen ikke klaprer til og fra, når niveauet ligger lige ved én grænse. Det er det samme princip som en termostat.",
+      test: [
+        { t: "Auto fra, niveau 20 %: pumpen står stille", saet: { Auto_SW: 0, Level_LT: 20 }, forvent: { Pump_P1: 0 } },
+        { t: "Auto til, niveau 50 %: pumpen står stadig stille", saet: { Auto_SW: 1, Level_LT: 50 }, forvent: { Pump_P1: 0 } },
+        { t: "Niveau falder til 25 %: pumpen starter", saet: { Level_LT: 25 }, forvent: { Pump_P1: 1 } },
+        { t: "Niveau stiger til 60 %: pumpen kører videre", saet: { Level_LT: 60 }, forvent: { Pump_P1: 1 } },
+        { t: "Niveau 85 %: pumpen stopper", saet: { Level_LT: 85 }, forvent: { Pump_P1: 0 } },
+        { t: "Niveau falder til 50 %: pumpen bliver stoppet", saet: { Level_LT: 50 }, forvent: { Pump_P1: 0 } },
+        { t: "Niveau 25 %, men Auto slås fra: pumpen står stille", saet: { Level_LT: 25, Auto_SW: 0 }, forvent: { Pump_P1: 0 } },
+      ] },
+    { id: "4-5", niveau: 4, sprog: "st", anlaeg: "tank", titel: "Timer i ST: advarsel før start",
+      historie: "Før pumpen starter, skal hornet tude i 3 sekunder som advarsel. Et kort tryk på S1 Start starter advarslen. Efter 3 s stopper hornet, og pumpen P1 starter. S0 Stop stopper både advarsel og pumpe med det samme.",
+      krav: ["Tryk på Start_PB: Horn er 1 i 3 s, pumpen står stille", "Efter 3 s: Horn 0 og Pump_P1 1", "Stop_PB stopper alt", "Brug en TONR (FBD_TIMER) kaldt fra ST"],
+      io: ["Stop_PB", "Start_PB", "Horn", "Pump_P1"],
+      krævInstr: ["TONR"],
+      hints: ["I ST sætter du timerens indgange som medlemmer og kalder den bagefter: T_Advar.PRE := 3000; T_Advar.TimerEnable := ...; TONR(T_Advar);",
+              "Brug et internt tag, fx Advarsel, der sættes af Start og nulstilles af Stop og når timeren er færdig. Hornet er Advarsel, og pumpen sættes, når T_Advar.DN bliver 1."],
+      loesning: "IF Start_PB AND NOT Pump_P1 THEN\n  Advarsel := 1;\nEND_IF;\nIF NOT Stop_PB THEN\n  Advarsel := 0;\n  Pump_P1 := 0;\nEND_IF;\n\nT_Advar.PRE := 3000;\nT_Advar.TimerEnable := Advarsel;\nTONR(T_Advar);\n\nIF T_Advar.DN THEN\n  Pump_P1 := 1;\n  Advarsel := 0;\nEND_IF;\nHorn := Advarsel;",
+      forklaring: "TONR er den samme timer som i FBD. I ST skriver du indgangene (TimerEnable, PRE), kalder blokken med TONR(...) og læser udgangene (DN, ACC) bagefter. Tagget T_Advar oprettes automatisk som FBD_TIMER.",
+      test: [
+        { t: "Kort tryk på S1: hornet tuder, pumpen venter", puls: "Start_PB", vent: 500, forvent: { Horn: 1, Pump_P1: 0 } },
+        { t: "Efter 2 s: stadig horn", vent: 1500, forvent: { Horn: 1, Pump_P1: 0 } },
+        { t: "Efter godt 3 s: hornet stopper, pumpen kører", vent: 1000, forvent: { Horn: 0, Pump_P1: 1 } },
+        { t: "Tryk på S0: pumpen stopper", puls: "Stop_PB", vent: 200, forvent: { Horn: 0, Pump_P1: 0 } },
+        { t: "Start igen og stop under advarslen", puls: "Start_PB", vent: 1000, forvent: { Horn: 1 } },
+        { t: "Stop: hornet stopper, og pumpen starter ikke", puls: "Stop_PB", vent: 3500, forvent: { Horn: 0, Pump_P1: 0 } },
+      ] },
+    { id: "4-6", niveau: 4, sprog: "st", anlaeg: "tank", titel: "CASE: fyld, varm og tøm",
+      historie: "Nu en hel batch med en tilstandsmaskine i et DINT-tag, Trin. Trin 0 Klar: et tryk på Start går til trin 10. Trin 10 Fyld: pumpen kører, til niveauet er over 80 %. Trin 20 Varm: varmelegemet E1 er tændt, til temperaturen er over 60 °C. Trin 30 Tøm: afløbsventilen V2 er åben, til niveauet er under 5 %. Så tilbage til 0. Stop går altid til trin 0. Den grønne lampe lyser, når batchen kører.",
+      krav: ["Trin 0: alt slukket. Start_PB går til trin 10", "Trin 10: Pump_P1 til, indtil Level_LT > 80", "Trin 20: Heater_E1 til, indtil Temp_TT > 60", "Trin 30: Valve_V2 til, indtil Level_LT < 5, så trin 0", "Stop_PB går til trin 0 og slukker alt", "Lamp_Run lyser i trin 10, 20 og 30", "Brug CASE"],
+      io: ["Stop_PB", "Start_PB", "Level_LT", "Temp_TT", "Pump_P1", "Heater_E1", "Valve_V2", "Lamp_Run"],
+      krævInstr: ["CASE"],
+      hints: ["Skriv udgangene direkte ud fra trinnet, efter CASE: Pump_P1 := Trin = 10; Så kan de aldrig hænge fast.",
+              "CASE Trin OF 0: IF Start_PB THEN Trin := 10; END_IF; 10: IF Level_LT > 80.0 THEN Trin := 20; END_IF; ... END_CASE;"],
+      loesning: "IF NOT Stop_PB THEN\n  Trin := 0;\nEND_IF;\n\nCASE Trin OF\n  0:  // Klar\n    IF Start_PB AND Stop_PB THEN Trin := 10; END_IF;\n  10: // Fyld\n    IF Level_LT > 80.0 THEN Trin := 20; END_IF;\n  20: // Varm\n    IF Temp_TT > 60.0 THEN Trin := 30; END_IF;\n  30: // Tøm\n    IF Level_LT < 5.0 THEN Trin := 0; END_IF;\nELSE\n  Trin := 0;\nEND_CASE;\n\n// Udgangene ud fra trinnet\nPump_P1 := Trin = 10;\nHeater_E1 := Trin = 20;\nValve_V2 := Trin = 30;\nLamp_Run := Trin <> 0;",
+      forklaring: "Et trin-tag og CASE er den klassiske måde at lave en sekvens i ST på. Ved at skrive udgangene ud fra trinnet til sidst er der kun ét sted, hver udgang sættes. Det er præcis den idé, SFC bygger på i næste niveau.",
+      test: [
+        { t: "Klar: alt er slukket", saet: { Level_LT: 2, Temp_TT: 20 }, forvent: { Pump_P1: 0, Heater_E1: 0, Valve_V2: 0, Lamp_Run: 0 } },
+        { t: "Tryk Start: pumpen fylder", puls: "Start_PB", forvent: { Pump_P1: 1, Heater_E1: 0, Valve_V2: 0, Lamp_Run: 1 } },
+        { t: "Niveau 50 %: fylder stadig", saet: { Level_LT: 50 }, forvent: { Pump_P1: 1 } },
+        { t: "Niveau 82 %: pumpen stopper, varmen tænder", saet: { Level_LT: 82 }, forvent: { Pump_P1: 0, Heater_E1: 1 } },
+        { t: "Temperatur 62 °C: varmen slukker, afløbet åbner", saet: { Temp_TT: 62 }, forvent: { Heater_E1: 0, Valve_V2: 1, Lamp_Run: 1 } },
+        { t: "Niveau 3 %: afløbet lukker, tilbage til Klar", saet: { Level_LT: 3 }, forvent: { Valve_V2: 0, Lamp_Run: 0, Pump_P1: 0 } },
+        { t: "Ny batch, og Stop midt i fyldningen", puls: "Start_PB", forvent: { Pump_P1: 1 } },
+        { t: "Stop: alt slukker", puls: "Stop_PB", forvent: { Pump_P1: 0, Heater_E1: 0, Valve_V2: 0, Lamp_Run: 0 } },
+      ] },
+    { id: "4-7", niveau: 4, sprog: "st", anlaeg: "tank", titel: "Analog udgang: P-regulering af niveauet",
+      historie: "Reguleringsventilen FCV1 (Valve_FCV, 0-100 %) på tilløbet skal holde niveauet på 60 %. Brug en P-regulator: ventilen åbner Kp = 5 gange afvigelsen (60 minus niveauet). Udgangen må aldrig komme under 0 eller over 100 %. Uden Auto er ventilen lukket. Prøv bagefter i anlægget med forskelligt forbrug, og se at niveauet ikke helt når 60 %.",
+      krav: ["Valve_FCV := 5 * (60 - Level_LT), når Auto_SW er 1", "Begrænset til 0-100 %", "Auto_SW = 0: Valve_FCV = 0"],
+      io: ["Auto_SW", "Level_LT", "Valve_FCV"],
+      hints: ["Regn med REAL: skriv 60.0 og 5.0, så bliver tagget oprettet som REAL.",
+              "Beregn først Valve_FCV := 5.0 * (60.0 - Level_LT); og begræns den bagefter med to IF'er."],
+      loesning: "IF Auto_SW THEN\n  Valve_FCV := 5.0 * (60.0 - Level_LT);\n  IF Valve_FCV > 100.0 THEN Valve_FCV := 100.0; END_IF;\n  IF Valve_FCV < 0.0 THEN Valve_FCV := 0.0; END_IF;\nELSE\n  Valve_FCV := 0.0;\nEND_IF;",
+      forklaring: "En P-regulator giver et signal, der er proportionalt med afvigelsen. Når der er et forbrug, skal ventilen stå lidt åben, og det kræver en afvigelse. Derfor ender niveauet lidt under 60 %. Det kaldes den stationære afvigelse, og det er den, et I-led i en PI-regulator fjerner.",
+      test: [
+        { t: "Auto fra: ventilen er lukket", saet: { Auto_SW: 0, Level_LT: 30 }, forvent: { Valve_FCV: 0 } },
+        { t: "Auto, niveau 50 %: ventilen 50 % åben", saet: { Auto_SW: 1, Level_LT: 50 }, forvent: { Valve_FCV: 50 } },
+        { t: "Niveau 56 %: ventilen 20 % åben", saet: { Level_LT: 56 }, forvent: { Valve_FCV: 20 } },
+        { t: "Niveau 20 %: begrænset til 100 %", saet: { Level_LT: 20 }, forvent: { Valve_FCV: 100 } },
+        { t: "Niveau 70 %: begrænset til 0 %", saet: { Level_LT: 70 }, forvent: { Valve_FCV: 0 } },
+        { t: "Niveau 59,5 %: ventilen 2,5 % åben", saet: { Level_LT: 59.5 }, forvent: { Valve_FCV: 2.5 } },
+      ] },
+    { id: "4-8", niveau: 4, sprog: "st", anlaeg: "tank", titel: "Temperaturalarm med forsinkelse og kvittering",
+      historie: "Hvis temperaturen er over 80 °C i mere end 2 sekunder, skal der komme en alarm. Alarmen tænder den røde lampe H2 og hornet, og varmelegemet E1 må ikke være tændt. S3 Reset stopper hornet med det samme. Lampen og alarmen bliver, til der er trykket Reset OG temperaturen er under 80 °C igen. Ellers styres E1 af S1 Start (tænd) og S0 Stop (sluk).",
+      krav: ["Temp_TT > 80 i over 2 s: Alarm (Lamp_Fault og Horn), og Heater_E1 slukkes", "Korte spidser under 2 s giver ingen alarm", "Reset_PB stopper Horn", "Lamp_Fault slukker først, når temperaturen er under 80 og der er trykket Reset", "Start_PB tænder Heater_E1, Stop_PB slukker den"],
+      io: ["Stop_PB", "Start_PB", "Reset_PB", "Temp_TT", "Heater_E1", "Lamp_Fault", "Horn"],
+      krævInstr: ["TONR"],
+      hints: ["Lav forsinkelsen med en TONR, hvis TimerEnable er Temp_TT > 80.0. Når den er DN, sættes et tag Alarm og et tag Horn.",
+              "Reset nulstiller Horn med det samme, men Alarm kun hvis Temp_TT <= 80.0. Til sidst: Lamp_Fault := Alarm; og IF Alarm THEN Heater_E1 := 0; END_IF;"],
+      loesning: "// Varmelegemet\nIF Start_PB AND NOT Alarm THEN Heater_E1 := 1; END_IF;\nIF NOT Stop_PB THEN Heater_E1 := 0; END_IF;\n\n// Forsinket alarm\nT_Alarm.PRE := 2000;\nT_Alarm.TimerEnable := Temp_TT > 80.0;\nTONR(T_Alarm);\nIF T_Alarm.DN AND NOT Alarm THEN\n  Alarm := 1;\n  Horn := 1;\nEND_IF;\n\n// Kvittering\nIF Reset_PB THEN\n  Horn := 0;\n  IF Temp_TT <= 80.0 THEN Alarm := 0; END_IF;\nEND_IF;\n\nLamp_Fault := Alarm;\nIF Alarm THEN Heater_E1 := 0; END_IF;",
+      forklaring: "Forsinkelsen filtrerer korte spidser fra, så alarmen ikke kommer for hver lille svingning. Alarmen er låst (latched), så operatøren skal se og kvittere den, og hornet kan stilles, selvom fejlen stadig er der. Det er sådan, de fleste alarmer på et skib virker.",
+      test: [
+        { t: "Tryk Start: varmen tænder", puls: "Start_PB", forvent: { Heater_E1: 1, Lamp_Fault: 0, Horn: 0 } },
+        { t: "Kort spids til 85 °C i 1 s: ingen alarm", saet: { Temp_TT: 85 }, vent: 1000, forvent: { Lamp_Fault: 0, Horn: 0 } },
+        { t: "Tilbage til 70 °C", saet: { Temp_TT: 70 }, vent: 300, forvent: { Lamp_Fault: 0, Heater_E1: 1 } },
+        { t: "85 °C i 2,5 s: alarm, horn, og varmen slukker", saet: { Temp_TT: 85 }, vent: 2500, forvent: { Lamp_Fault: 1, Horn: 1, Heater_E1: 0 } },
+        { t: "Reset mens det stadig er varmt: hornet stopper, alarmen bliver", puls: "Reset_PB", forvent: { Horn: 0, Lamp_Fault: 1 } },
+        { t: "Start kan ikke tænde varmen under alarm", puls: "Start_PB", forvent: { Heater_E1: 0 } },
+        { t: "Temperaturen falder til 60 °C: alarmen er der stadig", saet: { Temp_TT: 60 }, vent: 300, forvent: { Lamp_Fault: 1 } },
+        { t: "Reset nu: alarmen forsvinder", puls: "Reset_PB", forvent: { Lamp_Fault: 0, Horn: 0 } },
+        { t: "Start virker igen", puls: "Start_PB", forvent: { Heater_E1: 1 } },
+      ] },
+];
 
   /* ---------- Niveau 3: FBD. Samme anlæg og samme testcases som i ladder ---------- */
   const fra = id => OPGAVER.find(o => o.id === id);
@@ -363,9 +521,12 @@
     forklaring: "En ledning, der går tilbage til en tidligere blok, er en løkke. Studio 5000 markerer den med en lille trekant (Assume Data Available). Simulatoren bruger automatisk værdien fra sidste scan." });
 
   /* ---------- Testcase-kører ---------- */
+  OPGAVER.sort((a, b) => a.niveau - b.niveau);   // FBD-opgaverne lægges til til sidst
+
   function koerTest(opgave, program) {
-    const c = new PLC.Controller(MOTOR_IO);
-    for (const [k, v] of Object.entries(HVILE)) c.saetInd(k, v);
+    const A = ANLAEG[opgave.anlaeg || "motor"], IO = A.io;
+    const c = new PLC.Controller(IO);
+    for (const [k, v] of Object.entries(A.hvile)) c.saetInd(k, v);
     const res = c.indlaes(program);
     const ud = { ok: false, fejl: res.fejl, advarsler: res.advarsler, trin: [] };
     if (res.fejl.length) return ud;
@@ -375,7 +536,7 @@
       const mangler = opgave.krævInstr.filter(i => !brugt.has(i));
       if (mangler.length) { ud.trin.push({ t: "Programmet bruger " + opgave.krævInstr.join(" og "), ok: false, besked: "Mangler " + mangler.join(" og ") }); return ud; }
     }
-    const nc = n => !!(MOTOR_IO.find(s => s.navn === n) || {}).nc;
+    const nc = n => !!(IO.find(s => s.navn === n) || {}).nc;
     for (const trin of opgave.test) {
       if (trin.saet) for (const [k, v] of Object.entries(trin.saet)) c.saetInd(k, v);
       if (trin.puls) {
@@ -385,8 +546,11 @@
       c.koerTid(trin.vent != null ? trin.vent : 200);
       let ok = true, besked = "";
       if (trin.forvent) {
-        const forkert = Object.entries(trin.forvent).filter(([k, v]) => c.laesBit(k) !== v);
-        if (forkert.length) { ok = false; besked = forkert.map(([k, v]) => `${k} skulle være ${v}, men var ${c.laesBit(k)}`).join(". "); }
+        // Analoge værdier (REAL) må afvige lidt
+        const lig = (a, b) => Math.abs(a - b) < 0.05;
+        const tal = v => Number.isInteger(v) ? v : String(Math.round(v * 100) / 100).replace(".", ",");
+        const forkert = Object.entries(trin.forvent).filter(([k, v]) => !lig(c.laesBit(k), v));
+        if (forkert.length) { ok = false; besked = forkert.map(([k, v]) => `${k} skulle være ${tal(v)}, men var ${tal(c.laesBit(k))}`).join(". "); }
       }
       if (ok && trin.fn) { const r = trin.fn(c); if (r !== true) { ok = false; besked = typeof r === "string" ? r : "Fejl"; } }
       ud.trin.push({ t: trin.t, ok, besked });
@@ -396,5 +560,5 @@
     return ud;
   }
 
-  PLC.niveauer = { NIVEAUER, OPGAVER, MOTOR_IO, HVILE, koerTest };
+  PLC.niveauer = { NIVEAUER, OPGAVER, MOTOR_IO, TANK_IO, ANLAEG, HVILE, koerTest };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -70,20 +70,33 @@
   addEventListener("pagehide", () => { for (const [id, t] of venter) { clearTimeout(t); venter.set(id, null); gemServer(id, true); } });
 
   /* ---------- Controller, anlæg og editor ---------- */
-  const ctrl = new PLC.Controller(N.MOTOR_IO);
-  const anlaeg = new PLC.MotorAnlaeg($("#anlaeg"));
+  // Hvert anlæg har sin egen controller med sin I/O-konfiguration
+  const KLASSE = { motor: PLC.MotorAnlaeg, tank: PLC.TankAnlaeg };
+  let anlaegNavn = "motor";
+  let ctrl = new PLC.Controller(N.MOTOR_IO);
+  let anlaeg = new PLC.MotorAnlaeg($("#anlaeg"));
+  const IO = () => N.ANLAEG[anlaegNavn].io;
+  function skiftAnlaeg(navn) {
+    if (navn === anlaegNavn) return;
+    anlaegNavn = navn;
+    ctrl = new PLC.Controller(IO());
+    anlaeg = new KLASSE[navn]($("#anlaeg"));
+    $("#anlaeg-navn").innerHTML = `${esc(N.ANLAEG[navn].navn)} <span>${esc(N.ANLAEG[navn].under)}</span>`;
+  }
   let program = tomtProgram();
   const onAendring = kilde => { program.rutiner[0].kilde = kilde; programAendret(); };
   const EDITORER = {
     ladder: new PLC.LadderEditor({ el: $("#ladder"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
     fbd: new PLC.FbdEditor({ el: $("#fbd"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
+    st: new PLC.StEditor({ el: $("#st"), props: $("#egenskaber"), tags: () => ctrl.tags, onAendring }),
   };
   let editor = EDITORER.ladder;
   let aktiv = N.OPGAVER[0];
 
   function synkTags() {
     const findes = n => !!ctrl.tags.find(n) || program.tags.some(t => t.navn.toLowerCase() === n.toLowerCase());
-    for (const t of sprogAf().nyeTags(program.rutiner[0].kilde, findes)) program.tags.push({ navn: t.navn, type: t.type, beskrivelse: "" });
+    const typeAf = n => { const t = ctrl.tags.find(n) || program.tags.find(x => x.navn.toLowerCase() === n.toLowerCase()); return t ? t.type : null; };
+    for (const t of sprogAf().nyeTags(program.rutiner[0].kilde, findes, typeAf)) program.tags.push({ navn: t.navn, type: t.type, beskrivelse: "" });
   }
   function indlaes() {
     synkTags();
@@ -105,7 +118,7 @@
   }
 
   // Scan-loop: 10 ms scan, anlæg og visning opdateres hver frame
-  let sidst = performance.now(), tagTik = 0;
+  let sidst = performance.now(), tagTik = 0, vistFault = null;
   function loop(nu) {
     let dt = Math.min(100, nu - sidst);
     sidst = nu;
@@ -119,6 +132,7 @@
     }
     anlaeg.tegn(ctrl);
     editor.live();
+    if (ctrl.fault !== vistFault) { vistFault = ctrl.fault; tegnStatus(); tegnFejl({ fejl: ctrl.fejl, advarsler: ctrl.advarsler }); }
     if (++tagTik % 4 === 0) liveTags();
     requestAnimationFrame(loop);
   }
@@ -126,20 +140,30 @@
   /* ---------- Status-bar ---------- */
   function tegnStatus() {
     const k = ctrl.koerer, ok = !ctrl.fejl.length;
+    if (ctrl.fault) {
+      $("#ctrl-tilstand").textContent = "Faulted";
+      $("#ctrl-tilstand").className = "tilstand fejl";
+      $("#ctrl-skift").textContent = "Ryd fejl og kør";
+      return;
+    }
     $("#ctrl-tilstand").textContent = k ? (ok ? "Rem Run" : "Rem Run · ændring med fejl") : "Rem Prog";
     $("#ctrl-tilstand").className = "tilstand " + (k ? (ok ? "run" : "fejl") : "prog");
     $("#ctrl-skift").textContent = k ? "Skift til Program" : "Skift til Run";
   }
-  $("#ctrl-skift").addEventListener("click", () => { ctrl.koerer = !ctrl.koerer; tegnStatus(); });
+  $("#ctrl-skift").addEventListener("click", () => {
+    if (ctrl.fault) { ctrl.nulstil(); ctrl.koerer = true; indlaes(); } else ctrl.koerer = !ctrl.koerer;
+    tegnStatus();
+  });
   $("#ctrl-genstart").addEventListener("click", () => { ctrl.nulstil(); anlaeg.nulstil(); anlaeg.byg(); indlaes(); });
 
   /* ---------- Fejlvindue (som Errors-vinduet i Studio 5000) ---------- */
   function tegnFejl(res) {
     const el = $("#fejlvindue");
-    const linje = (f, type) => `<li class="${type}"><b>${type === "fejl" ? "Fejl" : "Advarsel"}</b>${f.rung != null ? ` · Rung ${f.rung}` : f.blok && !/^oref/.test(f.blok) ? ` · ${esc(String(f.blok).split(".")[0])}` : ""}: ${esc(f.tekst)}</li>`;
-    el.innerHTML = res.fejl.length || res.advarsler.length
+    const linje = (f, type) => `<li class="${type}"><b>${type === "fejl" ? "Fejl" : "Advarsel"}</b>${f.linje != null ? ` · Linje ${f.linje}` : f.rung != null ? ` · Rung ${f.rung}` : f.blok && !/^oref/.test(f.blok) ? ` · ${esc(String(f.blok).split(".")[0])}` : ""}: ${esc(f.tekst)}</li>`;
+    const fault = ctrl.fault ? `<div class="fv-hoved fault"><b>Major fault:</b> ${esc(ctrl.fault)}. Controlleren er stoppet, og udgangene er slukket. Ret programmet og tryk "Ryd fejl og kør".</div>` : "";
+    el.innerHTML = fault + (res.fejl.length || res.advarsler.length
       ? `<div class="fv-hoved">Verificering: ${res.fejl.length} fejl, ${res.advarsler.length} ${res.advarsler.length === 1 ? "advarsel" : "advarsler"}${res.fejl.length ? ". Ændringen hentes først ned i controlleren, når fejlene er rettet. Indtil da kører den sidste fejlfri version" : ""}</div><ul>${res.fejl.map(f => linje(f, "fejl")).join("")}${res.advarsler.map(f => linje(f, "adv")).join("")}</ul>`
-      : `<div class="fv-hoved ok">Verificering: 0 fejl, 0 advarsler</div>`;
+      : `<div class="fv-hoved ok">Verificering: 0 fejl, 0 advarsler</div>`);
     tegnStatus();
   }
 
@@ -172,13 +196,13 @@
       const io = !!t.retning;
       const v = `<td class="tv" data-tag="${esc(t.navn)}"></td>`;
       return `<tr class="${io ? "io" : ""}${!io && !brugt.has(t.navn.toLowerCase()) ? " ubrugt" : ""}">
-        <td class="tn"><button type="button" class="tn-knap" data-omdoeb="${esc(t.navn)}" title="Klik for at give tagget et nyt navn">${esc(t.navn)}</button>${io && t.navn !== kanonNavn(t) ? `<small class="std">standard: ${esc(kanonNavn(t))}</small>` : ""}</td>${v}<td class="tt">${t.type}</td>
+        <td class="tn"><button type="button" class="tn-knap" data-omdoeb="${esc(t.navn)}" title="Klik for at give tagget et nyt navn">${esc(t.navn)}</button>${io && t.navn !== kanonNavn(t) ? `<small class="std">standard: ${esc(kanonNavn(t))}</small>` : ""}</td>${v}<td class="tt">${io ? t.type : `<select data-type-tag="${esc(t.navn)}" aria-label="Datatype for ${esc(t.navn)}">${PLC.TYPER.map(x => `<option${x === t.type ? " selected" : ""}>${x}</option>`).join("")}</select>`}</td>
         <td class="tb">${io ? `<span class="adr">${esc(t.adresse)}</span> ${esc(t.beskrivelse)}` : (!brugt.has(t.navn.toLowerCase()) ? "Bruges ikke" : "")}</td>
         <td class="tx">${io || brugt.has(t.navn.toLowerCase()) ? "" : `<button type="button" data-slet-tag="${esc(t.navn)}" title="Slet tag" aria-label="Slet ${esc(t.navn)}">×</button>`}</td></tr>`;
     };
     const alle = ctrl.tags.liste();
     const egne = alle.filter(t => !t.retning).sort((a, b) => a.navn.localeCompare(b.navn));
-    const opgAdr = new Set((aktiv.io || []).map(n => (N.MOTOR_IO.find(s => s.navn === n) || {}).adresse));
+    const opgAdr = new Set((aktiv.io || []).map(n => (IO().find(s => s.navn === n) || {}).adresse));
     const io = alle.filter(t => t.retning && opgAdr.has(t.adresse));
     const andreIo = alle.filter(t => t.retning && !io.includes(t));
     $("#tagtabel").innerHTML = `<table><thead><tr><th>Navn</th><th>Værdi</th><th>Type</th><th>Alias for / beskrivelse</th><th></th></tr></thead>
@@ -199,7 +223,8 @@
       } else if (PLC.BLOK_UD && PLC.BLOK_UD[t.type]) {
         const ud = PLC.BLOK_UD[t.type];
         h = (ud.includes("ACC") ? `<span class="acc">${t.v.ACC} / ${t.v.PRE}</span> ` : "") + ud.filter(b => b !== "ACC").map(b => `<span class="flag${t.v[b] ? " til" : ""}">${b}</span>`).join("");
-      } else h = String(t.v);
+      } else if (t.type === "REAL") h = `<span class="acc">${(Math.round(t.v * 100) / 100).toString().replace(".", ",")}</span>`;
+      else h = `<span class="acc">${t.v}</span>`;
       if (td.innerHTML !== h) td.innerHTML = h;
     }
   }
@@ -218,6 +243,15 @@
     const g = e.target.closest("[data-vis-io]");
     if (g) { g.classList.toggle("lukket"); document.querySelectorAll("#tagtabel tr.andet").forEach(r => r.hidden = g.classList.contains("lukket")); }
   });
+  $("#tagtabel").addEventListener("change", e => {
+    const s = e.target.closest("[data-type-tag]");
+    if (!s) return;
+    const d = program.tags.find(x => x.navn.toLowerCase() === s.dataset.typeTag.toLowerCase());
+    if (!d) return;
+    d.type = s.value;
+    indlaes(); editor.tegn();
+    gemt.prog[aktiv.id] = Object.assign(tilLager(program), { tid: new Date().toISOString() }); gemLokalt(); gemServer(aktiv.id);
+  });
   $("#nyt-tag").addEventListener("submit", e => {
     e.preventDefault();
     const n = $("#nyt-tag-navn").value.trim(), type = $("#nyt-tag-type").value, fb = $("#nyt-tag-fejl");
@@ -231,8 +265,8 @@
   });
 
   /* ---------- Omdøb tags (også I/O-alias, som i Studio 5000) ---------- */
-  const kanonNavn = t => (N.MOTOR_IO.find(s => s.adresse === t.adresse) || t).navn;
-  const nuNavn = navn => { const s = N.MOTOR_IO.find(x => x.navn === navn); return (s && program.alias[s.adresse]) || navn; };
+  const kanonNavn = t => (IO().find(s => s.adresse === t.adresse) || t).navn;
+  const nuNavn = navn => { const s = IO().find(x => x.navn === navn); return (s && program.alias[s.adresse]) || navn; };
   function erstatNavn(kilde, gammel, ny) {
     const g = gammel.toLowerCase();
     sprogAf().mapRefs(kilde, v => {
@@ -245,8 +279,8 @@
   function tegnIoTabel() {
     const el = $("#io-tabel");
     if (!el) return;
-    el.innerHTML = "<tbody>" + aktiv.io.map(n => { const s = N.MOTOR_IO.find(x => x.navn === n), nu = nuNavn(n);
-      return `<tr><td><code>${esc(nu)}</code>${nu !== n ? `<small class="std">${esc(n)}</small>` : ""}</td><td>${s.retning === "ind" ? "Ind" : "Ud"}</td><td>${esc(s.tekst)}</td></tr>`; }).join("") + "</tbody>";
+    el.innerHTML = "<tbody>" + aktiv.io.map(n => { const s = IO().find(x => x.navn === n), nu = nuNavn(n);
+      return `<tr><td><code>${esc(nu)}</code>${nu !== n ? `<small class="std">${esc(n)}</small>` : ""}</td><td>${s.retning === "ind" ? "Ind" : "Ud"}${s.type ? `<small class="std">${s.type}</small>` : ""}</td><td>${esc(s.tekst)}</td></tr>`; }).join("") + "</tbody>";
   }
   function omdoeb(gammel, ny) {
     const t = ctrl.tags.find(gammel);
@@ -305,6 +339,7 @@
     b.addEventListener("click", () => editor.indsaet(b.dataset.fbdOp));
   });
   $("#fbd-oref").addEventListener("click", () => editor.nyUdgang());
+  document.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => editor.indsaet(b.dataset.st)));
   document.querySelectorAll("[data-fortryd]").forEach(b => b.addEventListener("click", () => editor.fortrydEn()));
   document.querySelectorAll("[data-gentag]").forEach(b => b.addEventListener("click", () => editor.gentagEn()));
   $("#vt-rung").addEventListener("click", () => editor.nyRung(editor.valgt ? editor.valgt.r : null));
@@ -345,6 +380,7 @@
     const sprog = o.sprog || "ladder";
     const lager = gemt.prog[o.id] && (gemt.prog[o.id].sprog || "ladder") === sprog ? gemt.prog[o.id] : null;
     program = lager ? fraLager(lager, sprog) : tomtProgram(sprog);
+    skiftAnlaeg(o.anlaeg || "motor");
     ctrl.nulstil(); ctrl.koerer = true; ctrl.rutiner = [];
     anlaeg.nulstil(); anlaeg.byg();
     editor = EDITORER[sprog];
@@ -391,7 +427,7 @@
         editor.gem();
         editor.kilde = LOESNING[o.sprog || "ladder"].kilde(o);
         // Løsningen bruger standardnavnene. Har man omdøbt I/O, bruges ens egne navne.
-        for (const s of N.MOTOR_IO) { const ny = program.alias[s.adresse]; if (ny) erstatNavn(editor.kilde, s.navn, ny); }
+        for (const s of IO()) { const ny = program.alias[s.adresse]; if (ny) erstatNavn(editor.kilde, s.navn, ny); }
         editor.valgt = startValg();
         editor.aendret();
       });
@@ -420,6 +456,11 @@
       vis: o => `<ol start="0">${o.loesning.map(([k, t]) => `<li><span class="lk">${esc(k)}</span><code>${esc(t)}</code></li>`).join("")}</ol>`,
       note: "Rungs er skrevet som tekst, ligesom når du dobbeltklikker på en rung i Studio 5000.",
     },
+    st: {
+      kilde: o => ({ tekst: o.loesning }),
+      vis: o => `<pre class="kode">${esc(o.loesning.trim())}</pre>`,
+      note: "Linjer, der starter med //, er kommentarer.",
+    },
     fbd: {
       kilde: o => PLC.fbd.fraTekst(o.loesning),
       vis: o => `<pre class="kode">${esc(o.loesning.trim())}</pre>`,
@@ -432,7 +473,7 @@
     const res = N.koerTest(aktiv, program);
     const el = $("#testresultat");
     if (res.fejl.length) {
-      el.innerHTML = `<div class="test fejlet"><b>Programmet har fejl</b><p>Ret fejlene i verificeringen under ladder-editoren, før testcases kan køre.</p></div>`;
+      el.innerHTML = `<div class="test fejlet"><b>Programmet har fejl</b><p>Ret fejlene i verificeringen under editoren, før testcases kan køre.</p></div>`;
       return;
     }
     const trin = res.trin.map(t => `<li class="${t.ok ? "ok" : "nej"}"><span>${t.ok ? "✓" : "✗"}</span><div>${esc(t.t)}${t.besked ? `<small>${esc(t.besked)}</small>` : ""}</div></li>`).join("");
