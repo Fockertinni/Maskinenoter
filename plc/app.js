@@ -125,7 +125,8 @@
     const før = JSON.stringify(editor.fejl);
     editor.fejl = res.fejl.filter(f => !f.rutine || f.rutine === rutine().navn);
     tegnRutiner(res);
-    if (før !== JSON.stringify(res.fejl)) editor.tegn();
+    // Kun diagrammet tegnes om (ikke egenskabspanelet), så et felt man skriver i beholder fokus
+    if (før !== JSON.stringify(editor.fejl)) editor.tegn(document.activeElement && $("#egenskaber").contains(document.activeElement));
     tegnFejl(res);
     tegnTags();
     tegnDatalister();
@@ -379,7 +380,7 @@
     $("#niveauer").innerHTML = N.NIVEAUER.map(n => {
       const op = N.OPGAVER.filter(o => o.niveau === n.n), kl = op.filter(o => gemt.klaret[o.id]).length;
       return `<button type="button" class="niv${n.n === aktiv.niveau ? " aktiv" : ""}${n.klar ? "" : " snart"}" data-niv="${n.n}" ${n.klar ? "" : "disabled"}>
-        <span class="niv-n">${n.n}</span><span class="niv-t"><b>${esc(n.navn)}</b><small>${n.klar ? `${kl} af ${op.length} klaret` : "Kommer snart"}</small></span></button>`;
+        <span class="niv-n">${n.vis}</span><span class="niv-t"><b>${esc(n.navn)}</b><small>${n.klar ? `${kl} af ${op.length} klaret` : "Kommer snart"}</small></span></button>`;
     }).join("");
   }
   $("#niveauer").addEventListener("click", e => {
@@ -391,10 +392,10 @@
   function tegnListe() {
     placerOpgave();
     const niv = N.NIVEAUER.find(n => n.n === aktiv.niveau);
-    $("#niv-intro").innerHTML = `<h2>Niveau ${niv.n} · ${esc(niv.navn)}</h2><p>${esc(niv.intro)}</p>`;
+    $("#niv-intro").innerHTML = `<h2>Niveau ${niv.vis} · ${esc(niv.navn)}</h2><p>${esc(niv.intro)}</p>`;
     $("#opgaveliste").innerHTML = N.OPGAVER.filter(o => o.niveau === aktiv.niveau).map(o =>
       `<li><button type="button" data-opg="${o.id}" class="${o.id === aktiv.id ? "aktiv" : ""}${gemt.klaret[o.id] ? " klaret" : ""}">
-        <span class="opg-nr">${o.id.replace("-", ".")}</span><span class="opg-t">${esc(o.titel)}</span><span class="opg-flueben" aria-label="${gemt.klaret[o.id] ? "Klaret" : ""}">${gemt.klaret[o.id] ? "✓" : ""}</span></button></li>`).join("");
+        <span class="opg-nr">${N.visNr(o)}</span><span class="opg-t">${esc(o.titel)}</span><span class="opg-flueben" aria-label="${gemt.klaret[o.id] ? "Klaret" : ""}">${gemt.klaret[o.id] ? "✓" : ""}</span></button></li>`).join("");
   }
   $("#opgaveliste").addEventListener("click", e => { const b = e.target.closest("[data-opg]"); if (b) visOpgave(b.dataset.opg); });
 
@@ -405,13 +406,14 @@
     program = fraLager(gemt.prog[o.id] || null, o);
     historik = [];
     skiftAnlaeg(o.anlaeg || "motor");
-    ctrl.nulstil(); ctrl.koerer = true; ctrl.rutiner = [];
+    // Opgaver med SFC åbner i Program-tilstand, så sekvensen ikke kører, før man selv skifter til Run
+    ctrl.nulstil(); ctrl.koerer = !rutineDefs(o).some(r => r.sprog === "sfc"); ctrl.rutiner = [];
     anlaeg.nulstil(); anlaeg.byg();
     visRutine(0, true);
     indlaes();
     tegnNiveauer(); tegnListe();
     $("#opgave").innerHTML = `
-      <div class="opg-kicker">Opgave ${o.id.replace("-", ".")}${gemt.klaret[o.id] ? ' · <span class="klaret-maerke">✓ Klaret</span>' : ""}</div>
+      <div class="opg-kicker">Opgave ${N.visNr(o)}${gemt.klaret[o.id] ? ' · <span class="klaret-maerke">✓ Klaret</span>' : ""}</div>
       <h2>${esc(o.titel)}</h2>
       <p>${esc(o.historie)}</p>
       ${o.start ? `<p class="fejl-note">Programmet ligger allerede i editoren, men der er en fejl i det. Kør testcases og prøv anlægget for at finde den. "Start forfra" henter det oprindelige program med fejlen.</p>` : ""}
