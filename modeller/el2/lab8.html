@@ -850,6 +850,9 @@ LAB.drawBench=function(g,R){const on=S.on,f=S.f,o=R.op;bordtavle(g,16,16,on,S.tr
       draw(y0+80,fin,'var(--accent)',`før FO: I_rms ${fmt(o.Irms,2)} A, THDi ${fmt(o.thd*100,0)} %`);draw(y0+165,t=>R.running?Math.sin(t-1.2)*(o.Im/Math.max(o.Im,o.Irms)):0,'var(--warn)',`efter FO: I_rms ${fmt(R.running?o.Im:0,2)} A, ${fmt(R.n/30,1)} Hz`);}
     else txt(g,x0+186,y0+110,'Tænd for at se kurverne',{'text-anchor':'middle','font-size':12,fill:'var(--muted)'});}
   drawDano(g,16,566,'D',S.dsw);
+  {const x0=16,y0=566,Rt=R.Rl;sv('rect',{x:x0+30,y:y0+116,width:212,height:50,rx:3,fill:'#fff'},g);sv('rect',{x:x0+38,y:y0+124,width:196,height:34,fill:'#111'},g);
+    txt(g,x0+46,y0+147,'R Total = '+(isFinite(Rt)?fmt(Rt,1)+' Ω':'åben'),{'font-family':F_MONO,'font-weight':700,'font-size':15,fill:'#f2f5f7'});
+    txt(g,x0+136,y0+182,'målt mellem momentbænkens A1 og A2',{'text-anchor':'middle','font-size':9,fill:'#dfe7f2'});}
   {const x0=578,y0=566;sv('rect',{x:x0,y:y0,width:586,height:224,rx:6,fill:'var(--panel)',stroke:'var(--line)'},g);txt(g,x0+14,y0+24,'Effektflow',{'font-family':F_DISP,'font-weight':700,'font-size':15,fill:'var(--ink)'});
     if(o&&on){const box=(x,lab,val,col)=>{sv('rect',{x:x0+x,y:y0+60,width:120,height:70,rx:6,fill:'var(--panel2)',stroke:col,'stroke-width':2},g);txt(g,x0+x+60,y0+86,lab,{'text-anchor':'middle','font-size':11,fill:'var(--muted)'});txt(g,x0+x+60,y0+112,val,{'text-anchor':'middle','font-size':15,'font-weight':700,'font-family':F_MONO,fill:'var(--ink)'});};
       const P2=R.T*R.n*PI/30;box(14,'P₁ fra net',fmt(o.Pin,0)+' W','var(--accent)');box(160,'P_m1 til motor',fmt(R.running?o.Pm1:0,0)+' W','var(--warn)');box(306,'P₂ på akslen',fmt(P2,0)+' W','var(--ok)');box(452,'P_DC i last',fmt(R.Tdc*R.n*PI/30,0)+' W','var(--muted)');
