@@ -19,6 +19,17 @@ header{display:flex;justify-content:space-between;align-items:center;gap:1rem;fl
 header a{color:var(--muted)}
 h1{font-size:1.6rem;margin:0}
 h2{font-size:1.1rem;margin:2.2rem 0 .8rem}
+details.boks{margin-top:1.6rem}
+details.boks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.55rem;padding:.35rem 0;margin-bottom:.6rem;border-radius:8px;user-select:none}
+details.boks>summary::-webkit-details-marker{display:none}
+details.boks>summary::before{content:"";width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:.15rem}
+details.boks[open]>summary::before{transform:rotate(45deg)}
+details.boks>summary h2{margin:0}
+details.boks>summary:hover h2{color:var(--accent)}
+details.boks>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+details.boks:not([open])>summary{margin-bottom:0}
+.foldknapper{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .4rem}
+.foldknapper button{font-size:.85rem;padding:.3rem .7rem;color:var(--muted)}
 .tal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
 .tal div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
 .tal b{display:block;font-size:1.7rem;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -50,29 +61,42 @@ input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border
   <p class="fejl" id="fejl" hidden></p>
 
   <div id="indhold" hidden>
-    <div class="tal" id="tal"></div>
+    <div class="foldknapper"><button type="button" id="foldInd">Minimer alle</button><button type="button" id="foldUd">Vis alle</button></div>
 
-    <h2>Visninger de sidste 30 dage</h2>
-    <div class="graf" id="graf" role="img" aria-label="Sidevisninger pr. dag"></div>
+    <details class="boks" data-boks="tal" open>
+      <summary><h2>Nøgletal</h2></summary>
+      <div class="tal" id="tal"></div>
+    </details>
 
-    <h2>Brugere <span class="muted" id="antal"></span></h2>
-    <p><input type="search" id="sog" placeholder="Søg navn, e-mail, skole …" aria-label="Søg i brugere"> <button type="button" id="csv">Hent som CSV</button></p>
-    <div class="tabel"><table>
-      <thead><tr><th>Navn</th><th>E-mail</th><th>Skole</th><th>Sem.</th><th>Oprettet</th><th>Sidst set</th><th class="n">Visninger</th><th class="n">7 dage</th><th></th></tr></thead>
-      <tbody id="brugere"></tbody>
-    </table></div>
+    <details class="boks" data-boks="graf" open>
+      <summary><h2>Visninger de sidste 30 dage</h2></summary>
+      <div class="graf" id="graf" role="img" aria-label="Sidevisninger pr. dag"></div>
+    </details>
 
-    <h2>Mest læste sider (30 dage)</h2>
-    <div class="tabel"><table>
-      <thead><tr><th>Side</th><th class="n">Visninger</th><th class="n">Brugere</th></tr></thead>
-      <tbody id="sider"></tbody>
-    </table></div>
+    <details class="boks" data-boks="brugere" open>
+      <summary><h2>Brugere <span class="muted" id="antal"></span></h2></summary>
+      <p><input type="search" id="sog" placeholder="Søg navn, e-mail, skole …" aria-label="Søg i brugere"> <button type="button" id="csv">Hent som CSV</button></p>
+      <div class="tabel"><table>
+        <thead><tr><th>Navn</th><th>E-mail</th><th>Skole</th><th>Sem.</th><th>Oprettet</th><th>Sidst set</th><th class="n">Visninger</th><th class="n">7 dage</th><th></th></tr></thead>
+        <tbody id="brugere"></tbody>
+      </table></div>
+    </details>
 
-    <h2>Seneste aktivitet</h2>
-    <div class="tabel"><table>
-      <thead><tr><th>Tid</th><th>Bruger</th><th>Side</th></tr></thead>
-      <tbody id="seneste"></tbody>
-    </table></div>
+    <details class="boks" data-boks="sider" open>
+      <summary><h2>Mest læste sider (30 dage)</h2></summary>
+      <div class="tabel"><table>
+        <thead><tr><th>Side</th><th class="n">Visninger</th><th class="n">Brugere</th></tr></thead>
+        <tbody id="sider"></tbody>
+      </table></div>
+    </details>
+
+    <details class="boks" data-boks="seneste" open>
+      <summary><h2>Seneste aktivitet</h2></summary>
+      <div class="tabel"><table>
+        <thead><tr><th>Tid</th><th>Bruger</th><th>Side</th></tr></thead>
+        <tbody id="seneste"></tbody>
+      </table></div>
+    </details>
   </div>
 </div>
 
@@ -83,6 +107,18 @@ input[type=search]{font:inherit;color:var(--fg);background:var(--surface);border
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var tid = function (t) { return t ? new Date(t).toLocaleString("da-DK", { dateStyle: "short", timeStyle: "short" }) : "–"; };
   var dato = function (t) { return t ? new Date(t).toLocaleDateString("da-DK", { dateStyle: "short" }) : "–"; };
+  // Minimer/vis bokse; valget huskes i browseren
+  var FOLD = "mn-admin-fold";
+  var lukket = {}; try { lukket = JSON.parse(localStorage.getItem(FOLD)) || {}; } catch (e) {}
+  var bokse = [].slice.call(document.querySelectorAll("details.boks"));
+  function gemFold() { try { localStorage.setItem(FOLD, JSON.stringify(lukket)); } catch (e) {} }
+  bokse.forEach(function (d) {
+    if (lukket[d.dataset.boks]) d.open = false;
+    d.addEventListener("toggle", function () { if (d.open) delete lukket[d.dataset.boks]; else lukket[d.dataset.boks] = 1; gemFold(); });
+  });
+  $("#foldInd").onclick = function () { bokse.forEach(function (d) { d.open = false; }); };
+  $("#foldUd").onclick = function () { bokse.forEach(function (d) { d.open = true; }); };
+
   function fejl(t) { $("#fejl").textContent = t; $("#fejl").hidden = false; }
 
   var klient = null, mig = null;
