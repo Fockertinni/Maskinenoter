@@ -73,3 +73,7 @@ Hver tekst laves kun én gang og gemmes derefter, så forbruget holder sig langt
 
 `plc/index.html` gemmer hver opgaves program og om den er klaret. Kør `2026-12-14-plc-simulator.sql` i SQL Editor (opretter tabellen `plc_fremskridt`, kun egne rækker). Fremskridtet vises ikke på profilsiden.
 Uden tabellen virker simulatoren stadig; så gemmes fremskridtet kun i browseren.
+
+## GDPR (16. dec 2026)
+
+Kør `2026-12-16-gdpr.sql` i SQL Editor. Den laver `mine_data()` (knappen "Hent mine data" på profilen) og et natligt pg_cron-job `gdpr-oprydning`, der sletter sidevisninger over 24 mdr., fjerner teksten i bot-spørgsmål over 12 mdr. og sletter profiler uden login i 3 år (ikke admin). Perioderne står også i `privatliv.html`; ret begge steder, hvis de ændres. Filer i Storage fra slettede, inaktive profiler bliver liggende og skal ryddes i hånden.

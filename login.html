@@ -42,6 +42,9 @@ button.knap:disabled{opacity:.6;cursor:default}
 .rolle input{width:auto;margin:.2rem 0 0;accent-color:var(--accent)}
 .rolle small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
 .note{margin:0;font-size:.85rem;color:var(--muted)}
+.samtykke{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;color:var(--muted);cursor:pointer}
+.samtykke input{width:auto;margin:.25rem 0 0;accent-color:var(--accent);flex:none}
+.samtykke a,.fod a{color:var(--fg)}
 .to:has(#semester-felt[hidden]){grid-template-columns:1fr}
 @media (max-width:380px){.to{grid-template-columns:1fr}}
 </style>
@@ -99,6 +102,7 @@ button.knap:disabled{opacity:.6;cursor:default}
     </div>
     <label id="fag-felt" hidden>Hvilke fag underviser du i?<input name="underviser_info" maxlength="300" placeholder="Fx Elektroteknik 2 og Driftsøkonomi"></label>
     <p class="note" id="underviser-note" hidden>Alle underviserprofiler bliver godkendt, før man kan uploade. Indtil da kan du bruge siden ligesom de studerende.</p>
+    <label class="samtykke"><input type="checkbox" name="privatliv" required> <span>Jeg har læst <a href="privatliv.html" target="_blank" rel="noopener">privatlivspolitikken</a> og ved hvilke oplysninger der gemmes om mig.</span></label>
     <button class="knap" type="submit">Opret profil</button>
   </form>
 
@@ -115,7 +119,7 @@ button.knap:disabled{opacity:.6;cursor:default}
     <button class="knap" type="submit">Gem ny kode</button>
   </form>
 
-  <p class="fod">Vi gemmer dit navn, din skole og hvilke sider du besøger, så vi kan se hvordan noterne bliver brugt. Intet bliver delt med andre.</p>
+  <p class="fod">Vi gemmer dit navn, din skole og hvilke sider du besøger, så vi kan se hvordan noterne bliver brugt. Intet bliver solgt eller delt med andre. Læs mere i <a href="privatliv.html">privatlivspolitikken</a>.</p>
 </main>
 
 <script src="auth/config.js"></script>
@@ -174,6 +178,7 @@ button.knap:disabled{opacity:.6;cursor:default}
   }
 
   var klient = window.supabase.createClient(cfg.url, cfg.anonKey);
+  var PRIVATLIV_VERSION = "2026-12-16";   // samme som i auth/privatliv.js
 
   var DANSK = {
     "Invalid login credentials": "Forkert e-mail eller adgangskode.",
@@ -209,7 +214,8 @@ button.knap:disabled{opacity:.6;cursor:default}
   $("#f-opret").onsubmit = function (e) {
     e.preventDefault(); var f = e.target; travl(f, true); sig("Opretter profil …");
     var underviser = f.rolle.value === "underviser";
-    var data = { navn: f.navn.value.trim(), skole: f.skole.value, semester: underviser ? "Underviser" : f.semester.value };
+    var data = { navn: f.navn.value.trim(), skole: f.skole.value, semester: underviser ? "Underviser" : f.semester.value,
+                 privatliv: PRIVATLIV_VERSION, privatliv_tid: new Date().toISOString() };   // hvornår privatlivspolitikken blev accepteret
     if (underviser) { data.rolle = "underviser"; data.underviser_info = f.underviser_info.value.trim(); }
     // Undervisere sendes til underviser.html, hvor de kan se om de er godkendt
     var videre = underviser ? new URL("underviser.html", location.href).href : til;
