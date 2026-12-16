@@ -44,6 +44,8 @@ a { color: inherit; }
   margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px);
   min-height: clamp(560px, 100vh, 980px); display: grid;
   background: transparent; }
+.privatliv-link { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); bottom: calc(.8rem + env(safe-area-inset-bottom, 0px)); font-size: .78rem; color: var(--hero-muted); text-decoration: none; opacity: .75; }
+.privatliv-link:hover, .privatliv-link:focus-visible { opacity: 1; text-decoration: underline; }
 .hero .wrap { position: relative; z-index: 2; width: 100%; max-width: 1240px; display: grid; grid-template-rows: auto 1fr auto; padding-block: 1.5rem 3rem; }
 .mark { display: inline-flex; align-items: center; gap: .55rem; font-weight: 600; font-size: 1rem; letter-spacing: -.01em; text-decoration: none; color: var(--hero-fg); justify-self: start; }
 .mark svg { width: 24px; height: 24px; }
@@ -220,6 +222,7 @@ a.quiet.eks { color: var(--fg); border-color: var(--accent); }
         <a class="indsend" href="indsend.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Indsend dine noter</a>
       </div>
     </div>
+    <a class="privatliv-link" href="privatliv.html">Privatlivspolitik</a>
   </section>
 </div>
 
