@@ -203,6 +203,12 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
         <p class="besked" id="kode-besked" hidden></p>
       </form>
     </details>
+    <details id="data-boks">
+      <summary>Hent mine data</summary>
+      <p>Hent alt hvad der er gemt om dig (profil, fremskridt, quizsvar, kommentarer, spørgsmål til botten m.m.) som en fil. Læs mere i <a href="privatliv.html">privatlivspolitikken</a>.</p>
+      <div class="knapper"><button class="knap sek" type="button" id="data-knap">Hent mine data</button></div>
+      <p class="besked" id="data-besked" hidden></p>
+    </details>
     <details id="slet-boks">
       <summary>Slet min profil</summary>
       <p>Din profil, dit login og alt hvad du har gemt bliver slettet: fremskridt, favoritter, quizsvar, eksamensdatoer, profilbillede, dine kommentarer og forslag. Det kan ikke fortrydes.</p>
@@ -518,6 +524,22 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
         if (r.error) return besked($("#kode-besked"), "Kunne ikke skifte adgangskode: " + r.error.message, false);
         f.reset();
         besked($("#kode-besked"), "Din adgangskode er skiftet.", true);
+      });
+    };
+
+    // Hent mine data (GDPR: indsigt og dataportabilitet) som en JSON-fil
+    $("#data-knap").onclick = function () {
+      var knap = this; knap.disabled = true;
+      a.klient.rpc("mine_data").then(function (r) {
+        knap.disabled = false;
+        if (r.error) return besked($("#data-besked"), "Kunne ikke hente dine data: " + r.error.message, false);
+        var blob = new Blob([JSON.stringify(r.data, null, 2)], { type: "application/json" });
+        var link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "maskinenoter-mine-data-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 5000);
+        besked($("#data-besked"), "Filen er hentet.", true);
       });
     };
 

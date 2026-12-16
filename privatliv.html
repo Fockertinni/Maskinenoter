@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Privatlivspolitik · Maskinenoter</title>
+<!-- Siden skal kunne læses uden login, derfor ingen auth/vagt.js her. -->
+<style>
+:root{--bg:#0a131c;--surface:#122130;--fg:#eef2f6;--muted:#9aa7b4;--line:#23354a;--accent:#f08a35;--focus:#5ea2ff;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(90% 70% at 70% 0%,#14283b,var(--bg) 70%) fixed var(--bg);color:var(--fg);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;padding:32px 16px 64px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+main{max-width:780px;margin:0 auto}
+.mark{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;margin-bottom:1.6rem;color:var(--fg);text-decoration:none}
+.mark svg{width:26px;height:26px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .4rem;font-weight:650}
+h2{font-size:1.25rem;margin:2.2rem 0 .6rem;font-weight:650}
+.under{color:var(--muted);margin:0 0 1.5rem}
+a{color:var(--accent)}
+.boks{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}
+.tabel{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:.6rem .75rem;border-bottom:1px solid var(--line)}
+th{background:#16283a;font-weight:600}
+tr:last-child td{border-bottom:0}
+ul{padding-left:1.2rem}
+li{margin:.25rem 0}
+.mut{color:var(--muted)}
+.lille{font-size:.88rem}
+</style>
+</head>
+<body>
+<main>
+  <a class="mark" href="index.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="#f08a35"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Maskinenoter</a>
+  <h1>Privatlivspolitik</h1>
+  <p class="under">Sådan behandler Maskinenoter.dk dine personoplysninger. Version 1, gældende fra 16. december 2026.</p>
+
+  <div class="boks">
+    <p style="margin:0"><b>Kort fortalt:</b> Vi gemmer kun det, der skal til for at du kan have en profil og bruge noterne, quizzerne og botten. Vi sælger ikke data, viser ingen reklamer og bruger ingen sporings-cookies. Du kan selv hente og slette alle dine data under <a href="profil.html">Profil</a>.</p>
+  </div>
+
+  <h2>1. Hvem er ansvarlig for dine data?</h2>
+  <p>Maskinenoter.dk er en privat, ikke-kommerciel studieside for maskinmesterstuderende. Dataansvarlig er:</p>
+  <p class="boks" id="dataansvarlig">Maskinenoter.dk v/Jester<br>E-mail: <a href="mailto:masus.mabr@gmail.com">masus.mabr@gmail.com</a></p>
+  <p>Skriver du til e-mailen, får du også den dataansvarliges fulde navn, hvis du ønsker det. Skriv også, hvis du har spørgsmål til hvordan dine data bruges, eller hvis du vil bruge dine rettigheder (se punkt 7).</p>
+
+  <h2>2. Hvilke oplysninger gemmer vi, og hvorfor?</h2>
+  <div class="tabel"><table>
+    <thead><tr><th>Oplysninger</th><th>Formål</th><th>Grundlag (GDPR art. 6)</th><th>Hvor længe</th></tr></thead>
+    <tbody>
+      <tr><td>E-mail, adgangskode (krypteret), navn, skole, semester, evt. profilbillede</td><td>At du kan logge ind og have en profil</td><td>Aftale: du har oprettet en profil (6.1.b)</td><td>Til du sletter profilen, eller efter 3 år uden login</td></tr>
+      <tr><td>Hvilke sider du åbner og hvornår (sidevisninger)</td><td>At se hvordan noterne bliver brugt, så de kan forbedres. Bruges også til din streak og "Eksamensklar"</td><td>Legitim interesse i at drive og forbedre siden (6.1.f)</td><td>24 måneder</td></tr>
+      <tr><td>Læste emner, favoritter, quizsvar og -status, flashcards, eksamensdatoer, PLC-fremskridt</td><td>At gemme dit fremskridt, så du kan fortsætte på alle dine enheder</td><td>Aftale (6.1.b)</td><td>Til du sletter profilen</td></tr>
+      <tr><td>Kommentarer, forslag, fejlmeldinger og indsendte noter/filer</td><td>Fællesskab og forbedring af noterne. Kommentarer vises med dit navn for andre brugere med en profil</td><td>Aftale (6.1.b)</td><td>Til du sletter dem eller profilen. Noter der er publiceret, kan blive liggende uden dit navn</td></tr>
+      <tr><td>Spørgsmål til Maskinmester-botten og svarene (også mock-eksamen)</td><td>At give dig svar, holde øje med forbrug og loft, og forbedre botten</td><td>Aftale (6.1.b) og legitim interesse (6.1.f)</td><td>Teksten slettes efter 12 måneder. Antallet af spørgsmål gemmes</td></tr>
+      <tr><td>Underviserprofil: hvilke fag du underviser i, uploadede filer</td><td>At godkende undervisere og vise deres materiale</td><td>Aftale (6.1.b)</td><td>Til du sletter dem eller profilen</td></tr>
+    </tbody>
+  </table></div>
+  <p>Vi beder ikke om følsomme oplysninger (fx helbred), og du skal ikke skrive den slags i kommentarer eller til botten.</p>
+
+  <h2>3. Hvem kan se dine data?</h2>
+  <ul>
+    <li><b>Dig selv:</b> alt, under <a href="profil.html">Profil</a>.</li>
+    <li><b>Administratoren</b> af siden kan se profiler, statistik over brug, quizsvar, spørgsmål til botten, forslag og fejlmeldinger. Det bruges kun til at drive og forbedre siden.</li>
+    <li><b>Andre brugere</b> kan kun se det, du selv lægger frem: kommentarer (med dit navn) og publiceret undervisningsmateriale (med underviserens navn).</li>
+    <li>Vi sælger eller udleverer aldrig data til andre, ud over de databehandlere der står nedenfor.</li>
+  </ul>
+
+  <h2>4. Databehandlere (tjenester siden bruger)</h2>
+  <p>Siden bruger nogle eksterne tjenester. De behandler kun data efter vores anvisning og har en databehandleraftale.</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Tjeneste</th><th>Hvad den bruges til</th><th>Hvilke data</th><th>Hvor</th></tr></thead>
+    <tbody>
+      <tr><td>Supabase</td><td>Login, database og filer</td><td>Alle data i punkt 2</td><td id="supabase-region">EU (Irland)</td></tr>
+      <tr><td>GitHub Pages (GitHub/Microsoft)</td><td>Hosting af selve hjemmesiden</td><td>Din IP-adresse og browserinfo i serverlogs, når du åbner siden</td><td>USA (EU-US Data Privacy Framework)</td></tr>
+      <tr><td>Anthropic (Claude)</td><td>Maskinmester-botten og mock-eksamen</td><td>Kun teksten i dit spørgsmål og samtalen. Ikke dit navn eller din e-mail</td><td>USA (standardkontraktbestemmelser)</td></tr>
+      <tr><td>Google Cloud Text-to-Speech</td><td>Oplæsning af spørgsmål</td><td>Kun teksten fra noterne der skal læses op. Ingen oplysninger om dig</td><td>EU/USA</td></tr>
+      <tr><td>Resend</td><td>Ugentlig statistik-mail til administratoren</td><td>Samlede tal (fx antal brugere). Sender ikke mails til brugerne</td><td>USA</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mut lille">Skrifttyper ligger på siden selv, så din browser ikke kontakter Google Fonts.</p>
+
+  <h2>5. Overførsel til lande uden for EU</h2>
+  <p>Nogle af tjenesterne ligger i USA. Overførslen sker på grundlag af EU-US Data Privacy Framework eller EU-Kommissionens standardkontraktbestemmelser, som tjenesterne har i deres databehandleraftaler.</p>
+
+  <h2>6. Cookies og lokal lagring</h2>
+  <p>Siden bruger ingen sporings- eller reklamecookies og ingen Google Analytics. Din browser gemmer kun det, der er nødvendigt for at siden virker: at du er logget ind, dine indstillinger (fx oplæsning og semester) og en kopi af siderne, så de kan bruges offline. Det ligger i din browsers lokale lager og bliver ikke delt. Fordi det er nødvendigt for at levere tjenesten, kræver det ikke samtykke.</p>
+
+  <h2>7. Dine rettigheder</h2>
+  <ul>
+    <li><b>Indsigt og dataportabilitet:</b> Under <a href="profil.html">Profil → Konto → Hent mine data</a> kan du hente alt der er gemt om dig som en fil.</li>
+    <li><b>Berigtigelse:</b> Du kan rette navn, skole og semester under Profil.</li>
+    <li><b>Sletning:</b> Under Profil → Konto → Slet min profil sletter du din profil og alt hvad der hører til, med det samme.</li>
+    <li><b>Indsigelse og begrænsning:</b> Du kan gøre indsigelse mod at dine sidevisninger bruges til statistik. Skriv til e-mailen i punkt 1.</li>
+    <li><b>Klage:</b> Du kan klage til <a href="https://www.datatilsynet.dk" rel="noopener">Datatilsynet</a>, Carl Jacobsens Vej 35, 2500 Valby. Vi vil gerne høre fra dig først, så vi kan rette det.</li>
+  </ul>
+  <p>Vi svarer på henvendelser hurtigst muligt og senest inden for en måned.</p>
+
+  <h2>8. Sikkerhed</h2>
+  <p>Al trafik er krypteret (HTTPS). Adgangskoder gemmes kun krypteret. Databasen har adgangsregler, så hver bruger kun kan læse sine egne data. Hvis der alligevel sker et sikkerhedsbrud, som kan skade dig, får du besked.</p>
+
+  <h2>9. Ændringer</h2>
+  <p>Hvis politikken ændres, opdateres datoen øverst, og du får en besked på siden næste gang du logger ind.</p>
+
+  <p class="mut lille" style="margin-top:2.5rem"><a href="index.html">← Tilbage til Maskinenoter</a></p>
+</main>
+</body>
+</html>
