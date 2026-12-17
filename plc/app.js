@@ -90,7 +90,7 @@
 
   /* ---------- Controller, anlæg og editor ---------- */
   // Hvert anlæg har sin egen controller med sin I/O-konfiguration
-  const KLASSE = { motor: PLC.MotorAnlaeg, tank: PLC.TankAnlaeg, kasse: PLC.KasseAnlaeg };
+  const KLASSE = { motor: PLC.MotorAnlaeg, tank: PLC.TankAnlaeg, kasse: PLC.KasseAnlaeg, sorter: PLC.SorterAnlaeg };
   let anlaegNavn = "motor";
   let ctrl = new PLC.Controller(N.MOTOR_IO);
   let anlaeg = new PLC.MotorAnlaeg($("#anlaeg"));
@@ -147,6 +147,7 @@
     sidst = nu;
     while (dt > 0) {
       const s = Math.min(10, dt);
+      if (anlaeg.base) anlaeg.base(ctrl, s);   // fx et vision-kamera, der læser og skriver base tags
       const ind = anlaeg.indgange();
       for (const k in ind) ctrl.saetInd(k, ind[k]);
       ctrl.scan(s);
