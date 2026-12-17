@@ -42,8 +42,28 @@
     { navn: "Heater_E1", adresse: "Local:2:O.Data.6", retning: "ud",  tekst: "E1 Varmelegeme i tanken" },
     { navn: "Valve_FCV", adresse: "Local:4:O.Ch0Data", retning: "ud", type: "REAL", tekst: "FCV1 Reguleringsventil på tilløbet, 0-100 % åben" },
   ];
+  /* ---------- Kasseanlægget (eksamensopgaven 2024): tre bånd, to cylindere ---------- */
+  const KASSE_IO = [
+    { navn: "Stop",   adresse: "Local:1:I.Data.0", retning: "ind", tekst: "Stop. Impulstrykknap NC: 1 når den IKKE er trykket", nc: true },
+    { navn: "Start",  adresse: "Local:1:I.Data.1", retning: "ind", tekst: "Start. Impulstrykknap NO" },
+    { navn: "B100",   adresse: "Local:1:I.Data.2", retning: "ind", tekst: "-B100 Nærhedsføler, kasse ved A (Q100 start)" },
+    { navn: "B101",   adresse: "Local:1:I.Data.3", retning: "ind", tekst: "-B101 Nærhedsføler, kasse ved B (Q100 ende)" },
+    { navn: "B102",   adresse: "Local:1:I.Data.4", retning: "ind", tekst: "-B102 Nærhedsføler, enden af Q101" },
+    { navn: "B103",   adresse: "Local:1:I.Data.5", retning: "ind", tekst: "-B103 Nærhedsføler, enden af Q102 (C)" },
+    { navn: "B200_1", adresse: "Local:1:I.Data.6", retning: "ind", tekst: "-B200.1 Cylinder M200 i udgangsposition" },
+    { navn: "B200_2", adresse: "Local:1:I.Data.7", retning: "ind", tekst: "-B200.2 Cylinder M200 i fremmeposition" },
+    { navn: "B201_1", adresse: "Local:1:I.Data.8", retning: "ind", tekst: "-B201.1 Cylinder M201 i udgangsposition" },
+    { navn: "B201_2", adresse: "Local:1:I.Data.9", retning: "ind", tekst: "-B201.2 Cylinder M201 i fremmeposition" },
+    { navn: "M100",   adresse: "Local:2:O.Data.0", retning: "ud",  tekst: "-M100 Motor, transportbånd Q100" },
+    { navn: "M101",   adresse: "Local:2:O.Data.1", retning: "ud",  tekst: "-M101 Motor, transportbånd Q101" },
+    { navn: "M102",   adresse: "Local:2:O.Data.2", retning: "ud",  tekst: "-M102 Motor, transportbånd Q102" },
+    { navn: "K200",   adresse: "Local:2:O.Data.3", retning: "ud",  tekst: "-K200 Magnetventil 5/2 for cylinder M200 (1 = frem)" },
+    { navn: "K201",   adresse: "Local:2:O.Data.4", retning: "ud",  tekst: "-K201 Magnetventil 5/2 for cylinder M201 (1 = frem)" },
+    { navn: "Drift",  adresse: "Local:2:O.Data.5", retning: "ud",  tekst: "Driftslampe" },
+  ];
   const ANLAEG = {
     motor: { io: MOTOR_IO, hvile: { Stop_PB: 1, Motor_OL: 1 }, navn: "Motoranlæg", under: "transportbånd med M1" },
+    kasse: { io: KASSE_IO, hvile: { Stop: 1, B200_1: 1, B201_1: 1 }, navn: "Kasseanlæg", under: "eksamen 2024: kasse-flow gennem maskinen" },
     tank:  { io: TANK_IO, hvile: { Stop_PB: 1, Level_HH: 1, Level_LT: 20, Temp_TT: 20 }, navn: "Tankanlæg", under: "niveau og temperatur med analoge signaler" },
   };
 
@@ -522,6 +542,47 @@
         { t: "Start, og så Stop", puls: "Start_PB", forvent: { Motor_K1: 1 } },
         { t: "", puls: "Stop_PB", forvent: { Motor_K1: 0 } },
       ].map(x => x.t ? x : Object.assign(x, { t: "Endnu en kasse: båndet kører stadig" })) },
+    { id: "7-9", niveau: 7, anlaeg: "kasse", sprog: "ladder", titel: "Eksamen 2024: kasse-flow gennem maskinen",
+      rutiner: [{ navn: "Betjening", sprog: "ladder" }, { navn: "Sekvens", sprog: "sfc" }],
+      historie: "Eksamensopgaven fra juni 2024. En tom kasse køres fra kasserejseren ved A over tre transportbånd til C. Ved B fyldes en melpose i kassen. Cylinder -M200 skubber kassen fra Q100 til Q101, og -M201 skubber den fra Q101 til Q102. Start (NO) og Stop (NC) er impulstryk, og driftslampen lyser, når anlægget er startet. Følernes navne B200.1 osv. hedder B200_1 osv. her, fordi et tag ikke må indeholde punktum. Byg programstrukturen med et ladder-program til betjeningen og et SFC-program til sekvensen. IO-liste, styrestrømsskema og funktionsdiagram kan du tegne i Tegneværktøjet.",
+      krav: [
+        "Betjening (ladder): Start sætter Drift med selvhold, Stop (NC) stopper. En ny sekvens starter kun i Drift",
+        "Kasse ved B100 og Drift: Q100 kører (M100), til B101 melder kassen, eller maks. transporttid (8 s) er gået",
+        "Fyldning: Q100 står stille i 5 s",
+        "M200 skubber (K200). Når B200_2 er aktiv og B101 ikke er, ventes 2 s, før M200 returnerer",
+        "Når M200 er hjemme (B200_1): Q101 kører (M101), til B102 melder kassen",
+        "M201 skubber (K201). Når B201_2 er aktiv: Q102 kører (M102). Efter 5 s returnerer M201",
+        "Når M201 er hjemme (B201_1), køres der videre, til kassen er nået B103 og kører af den igen. Så stopper Q102, og sekvensen er klar igen",
+      ],
+      io: ["Start", "Stop", "B100", "B101", "B102", "B103", "B200_1", "B200_2", "B201_1", "B201_2", "M100", "M101", "M102", "K200", "K201", "Drift"],
+      hints: ["Betjening: [XIC(Start),XIC(Drift)]XIC(Stop)OTE(Drift);. I SFC'en starter transitionen fra initialtrinnet med Drift AND B100.",
+              "Giv trinnene en PRE til tiderne: transporttrinnet PRE=8000 og transitionen B101 OR Transport.DN. Fyldetrinnet PRE=5000 og transitionen Fyld.DN.",
+              "En cylinder med fjeder retur skal have K200 = 1 i alle trin, hvor den skal være fremme. Skriv derfor K200 := 1; i både skubbetrinnet og ventetrinnet. Q102 skal køre i alle trin fra M201 er fremme, til kassen er kørt af B103."],
+      loesning: {
+        Betjening: [["Drift: start med selvhold, Stop er NC", "[XIC(Start),XIC(Drift)]XIC(Stop)OTE(Drift);"]],
+        Sekvens: "STEP Klar INITIAL\nTRAN Klar -> Transport: Drift AND B100\nSTEP Transport PRE=8000\n  N: M100 := 1;\nTRAN Transport -> Fyld: B101 OR Transport.DN\nSTEP Fyld PRE=5000\nTRAN Fyld -> Skub1: Fyld.DN\nSTEP Skub1\n  N: K200 := 1;\nTRAN Skub1 -> Rolig: B200_2 AND NOT B101\nSTEP Rolig PRE=2000\n  N: K200 := 1;\nTRAN Rolig -> Retur1: Rolig.DN\nSTEP Retur1\nTRAN Retur1 -> Baand2: B200_1\nSTEP Baand2\n  N: M101 := 1;\nTRAN Baand2 -> Skub2: B102\nSTEP Skub2\n  N: K201 := 1;\nTRAN Skub2 -> Baand3: B201_2\nSTEP Baand3 PRE=5000\n  N: K201 := 1; M102 := 1;\nTRAN Baand3 -> Retur2: Baand3.DN\nSTEP Retur2\n  N: M102 := 1;\nTRAN Retur2 -> Venter: B201_1\nSTEP Venter\n  N: M102 := 1;\nTRAN Venter -> Afgang: B103\nSTEP Afgang\n  N: M102 := 1;\nTRAN Afgang -> Klar: NOT B103",
+      },
+      forklaring: "Sekvensen følger opgaveteksten punkt for punkt: ét trin for hver ting, anlægget gør, og én transition for hver betingelse, der skal være opfyldt. Tiderne ligger som PRE på trinnene, og .DN bruges i transitionerne. Betjeningen ligger for sig i ladder, så Stop kun forhindrer, at en ny kasse bliver startet. Kassen, der er i gang, kører færdig til C.",
+      test: [
+        { t: "Start uden kasse: driftslampen lyser, båndene står stille", puls: "Start", forvent: { Drift: 1, M100: 0, M101: 0, M102: 0, K200: 0, K201: 0 } },
+        { t: "Kasse ved B100: Q100 kører", saet: { B100: 1 }, forvent: { M100: 1 } },
+        { t: "Kassen forlader B100: Q100 kører videre", saet: { B100: 0 }, forvent: { M100: 1 } },
+        { t: "B101: Q100 stopper, fyldning", saet: { B101: 1 }, forvent: { M100: 0, K200: 0 } },
+        { t: "Efter 5 s: M200 skubber", vent: 5000, forvent: { K200: 1, M100: 0 } },
+        { t: "M200 er fremme, men kassen er stadig ved B101: M200 bliver fremme", saet: { B200_1: 0, B200_2: 1 }, vent: 2500, forvent: { K200: 1, M101: 0 } },
+        { t: "Kassen er væk fra B101: M200 er stadig fremme i 2 s", saet: { B101: 0 }, vent: 1500, forvent: { K200: 1 } },
+        { t: "Efter 2 s returnerer M200", vent: 700, forvent: { K200: 0, M101: 0 } },
+        { t: "M200 hjemme: Q101 kører", saet: { B200_2: 0, B200_1: 1 }, forvent: { M101: 1 } },
+        { t: "B102: Q101 stopper, M201 skubber", saet: { B102: 1 }, forvent: { M101: 0, K201: 1, M102: 0 } },
+        { t: "M201 fremme: Q102 kører", saet: { B102: 0, B201_1: 0, B201_2: 1 }, forvent: { M102: 1, K201: 1 } },
+        { t: "Efter 5 s returnerer M201, og Q102 kører videre", vent: 5000, forvent: { K201: 0, M102: 1 } },
+        { t: "M201 hjemme: Q102 kører, til kassen når B103", saet: { B201_2: 0, B201_1: 1 }, vent: 1000, forvent: { M102: 1 } },
+        { t: "Kassen ved B103: Q102 kører stadig", saet: { B103: 1 }, forvent: { M102: 1 } },
+        { t: "Kassen kører af B103: Q102 stopper", saet: { B103: 0 }, forvent: { M102: 0, M100: 0 } },
+        { t: "Ny kasse ved B100: ny cyklus", saet: { B100: 1 }, forvent: { M100: 1 } },
+        { t: "B101 svigter: efter maks. transporttid (8 s) stopper Q100", saet: { B100: 0 }, vent: 8200, forvent: { M100: 0 } },
+        { t: "Stop: driftslampen slukker", puls: "Stop", forvent: { Drift: 0 } },
+      ] },
     { id: "7-8", niveau: 7, anlaeg: "tank", sprog: "sfc", titel: "Eksamen: batch med alarm",
       rutiner: [{ navn: "Sekvens", sprog: "sfc" }, { navn: "Alarm", sprog: "ladder" }],
       historie: "Byg en hel batch på tankanlægget i to programmer. Sekvens (SFC): Klar → Start → Fyld (P1) til over 80 % → Varm (E1) til over 60 °C → Hold i 3 s (H3) → Tøm (V2) til under 5 % → Klar. H1 lyser i alle trin undtagen Klar. Alarm (ladder): overløbsvagten LSHH låser en alarm med H2 og horn. Alarmen stopper pumpen og varmen og sender sekvensen tilbage til Klar fra Fyld, Varm og Hold (tømning fortsætter). Reset stopper hornet og kvitterer alarmen, når LSHH er OK igen. Der kan ikke startes under alarm.",
@@ -645,5 +706,5 @@
     return ud;
   }
 
-  PLC.niveauer = { NIVEAUER, OPGAVER, visNr, MOTOR_IO, TANK_IO, ANLAEG, HVILE, koerTest };
+  PLC.niveauer = { NIVEAUER, OPGAVER, visNr, MOTOR_IO, TANK_IO, KASSE_IO, ANLAEG, HVILE, koerTest };
 })(typeof window !== "undefined" ? window : globalThis);

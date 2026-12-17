@@ -90,7 +90,7 @@
 
   /* ---------- Controller, anlæg og editor ---------- */
   // Hvert anlæg har sin egen controller med sin I/O-konfiguration
-  const KLASSE = { motor: PLC.MotorAnlaeg, tank: PLC.TankAnlaeg };
+  const KLASSE = { motor: PLC.MotorAnlaeg, tank: PLC.TankAnlaeg, kasse: PLC.KasseAnlaeg };
   let anlaegNavn = "motor";
   let ctrl = new PLC.Controller(N.MOTOR_IO);
   let anlaeg = new PLC.MotorAnlaeg($("#anlaeg"));
