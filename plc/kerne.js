@@ -144,7 +144,8 @@
       if (!fejl.length) this.rutiner = kompileret;
       return { fejl, advarsler: adv };
     }
-    saetInd(navn, v) { const t = this.ioTag(navn) || this.tags.find(navn); if (t && t.retning === "ind") t.v = t.type === "BOOL" ? (v ? 1 : 0) : +v || 0; }
+    // Sætter en indgang. Et internt BOOL-tag (base tag) kan også sættes udefra, fx et vision-kamera, der melder tilbage.
+    saetInd(navn, v) { const t = this.ioTag(navn) || this.tags.find(navn); if (t && (t.retning === "ind" || (!t.retning && !t.adresse && t.type === "BOOL"))) t.v = t.type === "BOOL" ? (v ? 1 : 0) : +v || 0; }
     laesBit(navn) { const io = this.ioTag(navn); if (io) return io.v; const r = this.tags.ref(navn); return r.fejl ? 0 : this.tags.laes(r); }
     // Én scan: læs input-billedet (sat udefra), kør alle rutiner i rækkefølge, udgangene ligger klar i tags.
     scan(dt) {

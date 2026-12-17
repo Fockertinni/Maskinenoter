@@ -437,3 +437,18 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .kb-rejser{fill:#3b2f22;stroke:#7d5a2b;stroke-dasharray:4 3}
 .kb-pose{fill:#f3efe4;stroke:#b8ad94}
 .mrk.lille{font-size:9px}
+/* Sorteringsanlægget (eksamen 2025) */
+.sb-rulle{stroke:#4a535d;stroke-width:2}
+.sb-ramme{fill:#1d2329;stroke:#59636d;stroke-width:2}
+.sb-bord{fill:#262d34;stroke:#9ea7b0;stroke-width:1.5}
+.sb-pil{fill:none;stroke:#59636d;stroke-width:2;stroke-dasharray:5 4}
+.sb-pil.til{stroke:#ffd23e}
+.sb-kamera{fill:#2b3138;stroke:#9ea7b0}
+.sb-kamera.til{fill:#2f8f4a;stroke:#4cff6e}
+.sb-linse{fill:#0d1114;stroke:#9ea7b0}
+.sb-blitz{fill:rgba(255,255,255,.35);stroke:none;opacity:0;pointer-events:none}
+.sb-emne{stroke:#0d1114;stroke-width:1.2}
+.sb-emne-t{font:700 12px var(--sans);fill:#fff}
+.noedstop{width:46px;height:46px;border-radius:6px;border:2px solid #7d6a10;background:#ffd23e;cursor:pointer;display:grid;place-items:center}
+.noedstop span{display:block;width:30px;height:30px;border-radius:50%;background:#d4281f;box-shadow:0 3px 0 #7a1712;transition:transform .1s}
+.noedstop.til span{transform:translateY(3px);box-shadow:0 0 0 #7a1712;background:#a01b13}
