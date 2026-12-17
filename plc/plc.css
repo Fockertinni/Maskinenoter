@@ -426,3 +426,14 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .fejl-note{border-left:3px solid #ff8a5c;background:rgba(255,138,92,.1);padding:6px 10px;border-radius:0 8px 8px 0;font-size:.9rem}
 .tagnavn{fill:#000}
 .alias{fill:#3a414a}
+/* Kasseanlægget (eksamen 2024) */
+.kb-krop{fill:#2b3138;stroke:#59636d}
+.kb-moenster{stroke:#4a535d;stroke-width:22;stroke-dasharray:3 13}
+.kb-motor{fill:#22446f;stroke:#9ea7b0;stroke-width:1.5}
+.kb-motor.til{fill:#2f8f4a;stroke:#4cff6e}
+.kb-motor-t{font:700 11px var(--sans);fill:#fff}
+.kb-cyl{fill:#8f99a4;stroke:#d7dde3}
+.kb-stang{fill:#d7dde3;stroke:#5b646e}
+.kb-rejser{fill:#3b2f22;stroke:#7d5a2b;stroke-dasharray:4 3}
+.kb-pose{fill:#f3efe4;stroke:#b8ad94}
+.mrk.lille{font-size:9px}
