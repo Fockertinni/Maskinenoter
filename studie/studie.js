@@ -222,6 +222,7 @@
     soeg: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
     stjerne: '<path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z"/>',
     flueben: '<circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.7L16.3 9.5"/>',
+    tilbage: '<path d="M15 5l-7 7 7 7"/>',
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
     maane: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
@@ -250,7 +251,9 @@ html[data-theme="light"] .mn-ui{--mn-bg:#ffffff;--mn-bg2:#f0f2f5;--mn-fg:#1d1d1f
 .mn-bar [aria-pressed="true"] svg{fill:currentColor;fill-opacity:.18}\
 .mn-bar .lbl{display:none}\
 @media (min-width:900px){.mn-bar:not(.mini) .lbl{display:inline}}\
-.mn-bar.mini>:not([data-a="mere"]){display:none}\
+.mn-bar.mini>:not([data-a="mere"]):not(.mn-tilbage){display:none}\
+.mn-bar .mn-tilbage{display:none}\
+@media (max-width:720px),(max-height:500px){.mn-bar .mn-tilbage{display:inline-flex;height:44px;padding:0 14px 0 8px;font-size:15px;background:var(--mn-bg2)}.mn-bar.mini [data-a="mere"]{height:44px;min-width:44px}.mn-bar:not(.mini) .mn-tilbage{padding:0 6px}.mn-bar:not(.mini) .mn-tilbage span{display:none}}\
 .mn-bar:not(.mini) [data-a="mere"]{display:none}\
 .mn-ui :focus-visible{outline:3px solid #5ea2ff;outline-offset:2px}\
 .mn-ov{position:fixed;inset:0;z-index:1000;background:rgba(3,8,13,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,6vh) 16px 16px}\
@@ -463,10 +466,24 @@ body.mn-har-bar{padding-bottom:64px}\
 
   /* ------------------------------------------------------------------ studiebaren */
   var bar = null, baraaben = false;
+  // Tilbage-knappen på telefoner: følger sidens egen tilbage-knap, så den altid ender samme sted.
+  // På forsidens skærme går den ét trin op: emne -> fag -> semester -> forside.
+  function niveauOp() {
+    var d = location.hash.slice(1).split("-");
+    if (!/^m\d$/.test(d[0])) return "";
+    return "#" + (d.length > 1 ? d.slice(0, -1).join("-") : "start");
+  }
+  function gaaTilbage() {
+    if (ER_INDEX) { location.hash = niveauOp() || "#start"; return; }
+    var a = document.referrer.indexOf(ROD) === 0 && document.querySelector('.top a[href^="javascript:history"]');
+    a = a || document.querySelector("a.tilbage, .solo-bar a, #el2-back, .top a");
+    if (a) a.click(); else location.href = ROD + "index.html";
+  }
   function tegnBar() {
     if (!bar) return;
     var sti = stiMedVis(), side = !ER_INDEX && !ER_STUDIE;
-    var h = '<button type="button" data-a="mere" aria-label="Studieværktøjer" aria-expanded="false">' + ik("mere") + "</button>" +
+    var h = (ER_INDEX && !niveauOp() ? "" : '<button type="button" class="mn-tilbage" data-a="tilbage" aria-label="Tilbage">' + ik("tilbage") + "<span>Tilbage</span></button>") +
+      '<button type="button" data-a="mere" aria-label="Studieværktøjer" aria-expanded="false">' + ik("mere") + "</button>" +
       '<button type="button" data-a="soeg" aria-label="Søg i alle noter" title="Søg i alle noter ( / )">' + ik("soeg") + '<span class="lbl">Søg</span></button>';
     if (side) {
       h += '<button type="button" data-a="fav" aria-pressed="' + erFav(sti) + '" title="Gem som favorit på forsiden">' + ik("stjerne") + '<span class="lbl">' + (erFav(sti) ? "Gemt" : "Gem") + "</span></button>";
@@ -483,11 +500,13 @@ body.mn-har-bar{padding-bottom:64px}\
     bar = document.createElement("div"); bar.className = "mn-ui mn-bar"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Studieværktøjer");
     document.body.appendChild(bar); document.body.classList.add("mn-har-bar");
     tegnBar();
+    if (ER_INDEX) addEventListener("hashchange", tegnBar);
     addEventListener("resize", function () { var m = (ER_LAB || innerWidth < 600) && !baraaben; if (m !== bar.classList.contains("mini")) tegnBar(); });
     bar.addEventListener("click", function (e) {
       var b = e.target.closest("[data-a]"); if (!b) return;
       var a = b.dataset.a, sti = stiMedVis();
-      if (a === "mere") { baraaben = true; tegnBar(); var f = bar.querySelector('[data-a="soeg"]'); if (f) f.focus(); }
+      if (a === "tilbage") gaaTilbage();
+      else if (a === "mere") { baraaben = true; tegnBar(); var f = bar.querySelector('[data-a="soeg"]'); if (f) f.focus(); }
       else if (a === "soeg") aabnSoeg();
       else if (a === "fejl") aabnFejl();
       else if (a === "fav") { var ja = !erFav(sti); saetFav(sti, titel(), ja); toast(ja ? "Gemt som favorit. Du finder den på forsiden." : "Fjernet fra favoritter"); }

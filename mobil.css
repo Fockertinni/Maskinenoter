@@ -27,6 +27,13 @@
   html:root .top > a { white-space: nowrap; }
   html:root .top { font-size: .92rem; }
 
+  html:root .solo-bar a { padding-block: .35rem; padding-right: 1rem; }
+  html:root .top > a { padding-block: .5rem; margin-block: -.5rem; }
+
+  /* Admins "Rediger side" ligger over tilbage-knappen i stedet for oven i den */
+  html:root .mnr-knap { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  html:root .mnr-panel { bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
+
   /* EL2-labs */
   html:root .setrow { grid-template-columns: minmax(0, 5.6rem) minmax(0, 1fr) minmax(4.4rem, auto); }
   html:root .setrow > * { min-width: 0; }
