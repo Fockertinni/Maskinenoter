@@ -15,6 +15,11 @@
   studie.src = ROD + "studie/studie.js";
   document.head.appendChild(studie);
 
+  // Fælles mobiltilpasning for alle sider (gælder kun telefoner, se mobil.css)
+  var mobil = document.createElement("link");
+  mobil.rel = "stylesheet"; mobil.href = ROD + "mobil.css";
+  document.head.appendChild(mobil);
+
   // Skjul siden med det samme (før noget tegnes)
   var stil = document.createElement("style");
   stil.id = STIL_ID;

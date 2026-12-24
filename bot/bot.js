@@ -71,12 +71,12 @@
   var CSS = [
     ".mnb{--b-bg:var(--surface,#122130);--b-fg:var(--fg,#eef2f6);--b-mu:var(--muted,#9aa7b4);--b-li:var(--line,#23354a);--b-ac:var(--accent,#f08a35);--b-ho:var(--hover,#182a3c);--b-bund:var(--bg,#0a131c);font-family:var(--sans,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,Arial,sans-serif);color:var(--b-fg);font-size:15px;line-height:1.5}",
     ".mnb *{box-sizing:border-box}",
+    ".mnb [hidden]{display:none!important}",
     ".mnb button,.mnb textarea{font:inherit;color:inherit}",
     ".mnb-aabn{position:fixed;right:18px;bottom:18px;z-index:950;display:flex;align-items:center;gap:.5rem;background:var(--b-ac);color:#0a131c;border:0;border-radius:999px;padding:.7rem 1.1rem .7rem .9rem;font-weight:650!important;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}",
     ".mnb-aabn svg{width:20px;height:20px}",
     ".mnb-aabn:hover{filter:brightness(1.06)}",
     ".mnb-panel{position:fixed;right:18px;bottom:18px;z-index:960;width:min(420px,calc(100vw - 24px));height:min(640px,calc(100vh - 36px));display:flex;flex-direction:column;background:var(--b-bund);border:1px solid var(--b-li);border-radius:18px;box-shadow:0 12px 48px rgba(0,0,0,.5);overflow:hidden}",
-    "@media (max-width:560px){.mnb-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}}",
     ".mnb-top{display:flex;align-items:center;gap:.6rem;padding:.75rem .9rem;border-bottom:1px solid var(--b-li);background:var(--b-bg)}",
     ".mnb-top .mnb-titel{flex:1;min-width:0}",
     ".mnb-top b{display:block;font-size:1rem}",
@@ -107,6 +107,10 @@
     ".mnb-send{background:var(--b-ac);color:#0a131c!important;border:0;border-radius:12px;padding:.6rem .9rem;font-weight:650!important;cursor:pointer}",
     ".mnb-send:disabled{opacity:.5;cursor:default}",
     ".mnb-info{display:flex;justify-content:space-between;gap:.5rem;color:var(--b-mu);font-size:.75rem;margin-top:.35rem}",
+    "@media (max-width:560px),(max-height:500px){.mnb-panel{right:0;bottom:0;width:100%;height:100dvh;border-radius:0;border:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}" +
+      // Rund knap uden tekst på mobil, så den ikke dækker for noterne
+      ".mnb-aabn{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:50px;height:50px;padding:0;justify-content:center}.mnb-aabn span{display:none}.mnb-aabn svg{width:23px;height:23px}" +
+      ".mnb-ikon{min-width:44px;min-height:44px}.mnb-send{min-height:44px}.mnb-forslag button{padding:.55rem .8rem}.mnb-felt textarea{font-size:16px!important}}",
     "@media print{.mnb{display:none!important}}",
   ].join("\n");
 
@@ -130,9 +134,9 @@
     rod.className = "mnb";
     rod.id = "mnb";
     rod.innerHTML =
-      '<button type="button" class="mnb-aabn" aria-haspopup="dialog">' +
+      '<button type="button" class="mnb-aabn" aria-haspopup="dialog" aria-label="Spørg botten">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>' +
-        "Spørg botten</button>" +
+        "<span>Spørg botten</span></button>" +
       '<section class="mnb-panel" role="dialog" aria-label="Maskinmester-botten" hidden>' +
         '<div class="mnb-top"><div class="mnb-titel"><b>Maskinmester-botten</b><small data-undertitel></small></div>' +
           '<button type="button" class="mnb-ikon" data-ny title="Start en ny samtale">Ny samtale</button>' +

@@ -938,7 +938,7 @@ html.solo nav.tabs{display:none}
   if(!v||!document.getElementById('p-'+v)||typeof showTab!=='function')return;
   document.documentElement.classList.add('solo');showTab(v);
   var fra=q.get('fra')||'',bar=document.createElement('div');bar.className='solo-bar';
-  var a=document.createElement('a');a.href='../../index.html'+(/^[a-z0-9-]+$/.test(fra)?'#'+fra:'');a.textContent='‹ '+(q.get('navn')||'Tilbage');
+  var a=document.createElement('a');a.id='mn-lab-tilbage';a.href='../../index.html'+(/^[a-z0-9-]+$/.test(fra)?'#'+fra:'');a.textContent='‹ '+(q.get('navn')||'Tilbage');
   var s=document.createElement('span');s.textContent=q.get('del')||'';
   bar.append(a,s);document.body.prepend(bar);
 })();

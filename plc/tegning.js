@@ -243,6 +243,8 @@
   $("palet").addEventListener("click", function (e) {
     var b = e.target.closest("[data-sym]"); if (!b) return;
     valgtSym = valgtSym === b.dataset.sym ? null : b.dataset.sym; tegnPalet();
+    // På mobil ligger skemaet under paletten: hop ned til det, når et symbol er valgt
+    if (valgtSym && matchMedia("(max-width:900px)").matches) $("flade").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("palet").addEventListener("dragstart", function (e) {
     var b = e.target.closest("[data-sym]"); if (!b) return;
@@ -326,7 +328,10 @@
   function styrPointerDown(e) {
     if (e.button) return;
     var g = e.target.closest("[data-komp]"), z = e.target.closest("[data-zone]");
-    if (valgtSym && z) { placer(valgtSym, z.dataset.zone); return; }
+    if (valgtSym && z) {
+      if (e.pointerType === "touch") return;   // sættes ved click i stedet, så man kan rulle tegningen med fingeren
+      placer(valgtSym, z.dataset.zone); return;
+    }
     var k = g ? g.dataset.komp : z && P().styr.komp[z.dataset.zone] ? z.dataset.zone : null;
     if (k) {
       // Vælg komponenten; trækkes der, flyttes den til en anden klemme
@@ -464,7 +469,22 @@
     return Math.max(0, Math.min(felter(D()) - 1, Math.floor((lp.x - F.venstre) / F.celle)));
   }
   function raekke(id) { var d = id.split(":"); return D()[d[0]][+d[1]]; }
-  function funkPointerDown(e) {
+  // Touch: et tryk er et click. Et strøg ruller tegningen og ændrer ingenting.
+  var finger = false;
+  $("flade").addEventListener("pointerdown", function (e) { finger = e.pointerType === "touch"; }, true);
+  $("flade").addEventListener("click", function (e) {
+    if (!finger) return;
+    if (fane() !== "styr") { funkPointerDown(e, true); mal = null; return; }
+    var z = e.target.closest("[data-zone]"); if (valgtSym && z) placer(valgtSym, z.dataset.zone);
+  });
+  // En komponent, der allerede sidder på tegningen, kan trækkes uden at siden ruller
+  $("flade").addEventListener("touchstart", function (e) {
+    if (fane() !== "styr" || valgtSym) return;
+    var z = e.target.closest("[data-zone]");
+    if (e.target.closest("[data-komp]") || (z && P().styr.komp[z.dataset.zone])) e.preventDefault();
+  }, { passive: false });
+  function funkPointerDown(e, tryk) {
+    if (e.pointerType === "touch" && !tryk) return;
     var z = e.target.closest("[data-raekke]"); if (!z || e.button) return;
     var r = raekke(z.dataset.raekke), i = funkCelle(e, z), nu = Date.now();
     // Dobbeltklik (to klik i samme felt): hele steppet får den værdi, det første klik satte

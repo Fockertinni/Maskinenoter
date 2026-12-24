@@ -452,3 +452,11 @@ pre.kode{font:.8rem/1.45 var(--mono);background:#0d1b28;border:1px solid var(--l
 .noedstop{width:46px;height:46px;border-radius:6px;border:2px solid #7d6a10;background:#ffd23e;cursor:pointer;display:grid;place-items:center}
 .noedstop span{display:block;width:30px;height:30px;border-radius:50%;background:#d4281f;box-shadow:0 3px 0 #7a1712;transition:transform .1s}
 .noedstop.til span{transform:translateY(3px);box-shadow:0 0 0 #7a1712;background:#a01b13}
+
+/* ---------- Mobil: genveje mellem opgave, program og anlæg, som ligger under hinanden ---------- */
+.plc-hop{display:none}
+@media (max-width:900px){
+  .plc-hop{display:flex;gap:4px;position:sticky;top:0;z-index:20;margin:0 10px 10px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .plc-hop a{flex:1;padding:9px 6px;border-radius:9px;text-align:center;text-decoration:none;color:var(--fg);font-weight:600;font-size:.88rem;background:var(--hover)}
+  #opgave,#program,#anlaeg-del{scroll-margin-top:62px}
+}

@@ -66,7 +66,9 @@ function knapper(r, navn, valg, start, kald) {
   return () => v;
 }
 function svg(r, w, h) { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", `0 0 ${w} ${h}`); r.skaerm.append(s); return s; }
-function tegn(s, tag, a, tekst) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (tekst != null) e.textContent = tekst; s.append(e); return e; }
+// På telefoner skaleres tegningerne ned, så teksten i dem gøres større for at kunne læses
+const TEKST = innerWidth < 560 ? 1.35 : 1;
+function tegn(s, tag, a, tekst) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, k === "font-size" ? a[k] * TEKST : a[k]); if (tekst != null) e.textContent = tekst; s.append(e); return e; }
 function pil(s, x1, y1, x2, y2, farve, bred = 2.5, navn) {
   const L = Math.hypot(x2 - x1, y2 - y1);
   tegn(s, "line", { x1, y1, x2, y2, stroke: farve, "stroke-width": bred, "stroke-linecap": "round" });

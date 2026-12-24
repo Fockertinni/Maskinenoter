@@ -65,7 +65,7 @@ p{margin:0 0 10px}
 .statusbar.on .dot{background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
 .statusbar.trip{border-color:var(--bad);background:var(--bad-soft)}
 .statusbar.trip .dot{background:var(--bad)}
-.benchbox{border:1px solid var(--line);border-radius:8px;overflow-x:auto;background:var(--bench);touch-action:none}
+.benchbox{border:1px solid var(--line);border-radius:8px;overflow-x:auto;background:var(--bench);touch-action:pan-x pan-y pinch-zoom}
 #bench{display:block;width:100%;min-width:880px;height:auto;user-select:none;-webkit-user-select:none}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .side{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -543,8 +543,10 @@ function socket(g,t){const col={L1:'#8b5a2b',L2:'#1b1b1b',L3:'#8a9399',N:'#2b6cd
   const grp=sv('g',{'data-term':t.id,style:'cursor:crosshair'},g);
   sv('circle',{cx:t.x,cy:t.y,r:11,fill:'#11151799'},grp);sv('circle',{cx:t.x,cy:t.y,r:9,fill:col,stroke:t.kind==='PE'?'#2e9e44':'#00000080','stroke-width':t.kind==='PE'?3:1},grp);
   sv('circle',{cx:t.x,cy:t.y,r:3.4,fill:'#0b0d0e'},grp);
+  if(tapFrom===t.id&&!dragFrom)sv('circle',{cx:t.x,cy:t.y,r:14,fill:'none',stroke:'var(--accent)','stroke-width':3},grp);
   if(dragFrom&&dragFrom!==t.id)sv('circle',{cx:t.x,cy:t.y,r:14,fill:'none',stroke:'var(--accent)','stroke-width':1.5,'stroke-dasharray':'3 3',opacity:.7},grp);}
 let dragFrom=null,dragPt=null,lastR=null;
+let tapFrom=null,tapStart=null;   // på touch: tryk på ét stik og derefter på et andet (i stedet for at trække)
 
 function drawBench(R){svg.innerHTML='';const g=sv('g',null,svg);
   sv('rect',{x:0,y:0,width:1180,height:740,fill:'var(--bench)'},g);
@@ -648,7 +650,7 @@ function elOver(R,bank,k,v){if(!S.on)return false;const e=R.E.find(e=>e.id===ban
 function svgPt(ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
 function nearestTerm(pt){let best=null,bd=20;for(const id in T){const t=T[id];const d=Math.hypot(t.x-pt.x,t.y-pt.y);if(d<bd){bd=d;best=id;}}return best;}
 svg.addEventListener('pointerdown',ev=>{const tEl=ev.target.closest('[data-term]');
-  if(tEl){if(S.on){toast('Sluk for spændingen før du ændrer opstillingen.');return;}dragFrom=tEl.dataset.term;dragPt=svgPt(ev);svg.setPointerCapture(ev.pointerId);ev.preventDefault();render();return;}
+  if(tEl){if(S.on){toast('Sluk for spændingen før du ændrer opstillingen.');return;}dragFrom=tEl.dataset.term;dragPt=svgPt(ev);tapStart=ev.pointerType==='touch'?{x:ev.clientX,y:ev.clientY}:null;svg.setPointerCapture(ev.pointerId);ev.preventDefault();render();return;}
   const sw=ev.target.closest('[data-sw]');if(sw){const[b,k,i]=sw.dataset.sw.split(',');const arr=b==='A'?S.bankA:S.bankB;arr[+k][+i]=!arr[+k][+i];update();return;}
   if(ev.target.closest('[data-main]')){$('#btnPower').click();return;}
   if(ev.target.closest('[data-estop]')){$('#btnStop').click();return;}
@@ -657,8 +659,14 @@ svg.addEventListener('pointerdown',ev=>{const tEl=ev.target.closest('[data-term]
   const fu=ev.target.closest('[data-fuse]');if(fu&&S.xFuse[+fu.dataset.fuse]){if(S.on){toast('Sluk før du skifter sikringen.');return;}S.xFuse[+fu.dataset.fuse]=false;toast('Sikring 6,3 A udskiftet.');update();return;}
   const wEl=ev.target.closest('[data-wire]');if(wEl){const id=+wEl.dataset.wire;if(S.sel===id){removeWire(id);}else{S.sel=id;render();}return;}
   if(S.sel!==-1){S.sel=-1;render();}});
+// Finger på et stik eller en kontakt må ikke rulle siden; alle andre steder kan bænken rulles med fingeren.
+svg.addEventListener('touchstart',ev=>{if(ev.target.closest('[data-term],[data-sw],[data-ctl],[data-main],[data-estop],[data-lus],[data-knob],[data-fuse],[data-wire]'))ev.preventDefault();},{passive:false});
 svg.addEventListener('pointermove',ev=>{if(!dragFrom)return;dragPt=svgPt(ev);render();});
-svg.addEventListener('pointerup',ev=>{if(!dragFrom)return;const to=nearestTerm(svgPt(ev));const from=dragFrom;dragFrom=null;dragPt=null;
+svg.addEventListener('pointerup',ev=>{if(!dragFrom)return;let to=nearestTerm(svgPt(ev)),from=dragFrom;dragFrom=null;dragPt=null;
+  if(tapStart&&Math.hypot(ev.clientX-tapStart.x,ev.clientY-tapStart.y)<10){
+    if(!tapFrom){tapFrom=from;toast('Tryk nu på det stik, ledningen skal hen til.');update();return;}
+    to=from;from=tapFrom;}
+  tapFrom=null;
   if(to&&to!==from){if(!addWire(from,to))toast('Den ledning findes allerede.');}update();});
 svg.addEventListener('pointercancel',()=>{dragFrom=null;dragPt=null;render();});
 function removeWire(id){if(S.on){toast('Sluk for spændingen før du fjerner ledninger.');return;}const rw=S.wires.find(w=>w.id===id);S.wires=S.wires.filter(w=>w.id!==id);S.sel=-1;if(rw&&(T[rw.a].kind==='PE'||T[rw.b].kind==='PE'||rw.c==='pe')){contiPrune();}update();}
@@ -1208,7 +1216,7 @@ gStart(()=>{loadPreset(1);S.contiSet=new Set(contiUsed(topo()));contiShow(true,'
   if(andre.indexOf(h)>=0){location.replace('lab1-noter.html#'+h);return;}
   if(v!=='sim')return;
   var fra=q.get('fra')||'',bar=document.createElement('div');bar.className='solo-bar';
-  var a=document.createElement('a');a.href='../../index.html'+(/^[a-z0-9-]+$/.test(fra)?'#'+fra:'');a.textContent='‹ '+(q.get('navn')||'Tilbage');
+  var a=document.createElement('a');a.id='mn-lab-tilbage';a.href='../../index.html'+(/^[a-z0-9-]+$/.test(fra)?'#'+fra:'');a.textContent='‹ '+(q.get('navn')||'Tilbage');
   var s=document.createElement('span');s.textContent=q.get('del')||'';
   bar.append(a,s);document.body.prepend(bar);
 })();
