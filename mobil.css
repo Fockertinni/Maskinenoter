@@ -1,0 +1,41 @@
+/* Maskinenoter: mobiltilpasning, der gælder alle sider. Hentes af auth/vagt.js.
+   Alt står i @media, så computerudgaven ikke ændres. "html:root" foran gør reglerne stærkere end sidernes egne. */
+
+/* Fingre: felter skal være 16px, ellers zoomer iPhone ind på siden, når man trykker i dem */
+@media (pointer: coarse) and (max-width: 900px) {
+  html:root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), html:root select, html:root textarea { font-size: 16px !important; }
+  html:root input[type="range"] { min-height: 32px; }
+  html:root :is(button, a, summary, label) { touch-action: manipulation; }
+}
+
+@media (max-width: 720px) {
+  /* Intet må skubbe siden bredere end skærmen */
+  html:root h1, html:root h2, html:root h3 { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+  html:root main :is(p, li, dd) { overflow-wrap: break-word; }
+  html:root .formula-inline { white-space: normal; overflow-wrap: anywhere; }
+
+  /* Noter: større trykflader i topbjælken */
+  html:root .bar .tilbage { padding-block: .6rem; }
+  html:root .bar .tabs button { min-height: 38px; }
+  html:root .m .rad button { min-height: 40px; }
+
+  /* Fagsiden: værktøjerne to og to, så emnerne kommer længere op */
+  html:root .mn-fagvaerk .mn-vaerk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:root .mn-fagvaerk .mn-vaerk :is(a, button) { gap: 8px; padding-inline: 10px 6px; font-size: 13px; letter-spacing: -.01em; }
+
+  /* Topbjælken på undersider (foreslå, materiale, underviser …) på én linje */
+  html:root .top > a { white-space: nowrap; }
+  html:root .top { font-size: .92rem; }
+
+  /* EL2-labs */
+  html:root .setrow { grid-template-columns: minmax(0, 5.6rem) minmax(0, 1fr) minmax(4.4rem, auto); }
+  html:root .setrow > * { min-width: 0; }
+  html:root .btn, html:root .gnav button { min-height: 40px; }
+  html:root .benchbox + .hint::after { content: " På mobil: rul bænken til siden med fingeren, og sæt en ledning ved at trykke på ét stik og derefter på det næste."; }
+  html:root #el2-back { bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* Labs på telefon (også på tværs): der er allerede en tilbage-bjælke øverst, og "Alle øvelser" lå oven i botten */
+@media (max-width: 720px), (max-height: 500px) {
+  html:root body:has(#mn-lab-tilbage) #el2-back { display: none; }
+}

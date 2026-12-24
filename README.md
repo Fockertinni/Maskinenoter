@@ -97,6 +97,9 @@ Alle undersider (noter, formler, labnoter, simulation, forståelse, quiz) henter
 
 Skabelonen `noter/kilde/skabelon.html` har den allerede.
 
+## Mobil
+`mobil.css` i roden hentes af `auth/vagt.js` på alle sider og indeholder de fælles mobilregler (alt i `@media`, så computerudgaven ikke ændres). Nye sider får den automatisk. I EL2-labs kan ledninger på touch sættes ved at trykke på ét stik og derefter på det næste, og i Tegneværktøjet placeres et symbol med et tryk.
+
 ## Skjult indhold og gennemsyn
 Øverst i datadelen af `index.html` står `const FRIGIVET = [...]`. Kun de dele, der står der, vises på den live side. Lige nu er alle dele frigivet. Fjern en del fra listen for at skjule den igen.
 

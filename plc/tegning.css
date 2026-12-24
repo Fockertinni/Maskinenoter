@@ -133,7 +133,7 @@ code{font:.85em/1.4 var(--mono);background:#0d1b28;border:1px solid var(--line);
 .status.fejl{background:#8f2a22}
 .flade{overflow:auto;padding:24px;min-height:520px;max-height:calc(100vh - 230px);background:#c9cfd8;outline:none}
 .papir{display:inline-block;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);line-height:0}
-.papir svg{display:block;user-select:none;-webkit-user-select:none;touch-action:none}
+.papir svg{display:block;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 
 /* Styrestrøm: klikbare zoner */
 .styr-svg .zone{fill:transparent;stroke:none;cursor:pointer}
@@ -172,4 +172,13 @@ code{font:.85em/1.4 var(--mono);background:#0d1b28;border:1px solid var(--line);
   .papir svg{width:100%!important;height:auto!important;max-width:277mm}
   .styr-svg .zone,.styr-svg .klemme,.funk-svg .sig-zone{display:none}
   .flade{overflow:visible;max-height:none;padding:0;background:#fff}
+}
+
+/* Mobil */
+@media (max-width:600px){
+  .tg-top{padding:14px 12px 6px} .tg-bar{padding:8px 12px 14px}
+  .tg-top h1 span{display:block;margin:2px 0 0}
+  .tg-faner{width:100%} .tg-faner button{flex:1 1 auto;min-width:0;gap:6px;padding:8px} .tg-faner svg{width:26px;height:26px;flex:none} .tg-faner b{font-size:.78rem} .tg-faner span{min-width:0} .tg-faner small{display:none}
+  .tg-side{grid-template-columns:minmax(0,1fr)} .kort{min-width:0}
+  .flade{padding:12px;min-height:0;max-height:75vh}
 }

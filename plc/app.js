@@ -549,6 +549,11 @@
   /* ---------- Start ---------- */
   const fraHash = decodeURIComponent(location.hash.slice(1));
   visOpgave(N.OPGAVER.some(o => o.id === fraHash) ? fraHash : (N.OPGAVER.find(o => !gemt.klaret[o.id]) || N.OPGAVER[0]).id);
+  // Mobil: hop mellem opgave, program og anlæg uden at ændre adressen (den husker opgaven)
+  document.querySelector(".plc-hop").addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
+  });
   addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h !== aktiv.id && N.OPGAVER.some(o => o.id === h)) visOpgave(h); });
   requestAnimationFrame(loop);
 })();
