@@ -643,10 +643,10 @@ P følger drivmomentet, Q følger magnetiseringen. Ændres magnetiseringen i par
 
 ### Generator: Vis med strøm- og spændingsdiagram, hvordan P og Q fordeles
 
-Tegn U_f vandret (fast, bestemt af nettet), og E = U + jX_s · I.
+Tegn U_f lodret som reference på y-aksen (fast, bestemt af nettet), og E = U + jX_s · I.
 
-- **Mere P:** E drejer længere frem (større δ). Den lodrette del, E · sin δ, vokser, og den aktive del af strømmen, I · cos φ, bliver større.
-- **Mere Q:** E bliver længere, men E · sin δ er uændret. Spidsen af E flytter sig vandret, og kun den reaktive del af strømmen, I · sin φ, ændres.
+- **Mere P:** E drejer længere frem (større δ). Den vandrette del, E · sin δ, vokser, og den aktive del af strømmen, I · cos φ, bliver større.
+- **Mere Q:** E bliver længere, men E · sin δ er uændret. Spidsen af E flytter sig lodret, og kun den reaktive del af strømmen, I · sin φ, ændres.
 
 ### Generator: Hvad betyder AVR?
 

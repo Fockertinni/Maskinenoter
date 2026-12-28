@@ -792,10 +792,10 @@ P følger drivmomentet, Q følger magnetiseringen. Ændres magnetiseringen i par
 
 ### Generator: Vis med strøm- og spændingsdiagram, hvordan P og Q fordeles
 
-Tegn U_f vandret (fast, bestemt af nettet), og E = U + jX_s · I.
+Tegn U_f lodret som reference på y-aksen (fast, bestemt af nettet), og E = U + jX_s · I.
 
-- **Mere P:** E drejer længere frem (større δ). Den lodrette del, E · sin δ, vokser, og den aktive del af strømmen, I · cos φ, bliver større.
-- **Mere Q:** E bliver længere, men E · sin δ er uændret. Spidsen af E flytter sig vandret, og kun den reaktive del af strømmen, I · sin φ, ændres.
+- **Mere P:** E drejer længere frem (større δ). Den vandrette del, E · sin δ, vokser, og den aktive del af strømmen, I · cos φ, bliver større.
+- **Mere Q:** E bliver længere, men E · sin δ er uændret. Spidsen af E flytter sig lodret, og kun den reaktive del af strømmen, I · sin φ, ændres.
 
 ### Generator: Hvad betyder AVR?
 
@@ -1310,7 +1310,7 @@ E = U + I · (R + jX_s) ≈ U + jX_s · I
 | Induktiv | Næsten modsat rettet, svækker kraftigt | Falder meget |
 | Kapacitiv | Understøtter hovedfeltet | Stiger (begrænset af mætning) |
 
-I vektordiagrammet tegnes U vandret, I med vinklen φ, og jX_s·I står vinkelret på I. E er summen. Vinklen mellem E og U er **lastvinklen δ** (polhjulsvinklen).
+I vektordiagrammet tegnes U lodret som reference på y-aksen, I med vinklen φ (induktiv: bagud, til højre), og jX_s·I står vinkelret på I. E er summen. Vinklen mellem E og U er **lastvinklen δ** (polhjulsvinklen).
 
 <details markdown="1"><summary>Forudsig først: skal E være større eller mindre end U ved induktiv last? Og ved kapacitiv?</summary>
 
@@ -1500,7 +1500,7 @@ Hvis du kun når én ting: kunne tegne vektordiagrammet E = U + jX_s·I for indu
 
 ## 3 · Det du skal kunne tegne
 
-1. **Vektordiagram ved induktiv last:** U vandret, I bagud med φ, jX_s·I vinkelret på I, E som summen, δ mellem U og E.
+1. **Vektordiagram ved induktiv last:** U lodret som reference på y-aksen, I bagud med φ (til højre), jX_s·I vinkelret på I, E som summen, δ mellem U og E.
 2. **Samme ved kapacitiv last**, hvor E kan blive mindre end U.
 3. **Magnetiseringskarakteristikken** med remanens, lineært område, mætning og hysterese.
 4. **Belastningskarakteristikken** med de tre kurver for R, L og C.

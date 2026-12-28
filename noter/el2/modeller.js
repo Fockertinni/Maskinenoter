@@ -147,18 +147,18 @@ M.generator = el => {
   const I = skyder(r, "Strøm I", 0, 1.2, .05, 1, "pu", t);
   const phi = skyder(r, "φ (+ = induktiv, − = kapacitiv)", -90, 90, 1, 37, "°", t);
   const Xs = skyder(r, "Synkronreaktans X_s", .3, 1.5, .05, 1, "pu", t);
-  const s = svg(r, 420, 300);
+  const s = svg(r, 420, 400);
   lgd(r, [[C.l2, "U (klemspænding, 1 pu)"], [C.l3, "I"], [C.lilla, "jX_s·I"], [C.gul, "E (EMK)"]]);
   function t() {
     const U = K(1), Iv = pol(I(), -phi()), E = add(U, mul(K(0, Xs()), Iv));
-    s.innerHTML = ""; const ox = 60, oy = 230, k = 130, Px = z => ox + z.re * k, Py = z => oy - z.im * k;
+    s.innerHTML = ""; const ox = 230, oy = 385, k = 125, Px = z => ox - z.im * k, Py = z => oy - z.re * k;   // U er reference på y-aksen
     pil(s, ox, oy, Px(U), Py(U), C.l2, 3, "U");
-    pil(s, ox, oy, ox + Iv.re * 90, oy - Iv.im * 90, C.l3, 2.4, "I");
+    pil(s, ox, oy, ox - Iv.im * 90, oy - Iv.re * 90, C.l3, 2.4, "I");
     pil(s, Px(U), Py(U), Px(E), Py(E), C.lilla, 2.4, "jXs·I");
     pil(s, ox, oy, Px(E), Py(E), C.gul, 3);
-    tegn(s, "text", { x: (ox + Px(E)) / 2 - 8, y: (oy + Py(E)) / 2 - 10, fill: C.gul, "font-size": 14, "font-family": "ui-monospace, monospace" }, "E");
-    const d = ang(E); tegn(s, "path", { d: `M${ox + 50},${oy} A50,50 0 0 0 ${ox + 50 * Math.cos(rad(d))},${oy - 50 * Math.sin(rad(d))}`, fill: "none", stroke: C.hvid, "stroke-dasharray": "3 3" });
-    tegn(s, "text", { x: ox + 56, y: oy - 8, fill: C.hvid, "font-size": 12 }, "δ");
+    tegn(s, "text", { x: (ox + Px(E)) / 2 - 20, y: (oy + Py(E)) / 2 - 10, fill: C.gul, "font-size": 14, "font-family": "ui-monospace, monospace" }, "E");
+    const d = ang(E); tegn(s, "path", { d: `M${ox},${oy - 70} A70,70 0 0 0 ${ox - 70 * Math.sin(rad(d))},${oy - 70 * Math.cos(rad(d))}`, fill: "none", stroke: C.hvid, "stroke-dasharray": "3 3" });
+    tegn(s, "text", { x: ox - 84 * Math.sin(rad(d / 2)) - 4, y: oy - 84 * Math.cos(rad(d / 2)), fill: C.hvid, "font-size": 12 }, "δ");
     tal(r, [["E (krævet EMK)", fmt(abs(E), 2) + " pu"], ["Lastvinkel δ", fmt(d, 1) + "°"], ["P = E·U·sin δ / X_s", fmt(abs(E) * Math.sin(rad(d)) / Xs(), 2) + " pu"],
       ["Holdes I_m fast, bliver U", phi() > 20 ? "lavere (svækket felt)" : phi() < -20 ? "højere (understøttet felt)" : "lidt lavere"]]);
   }

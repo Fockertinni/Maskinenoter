@@ -42,7 +42,7 @@ E = U + I · (R + jX_s) ≈ U + jX_s · I
 | Induktiv | Næsten modsat rettet, svækker kraftigt | Falder meget |
 | Kapacitiv | Understøtter hovedfeltet | Stiger (begrænset af mætning) |
 
-I vektordiagrammet tegnes U vandret, I med vinklen φ, og jX_s·I står vinkelret på I. E er summen. Vinklen mellem E og U er **lastvinklen δ** (polhjulsvinklen).
+I vektordiagrammet tegnes U lodret som reference på y-aksen, I med vinklen φ (induktiv: bagud, til højre), og jX_s·I står vinkelret på I. E er summen. Vinklen mellem E og U er **lastvinklen δ** (polhjulsvinklen).
 
 <details markdown="1"><summary>Forudsig først: skal E være større eller mindre end U ved induktiv last? Og ved kapacitiv?</summary>
 

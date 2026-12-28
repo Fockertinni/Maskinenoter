@@ -141,6 +141,25 @@ a.quiet.eks { color: var(--fg); border-color: var(--accent); }
 .traek details ul { color: var(--muted); }
 @media print { .shiphead, .sship, .back, .traek .links, .traek .status, .intro, .screen > h1 { display: none !important; } .traek { border: 0; box-shadow: none; padding: 0; } #app.side .screen { padding-left: 0; } }
 .traek .status { margin: 1.1rem 0 0; color: var(--muted); font-size: .85rem; }
+.traek .forloeb { margin: 1.3rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr)); gap: .5rem; }
+.traek .forloeb li { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: .9rem; line-height: 1.35; }
+.traek .forloeb b { display: block; color: var(--fg); font-size: 1.05rem; }
+.traek details.svar { margin-top: .45rem; font-size: 1rem; line-height: 1.55; }
+.traek details.svar p, .traek details.svar ul, .traek details.svar ol { margin: .55rem 0; }
+.traek details.svar ul, .traek details.svar ol { padding-left: 1.3rem; color: inherit; }
+.traek details.svar ul li, .traek details.svar ol li { display: list-item; margin: .25rem 0; }
+.traek details.svar table { display: block; overflow-x: auto; border-collapse: collapse; margin: .6rem 0; font-size: .92rem; }
+.traek details.svar th, .traek details.svar td { border: 1px solid var(--line); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+.traek details.svar blockquote { margin: .7rem 0; padding: .3rem .9rem; border-left: 3px solid var(--accent); background: var(--hover); border-radius: 0 10px 10px 0; }
+.traek details.svar a { color: var(--accent); }
+.traek > ol > li > span, .traek > ol > li > div { min-width: 0; }
+/* Formler fra noterne (MathML), samme udseende som i noter/kilde/skabelon.html */
+@font-face { font-family: "MN Math"; src: url("noter/stix-two-math.woff2") format("woff2"); font-display: swap; }
+.traek .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+.traek div.mn-formel { margin: .35em 0; max-width: 100%; overflow-x: auto; }
+.traek details.svar .mn-formel { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+@media (max-width: 600px) { .traek > ol > li:has(details.svar) { grid-template-columns: 1.3rem minmax(0, 1fr); } }
+.traek .mn-formel msqrt { margin-inline-end: -.3em; }
 .traek .oplaes { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; }
 .traek .oplaes button { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: 600 .82rem/1.2 var(--sans, inherit); cursor: pointer; }
 .traek .oplaes button[aria-pressed="true"], .traek .oplaes button.spiller { color: var(--accent); border-color: var(--accent); }
@@ -431,7 +450,8 @@ const SEMESTRE = [
   { n: 5, quiz: null, fag: [
     { id: "el2", navn: "Elektroteknik 2", ikon: "el", quiz: "noter/el2/quiz.html",
       delNavn: { eksamen: "Guide til Eksamen" },   // fagets egne navne på delene (ellers dem i DELE)
-      traek: { type: "lab", tekst: "Træk en tilfældig af de 8 labøvelser, ligesom til eksamen. Forklar forsøget, teorien bag og dine resultater." },
+      traek: { type: "kort", data: "noter/el2/eksamenskort.json",
+               tekst: "Træk en forsøgsopstilling med 6 spørgsmål, ligesom ved den praktiske prøve i stærkstrømslaboratoriet. Kortene følger læringsmålene for M5." },
       laeringsmaal: "https://www.teknikaqms.dk/showpage.php?pageid=485818",
       emner: [
         { id: "faget", navn: "Faget, laboratoriet og rapporter", ikon: "sikkerhed",
@@ -919,26 +939,21 @@ function semesterSide(s) {
     </div>`,
     [[`M${s.n}`]]);
 }
-/* Eksamensforberedelse: vælg et fag og træk et tilfældigt eksamensspørgsmål eller en labøvelse.
+/* Eksamensforberedelse: vælg et fag og træk et tilfældigt eksamensspørgsmål eller en forsøgsopstilling.
    Trækket er uden tilbagelægning: alle spørgsmål kommer én gang, før de kan komme igen (gemt i browseren). */
 function eksamenSide(s) {
   visApp(`Eksamensforberedelse · M${s.n}`, `
     <h1>Eksamensforberedelse</h1>
-    <p class="intro">Vælg et fag, og træk et tilfældigt eksamensspørgsmål, en labøvelse eller et helt øve-eksamenssæt.</p>
+    <p class="intro">Vælg et fag, og træk et tilfældigt eksamensspørgsmål, en forsøgsopstilling eller et helt øve-eksamenssæt.</p>
     <div class="tiles">${s.fag.map(f => tile({ href: f.traek ? `#m${s.n}-eksamen-${f.id}` : null, navn: f.navn, ikon: f.ikon, c: farve(f.ikon) })).join("")}</div>
     <a class="back" href="#m${s.n}">‹ Tilbage til ${s.n}. semester</a>`,
     [[`M${s.n}`, `m${s.n}`], ["Eksamensforberedelse"]]);
 }
 const spmCache = {};
 function traekMuligheder(f) {
-  if (f.traek.type === "lab")
-    return Promise.resolve(f.emner.filter(e => e.dele && e.dele.simulation).map(e => {
-      const n = +(e.dele.simulation.match(/lab(\d+)/) || [])[1];
-      return { id: String(n), e, n };
-    }));
   const url = f.traek.data;
   if (!spmCache[url]) spmCache[url] = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(g => g.map(x => ({ id: String(x.nr), g: x })))
+    .then(g => g.map(x => ({ id: (f.traek.type === "kort" ? "k" : "") + x.nr, g: x })))   // "k": gamle træk af labøvelser 1-8 må ikke forveksles med kortnumre
     .catch(e => { delete spmCache[url]; throw e; });
   return spmCache[url];
 }
@@ -982,7 +997,6 @@ function traekOplaes(boks) {
 }
 function traekSide(s, f) {
   const fra = `m${s.n}-eksamen-${f.id}`;
-  const erLab = f.traek.type === "lab";
   visApp(`Eksamensforberedelse · ${f.navn}`, `
     <h1>${esc(f.navn)}</h1>
     <p class="intro">${esc(f.traek.tekst)}</p>
@@ -994,17 +1008,19 @@ function traekSide(s, f) {
   traekMuligheder(f).then(liste => {
     const tegn = () => {
       const { valgt, tilbage } = traekEn(f, liste, s);
-      const igen = `<button type="button" class="hoved" id="traek-igen">${svg("kort")}Træk ${erLab ? "en ny labøvelse" : f.traek.hvad === "sæt" ? "et nyt sæt" : f.traek.hvad === "opgave" ? "en ny opgave" : "et nyt spørgsmål"}</button>`;
+      const igen = `<button type="button" class="hoved" id="traek-igen">${svg("kort")}Træk ${f.traek.type === "kort" ? "en ny forsøgsopstilling" : f.traek.hvad === "sæt" ? "et nyt sæt" : f.traek.hvad === "opgave" ? "en ny opgave" : "et nyt spørgsmål"}</button>`;
       const status = `<p class="status">${tilbage ? `${tilbage} af ${liste.length} mangler i denne runde.` : `Du har været alle ${liste.length} igennem. Næste træk starter en ny runde.`}</p>`;
-      if (erLab) {
-        const e = valgt.e, d = e.dele;
+      if (f.traek.type === "kort") {
+        const g = valgt.g, e = f.emner.find(x => ((x.dele || {}).simulation || "").includes(`lab${g.lab}.html`)), d = e.dele;
         const dele = [["eksamen", "Eksamensside"], ["simulation", "Labøvelse"], ["noter", "Noter"], ["forstaaelse", "Forståelse"], ["formler", "Formler"]]
           .filter(([k]) => d[k]).map(([k, navn]) => `<a href="${link(d[k], e, navn)}">${svg(k)}${navn}</a>`).join("");
         boks.innerHTML = `
-          <p class="lille">Du har trukket</p>
-          <h2>Labøvelse ${valgt.n} · ${esc(e.navn)}</h2>
-          ${e.intro ? `<p class="tekst">${esc(e.intro.replace(/\s*Labøvelse \d+\.$/, ""))}</p>` : ""}
-          <div class="links">${igen}${dele}</div>${status}`;
+          <p class="lille">Du har trukket en opstilling fra emne ${g.lab} · ${g.eksempel ? "Skolens egne eksempelspørgsmål" : "Øvespørgsmål lavet ud fra læringsmålene"}</p>
+          <h2>${esc(g.titel)}</h2>
+          <ol>${g.spm.map((k, i) => `<li><b>${i + 1}</b><div><span>${k.q}</span><details class="svar"><summary>Vis svar</summary>${k.a}</details></div></li>`).join("")}</ol>
+          <div class="links">${igen}${dele}<a href="${link("noter/el2/laeringsmaal.html", e, "Læringsmål")}#${g.anker}">${svg("eksamen")}Læringsmål</a></div>
+          <ul class="forloeb"><li><b>1 min</b>Træk opstilling og 6 spørgsmål</li><li><b>5 min</b>Forbered forsøget</li><li><b>18 min</b>Mål, vis resultater og forbered svar</li><li><b>10 min</b>Eksamination</li><li><b>2 min</b>Votering og karakter</li></ul>
+          <p class="status">Med til prøven: øvelsesoplæg, UV- og SUV-materialer. Papir, blyant, lineal, passer og lommeregner kan lånes. Ikke pc eller mobil (ordblinde kan have pc med efter studieordningens regler).</p>${status}`;
       } else if (f.traek.type === "saet") {
         const g = valgt.g, flere = g.opgaver.length > 1;
         boks.innerHTML = `
