@@ -115,28 +115,65 @@ En asynkronmaskine, der trækkes over synkron hastighed (negativt slip), leverer
 # Formler
 
 ### Frekvens og omdrejninger
-```
-f   = p · n / 60
-n_s = 60 · f / p          p = antal polpar
-```
+
+| Formel | Bemærkning |
+|---|---|
+| f = p · n / 60 | p = antal polpar |
+| n_s = 60 · f / p | 4-polet (p = 2): 1.500 o/min ved 50 Hz |
 
 ### EMK
-```
-E = 4,44 · f · N · Φ · k_w
-```
+
+| Formel | Bemærkning |
+|---|---|
+| E = 4,44 · f · N · Φ · k_w | |
+| E = k · Φ · n | Magnetiseringskarakteristikken, U = E i tomgang |
 
 ### Ækvivalentskema pr. fase
-```
-E = U + I · (R + jX_s) ≈ U + jX_s · I
-X_s = X_σ + X_a
-```
+
+| Formel | Bemærkning |
+|---|---|
+| E = U + I · (R + jX_s) | Komplekst |
+| E ≈ U + jX_s · I | R ses bort fra |
+| X_s = X_σ + X_a | Spredningsreaktans + ankerreaktans |
+| E = √((U_f + I · X_s · sin φ)² + (I · X_s · cos φ)²) | Størrelsen af E ved induktiv last. Skift fortegn på sin φ ved kapacitiv |
 
 ### Effekt
-```
-S_N = √3 · U_N · I_N
-P_2 = √3 · U_N · I_N · cos φ
-P   = 3 · E · U_f · sin δ / X_s      (lastvinkel δ)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| S_N = √3 · U_N · I_N | Generatoren dimensioneres efter S |
+| P_2 = √3 · U_N · I_N · cos φ | Drivmaskinen dimensioneres efter P |
+| P = 3 · E · U_f · sin δ / X_s | Lastvinkel δ |
+
+### Tab og virkningsgrad
+
+| Formel | Bemærkning |
+|---|---|
+| P_1 = M · ω, ω = 2π · n / 60 | Effekt fra drivmaskinen |
+| η = P_2 / P_1 | |
+
+## Fra andre emner
+
+### Trefaset
+
+| Formel | Bemærkning |
+|---|---|
+| U_L = √3 · U_f | Stjerne |
+| Q = √3 · U_L · I_L · sin φ | |
+| S² = P² + Q² | |
+| X_L = 2πfL, X_C = 1 / (2πfC) | L- og C-last ved belastningskarakteristikken |
+
+### Forvrængning
+
+| Formel | Bemærkning |
+|---|---|
+| THD_u = √(Σ U_h²) / U_1 · 100 % | Fra Frekvensomformer, h ≥ 2 |
+
+### Statik
+
+| Formel | Bemærkning |
+|---|---|
+| S_f = (f_tomgang − f_fuldlast) / f_N · 100 % | Fra Synkronisering og paralleldrift |
 
 # Quiz
 

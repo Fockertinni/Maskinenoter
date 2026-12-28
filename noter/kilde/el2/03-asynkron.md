@@ -158,37 +158,85 @@ ABB 1,5 kW motor belastet af en fremmedmagnetiseret DC-generator på Terco-momen
 # Formler
 
 ### Hastighed og slip
-```
-n_1 = 60 · f / p
-s   = (n_1 − n_2) / n_1
-n_2 = n_1 · (1 − s)
-f_2 = s · f_1
-```
+
+| Formel | Bemærkning |
+|---|---|
+| n_1 = 60 · f / p | Synkron hastighed, p = polpar |
+| s = (n_1 − n_2) / n_1 | |
+| n_2 = n_1 · (1 − s) | |
+| f_2 = s · f_1 | Rotorfrekvens |
 
 ### Effektbalance
-```
-P_1    = √3 · U · I · cos φ
-P_δ    = P_1 − P_Cu1 − P_Fe
-P_Cu1  = 3 · I² · R_fase
-P_Cu2  = s · P_δ
-P_mek  = (1 − s) · P_δ
-P_2    = P_mek − P_frik
-η      = P_2 / P_1
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P_1 = √3 · U · I · cos φ | Optaget effekt |
+| P_Cu1 = 3 · I_f² · R_fase | Statorens kobbertab. I_f = I_L i Y og I_L / √3 i Δ |
+| P_δ = P_1 − P_Cu1 − P_Fe | Luftgabseffekt |
+| P_Cu2 = s · P_δ | Rotorens kobbertab |
+| P_mek = (1 − s) · P_δ | Mekanisk effekt |
+| P_2 = P_mek − P_frik | Akseleffekt |
+| η = P_2 / P_1 | |
+| R_2' / s = R_2' + R_2' · (1 − s) / s | Ækvivalentskemaet: rotortab + mekanisk effekt |
+
+### Tomgang og viklingsmodstand
+
+| Formel | Bemærkning |
+|---|---|
+| P_0 ≈ P_Fe + P_mek | Forenklet metode. P_mek er her de mekaniske tab |
+| P_Fe = P_0 − P_Cu0 − P_mek | Fuld metode, P_Cu0 er kobbertabet i tomgang |
+| R_fase = R_mål / 2 | Y, målt mellem to klemmer |
+| R_fase = 3 / 2 · R_mål | Δ, målt mellem to klemmer |
 
 ### Moment
-```
-M = P_2 / ω = 60 · P_2 / (2π · n) ≈ 9,55 · P_2 / n      (Nm, W, o/min)
-M ∝ U²
-```
+
+| Formel | Bemærkning |
+|---|---|
+| M = P_2 / ω, ω = 2π · n / 60 | |
+| M ≈ 9,55 · P_2 / n | Nm, W, o/min |
+| M ∝ U² | 10 % lavere spænding giver ca. 19 % mindre moment |
+
+### Start
+
+| Formel | Bemærkning |
+|---|---|
+| I_Y = I_Δ / 3 | Startstrøm ved Y/Δ-start i forhold til direkte start |
+| M_Y = M_Δ / 3 | Startmoment ved Y/Δ-start |
 
 ### Fasekompensering
-```
-Q_C = P · (tan φ_1 − tan φ_2)
-C_Y = Q_C / (3 · ω · U_f²)
-C_Δ = Q_C / (3 · ω · U_L²) = C_Y / 3
-C   = I_C / (ω · U_f)        (kontrol ud fra målt strøm i Y)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| Q_C = P · (tan φ_1 − tan φ_2) | |
+| C_Y = Q_C / (3 · ω · U_f²) | Pr. fase, ω = 2πf |
+| C_Δ = Q_C / (3 · ω · U_L²) | C_Δ = C_Y / 3 |
+| C = I_C / (ω · U_f) | Kontrol ud fra målt strøm i Y |
+
+## Fra andre emner
+
+### Trefaset
+
+| Formel | Bemærkning |
+|---|---|
+| U_L = √3 · U_f | Stjerne |
+| I_L = √3 · I_f | Trekant |
+| Q = √3 · U_L · I_L · sin φ | |
+| S² = P² + Q² | |
+| X_C = 1 / (2πfC) | Kondensatorbatteriet |
+
+### Wattmetre
+
+| Formel | Bemærkning |
+|---|---|
+| P = 3 · W | 1 wattmeter, symmetrisk last |
+| P = W1 + W2 | Aron, læg sammen med fortegn |
+| Q = √3 · (W_b − W_a) | Aron, kun symmetrisk last |
+
+### Regulering af hastighed
+
+| Formel | Bemærkning |
+|---|---|
+| n_2 = 60 · f / p · (1 − s) | Fra Frekvensomformer |
 
 # Quiz
 

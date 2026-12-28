@@ -439,7 +439,7 @@
    "ikon": "sikkerhed",
    "intro": "Hvad faget kræver til eksamen, de 9 sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.",
    "quiz": 6,
-   "formler": false
+   "formler": true
   },
   {
    "id": "trefaset",
@@ -455,7 +455,7 @@
    "ikon": "trefase",
    "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "generator",
@@ -471,7 +471,7 @@
    "ikon": "generator",
    "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "asynkron",
@@ -487,7 +487,7 @@
    "ikon": "motor",
    "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "jording",
@@ -503,7 +503,7 @@
    "ikon": "jord",
    "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise i laboratoriet.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "transformer",
@@ -519,7 +519,7 @@
    "ikon": "transformer",
    "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "kortslutning",
@@ -535,7 +535,7 @@
    "ikon": "kortslutning",
    "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "synkronisering",
@@ -551,7 +551,7 @@
    "ikon": "synkron",
    "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "frekvensomformer",
@@ -567,7 +567,7 @@
    "ikon": "frekvens",
    "intro": "De vigtigste formler, det du skal kunne forklare og tegne, samt de spørgsmål du kan forvente, og hvad du skal vise ved bordet i laboratoriet.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "vedligehold",
@@ -575,7 +575,7 @@
    "ikon": "vedligehold",
    "intro": "Selvstudie. Korrektiv, forebyggende og tilstandsbaseret vedligehold, termografering af el-anlæg og partielle udladninger i højspændingsudstyr.",
    "quiz": 6,
-   "formler": false
+   "formler": true
   },
   {
    "id": "vedligehold-eksamen",
@@ -583,7 +583,7 @@
    "ikon": "vedligehold",
    "intro": "Det du skal kunne forklare, samt de spørgsmål du kan forvente, og hvordan du kobler emnet til resten af faget.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "lys",
@@ -599,7 +599,7 @@
    "ikon": "lys",
    "intro": "De vigtigste formler og begreber, det du skal kunne forklare, og de spørgsmål du kan forvente til lysquizzen og eksamen.",
    "quiz": 0,
-   "formler": false
+   "formler": true
   },
   {
    "id": "formelsamling",

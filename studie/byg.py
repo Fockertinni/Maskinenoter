@@ -133,6 +133,11 @@ def main():
         samlet = navn == "quiz"
 
         # --- søgeindeks ---
+        # en eksamensguide gentager emnets formelsamling: den tælles kun med på selve emnesiden
+        gentaget = navn.endswith("-eksamen") and (p.parent / (navn[:-len("-eksamen")] + ".html")).exists()
+        if gentaget and soup.find(id="d-formler"):
+            soup.find(id="d-formler").clear()
+
         dele = [("d-noter", "noter"), ("d-formler", "formler"), ("p-noter", "noter"), ("p-forstaa", "forstaa")]
         fundet = False
         for sid, vis in dele:
@@ -169,12 +174,21 @@ def main():
 
         # --- formler og flashcards fra formel-delen ---
         fs = soup.find(id="d-formler")
+        # "Fra andre emner" er gentagelser, som allerede står under deres eget emne
+        gentag = next((h for h in fs.find_all("h2") if tekst(h) == "Fra andre emner"), None) if fs else None
+        if gentag:
+            for el in gentag.find_next_siblings():
+                el.decompose()
+            gentag.decompose()
         if fs and tekst(fs) and navn != "formelsamling" and not samlet:
             formler.setdefault(f, []).append({"u": rel, "e": emne, "html": fs.decode_contents().strip()})
             h = ""
             for el in fs.find_all(recursive=False):
                 if el.name in ("h2", "h3"):
                     h = tekst(el)
+                elif el.name == "table" and tekst(el.find("th")) == "Formel":
+                    kort.setdefault(f, []).append({"id": f"{rel}#f{h}", "u": rel, "e": emne, "type": "formel",
+                        "a": h or emne, "b": str(el)})
                 elif el.name == "pre":
                     kort.setdefault(f, []).append({"id": f"{rel}#f{h}", "u": rel, "e": emne, "type": "formel",
                         "a": h or emne, "b": f'<pre class="formel">{el.decode_contents()}</pre>'})

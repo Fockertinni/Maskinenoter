@@ -119,7 +119,7 @@ details[open] { padding-bottom: .8rem; }
 <header class="bar"><div class="in">
   <a class="tilbage" id="tilbage" href="../../index.html#m5-el2">‹ Elektroteknik 2</a>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-del="noter">Noter</button>
+    <button role="tab" data-del="noter">Guide</button>
     <button role="tab" data-del="formler">Formler</button>
     <button role="tab" data-del="quiz">Quiz</button>
   </div>
@@ -185,7 +185,7 @@ Emnet er selvstudie med obligatorisk opgave og lysquiz på Wiseflow. UV3 og UV10
 </tr>
 <tr>
 <td>9</td>
-<td><span class="mn-formel" data-latex="E_{m}= n\cdot \Phi " data-tekst="E_m = n · Φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>n</mi><mo>·</mo><mi>Φ</mi></mrow></mrow></mrow></math></span> · UF · MF / A</td>
+<td><span class="mn-formel" data-latex="E_{m}= \frac{n\cdot \Phi \cdot \mathrm{UF}\cdot \mathrm{MF}}{A}" data-tekst="E_m = n · Φ · UF · MF / A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>n</mi><mo>·</mo><mi>Φ</mi><mo>·</mo><mi>UF</mi><mo>·</mo><mi>MF</mi></mrow><mi>A</mi></mfrac></mrow></mrow></math></span></td>
 <td>Rumbelysning</td>
 </tr>
 </tbody>
@@ -203,7 +203,7 @@ Emnet er selvstudie med obligatorisk opgave og lysquiz på Wiseflow. UV3 og UV10
 <p><strong>Hvorfor <span class="mn-formel" data-latex="\,{\cos}^{3}\,\alpha " data-tekst="cos³α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>3</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow></mrow></math></span>:</strong> én cos α fra den skrå indfaldsvinkel og to fra, at <span class="mn-formel" data-latex="{r}^{2}= \frac{{h}^{2}}{\,{\cos}^{2}\,\alpha }" data-tekst="r² = h² / cos²α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><mfrac><msup><mi>h</mi><mn>2</mn></msup><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>2</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mfrac></mrow></mrow></math></span>.</p>
 <p><strong>Tal:</strong> 1.000 cd i 2 m højde giver 250 lx lige under og 128 lx 1,5 m til siden.</p>
 <h3>Rumbelysning</h3>
-<p><strong>Pointe:</strong> <span class="mn-formel" data-latex="E_{m}= n\cdot \Phi " data-tekst="E_m = n · Φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>n</mi><mo>·</mo><mi>Φ</mi></mrow></mrow></mrow></math></span> · UF · MF / A. UF er den del af lyset, der når arbejdsfladen, MF tager højde for snavs og aldring.</p>
+<p><strong>Pointe:</strong> <span class="mn-formel" data-latex="E_{m}= \frac{n\cdot \Phi \cdot \mathrm{UF}\cdot \mathrm{MF}}{A}" data-tekst="E_m = n · Φ · UF · MF / A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>n</mi><mo>·</mo><mi>Φ</mi><mo>·</mo><mi>UF</mi><mo>·</mo><mi>MF</mi></mrow><mi>A</mi></mfrac></mrow></mrow></math></span>. UF er den del af lyset, der når arbejdsfladen, MF tager højde for snavs og aldring.</p>
 <p><strong>Tal:</strong> 12 armaturer à 4.000 lm, UF 0,6, MF 0,8 på <span class="mn-formel" data-latex="60{m}^{2}" data-tekst="60 m²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>60</mn><msup><mi>m</mi><mn>2</mn></msup></mrow></mrow></mrow></math></span> giver 384 lx.</p>
 <h3>Lyskilderne</h3>
 <table>
@@ -280,7 +280,106 @@ Emnet er selvstudie med obligatorisk opgave og lysquiz på Wiseflow. UV3 og UV10
 <p>Lysstrøm i lumen er al lyset fra kilden, lysstyrke i candela er lyset i én retning, og belysningsstyrke i lux er lyset pr. kvadratmeter på en flade. E falder med afstanden i anden og med cos α ved skråt indfald, og for en lampe over et bord er <span class="mn-formel" data-latex="E= \frac{I\,{\cos}^{3}\,\alpha }{{h}^{2}}" data-tekst="E = I cos³α / h²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mi>I</mi><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>3</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span>. Rumbelysning regnes som antal gange lumen gange UF og MF delt med arealet. LED har det højeste lysudbytte, men driveren giver harmoniske. Lysstofrør med spole skal kompenseres, og flimmer på 100 Hz giver stroboskopeffekt ved roterende maskiner.</p>
 </details>
 </div></section>
-  <section class="del" id="d-formler" role="tabpanel"></section>
+  <section class="del" id="d-formler" role="tabpanel"><h3>Enheder</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="1\,\mathrm{cd}= 1" data-tekst="1 cd = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>1</mn><mspace width="0.2em"/><mi>cd</mi></mrow></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span> lm/sr</td>
+<td>Lysstyrke I</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="1\,\mathrm{lx}= 1" data-tekst="1 lx = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>1</mn><mspace width="0.2em"/><mi>lx</mi></mrow></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span> lm/m²</td>
+<td>Belysningsstyrke E</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\eta = \frac{\Phi }{P}" data-tekst="η = Φ / P"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>η</mi></mrow><mo>=</mo><mrow><mfrac><mi>Φ</mi><mi>P</mi></mfrac></mrow></mrow></math></span></td>
+<td>Lysudbytte i lm/W</td>
+</tr>
+</tbody>
+</table>
+<h3>Punktkilde</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="E= \frac{I}{{r}^{2}}" data-tekst="E = I / r²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mfrac><mi>I</mi><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span></td>
+<td>Vinkelret indfald</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="E= \frac{I\cdot \,\cos\,\alpha }{{r}^{2}}" data-tekst="E = I · cos α / r²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span></td>
+<td>Skråt indfald</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="E_{\mathrm{vandret}}= \frac{I\cdot \,{\cos}^{3}\,\alpha }{{h}^{2}}" data-tekst="E_vandret = I · cos³α / h²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi mathvariant="normal">vandret</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><msup><mi>cos</mi><mn>3</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span></td>
+<td>Lampe i højden h</td>
+</tr>
+</tbody>
+</table>
+<h3>Rumbelysning</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="E_{m}= \frac{n\cdot \Phi \cdot \mathrm{UF}\cdot \mathrm{MF}}{A}" data-tekst="E_m = n · Φ · UF · MF / A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>E</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>n</mi><mo>·</mo><mi>Φ</mi><mo>·</mo><mi>UF</mi><mo>·</mo><mi>MF</mi></mrow><mi>A</mi></mfrac></mrow></mrow></math></span></td>
+<td>Middelbelysningsstyrke</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="n= \frac{E_{m}\cdot A}{\Phi \cdot \mathrm{UF}\cdot \mathrm{MF}}" data-tekst="n = E_m · A / (Φ · UF · MF)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>n</mi></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>E</mi><mi>m</mi></msub><mo>·</mo><mi>A</mi></mrow><mrow><mrow><mrow><mi>Φ</mi><mo>·</mo><mi>UF</mi><mo>·</mo><mi>MF</mi></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td>Antal lamper</td>
+</tr>
+</tbody>
+</table>
+<h2>Fra andre emner</h2>
+<h3>Lysstofrør og LED</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="Q_{C}= P" data-tekst="Q_C = P"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Q</mi><mi>C</mi></msub></mrow><mo>=</mo><mrow><mi>P</mi></mrow></mrow></math></span> · (tan <span class="mn-formel" data-latex="\varphi _{1}-\,\tan\,\varphi _{2}" data-tekst="φ_1 − tan φ_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><mrow><mspace width="0.17em"/><mi>tan</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>2</mn></msub></mrow></mrow></mrow></math></span>)</td>
+<td>Kompensering af lysstofrør. Fra Asynkronmotor</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\mathrm{PF}= \frac{\,\cos\,\varphi _{1}\cdot I_{1}}{I_{\mathrm{RMS}}}" data-tekst="PF = cos φ_1 · I_1 / I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>PF</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub></mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td>LED-drivere er ulineære. Fra Frekvensomformer</td>
+</tr>
+</tbody>
+</table>
+<h3>Spændingsfald</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="\Delta U= b\cdot I_{B}\cdot \left(R\cdot \,\cos\,\varphi +X\cdot \,\sin\,\varphi \right)" data-tekst="ΔU = b · I_B · (R · cos φ + X · sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>=</mo><mrow><mrow><mi>b</mi><mo>·</mo><msub><mi>I</mi><mi>B</mi></msub><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
+<td>Fra Jording</td>
+</tr>
+</tbody>
+</table></section>
   <section class="del" id="d-quiz" role="tabpanel">
     <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
     <div id="quiz"></div>

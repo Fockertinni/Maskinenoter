@@ -132,22 +132,49 @@ Beskyttelse og afbrydere dimensioneres efter den subtransiente strøm.
 # Formler
 
 ### Effekt og lastvinkel
-```
-P = 3 · E · U_f · sin δ / X_s
-E ∝ Φ · n
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P = 3 · E · U_f · sin δ / X_s | Lastvinkel δ |
+| E ∝ Φ · n | Hastighed og spænding hænger sammen i ø-drift |
+| S = √3 · U · I | Effekter ved måling |
+| P = S · cos φ, Q = S · sin φ | P styres med governor, Q med magnetisering |
 
 ### Statik
-```
-Frekvensstatik = (f_tomgang − f_fuldlast) / f_N · 100 %     (typisk 3–5 %)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| S_f = (f_tomgang − f_fuldlast) / f_N · 100 % | Frekvensstatik, typisk 3–5 % |
+| f_ny = f + (S_f · f_N · (P_før − P_efter)) / (100 · P_N) | Frekvensen lige efter en lastændring |
+| S_u = (U_tomgang − U_fuldlast) / U_N · 100 % | Spændingsstatik, fra tomgang til fuld reaktiv last |
+| P_A / P_NA = P_B / P_NB | Samme statik og samme tomgangsfrekvens: lasten deles i forhold til mærkeeffekten |
+| S_f = 0 | Isokron drift: samme frekvens ved al last |
 
 ### Kortslutning af generator
-```
-I"_k = E" / X"_d   (subtransient, størst)
-I'_k = E' / X'_d   (transient)
-I_k  = E / X_d     (stationær)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| I_k^{''} = E^{''} / X_d^{''} | Subtransient, størst |
+| I_k' = E' / X_d' | Transient |
+| I_k = E / X_d | Stationær |
+
+## Fra andre emner
+
+### Synkrongeneratoren
+
+| Formel | Bemærkning |
+|---|---|
+| f = p · n / 60 | p = antal polpar |
+| E ≈ U + jX_s · I | Ækvivalentskema pr. fase, komplekst |
+| S_N = √3 · U_N · I_N | Mærkestrømmen må ikke overskrides, når Q flyttes |
+
+### Trefaset
+
+| Formel | Bemærkning |
+|---|---|
+| U_L = √3 · U_f | Stjerne |
+| S² = P² + Q² | |
+| P = W1 + W2 | Aron, læg sammen med fortegn |
 
 # Quiz
 

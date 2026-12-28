@@ -122,27 +122,70 @@ Samme 2 kVA Dyn-transformer. Variotransformeren skrues op fra 0 V, til der måle
 # Formler
 
 ### Koblingsciffer
-```
-Faseforskydning = ciffer · 30° bagud
-Dyn5 = 150°    Dyn11 = 330° (= 30° foran)    Yy0 = 0°
-Grupper:  I = 0, 4, 8   II = 2, 6, 10   III = 1, 5   IV = 7, 11
-```
+
+| Formel | Bemærkning |
+|---|---|
+| Faseforskydning = ciffer · 30° | Sekundærsiden er bagud |
+| Dyn5 = 150°, Dyn11 = 330°, Yy0 = 0° | 330° bagud er det samme som 30° foran |
+
+### Paralleldrift af transformere
+
+| Formel | Bemærkning |
+|---|---|
+| I_A · Z_A = I_B · Z_B | Samme spændingsfald over begge transformere |
+| S_A / S_B = (S_NA · e_kB) / (S_NB · e_kA) | Lavest e_k tager mest |
 
 ### Kortslutning direkte på klemmerne
-```
-I_N  = S_N / (√3 · U_N)
-I_k3 = I_N · 100 / e_k
-S_k  = S_N · 100 / e_k
-I_k3 = U_f / Z_T
-I_k2 = (√3 / 2) · I_k3 ≈ 0,87 · I_k3
-i_p  = κ · √2 · I_k          1 ≤ κ ≤ 2
-```
+
+| Formel | Bemærkning |
+|---|---|
+| I_N = S_N / (√3 · U_N) | Mærkestrøm |
+| I_k3 = I_N · 100 / e_k | 3-faset, stiv forsyning |
+| I_k3 = U_f / Z_T | Samme strøm regnet med impedansen |
+| S_k = S_N · 100 / e_k | Kortslutningseffekt |
+| I_k2 = (√3 / 2) · I_k3 ≈ 0,87 · I_k3 | 2-faset |
+| I_k1 ≈ I_k3 | 1-faset på klemmerne af en Dyn-transformer |
+| i_p = κ · √2 · I_k | Stødstrøm, κ mellem 1 og 2 |
+
+### Primærstrømme i en Dyn-transformer
+
+| Formel | Bemærkning |
+|---|---|
+| I_k3' = I_k3 / n | 3-faset fejl: i alle tre linjer |
+| I_1 = I_k3' | 2-faset fejl: i én linje, og det halve i de to andre |
+| I_1 = I_k3' / √3 | 1-faset fejl: i to linjer, 0 i den tredje |
 
 ### Med net og kabler
-```
-Z_total = Z_net + Z_T + Z_kabel       (henført til samme spænding)
-I_k     = c · U_f / Z_total
-```
+
+| Formel | Bemærkning |
+|---|---|
+| Z_total = Z_net + Z_T + Z_kabel | Henført til samme spænding, lægges komplekst sammen |
+| I_k = c · U_f / Z_total | c = spændingsfaktor |
+
+## Fra andre emner
+
+### Transformer
+
+| Formel | Bemærkning |
+|---|---|
+| n = U_1 / U_2 = N_1 / N_2 = I_2 / I_1 | Omsætningsforhold |
+| Z' = n² · Z | Henføring til primær |
+| e_k = U_1k / U_1N · 100 % | Måles ved kortslutningsforsøget |
+| Z_T = (e_k · U_N²) / (100 · S_N) | Transformerens impedans pr. fase |
+| U = 4,44 · f · N · Φ_max | Mætning og inrush |
+
+### Spændingsfald
+
+| Formel | Bemærkning |
+|---|---|
+| ΔU ≈ I · (R · cos φ + X · sin φ) | Tilnærmet, pr. fase |
+
+### Trefaset
+
+| Formel | Bemærkning |
+|---|---|
+| U_L = √3 · U_f | Stjerne |
+| I_L = √3 · I_f | Trekant |
 
 # Quiz
 

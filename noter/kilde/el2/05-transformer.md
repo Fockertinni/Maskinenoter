@@ -152,42 +152,82 @@ Måletransformere angives med nøjagtighedsklasse og VA-tal (belastningsevne). F
 # Formler
 
 ### Ideel transformer
-```
-n  = U_1 / U_2 = N_1 / N_2 = I_2 / I_1
-U  = 4,44 · f · N · Φ_max
-Z' = n² · Z                     (henføring til primær)
-I_N = S_N / (√3 · U_N)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| n = U_1 / U_2 = N_1 / N_2 = I_2 / I_1 | Omsætningsforhold |
+| U = 4,44 · f · N · Φ_max | |
+| Z' = n² · Z | Henføring fra sekundær til primær |
+| I_N = S_N / (√3 · U_N) | Mærkestrøm |
 
 ### Tomgangsforsøg
-```
-P_0     = P_Fe
-cos φ_0 = P_0 / (√3 · U_1 · I_0)
-R_Fe    = U_f² / P_0,fase
-X_h     = U_f² / Q_0,fase
-P_0     = P_0N · (U / U_N)²
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P_0 = P_Fe | Den målte effekt er jerntabet |
+| cos φ_0 = P_0 / (√3 · U_1 · I_0) | |
+| R_Fe = U_f² / P_0,fase | P_0,fase = P_0 / 3 |
+| X_h = U_f² / Q_0,fase | |
+| P_0 = P_0N · (U / U_N)² | Jerntabet følger spændingen i anden |
 
 ### Kortslutningsforsøg
-```
-P_k = P_Cu ved fuld last
-Z_1 = U_1k,f / I_1N      R_1 = Z_1 · cos φ_k      X_1 = Z_1 · sin φ_k
-e_k = U_1k / U_1N · 100 %
-e_r = e_k · cos φ_k      e_x = e_k · sin φ_k      e_k² = e_r² + e_x²
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P_k = P_Cu | Kobbertabet ved fuld last |
+| P_Cu = x² · P_k | Kobbertabet ved belastningsgraden x = I / I_N |
+| Z_1 = U_1k,f / I_1N | |
+| cos φ_k = P_k / (√3 · U_1k · I_1N) | |
+| R_1 = Z_1 · cos φ_k | |
+| X_1 = Z_1 · sin φ_k | |
+| e_k = U_1k / U_1N · 100 % | Kortslutningsspænding |
+| e_r = e_k · cos φ_k, e_x = e_k · sin φ_k | |
+| e_k² = e_r² + e_x² | |
 
 ### Virkningsgrad
-```
-η     = P_2 / (P_2 + P_0 + x² · P_k)        x = I / I_N
-x_ηmax = √(P_0 / P_k)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| η = P_2 / (P_2 + P_0 + x² · P_k) | x = I / I_N |
+| P_2 = x · S_N · cos φ | |
+| x_ηmax = √(P_0 / P_k) | Kobbertab = jerntab |
 
 ### Spændingsfald
-```
-ΔU = |U_1| − |U_2|                          (definition)
-ΔU ≈ I · (R · cos φ + X · sin φ)            (DS/HD 60364)
-ε  ≈ x · (e_r · cos φ + e_x · sin φ)        (procent)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| ΔU = U_1 − U_2 | Definitionen: forskel i talværdi, henført til samme side |
+| ΔU ≈ I · (R · cos φ + X · sin φ) | Tilnærmet, pr. fase (DS/HD 60364) |
+| ε ≈ x · (e_r · cos φ + e_x · sin φ) | Procent |
+
+## Fra andre emner
+
+### Wattmetre i Aron-kobling
+
+| Formel | Bemærkning |
+|---|---|
+| P = W1 + W2 | Ved tomgang er cos φ lav, så det ene wattmeter kan vise negativt |
+| Q = √3 · (W_b − W_a) | Kun symmetrisk last. Bruges til Q_0 |
+
+### Trefaset
+
+| Formel | Bemærkning |
+|---|---|
+| U_L = √3 · U_f | Stjerne |
+| S = √3 · U_L · I_L, S² = P² + Q² | |
+
+### Kortslutning
+
+| Formel | Bemærkning |
+|---|---|
+| I_k3 = I_N · 100 / e_k | Fra Kortslutning og koblingsciffer |
+
+### Paralleldrift
+
+| Formel | Bemærkning |
+|---|---|
+| I_A · Z_A = I_B · Z_B | Samme spændingsfald over begge transformere |
+| S_A / S_B = (S_NA · e_kB) / (S_NB · e_kA) | Lavest e_k tager mest |
 
 # Quiz
 

@@ -119,7 +119,7 @@ details[open] { padding-bottom: .8rem; }
 <header class="bar"><div class="in">
   <a class="tilbage" id="tilbage" href="../../index.html#m5-el2">‹ Elektroteknik 2</a>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-del="noter">Noter</button>
+    <button role="tab" data-del="noter">Guide</button>
     <button role="tab" data-del="formler">Formler</button>
     <button role="tab" data-del="quiz">Quiz</button>
   </div>
@@ -317,7 +317,176 @@ cos φ og effektfaktoren PF er <strong>ikke</strong> det samme ved harmoniske. E
 <p>Frekvensomformeren ensretter nettet til ca. 560 V DC, udglatter i mellemkredsen og danner med IGBT'er og PWM en spænding med variabel frekvens til motoren. <span class="mn-formel" data-latex="\frac{U}{f}" data-tekst="U/f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mi>U</mi><mi>f</mi></mfrac></mrow></mrow></math></span> holdes konstant op til 50 Hz, så momentet er konstant. Fordi ensretteren kun leder i korte pulser, trækker den en strøm med 5., 7., 11. og 13. harmoniske. THDi måler forvrængningen, og den samlede strøm er <span class="mn-formel" data-latex="I_{1}" data-tekst="I_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mrow></math></span> gange kvadratroden af 1 plus <span class="mn-formel" data-latex="{\mathrm{THD}}^{2}" data-tekst="THD²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>THD</mi><mn>2</mn></msup></mrow></mrow></math></span>. Harmoniske giver varme, belastet nul og spændingsforvrængning, størst i svage net som et skib i ø-drift. Reluktansmotoren kører synkront uden rotortab og kræver en frekvensomformer.</p>
 </details>
 </div></section>
-  <section class="del" id="d-formler" role="tabpanel"></section>
+  <section class="del" id="d-formler" role="tabpanel"><h3>Ensretter</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="U_{d}= 1{,}35\cdot U_{L}\cdot \,\cos\,\alpha " data-tekst="U_d = 1,35 · U_L · cos α"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>d</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>1,35</mn><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>α</mi></mrow></mrow></mrow></mrow></math></span></td>
+<td>6-puls, styret</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="U_{\mathrm{DC}}\approx \sqrt{2}\cdot U_{L}" data-tekst="U_DC ≈ √2 · U_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi mathvariant="normal">DC</mi></msub></mrow><mo>≈</mo><mrow><mrow><msqrt><mn>2</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Ustyret, 540–565 V på et 400 V net</td>
+</tr>
+</tbody>
+</table>
+<h3>Hastighed</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="n_{2}= \frac{60\cdot f}{p}\cdot \left(1-s\right)" data-tekst="n_2 = 60 · f / p · (1 − s)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
+<td>Asynkronmotor</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="n= \frac{60\cdot f}{p}" data-tekst="n = 60 · f / p"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>n</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac></mrow></mrow></math></span></td>
+<td>Reluktansmotor (SynRM), intet slip</td>
+</tr>
+<tr>
+<td>U / f = konstant</td>
+<td>Op til 50 Hz</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="P\propto {n}^{3}" data-tekst="P ∝ n³"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>∝</mo><mrow><msup><mi>n</mi><mn>3</mn></msup></mrow></mrow></math></span></td>
+<td>Pumper og blæsere</td>
+</tr>
+</tbody>
+</table>
+<h3>Harmoniske</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="h= 6k\pm 1" data-tekst="h = 6k ± 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>h</mi></mrow><mo>=</mo><mrow><mrow><mn>6</mn><mi>k</mi></mrow><mo>±</mo><mn>1</mn></mrow></mrow></math></span></td>
+<td>6-puls: 5, 7, 11, 13 …</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\mathrm{THD}_{i}= \frac{\sqrt{\sum {I_{h}}^{2}}}{I_{1}}\cdot 100\%" data-tekst="THD_i = √(Σ I_h²) / I_1 · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>THD</mi><mi>i</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><msqrt><mrow><mrow><mrow><mo>∑</mo><msubsup><mi>I</mi><mi>h</mi><mn>2</mn></msubsup></mrow></mrow></mrow></msqrt><msub><mi>I</mi><mn>1</mn></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="h\ge 2" data-tekst="h ≥ 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>h</mi></mrow><mo>≥</mo><mrow><mn>2</mn></mrow></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\mathrm{THD}_{u}= \frac{\sqrt{\sum {U_{h}}^{2}}}{U_{1}}\cdot 100\%" data-tekst="THD_u = √(Σ U_h²) / U_1 · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>THD</mi><mi>u</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><msqrt><mrow><mrow><mrow><mo>∑</mo><msubsup><mi>U</mi><mi>h</mi><mn>2</mn></msubsup></mrow></mrow></mrow></msqrt><msub><mi>U</mi><mn>1</mn></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="h\ge 2" data-tekst="h ≥ 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>h</mi></mrow><mo>≥</mo><mrow><mn>2</mn></mrow></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{\mathrm{RMS}}= I_{1}\cdot \sqrt{1+{\mathrm{THD}_{i}}^{2}}" data-tekst="I_RMS = I_1 · √(1 + THD_i²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>·</mo><msqrt><mrow><mrow><mn>1</mn><mo>+</mo><msubsup><mi>THD</mi><mi>i</mi><mn>2</mn></msubsup></mrow></mrow></msqrt></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="\mathrm{THD}_{i}" data-tekst="THD_i"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>THD</mi><mi>i</mi></msub></mrow></mrow></math></span> som decimaltal</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="U_{h}= I_{h}\cdot h\cdot X_{\mathrm{net}}" data-tekst="U_h = I_h · h · X_net"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>h</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>I</mi><mi>h</mi></msub><mo>·</mo><mi>h</mi><mo>·</mo><msub><mi>X</mi><mi mathvariant="normal">net</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Størst i svage net</td>
+</tr>
+</tbody>
+</table>
+<h3>Effekt og effektfaktor</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="S= \sqrt{3}\cdot U\cdot I_{\mathrm{RMS}}" data-tekst="S = √3 · U · I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>S</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mi>U</mi><mo>·</mo><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>3-faset</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="P= \sqrt{3}\cdot U\cdot I_{1}\cdot \,\cos\,\varphi _{1}" data-tekst="P = √3 · U · I_1 · cos φ_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mi>U</mi><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow></mrow></mrow></mrow></math></span></td>
+<td>Kun grundtonen giver nyttig effekt (sinusformet spænding)</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="{S}^{2}= {P}^{2}+{Q}^{2}+{D}^{2}" data-tekst="S² = P² + Q² + D²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup><mo>+</mo><msup><mi>D</mi><mn>2</mn></msup></mrow></mrow></math></span></td>
+<td>D er forvrængningseffekten</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\mathrm{PF}= \frac{P}{S}= \frac{\,\cos\,\varphi _{1}\cdot I_{1}}{I_{\mathrm{RMS}}}" data-tekst="PF = P / S = cos φ_1 · I_1 / I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>PF</mi></mrow><mo>=</mo><mrow><mfrac><mi>P</mi><mi>S</mi></mfrac></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub></mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="\,\cos\,\varphi _{1}" data-tekst="cos φ_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow></mrow></mrow></math></span> gælder kun grundtonen</td>
+</tr>
+</tbody>
+</table>
+<h3>Virkningsgrader (Lab 8)</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="\eta _{\mathrm{FO}}= \frac{P_{\mathrm{ud,FO}}}{P_{\mathrm{ind,FO}}}" data-tekst="η_FO = P_{ud,FO} / P_{ind,FO}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">FO</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mi mathvariant="normal">ud,FO</mi></msub><msub><mi>P</mi><mi mathvariant="normal">ind,FO</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td>Frekvensomformer</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\eta _{\mathrm{motor}}= \frac{M\cdot \omega }{P_{\mathrm{ud,FO}}}" data-tekst="η_motor = M · ω / P_{ud,FO}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">motor</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>M</mi><mo>·</mo><mi>ω</mi></mrow><msub><mi>P</mi><mi mathvariant="normal">ud,FO</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="\omega = \frac{2\pi \cdot n}{60}" data-tekst="ω = 2π · n / 60"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>ω</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mi>n</mi></mrow><mn>60</mn></mfrac></mrow></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\eta _{\mathrm{samlet}}= \eta _{\mathrm{FO}}\cdot \eta _{\mathrm{motor}}" data-tekst="η_samlet = η_FO · η_motor"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">samlet</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">FO</mi></msub><mo>·</mo><msub><mi>η</mi><mi mathvariant="normal">motor</mi></msub></mrow></mrow></mrow></math></span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Fra andre emner</h2>
+<h3>Asynkronmotoren</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="s= \frac{n_{1}-n_{2}}{n_{1}}" data-tekst="s = (n_1 − n_2) / n_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>s</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mrow><msub><mi>n</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="M\approx \frac{9{,}55\cdot P_{2}}{n}" data-tekst="M ≈ 9,55 · P_2 / n"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>M</mi></mrow><mo>≈</mo><mrow><mfrac><mrow><mn>9,55</mn><mo>·</mo><msub><mi>P</mi><mn>2</mn></msub></mrow><mi>n</mi></mfrac></mrow></mrow></math></span></td>
+<td>Nm, W, o/min</td>
+</tr>
+</tbody>
+</table>
+<h3>Trefaset</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="U_{L}= \sqrt{3}\cdot U_{f}" data-tekst="U_L = √3 · U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Stjerne</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{L}= \sqrt{3}\cdot I_{f}" data-tekst="I_L = √3 · I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Trekant</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{N}= 3\cdot I_{3}" data-tekst="I_N = 3 · I_3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msub><mi>I</mi><mn>3</mn></msub></mrow></mrow></mrow></math></span></td>
+<td>3. harmoniske fra 1-fasede laster lægges sammen i nullen, <span class="mn-formel" data-latex="I_{3}" data-tekst="I_3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>3</mn></msub></mrow></mrow></math></span> pr. fase</td>
+</tr>
+</tbody>
+</table></section>
   <section class="del" id="d-quiz" role="tabpanel">
     <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
     <div id="quiz"></div>

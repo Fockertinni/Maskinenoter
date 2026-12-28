@@ -436,7 +436,7 @@ const SEMESTRE = [
       emner: [
         { id: "faget", navn: "Faget, laboratoriet og rapporter", ikon: "sikkerhed",
           intro: "Hvad faget kræver til eksamen, de ni sikkerhedsregler i stærkstrømslaboratoriet, udstyret på bænkene og hvordan målerapporter og rapporter skal skrives.",
-          dele: emne("el2", "faget", false) },
+          dele: emne("el2", "faget") },
         { id: "trefaset", navn: "Trefaset belastning", ikon: "trefase",
           intro: "Stjerne og trekant, effekt i 3-fasede systemer, usymmetrisk last med og uden nul, og de tre wattmetermetoder. Labøvelse 1.",
           dele: el2Lab(1, "trefaset") },
@@ -463,7 +463,7 @@ const SEMESTRE = [
           dele: el2Lab(8, "frekvensomformer") },
         { id: "vedligehold", navn: "Tilstandsbaseret vedligehold", ikon: "vedligehold",
           intro: "Selvstudie. Korrektiv, forebyggende og tilstandsbaseret vedligehold, termografering og partielle udladninger.",
-          dele: { eksamen: "noter/el2/vedligehold-eksamen.html", ...emne("el2", "vedligehold", false) } },
+          dele: { eksamen: "noter/el2/vedligehold-eksamen.html", ...emne("el2", "vedligehold") } },
         { id: "lys", navn: "Lysteknik", ikon: "lys",
           intro: "Selvstudie. Lysstrøm, lysstyrke og belysningsstyrke, afstandskvadrat- og cosinusloven, rumbelysning og lyskilder.",
           dele: { eksamen: "noter/el2/lys-eksamen.html", ...emne("el2", "lys") } },

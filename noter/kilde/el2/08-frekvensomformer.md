@@ -137,34 +137,64 @@ Frekvensomformeren (local mode) driver reluktansmotoren, som belastes af Terco-m
 # Formler
 
 ### Ensretter
-```
-U_d  = 1,35 · U_L · cos α          (6-puls, styret)
-U_DC ≈ √2 · U_L ≈ 540–565 V        (ustyret, 400 V net)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| U_d = 1,35 · U_L · cos α | 6-puls, styret |
+| U_DC ≈ √2 · U_L | Ustyret, 540–565 V på et 400 V net |
 
 ### Hastighed
-```
-n_2 = 60 · f / p · (1 − s)
-U / f = konstant op til 50 Hz
-P ∝ n³                              (pumper og blæsere)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| n_2 = 60 · f / p · (1 − s) | Asynkronmotor |
+| n = 60 · f / p | Reluktansmotor (SynRM), intet slip |
+| U / f = konstant | Op til 50 Hz |
+| P ∝ n³ | Pumper og blæsere |
 
 ### Harmoniske
-```
-h = 6k ± 1                          (6-puls: 5, 7, 11, 13 …)
-THD_i = √(Σ I_h²) / I_1 · 100 %     (h ≥ 2)
-I_RMS = I_1 · √(1 + THD_i²)
-U_h   = I_h · h · X_net
-S² = P² + Q² + D²
-PF = P / S = cos φ_1 · I_1 / I_RMS
-```
+
+| Formel | Bemærkning |
+|---|---|
+| h = 6k ± 1 | 6-puls: 5, 7, 11, 13 … |
+| THD_i = √(Σ I_h²) / I_1 · 100 % | h ≥ 2 |
+| THD_u = √(Σ U_h²) / U_1 · 100 % | h ≥ 2 |
+| I_RMS = I_1 · √(1 + THD_i²) | THD_i som decimaltal |
+| U_h = I_h · h · X_net | Størst i svage net |
+
+### Effekt og effektfaktor
+
+| Formel | Bemærkning |
+|---|---|
+| S = √3 · U · I_RMS | 3-faset |
+| P = √3 · U · I_1 · cos φ_1 | Kun grundtonen giver nyttig effekt (sinusformet spænding) |
+| S² = P² + Q² + D² | D er forvrængningseffekten |
+| PF = P / S = cos φ_1 · I_1 / I_RMS | cos φ_1 gælder kun grundtonen |
 
 ### Virkningsgrader (Lab 8)
-```
-η_FO     = P_ud,FO / P_ind,FO
-η_motor  = M · ω / P_ud,FO          ω = 2π · n / 60
-η_samlet = η_FO · η_motor
-```
+
+| Formel | Bemærkning |
+|---|---|
+| η_FO = P_{ud,FO} / P_{ind,FO} | Frekvensomformer |
+| η_motor = M · ω / P_{ud,FO} | ω = 2π · n / 60 |
+| η_samlet = η_FO · η_motor | |
+
+## Fra andre emner
+
+### Asynkronmotoren
+
+| Formel | Bemærkning |
+|---|---|
+| s = (n_1 − n_2) / n_1 | |
+| M ≈ 9,55 · P_2 / n | Nm, W, o/min |
+
+### Trefaset
+
+| Formel | Bemærkning |
+|---|---|
+| U_L = √3 · U_f | Stjerne |
+| I_L = √3 · I_f | Trekant |
+| I_N = 3 · I_3 | 3. harmoniske fra 1-fasede laster lægges sammen i nullen, I_3 pr. fase |
 
 # Quiz
 

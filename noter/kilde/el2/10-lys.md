@@ -97,23 +97,42 @@ E_m = 12 · 4.000 · 0,6 · 0,8 / 60 = 23.040 / 60 = 384 lx.
 # Formler
 
 ### Enheder
-```
-1 cd  = 1 lm/sr
-1 lx  = 1 lm/m²
-η     = Φ / P            (lm/W)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| 1 cd = 1 lm/sr | Lysstyrke I |
+| 1 lx = 1 lm/m² | Belysningsstyrke E |
+| η = Φ / P | Lysudbytte i lm/W |
 
 ### Punktkilde
-```
-E = I / r²                   (vinkelret indfald)
-E = I · cos α / r²           (skråt indfald)
-E_vandret = I · cos³α / h²   (lampe i højden h)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| E = I / r² | Vinkelret indfald |
+| E = I · cos α / r² | Skråt indfald |
+| E_vandret = I · cos³α / h² | Lampe i højden h |
 
 ### Rumbelysning
-```
-E_m = n · Φ · UF · MF / A
-```
+
+| Formel | Bemærkning |
+|---|---|
+| E_m = n · Φ · UF · MF / A | Middelbelysningsstyrke |
+| n = E_m · A / (Φ · UF · MF) | Antal lamper |
+
+## Fra andre emner
+
+### Lysstofrør og LED
+
+| Formel | Bemærkning |
+|---|---|
+| Q_C = P · (tan φ_1 − tan φ_2) | Kompensering af lysstofrør. Fra Asynkronmotor |
+| PF = cos φ_1 · I_1 / I_RMS | LED-drivere er ulineære. Fra Frekvensomformer |
+
+### Spændingsfald
+
+| Formel | Bemærkning |
+|---|---|
+| ΔU = b · I_B · (R · cos φ + X · sin φ) | Fra Jording |
 
 # Quiz
 

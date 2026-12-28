@@ -119,7 +119,7 @@ details[open] { padding-bottom: .8rem; }
 <header class="bar"><div class="in">
   <a class="tilbage" id="tilbage" href="../../index.html#m5-el2">‹ Elektroteknik 2</a>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-del="noter">Noter</button>
+    <button role="tab" data-del="noter">Guide</button>
     <button role="tab" data-del="formler">Formler</button>
     <button role="tab" data-del="quiz">Quiz</button>
   </div>
@@ -298,7 +298,212 @@ Uisolerede krokodillenæb må ikke berøres under måling og må aldrig bruges i
 <p>Små modstande måles præcist med broer, fordi resultatet kun afhænger af de kendte modstande. En jordelektrodes overgangsmodstand måles med 3-punktsmetoden: strømspyd ved fem gange spyddets dybde og spændingsspyd ved 55, 60 og 65 procent. Afviger de tre målinger højst 3 procent, står spændingsspyddet uden for begge potentialebjerge, og målingen er gyldig. TN-net kobler ud ved første jordfejl, TT kræver RCD, og IT-nettet om bord kører videre ved første fejl, men den skal findes, før en anden fejl giver kortslutning gennem skroget.</p>
 </details>
 </div></section>
-  <section class="del" id="d-formler" role="tabpanel"></section>
+  <section class="del" id="d-formler" role="tabpanel"><h3>Målebroer</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="R_{x}= \frac{R_{2}\cdot R_{3}}{R_{4}}" data-tekst="R_x = R_2 · R_3 / R_4"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>x</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>·</mo><msub><mi>R</mi><mn>3</mn></msub></mrow><msub><mi>R</mi><mn>4</mn></msub></mfrac></mrow></mrow></math></span></td>
+<td>Wheatstone-bro i balance</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="Z_{x}\cdot Z_{4}= Z_{2}\cdot Z_{3}" data-tekst="Z_x · Z_4 = Z_2 · Z_3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>Z</mi><mi>x</mi></msub><mo>·</mo><msub><mi>Z</mi><mn>4</mn></msub></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>Z</mi><mn>2</mn></msub><mo>·</mo><msub><mi>Z</mi><mn>3</mn></msub></mrow></mrow></mrow></math></span></td>
+<td>AC-bro, både størrelse og vinkel</td>
+</tr>
+</tbody>
+</table>
+<h3>Spole målt med U, I og P</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="Z= \frac{U}{I}" data-tekst="Z = U / I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Z</mi></mrow><mo>=</mo><mrow><mfrac><mi>U</mi><mi>I</mi></mfrac></mrow></mrow></math></span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="R= \frac{P}{{I}^{2}}" data-tekst="R = P / I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>R</mi></mrow><mo>=</mo><mrow><mfrac><mi>P</mi><msup><mi>I</mi><mn>2</mn></msup></mfrac></mrow></mrow></math></span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="X_{L}= \sqrt{{Z}^{2}-{R}^{2}}" data-tekst="X_L = √(Z² − R²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><msup><mi>Z</mi><mn>2</mn></msup><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup></mrow></mrow></msqrt></mrow></mrow></math></span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="L= \frac{X_{L}}{2\pi f}" data-tekst="L = X_L / (2πf)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>L</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>X</mi><mi>L</mi></msub><mrow><mrow><mrow><mn>2</mn><mrow><mi>π</mi><mi>f</mi></mrow></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\,\cos\,\varphi = \frac{R}{Z}" data-tekst="cos φ = R / Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mfrac><mi>R</mi><mi>Z</mi></mfrac></mrow></mrow></math></span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Jordmåling</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="a\approx 5\cdot d" data-tekst="a ≈ 5 · d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>a</mi></mrow><mo>≈</mo><mrow><mrow><mn>5</mn><mo>·</mo><mi>d</mi></mrow></mrow></mrow></math></span></td>
+<td>Afstand til strømspyddet, d = elektrodens dybde</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="R_{E}= \frac{U}{I}" data-tekst="R_E = U / I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow><mo>=</mo><mrow><mfrac><mi>U</mi><mi>I</mi></mfrac></mrow></mrow></math></span></td>
+<td>U måles mellem elektroden og spændingsspyddet</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\frac{R_{\mathrm{max}}-R_{\mathrm{min}}}{R_{\mathrm{min}}}\cdot 100\%\le 3\%" data-tekst="(R_max − R_min) / R_min · 100 % ≤ 3 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mfrac><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub></mrow></mrow><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow><mo>≤</mo><mrow><mrow><mn>3</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
+<td>Målinger ved 55, 60 og 65 % af a</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="R_{\mathrm{middel}}= \frac{R_{55}+R_{60}+R_{65}}{3}" data-tekst="R_middel = (R_55 + R_60 + R_65) / 3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">middel</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><msub><mi>R</mi><mn>55</mn></msub><mo>+</mo><msub><mi>R</mi><mn>60</mn></msub><mo>+</mo><msub><mi>R</mi><mn>65</mn></msub></mrow></mrow><mn>3</mn></mfrac></mrow></mrow></math></span></td>
+<td>Når 3 %-kravet er opfyldt</td>
+</tr>
+</tbody>
+</table>
+<h3>Jordelektroder regnet ud fra tre målinger</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="R_{A}= \frac{R_{\mathrm{AB}}+R_{\mathrm{AC}}-R_{\mathrm{BC}}}{2}" data-tekst="R_A = (R_AB + R_AC − R_BC) / 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>A</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">AB</mi></msub><mo>+</mo><msub><mi>R</mi><mi mathvariant="normal">AC</mi></msub><mo>−</mo><msub><mi>R</mi><mi mathvariant="normal">BC</mi></msub></mrow></mrow><mn>2</mn></mfrac></mrow></mrow></math></span></td>
+<td>Tre elektroder målt to og to. <span class="mn-formel" data-latex="R_{\mathrm{AB}}" data-tekst="R_AB"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">AB</mi></msub></mrow></mrow></math></span> er målt mellem A og B</td>
+</tr>
+</tbody>
+</table>
+<h3>Potentialebjerget</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="R_{E}= \frac{\rho }{2\pi \cdot r}" data-tekst="R_E = ρ / (2π · r)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow><mo>=</mo><mrow><mfrac><mi>ρ</mi><mrow><mrow><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mi>r</mi></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td>Halvkugleformet elektrode med radius r, ρ = jordens specifikke modstand</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="U_{x}= \frac{\rho \cdot I}{2\pi \cdot x}" data-tekst="U_x = ρ · I / (2π · x)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>x</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>ρ</mi><mo>·</mo><mi>I</mi></mrow><mrow><mrow><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mi>x</mi></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td>Potentialet i afstanden x fra elektroden</td>
+</tr>
+</tbody>
+</table>
+<h3>Berøringsspænding</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="R_{A}\cdot I_{\mathrm{Δn}}\le 50\,\mathrm{V}" data-tekst="R_A · I_Δn ≤ 50 V"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>R</mi><mi>A</mi></msub><mo>·</mo><msub><mi>I</mi><mi mathvariant="normal">Δn</mi></msub></mrow></mrow><mo>≤</mo><mrow><mrow><mn>50</mn><mspace width="0.2em"/><mi mathvariant="normal">V</mi></mrow></mrow></mrow></math></span></td>
+<td>TT-net med RCD. <span class="mn-formel" data-latex="R_{A}" data-tekst="R_A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>A</mi></msub></mrow></mrow></math></span> er her jordelektrodens modstand</td>
+</tr>
+</tbody>
+</table>
+<h3>Usikkerhed</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="\Delta R= \frac{p}{100}\cdot R_{\mathrm{vist}}+c" data-tekst="ΔR = p / 100 · R_vist + c"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>R</mi></mrow></mrow><mo>=</mo><mrow><mrow><mfrac><mi>p</mi><mn>100</mn></mfrac><mo>·</mo><msub><mi>R</mi><mi mathvariant="normal">vist</mi></msub></mrow><mo>+</mo><mi>c</mi></mrow></mrow></math></span> · opløsning</td>
+<td>Databladets ± (p % af visning + c cifre)</td>
+</tr>
+</tbody>
+</table>
+<h3>Ledere</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="R= \frac{\rho \cdot l}{A}" data-tekst="R = ρ · l / A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>R</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mi>ρ</mi><mo>·</mo><mi>l</mi></mrow><mi>A</mi></mfrac></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="\rho _{\mathrm{Cu}}\approx 0{,}0175" data-tekst="ρ_Cu ≈ 0,0175"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>ρ</mi><mi mathvariant="normal">Cu</mi></msub></mrow><mo>≈</mo><mrow><mn>0,0175</mn></mrow></mrow></math></span> og <span class="mn-formel" data-latex="\rho _{\mathrm{Al}}\approx 0{,}028" data-tekst="ρ_Al ≈ 0,028"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>ρ</mi><mi mathvariant="normal">Al</mi></msub></mrow><mo>≈</mo><mrow><mn>0,028</mn></mrow></mrow></math></span> med l i meter og A <span class="mn-formel" data-latex="i{mm}^{2}" data-tekst="i mm²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>i</mi><msup><mrow><mi>m</mi><mi>m</mi></mrow><mn>2</mn></msup></mrow></mrow></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="R_{\mathrm{drift}}\approx 1{,}25\cdot R_{20}" data-tekst="R_drift ≈ 1,25 · R_20"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">drift</mi></msub></mrow><mo>≈</mo><mrow><mrow><mn>1,25</mn><mo>·</mo><msub><mi>R</mi><mn>20</mn></msub></mrow></mrow></mrow></math></span></td>
+<td>Ved driftstemperatur</td>
+</tr>
+</tbody>
+</table>
+<h3>Spændingsfald</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="\Delta U= b\cdot I_{B}\cdot \left(R\cdot \,\cos\,\varphi +X\cdot \,\sin\,\varphi \right)" data-tekst="ΔU = b · I_B · (R · cos φ + X · sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>=</mo><mrow><mrow><mi>b</mi><mo>·</mo><msub><mi>I</mi><mi>B</mi></msub><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="b= 2" data-tekst="b = 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>b</mi></mrow><mo>=</mo><mrow><mn>2</mn></mrow></mrow></math></span> (1-faset), <span class="mn-formel" data-latex="\sqrt{3}" data-tekst="√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mn>3</mn></msqrt></mrow></mrow></math></span> (3-faset netspænding), 1 (fasespænding)</td>
+</tr>
+</tbody>
+</table>
+<h2>Fra andre emner</h2>
+<h3>Kortslutning</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="I_{k}= \frac{c\cdot U_{f}}{Z_{\mathrm{total}}}" data-tekst="I_k = c · U_f / Z_total"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>k</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>c</mi><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow><msub><mi>Z</mi><mi mathvariant="normal">total</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td>Sløjfeimpedansen afgør, om sikringen udløser. Fra Kortslutning</td>
+</tr>
+</tbody>
+</table>
+<h3>Trefaset</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="U_{L}= \sqrt{3}\cdot U_{f}" data-tekst="U_L = √3 · U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>I et IT-net får de raske faser netspænding til jord ved første jordfejl</td>
+</tr>
+</tbody>
+</table></section>
   <section class="del" id="d-quiz" role="tabpanel">
     <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
     <div id="quiz"></div>

@@ -119,7 +119,7 @@ details[open] { padding-bottom: .8rem; }
 <header class="bar"><div class="in">
   <a class="tilbage" id="tilbage" href="../../index.html#m5-el2">‹ Elektroteknik 2</a>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-del="noter">Noter</button>
+    <button role="tab" data-del="noter">Guide</button>
     <button role="tab" data-del="formler">Formler</button>
     <button role="tab" data-del="quiz">Quiz</button>
   </div>
@@ -289,7 +289,191 @@ Koblingscifferet angiver hvor meget <strong>sekundærsiden ligger efter</strong>
 <p>Koblingsbetegnelsen som Dyn11 fortæller viklingernes kobling og hvor mange 30°-trin sekundærsiden ligger efter. Cifferet findes med urskiven eller ved cirkelslag. To transformere kan parallelkobles med samme omsætning, samme ciffer eller gruppe, samme fasefølge, næsten samme <span class="mn-formel" data-latex="e_{k}" data-tekst="e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow></mrow></math></span> og højst 1:3 i effekt. Kortslutningsstrømmen på klemmerne er <span class="mn-formel" data-latex="I_{N}" data-tekst="I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span> gange 100 delt med <span class="mn-formel" data-latex="e_{k}" data-tekst="e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow></mrow></math></span>, den 2-fasede er 0,87 gange den, og stødstrømmen kan blive næsten <span class="mn-formel" data-latex="2\sqrt{2}" data-tekst="2√2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></mrow></mrow></math></span> gange <span class="mn-formel" data-latex="I_{k}" data-tekst="I_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>k</mi></msub></mrow></mrow></math></span>. Trekantviklingen fordeler usymmetriske fejl på flere ledere og fanger 3. harmoniske. Indkobling i nulgennemgangen giver inrush.</p>
 </details>
 </div></section>
-  <section class="del" id="d-formler" role="tabpanel"></section>
+  <section class="del" id="d-formler" role="tabpanel"><h3>Koblingsciffer</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faseforskydning = ciffer · 30°</td>
+<td>Sekundærsiden er bagud</td>
+</tr>
+<tr>
+<td>Dyn5 = 150°, Dyn11 = 330°, Yy0 = 0°</td>
+<td>330° bagud er det samme som 30° foran</td>
+</tr>
+</tbody>
+</table>
+<h3>Paralleldrift af transformere</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="I_{A}\cdot Z_{A}= I_{B}\cdot Z_{B}" data-tekst="I_A · Z_A = I_B · Z_B"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>I</mi><mi>A</mi></msub><mo>·</mo><msub><mi>Z</mi><mi>A</mi></msub></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>·</mo><msub><mi>Z</mi><mi>B</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Samme spændingsfald over begge transformere</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\frac{S_{A}}{S_{B}}= \frac{S_{\mathrm{NA}}\cdot e_{\mathrm{kB}}}{S_{\mathrm{NB}}\cdot e_{\mathrm{kA}}}" data-tekst="S_A / S_B = (S_NA · e_kB) / (S_NB · e_kA)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><msub><mi>S</mi><mi>A</mi></msub><msub><mi>S</mi><mi>B</mi></msub></mfrac></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mrow><msub><mi>S</mi><mi mathvariant="normal">NA</mi></msub><mo>·</mo><msub><mi>e</mi><mi mathvariant="normal">kB</mi></msub></mrow></mrow></mrow><mrow><mrow><mrow><msub><mi>S</mi><mi mathvariant="normal">NB</mi></msub><mo>·</mo><msub><mi>e</mi><mi mathvariant="normal">kA</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td>Lavest <span class="mn-formel" data-latex="e_{k}" data-tekst="e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow></mrow></math></span> tager mest</td>
+</tr>
+</tbody>
+</table>
+<h3>Kortslutning direkte på klemmerne</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="I_{N}= \frac{S_{N}}{\sqrt{3}\cdot U_{N}}" data-tekst="I_N = S_N / (√3 · U_N)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>S</mi><mi>N</mi></msub><mrow><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>N</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td>Mærkestrøm</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{\mathrm{k3}}= \frac{I_{N}\cdot 100}{e_{k}}" data-tekst="I_k3 = I_N · 100 / e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>I</mi><mi>N</mi></msub><mo>·</mo><mn>100</mn></mrow><msub><mi>e</mi><mi>k</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td>3-faset, stiv forsyning</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{\mathrm{k3}}= \frac{U_{f}}{Z_{T}}" data-tekst="I_k3 = U_f / Z_T"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi>f</mi></msub><msub><mi>Z</mi><mi>T</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td>Samme strøm regnet med impedansen</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="S_{k}= \frac{S_{N}\cdot 100}{e_{k}}" data-tekst="S_k = S_N · 100 / e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>S</mi><mi>k</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>S</mi><mi>N</mi></msub><mo>·</mo><mn>100</mn></mrow><msub><mi>e</mi><mi>k</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td>Kortslutningseffekt</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{\mathrm{k2}}= \left(\frac{\sqrt{3}}{2}\right)\cdot I_{\mathrm{k3}}\approx 0{,}87\cdot I_{\mathrm{k3}}" data-tekst="I_k2 = (√3 / 2) · I_k3 ≈ 0,87 · I_k3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k2</mi></msub></mrow><mo>=</mo><mrow><mrow><mrow><mo fence="true">(</mo><mrow><mrow><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></mrow></mrow><mo fence="true">)</mo></mrow><mo>·</mo><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow></mrow><mo>≈</mo><mrow><mrow><mn>0,87</mn><mo>·</mo><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>2-faset</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{\mathrm{k1}}\approx I_{\mathrm{k3}}" data-tekst="I_k1 ≈ I_k3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k1</mi></msub></mrow><mo>≈</mo><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow></mrow></math></span></td>
+<td>1-faset på klemmerne af en Dyn-transformer</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="i_{p}= \kappa \cdot \sqrt{2}\cdot I_{k}" data-tekst="i_p = κ · √2 · I_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>i</mi><mi>p</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>κ</mi><mo>·</mo><msqrt><mn>2</mn></msqrt><mo>·</mo><msub><mi>I</mi><mi>k</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Stødstrøm, κ mellem 1 og 2</td>
+</tr>
+</tbody>
+</table>
+<h3>Primærstrømme i en Dyn-transformer</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="I_{\mathrm{k3}}&#x27;= \frac{I_{\mathrm{k3}}}{n}" data-tekst="I_k3&#x27; = I_k3 / n"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub><mo>′</mo></mrow></mrow><mo>=</mo><mrow><mfrac><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub><mi>n</mi></mfrac></mrow></mrow></math></span></td>
+<td>3-faset fejl: i alle tre linjer</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{1}= I_{\mathrm{k3}}&#x27;" data-tekst="I_1 = I_k3&#x27;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub><mo>′</mo></mrow></mrow></mrow></math></span></td>
+<td>2-faset fejl: i én linje, og det halve i de to andre</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{1}= \frac{I_{\mathrm{k3}}&#x27;}{\sqrt{3}}" data-tekst="I_1 = I_k3&#x27; / √3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub><mo>′</mo></mrow><msqrt><mn>3</mn></msqrt></mfrac></mrow></mrow></math></span></td>
+<td>1-faset fejl: i to linjer, 0 i den tredje</td>
+</tr>
+</tbody>
+</table>
+<h3>Med net og kabler</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="Z_{\mathrm{total}}= Z_{\mathrm{net}}+Z_{T}+Z_{\mathrm{kabel}}" data-tekst="Z_total = Z_net + Z_T + Z_kabel"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mi mathvariant="normal">total</mi></msub></mrow><mo>=</mo><mrow><msub><mi>Z</mi><mi mathvariant="normal">net</mi></msub><mo>+</mo><msub><mi>Z</mi><mi>T</mi></msub><mo>+</mo><msub><mi>Z</mi><mi mathvariant="normal">kabel</mi></msub></mrow></mrow></math></span></td>
+<td>Henført til samme spænding, lægges komplekst sammen</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{k}= \frac{c\cdot U_{f}}{Z_{\mathrm{total}}}" data-tekst="I_k = c · U_f / Z_total"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>k</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>c</mi><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow><msub><mi>Z</mi><mi mathvariant="normal">total</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td>c = spændingsfaktor</td>
+</tr>
+</tbody>
+</table>
+<h2>Fra andre emner</h2>
+<h3>Transformer</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="n= \frac{U_{1}}{U_{2}}= \frac{N_{1}}{N_{2}}= \frac{I_{2}}{I_{1}}" data-tekst="n = U_1 / U_2 = N_1 / N_2 = I_2 / I_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>n</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mn>1</mn></msub><msub><mi>U</mi><mn>2</mn></msub></mfrac></mrow><mo>=</mo><mrow><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac></mrow><mo>=</mo><mrow><mfrac><msub><mi>I</mi><mn>2</mn></msub><msub><mi>I</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span></td>
+<td>Omsætningsforhold</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="Z&#x27;= {n}^{2}\cdot Z" data-tekst="Z&#x27; = n² · Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Z</mi><mo>′</mo></mrow></mrow><mo>=</mo><mrow><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>·</mo><mi>Z</mi></mrow></mrow></mrow></math></span></td>
+<td>Henføring til primær</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="e_{k}= \frac{U_{\mathrm{1k}}}{U_{\mathrm{1N}}}\cdot 100\%" data-tekst="e_k = U_1k / U_1N · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><msub><mi>U</mi><mi mathvariant="normal">1k</mi></msub><msub><mi>U</mi><mi mathvariant="normal">1N</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
+<td>Måles ved kortslutningsforsøget</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="Z_{T}= \frac{e_{k}\cdot {U_{N}}^{2}}{100\cdot S_{N}}" data-tekst="Z_T = (e_k · U_N²) / (100 · S_N)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mi>T</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub><mo>·</mo><msubsup><mi>U</mi><mi>N</mi><mn>2</mn></msubsup></mrow></mrow></mrow><mrow><mrow><mrow><mn>100</mn><mo>·</mo><msub><mi>S</mi><mi>N</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></td>
+<td>Transformerens impedans pr. fase</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="U= 4{,}44\cdot f\cdot N\cdot \Phi _{\mathrm{max}}" data-tekst="U = 4,44 · f · N · Φ_max"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>U</mi></mrow><mo>=</mo><mrow><mrow><mn>4,44</mn><mo>·</mo><mi>f</mi><mo>·</mo><mi>N</mi><mo>·</mo><msub><mi>Φ</mi><mi mathvariant="normal">max</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Mætning og inrush</td>
+</tr>
+</tbody>
+</table>
+<h3>Spændingsfald</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="\Delta U\approx I\cdot \left(R\cdot \,\cos\,\varphi +X\cdot \,\sin\,\varphi \right)" data-tekst="ΔU ≈ I · (R · cos φ + X · sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>≈</mo><mrow><mrow><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
+<td>Tilnærmet, pr. fase</td>
+</tr>
+</tbody>
+</table>
+<h3>Trefaset</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="U_{L}= \sqrt{3}\cdot U_{f}" data-tekst="U_L = √3 · U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Stjerne</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{L}= \sqrt{3}\cdot I_{f}" data-tekst="I_L = √3 · I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span></td>
+<td>Trekant</td>
+</tr>
+</tbody>
+</table></section>
   <section class="del" id="d-quiz" role="tabpanel">
     <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
     <div id="quiz"></div>

@@ -39,9 +39,10 @@ FAG = {
     # js: et script ved siden af siderne, der tegner modeller skrevet som <div class="m" data-m="..."></div>
     "el1": {"navn": "Elektroteknik 1", "farve": "#1d6fa5", "farve_m": "#6db8ec", "fra": "m4-el1", "js": "modeller.js"},
     # wordmat: formler opstilles som i Word/WordMat (MathML), se wordmat.py
+    # guide_formler: eksamensguiderne (<id>-eksamen) viser også emnets formelsamling
     # skjul: øvebokse (Forudsig først, Vis udregning, Prøv selv, Test dig selv, Huskekort, Mere til labøvelse) vises kun for admin
     "el2": {"navn": "Elektroteknik 2", "farve": "#8a5f00", "farve_m": "#f2bd3d", "fra": "m5-el2", "js": "modeller.js",
-            "wordmat": True, "skjul": True},
+            "wordmat": True, "skjul": True, "guide_formler": True},
     "stud": {"navn": "Studiekompetence og metode", "farve": "#46627f", "farve_m": "#9fb6cf", "fra": "m4-stud", "js": "modeller.js"},
     "term": {"navn": "Grundlæggende termodynamik", "farve": "#b3361f", "farve_m": "#f0775a", "fra": "m4-term", "js": "modeller.js"},
 }
@@ -155,6 +156,8 @@ def side(fag, meta, noter, formler, qs, samlet=False):
         "{{EKSTRA}}": f'\n<script src="{f["js"]}"></script>' if f.get("js") and not samlet else "",
     }
     s = SIDE
+    if f.get("guide_formler") and meta["id"].endswith("-eksamen"):
+        s = s.replace('data-del="noter">Noter<', 'data-del="noter">Guide<')
     for k, v in erstat.items(): s = s.replace(k, v)
     return s
 
@@ -164,6 +167,7 @@ def main():
         kilde = sorted((ROD / fag).glob("*.md"))
         (UD / fag).mkdir(exist_ok=True)
         emner, samlet = [], []
+        formler = {m["id"]: x["Formler"] for m, x in map(laes, kilde) if "Formler" in x}
         for fil in kilde:
             meta, d = laes(fil)
             if "Kort" in d:
@@ -180,6 +184,9 @@ def main():
             qs = quiz(d.get("Quiz", ""))
             if wm: qs = [quiz_formler(q) for q in qs]
             for q in qs: q["emne"] = meta["navn"]
+            # eksamensguiden <id>-eksamen får emnets formelsamling med som fanen Formler, så den kun skrives ét sted
+            if FAG[fag].get("guide_formler") and meta["id"].endswith("-eksamen") and "Formler" not in d:
+                d["Formler"] = formler.get(meta["id"][:-len("-eksamen")], "")
             noter = md(d.get("Noter", ""), wm)
             if FAG[fag].get("skjul"): noter = skjul(noter)
             (UD / fag / f"{meta['id']}.html").write_text(
