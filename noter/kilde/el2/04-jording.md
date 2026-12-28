@@ -128,35 +128,82 @@ R_20 = 0,0175 · 50 / 2,5 = 0,35 Ω. Ved driftstemperatur R = 1,25 · 0,35 = 0,4
 # Formler
 
 ### Målebroer
-```
-Wheatstone:  R_x = R_2 · R_3 / R_4
-AC-bro:      Z_x · Z_4 = Z_2 · Z_3     (størrelse og vinkel)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| R_x = R_2 · R_3 / R_4 | Wheatstone-bro i balance |
+| Z_x · Z_4 = Z_2 · Z_3 | AC-bro, både størrelse og vinkel |
 
 ### Spole målt med U, I og P
-```
-Z = U / I        R = P / I²        X_L = √(Z² − R²)
-L = X_L / (2πf)  cos φ = R / Z
-```
+
+| Formel | Bemærkning |
+|---|---|
+| Z = U / I | |
+| R = P / I² | |
+| X_L = √(Z² − R²) | |
+| L = X_L / (2πf) | |
+| cos φ = R / Z | |
 
 ### Jordmåling
-```
-a ≈ 5 · d                         (afstand til strømspyd)
-P ved 55, 60 og 65 % af a
-afvigelse = (R_max − R_min) / R_min · 100 % ≤ 3 %
-```
+
+| Formel | Bemærkning |
+|---|---|
+| a ≈ 5 · d | Afstand til strømspyddet, d = elektrodens dybde |
+| R_E = U / I | U måles mellem elektroden og spændingsspyddet |
+| (R_max − R_min) / R_min · 100 % ≤ 3 % | Målinger ved 55, 60 og 65 % af a |
+| R_middel = (R_55 + R_60 + R_65) / 3 | Når 3 %-kravet er opfyldt |
+
+### Jordelektroder regnet ud fra tre målinger
+
+| Formel | Bemærkning |
+|---|---|
+| R_A = (R_AB + R_AC − R_BC) / 2 | Tre elektroder målt to og to. R_AB er målt mellem A og B |
+
+### Potentialebjerget
+
+| Formel | Bemærkning |
+|---|---|
+| R_E = ρ / (2π · r) | Halvkugleformet elektrode med radius r, ρ = jordens specifikke modstand |
+| U_x = ρ · I / (2π · x) | Potentialet i afstanden x fra elektroden |
+
+### Berøringsspænding
+
+| Formel | Bemærkning |
+|---|---|
+| R_A · I_Δn ≤ 50 V | TT-net med RCD. R_A er her jordelektrodens modstand |
+
+### Usikkerhed
+
+| Formel | Bemærkning |
+|---|---|
+| ΔR = p / 100 · R_vist + c · opløsning | Databladets ± (p % af visning + c cifre) |
 
 ### Ledere
-```
-R = ρ · l / A          ρ_Cu ≈ 0,0175   ρ_Al ≈ 0,028   Ω·mm²/m
-R_drift ≈ 1,25 · R_20
-```
+
+| Formel | Bemærkning |
+|---|---|
+| R = ρ · l / A | ρ_Cu ≈ 0,0175 og ρ_Al ≈ 0,028 med l i meter og A i mm² |
+| R_drift ≈ 1,25 · R_20 | Ved driftstemperatur |
 
 ### Spændingsfald
-```
-ΔU = b · I_B · (R · cos φ + X · sin φ)
-b = 2 (1-faset)   b = √3 (3-faset, netspænding)   b = 1 (fasespænding)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| ΔU = b · I_B · (R · cos φ + X · sin φ) | b = 2 (1-faset), √3 (3-faset netspænding), 1 (fasespænding) |
+
+## Fra andre emner
+
+### Kortslutning
+
+| Formel | Bemærkning |
+|---|---|
+| I_k = c · U_f / Z_total | Sløjfeimpedansen afgør, om sikringen udløser. Fra Kortslutning |
+
+### Trefaset
+
+| Formel | Bemærkning |
+|---|---|
+| U_L = √3 · U_f | I et IT-net får de raske faser netspænding til jord ved første jordfejl |
 
 # Quiz
 

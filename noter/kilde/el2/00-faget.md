@@ -112,6 +112,39 @@ Labbet har frekvensomformere og ensrettere. En fejlstrøm efter en ensretter kan
 </details>
 </div>
 
+# Formler
+
+### Grundformler
+
+| Formel | Bemærkning |
+|---|---|
+| U = R · I | Ohms lov |
+| P = U · I · cos φ | 1-faset |
+| P = √3 · U_L · I_L · cos φ | 3-faset, både Y og Δ |
+| S² = P² + Q² | Uden harmoniske |
+| I_1 + I_2 + I_3 + I_N = 0 | Kirchhoffs 1. lov: tang om alle ledere viser 0 |
+
+### Måleusikkerhed
+
+| Formel | Bemærkning |
+|---|---|
+| ΔX = p / 100 · X_vist + c · opløsning | Databladets ± (p % af visning + c cifre) |
+| Δ_rel = ΔX / X_vist · 100 % | Relativ usikkerhed |
+| Δ_P = Δ_U + Δ_I | Worst case: relative usikkerheder lægges sammen, når P = U · I |
+
+### Tilnærmet spændingsfald
+
+| Formel | Bemærkning |
+|---|---|
+| ΔU ≈ b · I · (R cos φ + X sin φ) | b = 2 (1-faset), √3 (3-faset netspænding), 1 (pr. fase) |
+
+### Ulineære laster
+
+| Formel | Bemærkning |
+|---|---|
+| THD_i = √(Σ I_h²) / I_1 · 100 % | h ≥ 2 |
+| PF = P / S = cos φ_1 · I_1 / I_RMS | Effektfaktor |
+
 # Quiz
 
 Q: Hvilken type RCD sidder foran prøvestandene i stærkstrømslaboratoriet?

@@ -69,6 +69,35 @@ Små elektriske udladninger, der kun delvist bryder isolationen igennem. De opst
 </details>
 </div>
 
+# Formler
+
+### Termografering
+
+| Formel | Bemærkning |
+|---|---|
+| P = I² · R | Varmen i en dårlig forbindelse |
+| ΔT_2 = ΔT_1 · (I_2 / I_1)² | Omregning til en anden last. Mål helst over 40 % last |
+
+### Isolationsmåling
+
+| Formel | Bemærkning |
+|---|---|
+| PI = R_10 / R_1 | Polarisationsindeks: isolationsmodstand efter 10 minutter og 1 minut |
+
+## Fra andre emner
+
+### Harmoniske
+
+| Formel | Bemærkning |
+|---|---|
+| THD_i = √(Σ I_h²) / I_1 · 100 % | Giver ekstra opvarmning. Fra Frekvensomformer |
+
+### Motoren
+
+| Formel | Bemærkning |
+|---|---|
+| s = (n_1 − n_2) / n_1 | Bruges ved vurdering af last. Fra Asynkronmotor |
+
 # Quiz
 
 Q: Hvilken strategi er tilstandsbaseret vedligehold?

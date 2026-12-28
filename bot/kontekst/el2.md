@@ -114,6 +114,39 @@ Labbet har frekvensomformere og ensrettere. En fejlstrøm efter en ensretter kan
 </details>
 </div>
 
+### Formler
+
+### Grundformler
+
+| Formel | Bemærkning |
+|---|---|
+| U = R · I | Ohms lov |
+| P = U · I · cos φ | 1-faset |
+| P = √3 · U_L · I_L · cos φ | 3-faset, både Y og Δ |
+| S² = P² + Q² | Uden harmoniske |
+| I_1 + I_2 + I_3 + I_N = 0 | Kirchhoffs 1. lov: tang om alle ledere viser 0 |
+
+### Måleusikkerhed
+
+| Formel | Bemærkning |
+|---|---|
+| ΔX = p / 100 · X_vist + c · opløsning | Databladets ± (p % af visning + c cifre) |
+| Δ_rel = ΔX / X_vist · 100 % | Relativ usikkerhed |
+| Δ_P = Δ_U + Δ_I | Worst case: relative usikkerheder lægges sammen, når P = U · I |
+
+### Tilnærmet spændingsfald
+
+| Formel | Bemærkning |
+|---|---|
+| ΔU ≈ b · I · (R cos φ + X sin φ) | b = 2 (1-faset), √3 (3-faset netspænding), 1 (pr. fase) |
+
+### Ulineære laster
+
+| Formel | Bemærkning |
+|---|---|
+| THD_i = √(Σ I_h²) / I_1 · 100 % | h ≥ 2 |
+| PF = P / S = cos φ_1 · I_1 / I_RMS | Effektfaktor |
+
 
 ## Emne: Trefaset belastning
 Side: noter/el2/trefaset.html
@@ -246,42 +279,53 @@ Ved cos φ = 0,5 (φ = 60°), fordi cos(30° + 60°) = cos 90° = 0. Under 0,5 b
 ### Formler
 
 ### Stjerne og trekant
-```
-Y:  U_L = √3 · U_f     I_L = I_f
-Δ:  U_L = U_f          I_L = √3 · I_f
-Z_Δ = 3 · Z_Y          (samme effekt)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| U_L = √3 · U_f | Stjerne, hvor I_L = I_f |
+| I_L = √3 · I_f | Trekant, hvor U_L = U_f |
+| Z_Δ = 3 · Z_Y | Samme effekt |
+| P_Δ = 3 · P_Y | Samme modstande koblet om fra Y til Δ |
 
 ### Effekt
-```
-S = √3 · U_L · I_L
-P = √3 · U_L · I_L · cos φ
-Q = √3 · U_L · I_L · sin φ
-S² = P² + Q²
-```
+
+| Formel | Bemærkning |
+|---|---|
+| S = √3 · U_L · I_L | Altid netværdier |
+| P = √3 · U_L · I_L · cos φ | Både Y og Δ |
+| Q = √3 · U_L · I_L · sin φ | |
+| S² = P² + Q² | Uden harmoniske |
+| I = √(I_w² + I_b²) | Resistiv og reaktiv strøm lægges vektorielt sammen |
 
 ### Reaktans
-```
-X_L = 2πfL          X_C = 1 / (2πfC)
-Q = U² / X          L = X_L / (2πf)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| X_L = 2πfL | Spole |
+| X_C = 1 / (2πfC) | Kondensator |
+| Q = U² / X | U er spændingen over reaktansen |
+| L = X_L / (2πf) | |
 
 ### Usymmetrisk last
-```
-Med nul:   I_N = I_1 + I_2 + I_3                   (komplekst)
-Uden nul:  U_N'N = (U_1·Y_1 + U_2·Y_2 + U_3·Y_3) / (Y_1 + Y_2 + Y_3)   (Millman)
-Y → Δ:     R_12 = (R_1R_2 + R_2R_3 + R_3R_1) / R_3   osv.
-```
+
+| Formel | Bemærkning |
+|---|---|
+| I_f = U_f / Z_f | Hver fase regnes for sig, når nullen er med |
+| I_N = I_1 + I_2 + I_3 | Nulstrøm, regnes komplekst |
+| U_N'N = (U_1·Y_1 + U_2·Y_2 + U_3·Y_3) / (Y_1 + Y_2 + Y_3) | Forskudt stjernepunkt uden nul (Millman), Y = 1 / Z |
+| U_{1N'} = U_1 − U_N'N | Spændingen over lasten i fase 1 uden nul |
+| R_12 = (R_1·R_2 + R_2·R_3 + R_3·R_1) / R_3 | Omregning fra Y til Δ |
 
 ### Wattmetre
-```
-1-wattmeter (symmetrisk):  P = 3 · W
-3-wattmeter:               P = W1 + W2 + W3
-Aron (3-leder):            P = W1 + W2     (med fortegn)
-Symmetrisk last:           W_a = U_L·I_L·cos(30° + φ)
-                           W_b = U_L·I_L·cos(30° − φ)
-                           Q = √3 · (W_b − W_a)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P = 3 · W | 1 wattmeter, kun symmetrisk last |
+| P = W1 + W2 + W3 | 3 wattmetre, 4-leder, al last |
+| P = W1 + W2 | Aron, 3-leder, al last. Læg sammen med fortegn |
+| W_a = U_L · I_L · cos(30° + φ) | Aron, symmetrisk last. Negativ når cos φ er under 0,5 |
+| W_b = U_L · I_L · cos(30° − φ) | Aron, symmetrisk last |
+| Q = √3 · (W_b − W_a) | Aron, kun symmetrisk last |
 
 
 ## Emne: Guide til eksamen: Trefaset belastning
@@ -588,28 +632,42 @@ En asynkronmaskine, der trækkes over synkron hastighed (negativt slip), leverer
 ### Formler
 
 ### Frekvens og omdrejninger
-```
-f   = p · n / 60
-n_s = 60 · f / p          p = antal polpar
-```
+
+| Formel | Bemærkning |
+|---|---|
+| f = p · n / 60 | p = antal polpar |
+| n_s = 60 · f / p | 4-polet (p = 2): 1.500 o/min ved 50 Hz |
 
 ### EMK
-```
-E = 4,44 · f · N · Φ · k_w
-```
+
+| Formel | Bemærkning |
+|---|---|
+| E = 4,44 · f · N · Φ · k_w | |
+| E = k · Φ · n | Magnetiseringskarakteristikken, U = E i tomgang |
 
 ### Ækvivalentskema pr. fase
-```
-E = U + I · (R + jX_s) ≈ U + jX_s · I
-X_s = X_σ + X_a
-```
+
+| Formel | Bemærkning |
+|---|---|
+| E = U + I · (R + jX_s) | Komplekst |
+| E ≈ U + jX_s · I | R ses bort fra |
+| X_s = X_σ + X_a | Spredningsreaktans + ankerreaktans |
+| E = √((U_f + I · X_s · sin φ)² + (I · X_s · cos φ)²) | Størrelsen af E ved induktiv last. Skift fortegn på sin φ ved kapacitiv |
 
 ### Effekt
-```
-S_N = √3 · U_N · I_N
-P_2 = √3 · U_N · I_N · cos φ
-P   = 3 · E · U_f · sin δ / X_s      (lastvinkel δ)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| S_N = √3 · U_N · I_N | Generatoren dimensioneres efter S |
+| P_2 = √3 · U_N · I_N · cos φ | Drivmaskinen dimensioneres efter P |
+| P = 3 · E · U_f · sin δ / X_s | Lastvinkel δ |
+
+### Tab og virkningsgrad
+
+| Formel | Bemærkning |
+|---|---|
+| P_1 = M · ω, ω = 2π · n / 60 | Effekt fra drivmaskinen |
+| η = P_2 / P_1 | |
 
 
 ## Emne: Guide til eksamen: Synkrongenerator
@@ -917,37 +975,59 @@ ABB 1,5 kW motor belastet af en fremmedmagnetiseret DC-generator på Terco-momen
 ### Formler
 
 ### Hastighed og slip
-```
-n_1 = 60 · f / p
-s   = (n_1 − n_2) / n_1
-n_2 = n_1 · (1 − s)
-f_2 = s · f_1
-```
+
+| Formel | Bemærkning |
+|---|---|
+| n_1 = 60 · f / p | Synkron hastighed, p = polpar |
+| s = (n_1 − n_2) / n_1 | |
+| n_2 = n_1 · (1 − s) | |
+| f_2 = s · f_1 | Rotorfrekvens |
 
 ### Effektbalance
-```
-P_1    = √3 · U · I · cos φ
-P_δ    = P_1 − P_Cu1 − P_Fe
-P_Cu1  = 3 · I² · R_fase
-P_Cu2  = s · P_δ
-P_mek  = (1 − s) · P_δ
-P_2    = P_mek − P_frik
-η      = P_2 / P_1
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P_1 = √3 · U · I · cos φ | Optaget effekt |
+| P_Cu1 = 3 · I_f² · R_fase | Statorens kobbertab. I_f = I_L i Y og I_L / √3 i Δ |
+| P_δ = P_1 − P_Cu1 − P_Fe | Luftgabseffekt |
+| P_Cu2 = s · P_δ | Rotorens kobbertab |
+| P_mek = (1 − s) · P_δ | Mekanisk effekt |
+| P_2 = P_mek − P_frik | Akseleffekt |
+| η = P_2 / P_1 | |
+| R_2' / s = R_2' + R_2' · (1 − s) / s | Ækvivalentskemaet: rotortab + mekanisk effekt |
+
+### Tomgang og viklingsmodstand
+
+| Formel | Bemærkning |
+|---|---|
+| P_0 ≈ P_Fe + P_mek | Forenklet metode. P_mek er her de mekaniske tab |
+| P_Fe = P_0 − P_Cu0 − P_mek | Fuld metode, P_Cu0 er kobbertabet i tomgang |
+| R_fase = R_mål / 2 | Y, målt mellem to klemmer |
+| R_fase = 3 / 2 · R_mål | Δ, målt mellem to klemmer |
 
 ### Moment
-```
-M = P_2 / ω = 60 · P_2 / (2π · n) ≈ 9,55 · P_2 / n      (Nm, W, o/min)
-M ∝ U²
-```
+
+| Formel | Bemærkning |
+|---|---|
+| M = P_2 / ω, ω = 2π · n / 60 | |
+| M ≈ 9,55 · P_2 / n | Nm, W, o/min |
+| M ∝ U² | 10 % lavere spænding giver ca. 19 % mindre moment |
+
+### Start
+
+| Formel | Bemærkning |
+|---|---|
+| I_Y = I_Δ / 3 | Startstrøm ved Y/Δ-start i forhold til direkte start |
+| M_Y = M_Δ / 3 | Startmoment ved Y/Δ-start |
 
 ### Fasekompensering
-```
-Q_C = P · (tan φ_1 − tan φ_2)
-C_Y = Q_C / (3 · ω · U_f²)
-C_Δ = Q_C / (3 · ω · U_L²) = C_Y / 3
-C   = I_C / (ω · U_f)        (kontrol ud fra målt strøm i Y)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| Q_C = P · (tan φ_1 − tan φ_2) | |
+| C_Y = Q_C / (3 · ω · U_f²) | Pr. fase, ω = 2πf |
+| C_Δ = Q_C / (3 · ω · U_L²) | C_Δ = C_Y / 3 |
+| C = I_C / (ω · U_f) | Kontrol ud fra målt strøm i Y |
 
 
 ## Emne: Guide til eksamen: Asynkronmotor
@@ -1229,35 +1309,68 @@ R_20 = 0,0175 · 50 / 2,5 = 0,35 Ω. Ved driftstemperatur R = 1,25 · 0,35 = 0,4
 ### Formler
 
 ### Målebroer
-```
-Wheatstone:  R_x = R_2 · R_3 / R_4
-AC-bro:      Z_x · Z_4 = Z_2 · Z_3     (størrelse og vinkel)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| R_x = R_2 · R_3 / R_4 | Wheatstone-bro i balance |
+| Z_x · Z_4 = Z_2 · Z_3 | AC-bro, både størrelse og vinkel |
 
 ### Spole målt med U, I og P
-```
-Z = U / I        R = P / I²        X_L = √(Z² − R²)
-L = X_L / (2πf)  cos φ = R / Z
-```
+
+| Formel | Bemærkning |
+|---|---|
+| Z = U / I | |
+| R = P / I² | |
+| X_L = √(Z² − R²) | |
+| L = X_L / (2πf) | |
+| cos φ = R / Z | |
 
 ### Jordmåling
-```
-a ≈ 5 · d                         (afstand til strømspyd)
-P ved 55, 60 og 65 % af a
-afvigelse = (R_max − R_min) / R_min · 100 % ≤ 3 %
-```
+
+| Formel | Bemærkning |
+|---|---|
+| a ≈ 5 · d | Afstand til strømspyddet, d = elektrodens dybde |
+| R_E = U / I | U måles mellem elektroden og spændingsspyddet |
+| (R_max − R_min) / R_min · 100 % ≤ 3 % | Målinger ved 55, 60 og 65 % af a |
+| R_middel = (R_55 + R_60 + R_65) / 3 | Når 3 %-kravet er opfyldt |
+
+### Jordelektroder regnet ud fra tre målinger
+
+| Formel | Bemærkning |
+|---|---|
+| R_A = (R_AB + R_AC − R_BC) / 2 | Tre elektroder målt to og to. R_AB er målt mellem A og B |
+
+### Potentialebjerget
+
+| Formel | Bemærkning |
+|---|---|
+| R_E = ρ / (2π · r) | Halvkugleformet elektrode med radius r, ρ = jordens specifikke modstand |
+| U_x = ρ · I / (2π · x) | Potentialet i afstanden x fra elektroden |
+
+### Berøringsspænding
+
+| Formel | Bemærkning |
+|---|---|
+| R_A · I_Δn ≤ 50 V | TT-net med RCD. R_A er her jordelektrodens modstand |
+
+### Usikkerhed
+
+| Formel | Bemærkning |
+|---|---|
+| ΔR = p / 100 · R_vist + c · opløsning | Databladets ± (p % af visning + c cifre) |
 
 ### Ledere
-```
-R = ρ · l / A          ρ_Cu ≈ 0,0175   ρ_Al ≈ 0,028   Ω·mm²/m
-R_drift ≈ 1,25 · R_20
-```
+
+| Formel | Bemærkning |
+|---|---|
+| R = ρ · l / A | ρ_Cu ≈ 0,0175 og ρ_Al ≈ 0,028 med l i meter og A i mm² |
+| R_drift ≈ 1,25 · R_20 | Ved driftstemperatur |
 
 ### Spændingsfald
-```
-ΔU = b · I_B · (R · cos φ + X · sin φ)
-b = 2 (1-faset)   b = √3 (3-faset, netspænding)   b = 1 (fasespænding)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| ΔU = b · I_B · (R · cos φ + X · sin φ) | b = 2 (1-faset), √3 (3-faset netspænding), 1 (fasespænding) |
 
 
 ## Emne: Guide til eksamen: Jording, målebroer og fordelingssystemer
@@ -1558,42 +1671,53 @@ Måletransformere angives med nøjagtighedsklasse og VA-tal (belastningsevne). F
 ### Formler
 
 ### Ideel transformer
-```
-n  = U_1 / U_2 = N_1 / N_2 = I_2 / I_1
-U  = 4,44 · f · N · Φ_max
-Z' = n² · Z                     (henføring til primær)
-I_N = S_N / (√3 · U_N)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| n = U_1 / U_2 = N_1 / N_2 = I_2 / I_1 | Omsætningsforhold |
+| U = 4,44 · f · N · Φ_max | |
+| Z' = n² · Z | Henføring fra sekundær til primær |
+| I_N = S_N / (√3 · U_N) | Mærkestrøm |
 
 ### Tomgangsforsøg
-```
-P_0     = P_Fe
-cos φ_0 = P_0 / (√3 · U_1 · I_0)
-R_Fe    = U_f² / P_0,fase
-X_h     = U_f² / Q_0,fase
-P_0     = P_0N · (U / U_N)²
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P_0 = P_Fe | Den målte effekt er jerntabet |
+| cos φ_0 = P_0 / (√3 · U_1 · I_0) | |
+| R_Fe = U_f² / P_0,fase | P_0,fase = P_0 / 3 |
+| X_h = U_f² / Q_0,fase | |
+| P_0 = P_0N · (U / U_N)² | Jerntabet følger spændingen i anden |
 
 ### Kortslutningsforsøg
-```
-P_k = P_Cu ved fuld last
-Z_1 = U_1k,f / I_1N      R_1 = Z_1 · cos φ_k      X_1 = Z_1 · sin φ_k
-e_k = U_1k / U_1N · 100 %
-e_r = e_k · cos φ_k      e_x = e_k · sin φ_k      e_k² = e_r² + e_x²
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P_k = P_Cu | Kobbertabet ved fuld last |
+| P_Cu = x² · P_k | Kobbertabet ved belastningsgraden x = I / I_N |
+| Z_1 = U_1k,f / I_1N | |
+| cos φ_k = P_k / (√3 · U_1k · I_1N) | |
+| R_1 = Z_1 · cos φ_k | |
+| X_1 = Z_1 · sin φ_k | |
+| e_k = U_1k / U_1N · 100 % | Kortslutningsspænding |
+| e_r = e_k · cos φ_k, e_x = e_k · sin φ_k | |
+| e_k² = e_r² + e_x² | |
 
 ### Virkningsgrad
-```
-η     = P_2 / (P_2 + P_0 + x² · P_k)        x = I / I_N
-x_ηmax = √(P_0 / P_k)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| η = P_2 / (P_2 + P_0 + x² · P_k) | x = I / I_N |
+| P_2 = x · S_N · cos φ | |
+| x_ηmax = √(P_0 / P_k) | Kobbertab = jerntab |
 
 ### Spændingsfald
-```
-ΔU = |U_1| − |U_2|                          (definition)
-ΔU ≈ I · (R · cos φ + X · sin φ)            (DS/HD 60364)
-ε  ≈ x · (e_r · cos φ + e_x · sin φ)        (procent)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| ΔU = U_1 − U_2 | Definitionen: forskel i talværdi, henført til samme side |
+| ΔU ≈ I · (R · cos φ + X · sin φ) | Tilnærmet, pr. fase (DS/HD 60364) |
+| ε ≈ x · (e_r · cos φ + e_x · sin φ) | Procent |
 
 
 ## Emne: Guide til eksamen: Transformer
@@ -1864,27 +1988,45 @@ Samme 2 kVA Dyn-transformer. Variotransformeren skrues op fra 0 V, til der måle
 ### Formler
 
 ### Koblingsciffer
-```
-Faseforskydning = ciffer · 30° bagud
-Dyn5 = 150°    Dyn11 = 330° (= 30° foran)    Yy0 = 0°
-Grupper:  I = 0, 4, 8   II = 2, 6, 10   III = 1, 5   IV = 7, 11
-```
+
+| Formel | Bemærkning |
+|---|---|
+| Faseforskydning = ciffer · 30° | Sekundærsiden er bagud |
+| Dyn5 = 150°, Dyn11 = 330°, Yy0 = 0° | 330° bagud er det samme som 30° foran |
+
+### Paralleldrift af transformere
+
+| Formel | Bemærkning |
+|---|---|
+| I_A · Z_A = I_B · Z_B | Samme spændingsfald over begge transformere |
+| S_A / S_B = (S_NA · e_kB) / (S_NB · e_kA) | Lavest e_k tager mest |
 
 ### Kortslutning direkte på klemmerne
-```
-I_N  = S_N / (√3 · U_N)
-I_k3 = I_N · 100 / e_k
-S_k  = S_N · 100 / e_k
-I_k3 = U_f / Z_T
-I_k2 = (√3 / 2) · I_k3 ≈ 0,87 · I_k3
-i_p  = κ · √2 · I_k          1 ≤ κ ≤ 2
-```
+
+| Formel | Bemærkning |
+|---|---|
+| I_N = S_N / (√3 · U_N) | Mærkestrøm |
+| I_k3 = I_N · 100 / e_k | 3-faset, stiv forsyning |
+| I_k3 = U_f / Z_T | Samme strøm regnet med impedansen |
+| S_k = S_N · 100 / e_k | Kortslutningseffekt |
+| I_k2 = (√3 / 2) · I_k3 ≈ 0,87 · I_k3 | 2-faset |
+| I_k1 ≈ I_k3 | 1-faset på klemmerne af en Dyn-transformer |
+| i_p = κ · √2 · I_k | Stødstrøm, κ mellem 1 og 2 |
+
+### Primærstrømme i en Dyn-transformer
+
+| Formel | Bemærkning |
+|---|---|
+| I_k3' = I_k3 / n | 3-faset fejl: i alle tre linjer |
+| I_1 = I_k3' | 2-faset fejl: i én linje, og det halve i de to andre |
+| I_1 = I_k3' / √3 | 1-faset fejl: i to linjer, 0 i den tredje |
 
 ### Med net og kabler
-```
-Z_total = Z_net + Z_T + Z_kabel       (henført til samme spænding)
-I_k     = c · U_f / Z_total
-```
+
+| Formel | Bemærkning |
+|---|---|
+| Z_total = Z_net + Z_T + Z_kabel | Henført til samme spænding, lægges komplekst sammen |
+| I_k = c · U_f / Z_total | c = spændingsfaktor |
 
 
 ## Emne: Guide til eksamen: Kortslutning og koblingsciffer
@@ -2168,22 +2310,31 @@ Beskyttelse og afbrydere dimensioneres efter den subtransiente strøm.
 ### Formler
 
 ### Effekt og lastvinkel
-```
-P = 3 · E · U_f · sin δ / X_s
-E ∝ Φ · n
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P = 3 · E · U_f · sin δ / X_s | Lastvinkel δ |
+| E ∝ Φ · n | Hastighed og spænding hænger sammen i ø-drift |
+| S = √3 · U · I | Effekter ved måling |
+| P = S · cos φ, Q = S · sin φ | P styres med governor, Q med magnetisering |
 
 ### Statik
-```
-Frekvensstatik = (f_tomgang − f_fuldlast) / f_N · 100 %     (typisk 3–5 %)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| S_f = (f_tomgang − f_fuldlast) / f_N · 100 % | Frekvensstatik, typisk 3–5 % |
+| f_ny = f + (S_f · f_N · (P_før − P_efter)) / (100 · P_N) | Frekvensen lige efter en lastændring |
+| S_u = (U_tomgang − U_fuldlast) / U_N · 100 % | Spændingsstatik, fra tomgang til fuld reaktiv last |
+| P_A / P_NA = P_B / P_NB | Samme statik og samme tomgangsfrekvens: lasten deles i forhold til mærkeeffekten |
+| S_f = 0 | Isokron drift: samme frekvens ved al last |
 
 ### Kortslutning af generator
-```
-I"_k = E" / X"_d   (subtransient, størst)
-I'_k = E' / X'_d   (transient)
-I_k  = E / X_d     (stationær)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| I_k^{''} = E^{''} / X_d^{''} | Subtransient, størst |
+| I_k' = E' / X_d' | Transient |
+| I_k = E / X_d | Stationær |
 
 
 ## Emne: Guide til eksamen: Synkronisering og paralleldrift
@@ -2477,34 +2628,47 @@ Frekvensomformeren (local mode) driver reluktansmotoren, som belastes af Terco-m
 ### Formler
 
 ### Ensretter
-```
-U_d  = 1,35 · U_L · cos α          (6-puls, styret)
-U_DC ≈ √2 · U_L ≈ 540–565 V        (ustyret, 400 V net)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| U_d = 1,35 · U_L · cos α | 6-puls, styret |
+| U_DC ≈ √2 · U_L | Ustyret, 540–565 V på et 400 V net |
 
 ### Hastighed
-```
-n_2 = 60 · f / p · (1 − s)
-U / f = konstant op til 50 Hz
-P ∝ n³                              (pumper og blæsere)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| n_2 = 60 · f / p · (1 − s) | Asynkronmotor |
+| n = 60 · f / p | Reluktansmotor (SynRM), intet slip |
+| U / f = konstant | Op til 50 Hz |
+| P ∝ n³ | Pumper og blæsere |
 
 ### Harmoniske
-```
-h = 6k ± 1                          (6-puls: 5, 7, 11, 13 …)
-THD_i = √(Σ I_h²) / I_1 · 100 %     (h ≥ 2)
-I_RMS = I_1 · √(1 + THD_i²)
-U_h   = I_h · h · X_net
-S² = P² + Q² + D²
-PF = P / S = cos φ_1 · I_1 / I_RMS
-```
+
+| Formel | Bemærkning |
+|---|---|
+| h = 6k ± 1 | 6-puls: 5, 7, 11, 13 … |
+| THD_i = √(Σ I_h²) / I_1 · 100 % | h ≥ 2 |
+| THD_u = √(Σ U_h²) / U_1 · 100 % | h ≥ 2 |
+| I_RMS = I_1 · √(1 + THD_i²) | THD_i som decimaltal |
+| U_h = I_h · h · X_net | Størst i svage net |
+
+### Effekt og effektfaktor
+
+| Formel | Bemærkning |
+|---|---|
+| S = √3 · U · I_RMS | 3-faset |
+| P = √3 · U · I_1 · cos φ_1 | Kun grundtonen giver nyttig effekt (sinusformet spænding) |
+| S² = P² + Q² + D² | D er forvrængningseffekten |
+| PF = P / S = cos φ_1 · I_1 / I_RMS | cos φ_1 gælder kun grundtonen |
 
 ### Virkningsgrader (Lab 8)
-```
-η_FO     = P_ud,FO / P_ind,FO
-η_motor  = M · ω / P_ud,FO          ω = 2π · n / 60
-η_samlet = η_FO · η_motor
-```
+
+| Formel | Bemærkning |
+|---|---|
+| η_FO = P_{ud,FO} / P_{ind,FO} | Frekvensomformer |
+| η_motor = M · ω / P_{ud,FO} | ω = 2π · n / 60 |
+| η_samlet = η_FO · η_motor | |
 
 
 ## Emne: Guide til eksamen: Frekvensomformer
@@ -2730,6 +2894,21 @@ Små elektriske udladninger, der kun delvist bryder isolationen igennem. De opst
 </details>
 </div>
 
+### Formler
+
+### Termografering
+
+| Formel | Bemærkning |
+|---|---|
+| P = I² · R | Varmen i en dårlig forbindelse |
+| ΔT_2 = ΔT_1 · (I_2 / I_1)² | Omregning til en anden last. Mål helst over 40 % last |
+
+### Isolationsmåling
+
+| Formel | Bemærkning |
+|---|---|
+| PI = R_10 / R_1 | Polarisationsindeks: isolationsmodstand efter 10 minutter og 1 minut |
+
 
 ## Emne: Guide til eksamen: Tilstandsbaseret vedligehold
 Side: noter/el2/vedligehold-eksamen.html
@@ -2927,23 +3106,27 @@ E_m = 12 · 4.000 · 0,6 · 0,8 / 60 = 23.040 / 60 = 384 lx.
 ### Formler
 
 ### Enheder
-```
-1 cd  = 1 lm/sr
-1 lx  = 1 lm/m²
-η     = Φ / P            (lm/W)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| 1 cd = 1 lm/sr | Lysstyrke I |
+| 1 lx = 1 lm/m² | Belysningsstyrke E |
+| η = Φ / P | Lysudbytte i lm/W |
 
 ### Punktkilde
-```
-E = I / r²                   (vinkelret indfald)
-E = I · cos α / r²           (skråt indfald)
-E_vandret = I · cos³α / h²   (lampe i højden h)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| E = I / r² | Vinkelret indfald |
+| E = I · cos α / r² | Skråt indfald |
+| E_vandret = I · cos³α / h² | Lampe i højden h |
 
 ### Rumbelysning
-```
-E_m = n · Φ · UF · MF / A
-```
+
+| Formel | Bemærkning |
+|---|---|
+| E_m = n · Φ · UF · MF / A | Middelbelysningsstyrke |
+| n = E_m · A / (Φ · UF · MF) | Antal lamper |
 
 
 ## Emne: Guide til eksamen: Lysteknik
@@ -3082,6 +3265,8 @@ Alle formler fra Elektroteknik 2 samlet på ét sted og ordnet efter emne. God t
 | Q = √3 · U_L · I_L · sin φ | |
 | S² = P² + Q² | Uden harmoniske |
 | Z_Δ = 3 · Z_Y | Samme effekt |
+| P = 3 · W | 1 wattmeter, kun symmetrisk last |
+| U_N'N = (U_1·Y_1 + U_2·Y_2 + U_3·Y_3) / (Y_1 + Y_2 + Y_3) | Forskudt stjernepunkt uden nul |
 | P = W1 + W2 | Aron, 3-leder, vilkårlig last |
 | Q = √3 · (W_b − W_a) | Aron, kun symmetrisk last |
 | X_L = 2πfL, X_C = 1 / (2πfC) | Reaktans |
@@ -3094,17 +3279,22 @@ Alle formler fra Elektroteknik 2 samlet på ét sted og ordnet efter emne. God t
 | E = 4,44 · f · N · Φ · k_w | |
 | E = U + jX_s · I | Pr. fase |
 | P = 3 · E · U_f · sin δ / X_s | Lastvinkel δ |
+| S_f = (f_tomgang − f_fuldlast) / f_N · 100 % | Frekvensstatik |
+| S_u = (U_tomgang − U_fuldlast) / U_N · 100 % | Spændingsstatik |
 
 ## Asynkronmotoren
 
 | Formel | Bemærkning |
 |---|---|
 | s = (n_1 − n_2) / n_1 | |
+| n_1 = 60 · f / p | Synkron hastighed |
 | f_2 = s · f_1 | Rotorfrekvens |
 | P_Cu2 = s · P_δ | P_δ = luftgabseffekt |
 | P_mek = (1 − s) · P_δ | |
 | M = 9,55 · P_2 / n | Nm, W, o/min |
 | η = P_2 / P_1 | |
+| R_fase = R_mål / 2 | Y, målt mellem to klemmer |
+| R_fase = 3 / 2 · R_mål | Δ, målt mellem to klemmer |
 | Q_C = P · (tan φ_1 − tan φ_2) | Kompensering |
 | C_Y = Q_C / (3 · ω · U_f²) | C_Δ = C_Y / 3 |
 
@@ -3130,6 +3320,7 @@ Alle formler fra Elektroteknik 2 samlet på ét sted og ordnet efter emne. God t
 |---|---|
 | I_k3 = I_N · 100 / e_k | Stiv forsyning |
 | I_k2 = (√3 / 2) · I_k3 | |
+| S_A / S_B = (S_NA · e_kB) / (S_NB · e_kA) | Paralleldrift af transformere |
 | i_p = κ · √2 · I_k | Stødstrøm, κ ≤ 2 |
 
 ## Jording og installation
@@ -3148,6 +3339,7 @@ Alle formler fra Elektroteknik 2 samlet på ét sted og ordnet efter emne. God t
 | I_RMS = I_1 · √(1 + THD²) | |
 | S² = P² + Q² + D² | Med forvrængning |
 | PF = cos φ_1 · I_1 / I_RMS | |
+| η_samlet = η_FO · η_motor | |
 | U_d = 1,35 · U_L · cos α | 6-puls bro |
 
 ## Lysteknik

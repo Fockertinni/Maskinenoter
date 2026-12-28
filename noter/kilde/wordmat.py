@@ -342,6 +342,7 @@ def _ma(w):
     if re.search(r"-[a-zæøå]{3,}", w): return False            # U/f-styring, du/dt-pulser, 400 V-net
     if "/" in w and all(d.strip("()²³.,") in ENHED | {"sr", "o", "lm", "cd"} for d in w.split("/")): return False   # lm/m², cd/m²
     if w in ENHED and w not in ("var", "min", "m", "s", "T", "K", "J"): return True
+    if re.fullmatch(r"\(?(UF|MF)\)?", w): return True         # belysningsfaktorer i E_m = n · Φ · UF · MF / A
     if w in OPS or w in ("·", "=", "/", "+", "−", "-", "≈", "→"): return True
     if re.search(r"[_√²³^·=≈≤≥/]", w): return True
     if re.fullmatch(r"[%s]" % GRAESK, w): return True

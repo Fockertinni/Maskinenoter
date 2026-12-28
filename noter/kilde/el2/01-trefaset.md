@@ -130,42 +130,74 @@ Ved cos φ = 0,5 (φ = 60°), fordi cos(30° + 60°) = cos 90° = 0. Under 0,5 b
 # Formler
 
 ### Stjerne og trekant
-```
-Y:  U_L = √3 · U_f     I_L = I_f
-Δ:  U_L = U_f          I_L = √3 · I_f
-Z_Δ = 3 · Z_Y          (samme effekt)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| U_L = √3 · U_f | Stjerne, hvor I_L = I_f |
+| I_L = √3 · I_f | Trekant, hvor U_L = U_f |
+| Z_Δ = 3 · Z_Y | Samme effekt |
+| P_Δ = 3 · P_Y | Samme modstande koblet om fra Y til Δ |
 
 ### Effekt
-```
-S = √3 · U_L · I_L
-P = √3 · U_L · I_L · cos φ
-Q = √3 · U_L · I_L · sin φ
-S² = P² + Q²
-```
+
+| Formel | Bemærkning |
+|---|---|
+| S = √3 · U_L · I_L | Altid netværdier |
+| P = √3 · U_L · I_L · cos φ | Både Y og Δ |
+| Q = √3 · U_L · I_L · sin φ | |
+| S² = P² + Q² | Uden harmoniske |
+| I = √(I_w² + I_b²) | Resistiv og reaktiv strøm lægges vektorielt sammen |
 
 ### Reaktans
-```
-X_L = 2πfL          X_C = 1 / (2πfC)
-Q = U² / X          L = X_L / (2πf)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| X_L = 2πfL | Spole |
+| X_C = 1 / (2πfC) | Kondensator |
+| Q = U² / X | U er spændingen over reaktansen |
+| L = X_L / (2πf) | |
 
 ### Usymmetrisk last
-```
-Med nul:   I_N = I_1 + I_2 + I_3                   (komplekst)
-Uden nul:  U_N'N = (U_1·Y_1 + U_2·Y_2 + U_3·Y_3) / (Y_1 + Y_2 + Y_3)   (Millman)
-Y → Δ:     R_12 = (R_1R_2 + R_2R_3 + R_3R_1) / R_3   osv.
-```
+
+| Formel | Bemærkning |
+|---|---|
+| I_f = U_f / Z_f | Hver fase regnes for sig, når nullen er med |
+| I_N = I_1 + I_2 + I_3 | Nulstrøm, regnes komplekst |
+| U_N'N = (U_1·Y_1 + U_2·Y_2 + U_3·Y_3) / (Y_1 + Y_2 + Y_3) | Forskudt stjernepunkt uden nul (Millman), Y = 1 / Z |
+| U_{1N'} = U_1 − U_N'N | Spændingen over lasten i fase 1 uden nul |
+| R_12 = (R_1·R_2 + R_2·R_3 + R_3·R_1) / R_3 | Omregning fra Y til Δ |
 
 ### Wattmetre
-```
-1-wattmeter (symmetrisk):  P = 3 · W
-3-wattmeter:               P = W1 + W2 + W3
-Aron (3-leder):            P = W1 + W2     (med fortegn)
-Symmetrisk last:           W_a = U_L·I_L·cos(30° + φ)
-                           W_b = U_L·I_L·cos(30° − φ)
-                           Q = √3 · (W_b − W_a)
-```
+
+| Formel | Bemærkning |
+|---|---|
+| P = 3 · W | 1 wattmeter, kun symmetrisk last |
+| P = W1 + W2 + W3 | 3 wattmetre, 4-leder, al last |
+| P = W1 + W2 | Aron, 3-leder, al last. Læg sammen med fortegn |
+| W_a = U_L · I_L · cos(30° + φ) | Aron, symmetrisk last. Negativ når cos φ er under 0,5 |
+| W_b = U_L · I_L · cos(30° − φ) | Aron, symmetrisk last |
+| Q = √3 · (W_b − W_a) | Aron, kun symmetrisk last |
+
+## Fra andre emner
+
+### Fasekompensering
+
+| Formel | Bemærkning |
+|---|---|
+| Q_C = P · (tan φ_1 − tan φ_2) | Fra Asynkronmotor |
+
+### Spændingsfald
+
+| Formel | Bemærkning |
+|---|---|
+| ΔU ≈ √3 · I · (R cos φ + X sin φ) | Tilnærmet, netspænding. Fra Jording og Transformer |
+
+### Ulineær last
+
+| Formel | Bemærkning |
+|---|---|
+| S² = P² + Q² + D² | Med harmoniske. Fra Frekvensomformer |
+| PF = cos φ_1 · I_1 / I_RMS | Fra Frekvensomformer |
 
 # Quiz
 

@@ -18,6 +18,8 @@ intro: Alle formler fra Elektroteknik 2 samlet på ét sted og ordnet efter emne
 | Q = √3 · U_L · I_L · sin φ | |
 | S² = P² + Q² | Uden harmoniske |
 | Z_Δ = 3 · Z_Y | Samme effekt |
+| P = 3 · W | 1 wattmeter, kun symmetrisk last |
+| U_N'N = (U_1·Y_1 + U_2·Y_2 + U_3·Y_3) / (Y_1 + Y_2 + Y_3) | Forskudt stjernepunkt uden nul |
 | P = W1 + W2 | Aron, 3-leder, vilkårlig last |
 | Q = √3 · (W_b − W_a) | Aron, kun symmetrisk last |
 | X_L = 2πfL, X_C = 1 / (2πfC) | Reaktans |
@@ -30,17 +32,22 @@ intro: Alle formler fra Elektroteknik 2 samlet på ét sted og ordnet efter emne
 | E = 4,44 · f · N · Φ · k_w | |
 | E = U + jX_s · I | Pr. fase |
 | P = 3 · E · U_f · sin δ / X_s | Lastvinkel δ |
+| S_f = (f_tomgang − f_fuldlast) / f_N · 100 % | Frekvensstatik |
+| S_u = (U_tomgang − U_fuldlast) / U_N · 100 % | Spændingsstatik |
 
 ## Asynkronmotoren
 
 | Formel | Bemærkning |
 |---|---|
 | s = (n_1 − n_2) / n_1 | |
+| n_1 = 60 · f / p | Synkron hastighed |
 | f_2 = s · f_1 | Rotorfrekvens |
 | P_Cu2 = s · P_δ | P_δ = luftgabseffekt |
 | P_mek = (1 − s) · P_δ | |
 | M = 9,55 · P_2 / n | Nm, W, o/min |
 | η = P_2 / P_1 | |
+| R_fase = R_mål / 2 | Y, målt mellem to klemmer |
+| R_fase = 3 / 2 · R_mål | Δ, målt mellem to klemmer |
 | Q_C = P · (tan φ_1 − tan φ_2) | Kompensering |
 | C_Y = Q_C / (3 · ω · U_f²) | C_Δ = C_Y / 3 |
 
@@ -66,6 +73,7 @@ intro: Alle formler fra Elektroteknik 2 samlet på ét sted og ordnet efter emne
 |---|---|
 | I_k3 = I_N · 100 / e_k | Stiv forsyning |
 | I_k2 = (√3 / 2) · I_k3 | |
+| S_A / S_B = (S_NA · e_kB) / (S_NB · e_kA) | Paralleldrift af transformere |
 | i_p = κ · √2 · I_k | Stødstrøm, κ ≤ 2 |
 
 ## Jording og installation
@@ -84,6 +92,7 @@ intro: Alle formler fra Elektroteknik 2 samlet på ét sted og ordnet efter emne
 | I_RMS = I_1 · √(1 + THD²) | |
 | S² = P² + Q² + D² | Med forvrængning |
 | PF = cos φ_1 · I_1 / I_RMS | |
+| η_samlet = η_FO · η_motor | |
 | U_d = 1,35 · U_L · cos α | 6-puls bro |
 
 ## Lysteknik

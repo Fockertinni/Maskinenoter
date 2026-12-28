@@ -41,6 +41,8 @@ def fra_markdown(fil: Path) -> str:
             if med:
                 dele.append("### " + m.group(1))
             continue
+        if linje == "## Fra andre emner":   # gentagelser, som allerede står under deres eget emne
+            med = False
         if med:
             dele.append(linje)
     navn = felter.get("navn", fil.stem)

@@ -387,7 +387,94 @@ Generatorens magnetiseringskreds og statorvikling, DC-generatorerne på momentb�
 </ol>
 </details>
 </div></section>
-  <section class="del" id="d-formler" role="tabpanel"></section>
+  <section class="del" id="d-formler" role="tabpanel"><h3>Grundformler</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="U= R\cdot I" data-tekst="U = R · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>U</mi></mrow><mo>=</mo><mrow><mrow><mi>R</mi><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span></td>
+<td>Ohms lov</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="P= U\cdot I\cdot \,\cos\,\varphi " data-tekst="P = U · I · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><mi>U</mi><mo>·</mo><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span></td>
+<td>1-faset</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="P= \sqrt{3}\cdot U_{L}\cdot I_{L}\cdot \,\cos\,\varphi " data-tekst="P = √3 · U_L · I_L · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span></td>
+<td>3-faset, både Y og Δ</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="{S}^{2}= {P}^{2}+{Q}^{2}" data-tekst="S² = P² + Q²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow></mrow></math></span></td>
+<td>Uden harmoniske</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="I_{1}+I_{2}+I_{3}+I_{N}= 0" data-tekst="I_1 + I_2 + I_3 + I_N = 0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mo>+</mo><msub><mi>I</mi><mn>3</mn></msub><mo>+</mo><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><mn>0</mn></mrow></mrow></math></span></td>
+<td>Kirchhoffs 1. lov: tang om alle ledere viser 0</td>
+</tr>
+</tbody>
+</table>
+<h3>Måleusikkerhed</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="\Delta X= \frac{p}{100}\cdot X_{\mathrm{vist}}+c" data-tekst="ΔX = p / 100 · X_vist + c"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>X</mi></mrow></mrow><mo>=</mo><mrow><mrow><mfrac><mi>p</mi><mn>100</mn></mfrac><mo>·</mo><msub><mi>X</mi><mi mathvariant="normal">vist</mi></msub></mrow><mo>+</mo><mi>c</mi></mrow></mrow></math></span> · opløsning</td>
+<td>Databladets ± (p % af visning + c cifre)</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\Delta _{\mathrm{rel}}= \frac{\Delta X}{X_{\mathrm{vist}}}\cdot 100\%" data-tekst="Δ_rel = ΔX / X_vist · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Δ</mi><mi mathvariant="normal">rel</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><mrow><mi>Δ</mi><mi>X</mi></mrow><msub><mi>X</mi><mi mathvariant="normal">vist</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
+<td>Relativ usikkerhed</td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\Delta _{P}= \Delta _{U}+\Delta _{I}" data-tekst="Δ_P = Δ_U + Δ_I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Δ</mi><mi>P</mi></msub></mrow><mo>=</mo><mrow><msub><mi>Δ</mi><mi>U</mi></msub><mo>+</mo><msub><mi>Δ</mi><mi>I</mi></msub></mrow></mrow></math></span></td>
+<td>Worst case: relative usikkerheder lægges sammen, når <span class="mn-formel" data-latex="P= U\cdot I" data-tekst="P = U · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><mi>U</mi><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span></td>
+</tr>
+</tbody>
+</table>
+<h3>Tilnærmet spændingsfald</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="\Delta U\approx b\cdot I\cdot \left(R\,\cos\,\varphi +X\,\sin\,\varphi \right)" data-tekst="ΔU ≈ b · I · (R cos φ + X sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>≈</mo><mrow><mrow><mi>b</mi><mo>·</mo><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="b= 2" data-tekst="b = 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>b</mi></mrow><mo>=</mo><mrow><mn>2</mn></mrow></mrow></math></span> (1-faset), <span class="mn-formel" data-latex="\sqrt{3}" data-tekst="√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mn>3</mn></msqrt></mrow></mrow></math></span> (3-faset netspænding), 1 (pr. fase)</td>
+</tr>
+</tbody>
+</table>
+<h3>Ulineære laster</h3>
+<table>
+<thead>
+<tr>
+<th>Formel</th>
+<th>Bemærkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mn-formel" data-latex="\mathrm{THD}_{i}= \frac{\sqrt{\sum {I_{h}}^{2}}}{I_{1}}\cdot 100\%" data-tekst="THD_i = √(Σ I_h²) / I_1 · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>THD</mi><mi>i</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><msqrt><mrow><mrow><mrow><mo>∑</mo><msubsup><mi>I</mi><mi>h</mi><mn>2</mn></msubsup></mrow></mrow></mrow></msqrt><msub><mi>I</mi><mn>1</mn></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></td>
+<td><span class="mn-formel" data-latex="h\ge 2" data-tekst="h ≥ 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>h</mi></mrow><mo>≥</mo><mrow><mn>2</mn></mrow></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="mn-formel" data-latex="\mathrm{PF}= \frac{P}{S}= \frac{\,\cos\,\varphi _{1}\cdot I_{1}}{I_{\mathrm{RMS}}}" data-tekst="PF = P / S = cos φ_1 · I_1 / I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>PF</mi></mrow><mo>=</mo><mrow><mfrac><mi>P</mi><mi>S</mi></mfrac></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub></mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mfrac></mrow></mrow></math></span></td>
+<td>Effektfaktor</td>
+</tr>
+</tbody>
+</table></section>
   <section class="del" id="d-quiz" role="tabpanel">
     <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
     <div id="quiz"></div>
