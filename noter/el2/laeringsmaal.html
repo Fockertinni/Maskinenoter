@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="da">
+<head>
+<script src="../../auth/vagt.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Læringsmål med svar · Elektroteknik 2 · Maskinenoter</title>
+<link rel="stylesheet" href="../../hav.css"><script>document.documentElement.dataset.theme="dark"</script>
+<!-- Bygget af noter/kilde/byg.py. Ret i kildefilen i noter/kilde/, ikke her. -->
+<style>
+:root {
+  --bg: #f5f5f7; --surface: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --line: #d9d9de; --hover: #ececf0;
+  --accent: #8a5f00; --soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --ok: #1f8a48; --ok-bg: #e6f4ea; --bad: #c4362c; --bad-bg: #fbe9e7; --key: #fff6d6; --key-line: #e7c44a;
+  --bar: rgba(245,245,247,.82); --focus: #0a66d8;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c0d10; --surface: #17191d; --fg: #f5f5f7; --muted: #a1a1a8; --line: #2c2e34; --hover: #1f2227;
+  --accent: #f2bd3d; --ok: #5cc884; --ok-bg: #15301f; --bad: #ff7b6e; --bad-bg: #3a1a17; --key: #2e2913; --key-line: #8a7424;
+  --bar: rgba(12,13,16,.78); --focus: #5ea2ff; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0c0d10; --surface: #17191d; --fg: #f5f5f7; --muted: #a1a1a8; --line: #2c2e34; --hover: #1f2227;
+  --accent: #f2bd3d; --ok: #5cc884; --ok-bg: #15301f; --bad: #ff7b6e; --bad-bg: #3a1a17; --key: #2e2913; --key-line: #8a7424;
+  --bar: rgba(12,13,16,.78); --focus: #5ea2ff; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.bar { position: sticky; top: 0; z-index: 20; background: var(--bar); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+.bar .in { max-width: 820px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); min-height: 52px; display: flex; align-items: center; gap: 12px; }
+.bar .tilbage { text-decoration: none; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.bar .tilbage:hover { text-decoration: underline; }
+.tabs { margin-left: auto; display: inline-flex; padding: 3px; gap: 2px; border-radius: 11px; background: var(--hover); flex-shrink: 0; }
+.tabs button { font: 600 .9rem/1 var(--sans); color: var(--muted); background: none; border: 0; padding: .5rem .8rem; border-radius: 8px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+main { max-width: 820px; margin: 0 auto; padding: clamp(1.8rem, 5vw, 3.2rem) max(16px, env(safe-area-inset-left, 0px)) 5rem; }
+.kicker { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: .3rem 0 0; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.intro { margin: .8rem 0 0; font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.del { margin-top: 2.2rem; }
+.del > :first-child { margin-top: 0; }
+.del h2 { margin: 2.6rem 0 .6rem; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; }
+.del h3 { margin: 1.8rem 0 .4rem; font-size: 1.12rem; letter-spacing: -.01em; }
+.del p, .del li { max-width: 68ch; }
+.del ul, .del ol { padding-left: 1.3rem; }
+.del li { margin: .25rem 0; }
+.del li::marker { color: var(--muted); }
+.del code { font: .92em var(--mono); background: var(--hover); padding: .08em .35em; border-radius: 5px; }
+.del strong { font-weight: 650; }
+.tbl { overflow-x: auto; margin: 1rem 0; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 650; background: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+pre.formel { font: .92rem/1.6 var(--mono); background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+/* Formler opstillet som i Word/WordMat (MathML fra noter/kilde/wordmat.py). selv-hostet STIX Two Math, så de ser ens ud overalt */
+@font-face { font-family: "MN Math"; src: url("../stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { text-transform: none; letter-spacing: normal; font-weight: 400; font-style: normal; }
+body .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; text-align: center; max-width: 100%; }
+.mn-formel msqrt { margin-inline-end: -.3em; }            /* Chrome giver roden en hale af luft efter stregen */
+pre.formel.wm { font: 1rem/2.3 var(--sans, system-ui, sans-serif); white-space: pre-wrap; }
+pre.formel.wm .mn-formel math { font-size: 1.15em; }
+td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+body:not(.mnr-admin) .mnr-kunadmin { display: none !important; }
+blockquote { margin: 1rem 0; padding: .8rem 1.1rem; background: var(--key); border-left: 3px solid var(--key-line); border-radius: 0 12px 12px 0; }
+blockquote p { margin: .3rem 0; }
+blockquote strong:first-child { display: block; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
+details { margin: .9rem 0; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: .1rem 1.1rem; }
+details > summary { cursor: pointer; font-weight: 600; padding: .75rem 0; color: var(--accent); list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▸ "; }
+details[open] > summary::before { content: "▾ "; }
+details[open] { padding-bottom: .8rem; }
+.genkald { margin-top: 2.6rem; padding: 1.1rem 1.3rem; border: 2px solid var(--accent); border-radius: 16px; background: var(--surface); }
+.genkald h2, .genkald h3 { margin-top: 0 !important; font-size: .82rem !important; letter-spacing: .08em !important; text-transform: uppercase; color: var(--accent); }
+.genkald details { box-shadow: none; border: 1px solid var(--line); }
+
+/* quiz */
+.q { margin: 1rem 0; padding: 1.1rem 1.2rem; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); }
+.q .nr { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.q .tekst { margin: .3rem 0 .8rem; font-weight: 600; }
+.q .valg { display: grid; gap: 8px; }
+.q .valg button { text-align: left; font: inherit; font-size: .98rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding: .65rem .9rem; cursor: pointer; }
+.q .valg button:hover:not(:disabled) { border-color: var(--accent); }
+.q .valg button:disabled { cursor: default; }
+.q .valg button.ok { background: var(--ok-bg); border-color: var(--ok); }
+.q .valg button.bad { background: var(--bad-bg); border-color: var(--bad); }
+.q .tal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.q input { font: 1rem var(--mono); width: 11rem; padding: .6rem .8rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.q .enhed { color: var(--muted); }
+.knap { font: 600 .95rem var(--sans); padding: .6rem 1rem; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+.knap.stille { background: var(--hover); color: var(--fg); }
+.svar { margin-top: .8rem; padding: .7rem .9rem; border-radius: 10px; font-size: .96rem; }
+.svar.ok { background: var(--ok-bg); } .svar.bad { background: var(--bad-bg); } .svar.hint { background: var(--key); }
+.svar b { display: block; margin-bottom: .15rem; }
+.score { margin-top: 1.6rem; padding: 1.2rem 1.3rem; border-radius: 16px; background: var(--soft); border-left: 3px solid var(--accent); }
+.score h2 { margin: 0 0 .3rem !important; font-size: 1.2rem !important; }
+.score ul { margin: .4rem 0; }
+.emnetag { font-size: .76rem; font-weight: 600; color: var(--accent); margin-left: .4rem; text-transform: none; letter-spacing: 0; }
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .bar .in { gap: 8px; }
+  .tabs button { padding: .48rem .6rem; font-size: .85rem; }
+  th, td { padding: .5rem .6rem; }
+  pre.formel { font-size: .8rem; padding: .8rem .9rem; }
+  h1 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+}
+@media print { .bar { display: none; } .del[hidden] { display: block !important; } details { box-shadow: none; border: 1px solid #ccc; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="tilbage" id="tilbage" href="../../index.html#m5-el2">‹ Elektroteknik 2</a>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-del="noter">Noter</button>
+    <button role="tab" data-del="formler">Formler</button>
+    <button role="tab" data-del="quiz">Quiz</button>
+  </div>
+</div></header>
+<main>
+  <p class="kicker">Elektroteknik 2</p>
+  <h1>Læringsmål med svar</h1>
+  <p class="intro">Alle læringsmål til den praktiske prøve i Elektroteknik 2 (2026) besvaret ét for ét med formler eller tekst, plus svar på eksemplerne på eksamensspørgsmål.</p>
+  <section class="del" id="d-noter" role="tabpanel"><blockquote>
+<p><strong>Sådan foregår prøven</strong>
+Du trækker en forsøgsopstilling med 6 spørgsmål (1 min), forbereder dig (5 min), måler og gør svar klar (18 min) og bliver eksamineret (10 min). Øvelsesoplægget udleveres, og UV- og SUV-materialer må bruges. PC, mobiltelefon og andre hjælpemidler må ikke medbringes.</p>
+</blockquote>
+<p><strong>Gå til:</strong> <a href="#lm-generelt">Generelt M5</a> · <a href="#lm-trefaset">1 Symmetrisk og usymmetrisk</a> · <a href="#lm-generator">2 Generatorundersøgelse</a> · <a href="#lm-asynkron">3 Asynkronmotor</a> · <a href="#lm-jord">4 Jordmodstand</a> · <a href="#lm-trafo">5 Transformer</a> · <a href="#lm-ik">6 Ik og koblingsciffer</a> · <a href="#lm-parallel">7 Paralleldrift</a> · <a href="#lm-fo">8 Frekvensomformer</a> · <a href="#lm-spm">Eksamensspørgsmål</a></p>
+<h2 id="lm-generelt" style="scroll-margin-top:4.5rem">Generelt M5</h2>
+<h3>Måle spænding, strøm og modstand og vurdere resultatet</h3>
+<ul>
+<li><strong>Spænding</strong> måles parallelt over komponenten, <strong>strøm</strong> med tang om én leder, og <strong>modstand</strong> kun i spændingsløs tilstand med komponenten koblet fra.</li>
+<li>Regn den forventede værdi ud først med <span class="mn-formel" data-latex="U= R\cdot I" data-tekst="U = R · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>U</mi></mrow><mo>=</mo><mrow><mrow><mi>R</mi><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span>, og sammenlign. Afviger målingen mere end måleusikkerheden, så led efter en fejl i opstilling, måleområde eller kobling.</li>
+</ul>
+<h3>Måle effekt med 1, 2 og 3 wattmetre og bruge lus over strømspolen</h3>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Formel</th>
+<th>Bruges ved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 wattmeter</td>
+<td><span class="mn-formel" data-latex="P= 3\cdot W" data-tekst="P = 3 · W"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><mi>W</mi></mrow></mrow></mrow></math></span></td>
+<td>Symmetrisk last med adgang til nul</td>
+</tr>
+<tr>
+<td>2 wattmetre (Aron)</td>
+<td><span class="mn-formel" data-latex="P= W_{1}+W_{2}" data-tekst="P = W1 + W2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub></mrow></mrow></math></span></td>
+<td>3-ledernet, al last. Læg sammen med fortegn</td>
+</tr>
+<tr>
+<td>3 wattmetre</td>
+<td><span class="mn-formel" data-latex="P= W_{1}+W_{2}+W_{3}" data-tekst="P = W1 + W2 + W3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub><mo>+</mo><msub><mi>W</mi><mn>3</mn></msub></mrow></mrow></math></span></td>
+<td>4-ledernet, al last</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lusen</strong> er en kortslutningsbøjle over wattmeterets strømspole. Den sidder i ved indkobling, så startstrømmen eller inrush-strømmen går uden om spolen. Den fjernes, når strømmen er faldet til driftsværdien.</p>
+<h3>Overveje måleusikkerhed ud fra databladet</h3>
+<p><span class="mn-formel" data-latex="\Delta X= \frac{p}{100}\cdot X_{\mathrm{vist}}+c" data-tekst="ΔX = p / 100 · X_vist + c"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>X</mi></mrow></mrow><mo>=</mo><mrow><mrow><mfrac><mi>p</mi><mn>100</mn></mfrac><mo>·</mo><msub><mi>X</mi><mi mathvariant="normal">vist</mi></msub></mrow><mo>+</mo><mi>c</mi></mrow></mrow></math></span> · opløsning</p>
+<p>p er procent af visningen, og c er antal cifre på sidste plads. Eksempel: 230,0 V med en tolerance på 1 % af visningen plus 3 cifre og opløsning 0,1 V giver <span class="mn-formel" data-latex="\Delta U= 2{,}3+0{,}3= 2{,}6\,\mathrm{V}" data-tekst="ΔU = 2,3 + 0,3 = 2,6 V"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>=</mo><mrow><mn>2,3</mn><mo>+</mo><mn>0,3</mn></mrow><mo>=</mo><mrow><mrow><mn>2,6</mn><mspace width="0.2em"/><mi mathvariant="normal">V</mi></mrow></mrow></mrow></math></span>. Skal to målinger ganges eller divideres, lægges de relative usikkerheder sammen (worst case).</p>
+<h3>Måle gennemgang (virksom beskyttelsesleder)</h3>
+<p>Måles spændingsløst med en gennemgangstester (Elma Contilight, 200 mA) fra prøvestandens tavle til udstyrets stel, metalbordet og hovedtavlen. Modstanden skal være tæt på 0 Ω. Er den høj, er PE afbrudt eller har dårlig forbindelse, og så må der ikke tændes.</p>
+<h3>Læse typeskilte: stjerne eller trekant?</h3>
+<p>Viklingen skal have den spænding, den er bygget til. Den laveste spænding på skiltet er viklingsspændingen.</p>
+<table>
+<thead>
+<tr>
+<th>Typeskilt</th>
+<th>På et 3 × 400 V net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>230 V Δ / 400 V Y</td>
+<td>Stjerne</td>
+</tr>
+<tr>
+<td>400 V Δ / 690 V Y</td>
+<td>Trekant. Kan også startes med stjerne-trekant</td>
+</tr>
+</tbody>
+</table>
+<h3>Læse typeskilte: kan komponenten klare spænding, strøm og effekt?</h3>
+<p>Beregn de største værdier, der kan opstå, og sammenlign med skiltet:</p>
+<ul>
+<li>For en modstand: <span class="mn-formel" data-latex="P= \frac{{U}^{2}}{R}" data-tekst="P = U² / R"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mfrac><msup><mi>U</mi><mn>2</mn></msup><mi>R</mi></mfrac></mrow></mrow></math></span> og <span class="mn-formel" data-latex="I= \frac{U}{R}" data-tekst="I = U / R"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>I</mi></mrow><mo>=</mo><mrow><mfrac><mi>U</mi><mi>R</mi></mfrac></mrow></mrow></math></span>.</li>
+<li>For en maskine eller transformer: <span class="mn-formel" data-latex="I_{N}= \frac{S_{N}}{\sqrt{3}\cdot U_{N}}" data-tekst="I_N = S_N / (√3 · U_N)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>S</mi><mi>N</mi></msub><mrow><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>N</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>.</li>
+</ul>
+<p>Alle tre størrelser skal holdes. En modstand kan sagtens tåle spændingen, men blive overbelastet på effekten.</p>
+<h3>Gennemføre opstilling og kontrollere mod tilslutningsdiagrammet</h3>
+<ol>
+<li>PE først, og kontrollér gennemgang.</li>
+<li>Kobl strømvejene, derefter spændingsmålingerne.</li>
+<li>Gå diagrammet igennem leder for leder.</li>
+<li>Få underviseren til at godkende, før der tændes.</li>
+<li>Alle ændringer sker spændingsløst.</li>
+</ol>
+<h3>Fejlfinde ved manglende spænding og uventede målinger</h3>
+<p>Mål fra forsyningen og ud mod lasten, til spændingen forsvinder: tavle, sikring, afbryder, ledning, klemme. Tjek alle tre faser mod hinanden og mod nul. Ved uventede tal: rigtigt måleområde, tangens retning, om wattmeterets spændings- og strømspole sidder på samme fase, og om lasten er koblet i Y eller Δ som planlagt.</p>
+<h3>Demonstrere Kirchhoffs 1. lov med strømtang</h3>
+<p>Summen af strømmene i et knudepunkt er nul.</p>
+<ul>
+<li>Tang om <span class="mn-formel" data-latex="L_{1}+L_{2}+L_{3}" data-tekst="L1+L2+L3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub><mo>+</mo><msub><mi>L</mi><mn>3</mn></msub></mrow></mrow></math></span> i et 3-ledernet viser 0.</li>
+<li>Tang om to faser viser strømmen i den tredje.</li>
+<li>Tang om <span class="mn-formel" data-latex="L_{1}+L_{2}+L_{3}" data-tekst="L1+L2+L3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub><mo>+</mo><msub><mi>L</mi><mn>3</mn></msub></mrow></mrow></math></span> i et 4-ledernet viser nulstrømmen. Tages N med, viser den 0.</li>
+</ul>
+<h3>Hvorfor har strømtangen en pil på kæberne?</h3>
+<p>Pilen viser den retning, der regnes som positiv, og skal pege mod forbrugeren. Ved ren strømmåling med AC betyder den ikke noget for visningen. Ved effektmåling afgør den strømmens vinkel i forhold til spændingen: vendes tangen, drejes strømmen 180°, og P får forkert fortegn.</p>
+<h3>Betjene THD-meteret (Energy Power Analyzer)</h3>
+<p>Forbind spændingsledningerne til L1, L2, L3 (og N), og sæt tængerne på de samme faser med pilen mod forbrugeren. Vælg nettype (3- eller 4-leder) og tangens omsætning. Kontrollér fasefølge og fortegn på P. Aflæs derefter U, I, P, Q, S, D, cos φ, PF, THDu, THDi og de enkelte harmoniske.</p>
+<h3>Karakterisere ikke-lineære belastninger</h3>
+<p>Strømmen har ikke samme form som spændingen, selv om spændingen er en ren sinus. Strømmen kommer i korte pulser og indeholder harmoniske. Eksempler: frekvensomformere, PC'er, LED-drivere og UPS.</p>
+<h3>Virkeeffekt og power faktor ved ikke-lineære belastninger</h3>
+<p><span class="mn-formel" data-latex="P= \sqrt{3}\cdot U\cdot I_{1}\cdot \,\cos\,\varphi _{1}" data-tekst="P = √3 · U · I_1 · cos φ_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mi>U</mi><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow></mrow></mrow></mrow></math></span></p>
+<p><span class="mn-formel" data-latex="{S}^{2}= {P}^{2}+{Q}^{2}+{D}^{2}" data-tekst="S² = P² + Q² + D²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>=</mo><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup><mo>+</mo><msup><mi>D</mi><mn>2</mn></msup></mrow></mrow></math></span></p>
+<p><span class="mn-formel" data-latex="\mathrm{PF}= \frac{P}{S}= \frac{\,\cos\,\varphi _{1}\cdot I_{1}}{I_{\mathrm{RMS}}}" data-tekst="PF = P / S = cos φ_1 · I_1 / I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>PF</mi></mrow><mo>=</mo><mrow><mfrac><mi>P</mi><mi>S</mi></mfrac></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub></mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mfrac></mrow></mrow></math></span></p>
+<p>Ved sinusformet spænding giver kun grundtonen <span class="mn-formel" data-latex="I_{1}" data-tekst="I_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mrow></math></span> virkeeffekt. De harmoniske øger <span class="mn-formel" data-latex="I_{\mathrm{RMS}}" data-tekst="I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mrow></mrow></math></span> og dermed S, uden at P stiger. Derfor er PF lavere end <span class="mn-formel" data-latex="\,\cos\,\varphi _{1}" data-tekst="cos φ_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow></mrow></mrow></math></span>.</p>
+<h3>Beregne tilnærmet spændingsfald, og hvorfor vi bruger det</h3>
+<p><span class="mn-formel" data-latex="\Delta U\approx b\cdot I\cdot \left(R\,\cos\,\varphi +X\,\sin\,\varphi \right)" data-tekst="ΔU ≈ b · I · (R cos φ + X sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>≈</mo><mrow><mrow><mi>b</mi><mo>·</mo><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></p>
+<p><span class="mn-formel" data-latex="b= 1" data-tekst="b = 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>b</mi></mrow><mo>=</mo><mrow><mn>1</mn></mrow></mrow></math></span> pr. fase, <span class="mn-formel" data-latex="\sqrt{3}" data-tekst="√3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mn>3</mn></msqrt></mrow></mrow></math></span> for 3-faset netspænding og 2 for 1-faset. Vi bruger den, fordi den kun kræver talværdier og cos φ, ikke komplekse tal eller vinklen mellem <span class="mn-formel" data-latex="U_{1}" data-tekst="U_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>1</mn></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="U_{2}" data-tekst="U_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>2</mn></msub></mrow></mrow></math></span>. Fejlen er meget lille, når spændingsfaldet er lille.</p>
+<h2 id="lm-trefaset" style="scroll-margin-top:4.5rem">1 · Symmetrisk og usymmetrisk belastning</h2>
+<h3>Beregne strømme og spændinger</h3>
+<ul>
+<li>Stjerne: <span class="mn-formel" data-latex="U_{L}= \sqrt{3}\cdot U_{f}" data-tekst="U_L = √3 · U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="I_{L}= I_{f}" data-tekst="I_L = I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></math></span></li>
+<li>Trekant: <span class="mn-formel" data-latex="U_{L}= U_{f}" data-tekst="U_L = U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="I_{L}= \sqrt{3}\cdot I_{f}" data-tekst="I_L = √3 · I_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>I</mi><mi>f</mi></msub></mrow></mrow></mrow></math></span></li>
+<li>Fasestrøm: <span class="mn-formel" data-latex="I_{f}= \frac{U_{f}}{Z_{f}}" data-tekst="I_f = U_f / Z_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>f</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi>f</mi></msub><msub><mi>Z</mi><mi>f</mi></msub></mfrac></mrow></mrow></math></span></li>
+<li>Usymmetrisk med nul: <span class="mn-formel" data-latex="I_{N}= I_{1}+I_{2}+I_{3}" data-tekst="I_N = I_1 + I_2 + I_3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mo>+</mo><msub><mi>I</mi><mn>3</mn></msub></mrow></mrow></math></span> (lagt sammen som vektorer)</li>
+</ul>
+<h3>Beregne det forskudte stjernepunkt</h3>
+<p><span class="mn-formel" data-latex="U_{\mathrm{N&#x27;N}}= \frac{U_{1}\cdot Y_{1}+U_{2}\cdot Y_{2}+U_{3}\cdot Y_{3}}{Y_{1}+Y_{2}+Y_{3}}" data-tekst="U_N&#x27;N = (U_1·Y_1 + U_2·Y_2 + U_3·Y_3) / (Y_1 + Y_2 + Y_3)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mrow><mi>N</mi><mo>′</mo><mi>N</mi></mrow></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>·</mo><msub><mi>Y</mi><mn>1</mn></msub></mrow><mo>+</mo><mrow><msub><mi>U</mi><mn>2</mn></msub><mo>·</mo><msub><mi>Y</mi><mn>2</mn></msub></mrow><mo>+</mo><mrow><msub><mi>U</mi><mn>3</mn></msub><mo>·</mo><msub><mi>Y</mi><mn>3</mn></msub></mrow></mrow></mrow><mrow><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>2</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>3</mn></msub></mrow></mrow></mfrac></mrow></mrow></math></span></p>
+<p><span class="mn-formel" data-latex="Y= \frac{1}{Z}" data-tekst="Y = 1 / Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Y</mi></mrow><mo>=</mo><mrow><mfrac><mn>1</mn><mi>Z</mi></mfrac></mrow></mrow></math></span> for hver fase, og <span class="mn-formel" data-latex="U_{1}" data-tekst="U_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>1</mn></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="U_{2}" data-tekst="U_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>2</mn></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="U_{3}" data-tekst="U_3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>3</mn></msub></mrow></mrow></math></span> regnes komplekst med 0°, −120° og 120°. Spændingen over last 1 er derefter <span class="mn-formel" data-latex="U_{1}-U_{\mathrm{N&#x27;N}}" data-tekst="U_1 − U_N&#x27;N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>−</mo><msub><mi>U</mi><mrow><mi>N</mi><mo>′</mo><mi>N</mi></mrow></msub></mrow></mrow></math></span>, og tilsvarende for de to andre.</p>
+<p>Eksempel: 200, 160 og 320 Ω på 3 × 400 V giver en forskydning på ca. 44 V og fasespændingerne 229, 197 og 271 V.</p>
+<h3>Måle det forskudte stjernepunkt i forhold til forsyningens nulpunkt</h3>
+<p>Sæt voltmeteret mellem lastens stjernepunkt N' og forsyningens nul N, mens nullen til lasten er afbrudt. Visningen er <span class="mn-formel" data-latex="U_{\mathrm{N&#x27;N}}" data-tekst="U_N&#x27;N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mrow><mi>N</mi><mo>′</mo><mi>N</mi></mrow></msub></mrow></mrow></math></span>. Ved symmetrisk last er den 0 V. Kontrollér ved også at måle de tre spændinger fra faserne til N'.</p>
+<h3>Vælge mellem 1-, 2- og 3-wattmetermetoden</h3>
+<ul>
+<li><strong>Symmetrisk last med nul til rådighed:</strong> 1 wattmeter.</li>
+<li><strong>3-leder uden nul, også usymmetrisk:</strong> 2 wattmetre (Aron).</li>
+<li><strong>4-leder med usymmetrisk last:</strong> 3 wattmetre. Aron kan ikke bruges, når der går strøm i nullen, fordi <span class="mn-formel" data-latex="I_{1}+I_{2}+I_{3}" data-tekst="I_1 + I_2 + I_3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mo>+</mo><msub><mi>I</mi><mn>3</mn></msub></mrow></mrow></math></span> så ikke er 0.</li>
+</ul>
+<h3>Tilslutte belastning i stjernekobling</h3>
+<p>Forbind de tre ender (U2, V2, W2) i et stjernepunkt, og L1, L2 og L3 til U1, V1 og W1. Hver gren får <span class="mn-formel" data-latex="\frac{U_{L}}{\sqrt{3}}= 230\,\mathrm{V}" data-tekst="U_L / √3 = 230 V"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><msub><mi>U</mi><mi>L</mi></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow><mo>=</mo><mrow><mrow><mn>230</mn><mspace width="0.2em"/><mi mathvariant="normal">V</mi></mrow></mrow></mrow></math></span>. Nullen føres til stjernepunktet ved usymmetrisk last.</p>
+<h3>Tilslutte belastning i trekantkobling</h3>
+<p>Forbind slutningen af én gren med begyndelsen af den næste: U1–W2, V1–U2 og W1–V2, og L1, L2 og L3 til de tre samlinger. Hver gren får 400 V. Tjek først, at grenen tåler det: samme modstand giver 3 gange så stor effekt som i stjerne.</p>
+<h2 id="lm-generator" style="scroll-margin-top:4.5rem">2 · Generatorundersøgelse</h2>
+<h3>Optage magnetiseringskarakteristikken</h3>
+<p><span class="mn-formel" data-latex="U= E= k\cdot \Phi \cdot n" data-tekst="U = E = k · Φ · n"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>U</mi></mrow><mo>=</mo><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mrow><mi>k</mi><mo>·</mo><mi>Φ</mi><mo>·</mo><mi>n</mi></mrow></mrow></mrow></math></span></p>
+<p>Kør generatoren i tomgang ved konstant omdrejningstal (1.500 o/min). Øg magnetiseringsstrømmen <span class="mn-formel" data-latex="I_{m}" data-tekst="I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></math></span> trinvis fra 0, aldrig ned igen undervejs, og notér U. I tomgang er <span class="mn-formel" data-latex="U= E" data-tekst="U = E"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>U</mi></mrow><mo>=</mo><mrow><mi>E</mi></mrow></mrow></math></span>, fordi der ikke går strøm i statoren.</p>
+<ul>
+<li><strong>Arbejdsområdet</strong> ligger omkring knækket, hvor jernet begynder at mættes. Her er spændingen forholdsvis stabil, og jernet er udnyttet godt. Længere oppe kræver lidt mere spænding meget mere <span class="mn-formel" data-latex="I_{m}" data-tekst="I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></math></span>.</li>
+<li><strong>Φ-remanent</strong> er restmagnetismen i rotorens jern. Den giver en lille spænding ved <span class="mn-formel" data-latex="I_{m}= 0" data-tekst="I_m = 0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mn>0</mn></mrow></mrow></math></span>, og en selvmagnetiseret generator skal bruge den for at kunne bygge spænding op.</li>
+</ul>
+<h3>Hvad sker der, hvis strømmen i magnetiseringskredsen vendes?</h3>
+<p>Det nye felt modvirker først remanensen, så spændingen falder til 0. Den strøm, der skal til, svarer til koercitivkraften. Øges strømmen videre, opbygges feltet med modsat polaritet, og spændingen stiger igen, 180° forskudt. Gennemløbes strømmen frem og tilbage, tegner kurven <strong>hysteresesløjfen</strong>, og sløjfens areal svarer til hysteresetabet.</p>
+<h3>Sammenhængen mellem ækvivalentskema, vektordiagram, spændingsfald og ankerreaktion</h3>
+<p><span class="mn-formel" data-latex="E= U+I\cdot \left(R+jX_{s}\right)\approx U+jX_{s}\cdot I" data-tekst="E = U + I · (R + jX_s) ≈ U + jX_s · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mi>U</mi><mo>+</mo><mrow><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mi>R</mi><mo>+</mo><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow><mo>≈</mo><mrow><mi>U</mi><mo>+</mo><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span></p>
+<ul>
+<li><strong>Ækvivalentskemaet</strong> er E i serie med R og <span class="mn-formel" data-latex="X_{s}= X_{σ}+X_{a}" data-tekst="X_s = X_σ + X_a"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>=</mo><mrow><msub><mi>X</mi><mi>σ</mi></msub><mo>+</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></mrow></math></span>.</li>
+<li><strong>Vektordiagrammet</strong> tegner den samme ligning: U, strømmen I drejet φ, og <span class="mn-formel" data-latex="jX_{s}\cdot I" data-tekst="jX_s · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span> vinkelret på I. Summen er E, og vinklen mellem U og E er lastvinklen δ.</li>
+<li><strong>Ankerreaktionen</strong> er statorstrømmens felt, der påvirker hovedfeltet. I skemaet er den regnet med som <span class="mn-formel" data-latex="X_{a}" data-tekst="X_a"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>a</mi></msub></mrow></mrow></math></span>.</li>
+<li><strong>Spændingsfaldet</strong> er forskellen mellem E og U. Det er stort ved induktiv last og kan blive negativt ved kapacitiv last.</li>
+</ul>
+<h3>Forskellen på sprednings- og ankerreaktans, og har de samme retning?</h3>
+<ul>
+<li><strong>Spredningsreaktansen <span class="mn-formel" data-latex="X_{σ}" data-tekst="X_σ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>σ</mi></msub></mrow></mrow></math></span></strong> kommer fra den del af statorfeltet, der kun lukker sig om statorens egen vikling (noter og viklingshoveder).</li>
+<li><strong>Ankerreaktansen <span class="mn-formel" data-latex="X_{a}" data-tekst="X_a"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>a</mi></msub></mrow></mrow></math></span></strong> kommer fra den del af statorfeltet, der går over luftgabet og ændrer hovedfeltet. Den er normalt langt den største.</li>
+</ul>
+<p><strong>Ja, samme retning.</strong> Begge spændingsfald, <span class="mn-formel" data-latex="jX_{σ}\cdot I" data-tekst="jX_σ · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>σ</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="jX_{a}\cdot I" data-tekst="jX_a · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>a</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span>, ligger 90° foran strømmen og kan derfor lægges direkte sammen til <span class="mn-formel" data-latex="jX_{s}\cdot I" data-tekst="jX_s · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span>.</p>
+<h3>Optage belastningskarakteristikken og forklare den</h3>
+<p>Indstil 400 V og 1.500 o/min, og hold <span class="mn-formel" data-latex="I_{m}" data-tekst="I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></math></span> og n konstant. Øg belastningen, og notér U som funktion af I.</p>
+<ul>
+<li><strong>Resistiv last:</strong> spændingen falder svagt.</li>
+<li><strong>Induktiv last:</strong> spændingen falder meget, fordi ankerfeltet modvirker hovedfeltet.</li>
+<li><strong>Kapacitiv last:</strong> spændingen stiger, fordi ankerfeltet understøtter hovedfeltet.</li>
+</ul>
+<h3>Krav før indkobling i ø-drift</h3>
+<p>Generatoren er alene, så der skal ikke synkroniseres. Kravene er:</p>
+<ol>
+<li>Nominel spænding og nominel frekvens.</li>
+<li>Rigtig fasefølge til forbrugerne.</li>
+<li>Skinnen er spændingsløs, så der ikke kobles ind på et net i drift.</li>
+<li>Generatoren og drivmaskinen kan klare lasten, og beskyttelsen er i orden.</li>
+</ol>
+<p>Efter indkobling efterreguleres hastighed og magnetisering, fordi både f og U falder ved belastning.</p>
+<h2 id="lm-asynkron" style="scroll-margin-top:4.5rem">3 · Asynkronmotorens effektforhold og fasekompensering</h2>
+<h3>Anvende belastningsbænk</h3>
+<p>Motoren trækker en DC-generator, som afsætter effekten i modstande. Lasten styres med generatorens magnetiseringsstrøm eller belastningsmodstanden. Kalibrér momentet til 0 Nm i tomgang først. Aflæs M og n, og beregn akseleffekten:</p>
+<p><span class="mn-formel" data-latex="P_{2}= M\cdot \omega = \frac{M\cdot 2\pi \cdot n}{60}" data-tekst="P_2 = M · ω = M · 2π · n / 60"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><mi>M</mi><mo>·</mo><mi>ω</mi></mrow></mrow><mo>=</mo><mrow><mfrac><mrow><mi>M</mi><mo>·</mo><mn>2</mn><mi>π</mi><mo>·</mo><mi>n</mi></mrow><mn>60</mn></mfrac></mrow></mrow></math></span></p>
+<h3>Hvorfor afhænger motorens P₀ af DC-generatorens magnetiseringsstrøm uden belastning?</h3>
+<p>Når DC-generatoren er magnetiseret, roterer dens anker i et magnetfelt. Det giver jerntab (hysterese og hvirvelstrømme) i ankeret, også uden belastningsstrøm. De tab skal motoren levere over akslen. Større magnetiseringsstrøm giver større flux, større jerntab og dermed højere <span class="mn-formel" data-latex="P_{0}" data-tekst="P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span>. Motorens rigtige tomgangstab måles derfor uden magnetisering på generatoren.</p>
+<h3>Måle og beregne viklingsmodstanden ved Y- og D-kobling</h3>
+<p>Mål <span class="mn-formel" data-latex="R_{\mathrm{mål}}" data-tekst="R_mål"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">mål</mi></msub></mrow></mrow></math></span> mellem to klemmer med motoren spændingsløs (ohmmeter, eller DC med <span class="mn-formel" data-latex="R= \frac{U}{I}" data-tekst="R = U / I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>R</mi></mrow><mo>=</mo><mrow><mfrac><mi>U</mi><mi>I</mi></mfrac></mrow></mrow></math></span>).</p>
+<ul>
+<li>Stjerne: to viklinger i serie, så <span class="mn-formel" data-latex="R_{\mathrm{fase}}= \frac{R_{\mathrm{mål}}}{2}" data-tekst="R_fase = R_mål / 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">fase</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>R</mi><mi mathvariant="normal">mål</mi></msub><mn>2</mn></mfrac></mrow></mrow></math></span></li>
+<li>Trekant: én vikling parallelt med to i serie, så <span class="mn-formel" data-latex="R_{\mathrm{fase}}= \frac{3}{2}\cdot R_{\mathrm{mål}}" data-tekst="R_fase = 3 / 2 · R_mål"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">fase</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>·</mo><msub><mi>R</mi><mi mathvariant="normal">mål</mi></msub></mrow></mrow></mrow></math></span></li>
+</ul>
+<p>Med åbent klemdæksel og laskerne fjernet kan hver vikling måles direkte, U1–U2, V1–V2 og W1–W2.</p>
+<h3>Motorens tab efter den forenklede model</h3>
+<p>Alle konstante tab samles på primærsiden, og kobbertabet i tomgang ses bort fra:</p>
+<ul>
+<li><span class="mn-formel" data-latex="P_{0}\approx P_{\mathrm{Fe}}+P_{\mathrm{mek}}" data-tekst="P_0 ≈ P_Fe + P_mek"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><mo>≈</mo><mrow><msub><mi>P</mi><mi mathvariant="normal">Fe</mi></msub><mo>+</mo><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="P_{\mathrm{Cu1}}= 3\cdot {I_{f}}^{2}\cdot R_{\mathrm{fase}}" data-tekst="P_Cu1 = 3 · I_f² · R_fase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu1</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msubsup><mi>I</mi><mi>f</mi><mn>2</mn></msubsup><mo>·</mo><msub><mi>R</mi><mi mathvariant="normal">fase</mi></msub></mrow></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="P_{δ}= P_{1}-P_{\mathrm{Cu1}}-P_{0}" data-tekst="P_δ = P_1 − P_Cu1 − P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>δ</mi></msub></mrow><mo>=</mo><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">Cu1</mi></msub><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="P_{\mathrm{Cu2}}= s\cdot P_{δ}" data-tekst="P_Cu2 = s · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="P_{2}= P_{δ}-P_{\mathrm{Cu2}}" data-tekst="P_2 = P_δ − P_Cu2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><msub><mi>P</mi><mi>δ</mi></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow></mrow></math></span></li>
+</ul>
+<p>De mekaniske tab er altså henført til primærsiden og trukket fra sammen med jerntabet.</p>
+<h3>Motorens tab efter den fulde model</h3>
+<p>Her deles tomgangstabet op, og de mekaniske tab trækkes fra på akslen, hvor de faktisk opstår:</p>
+<ul>
+<li><span class="mn-formel" data-latex="P_{\mathrm{Fe}}= P_{0}-P_{\mathrm{Cu1,tomgang}}-P_{\mathrm{frik}}" data-tekst="P_Fe = P_0 − P_Cu1,tomgang − P_frik"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Fe</mi></msub></mrow><mo>=</mo><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">Cu1,tomgang</mi></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">frik</mi></msub></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="P_{δ}= P_{1}-P_{\mathrm{Cu1}}-P_{\mathrm{Fe}}" data-tekst="P_δ = P_1 − P_Cu1 − P_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>δ</mi></msub></mrow><mo>=</mo><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">Cu1</mi></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="P_{\mathrm{Cu2}}= s\cdot P_{δ}" data-tekst="P_Cu2 = s · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="P_{\mathrm{mek}}= \left(1-s\right)\cdot P_{δ}" data-tekst="P_mek = (1 − s) · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub></mrow><mo>=</mo><mrow><mrow><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="P_{2}= P_{\mathrm{mek}}-P_{\mathrm{frik}}" data-tekst="P_2 = P_mek − P_frik"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">frik</mi></msub></mrow></mrow></math></span></li>
+</ul>
+<p>Sammenlign med <span class="mn-formel" data-latex="P_{\mathrm{tab}}= P_{1}-P_{2}" data-tekst="P_tab = P_1 − P_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">tab</mi></msub></mrow><mo>=</mo><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>2</mn></msub></mrow></mrow></math></span> fra målingen på bænken.</p>
+<h3>Forklare Sankey-diagrammet</h3>
+<p>Et Sankey-diagram er en pil, der bliver smallere for hvert tab. Bredden svarer til effekten:</p>
+<ol>
+<li><strong><span class="mn-formel" data-latex="P_{1}" data-tekst="P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow></mrow></math></span></strong> ind fra nettet.</li>
+<li>I <strong>statoren</strong> tabes <span class="mn-formel" data-latex="P_{\mathrm{Cu1}}" data-tekst="P_Cu1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu1</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="P_{\mathrm{Fe}}" data-tekst="P_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span>.</li>
+<li><strong><span class="mn-formel" data-latex="P_{δ}" data-tekst="P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></math></span></strong> går over luftgabet.</li>
+<li>I <strong>rotoren</strong> tabes <span class="mn-formel" data-latex="P_{\mathrm{Cu2}}= s\cdot P_{δ}" data-tekst="P_Cu2 = s · P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>s</mi><mo>·</mo><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></mrow></math></span>.</li>
+<li><strong><span class="mn-formel" data-latex="P_{\mathrm{mek}}" data-tekst="P_mek"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub></mrow></mrow></math></span></strong> er tilbage, og derfra går <span class="mn-formel" data-latex="P_{\mathrm{frik}}" data-tekst="P_frik"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">frik</mi></msub></mrow></mrow></math></span> til lejer og ventilator.</li>
+<li><strong><span class="mn-formel" data-latex="P_{2}" data-tekst="P_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow></mrow></math></span></strong> er ude på akslen, og <span class="mn-formel" data-latex="\eta = \frac{P_{2}}{P_{1}}" data-tekst="η = P_2 / P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>η</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span>.</li>
+</ol>
+<h3>Beregne fasekompensering og eftervise den</h3>
+<p><span class="mn-formel" data-latex="Q_{C}= P" data-tekst="Q_C = P"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Q</mi><mi>C</mi></msub></mrow><mo>=</mo><mrow><mi>P</mi></mrow></mrow></math></span> · (tan <span class="mn-formel" data-latex="\varphi _{1}-\,\tan\,\varphi _{2}" data-tekst="φ_1 − tan φ_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><mrow><mspace width="0.17em"/><mi>tan</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>2</mn></msub></mrow></mrow></mrow></math></span>)</p>
+<ul>
+<li>Stjerne: <span class="mn-formel" data-latex="C_{Y}= \frac{Q_{C}}{3\cdot \omega \cdot {U_{f}}^{2}}" data-tekst="C_Y = Q_C / (3 · ω · U_f²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>C</mi><mi>Y</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>Q</mi><mi>C</mi></msub><mrow><mrow><mrow><mn>3</mn><mo>·</mo><mi>ω</mi><mo>·</mo><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></li>
+<li>Trekant: <span class="mn-formel" data-latex="C_{Δ}= \frac{Q_{C}}{3\cdot \omega \cdot {U_{L}}^{2}}" data-tekst="C_Δ = Q_C / (3 · ω · U_L²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>C</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>Q</mi><mi>C</mi></msub><mrow><mrow><mrow><mn>3</mn><mo>·</mo><mi>ω</mi><mo>·</mo><msubsup><mi>U</mi><mi>L</mi><mn>2</mn></msubsup></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>, altså <span class="mn-formel" data-latex="C_{Δ}= \frac{C_{Y}}{3}" data-tekst="C_Δ = C_Y / 3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>C</mi><mi>Δ</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>C</mi><mi>Y</mi></msub><mn>3</mn></mfrac></mrow></mrow></math></span></li>
+</ul>
+<p><strong>Efterviser du det ved måling,</strong> sætter du wattmeter og tang før forgreningen til kondensatorerne. P er uændret, strømmen fra nettet falder, og cos φ stiger til den ønskede værdi. Motorens egen strøm er uændret. Kondensatorstrømmen giver kontrollen <span class="mn-formel" data-latex="C= \frac{I_{C}}{\omega \cdot U_{f}}" data-tekst="C = I_C / (ω · U_f)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>C</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>I</mi><mi>C</mi></msub><mrow><mrow><mrow><mi>ω</mi><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span> i stjerne.</p>
+<h2 id="lm-jord" style="scroll-margin-top:4.5rem">4 · Jordmodstandsmåling</h2>
+<h3>Hvad påvirker jordens specifikke modstand?</h3>
+<ul>
+<li><strong>Vand:</strong> fugtig jord leder bedre end tør.</li>
+<li><strong>Salt:</strong> opløste salte giver flere ioner og lavere modstand.</li>
+<li><strong>Temperatur:</strong> kold jord har højere modstand, og frossen jord meget højere.</li>
+<li><strong>Type:</strong> ler og muld leder godt, sand og grus dårligere, og klippe meget dårligt.</li>
+</ul>
+<h3>Måles der med DC eller AC?</h3>
+<p><strong>AC.</strong> Strømmen i jorden føres af ioner. DC giver elektrolyse og polarisering ved elektroderne, som lægger en ekstra spænding oven i målingen. Vagabonderende jævnstrømme i jorden kan også forstyrre. Instrumentet bruger en frekvens, der ikke er 50 Hz, så støj fra elnettet kan filtreres fra.</p>
+<h3>Strømmens spredning, potentialebjerg, skridt- og berøringsspænding</h3>
+<p>Strømmen spredes i skaller ud fra elektroden. Tæt på er arealet lille og modstanden stor, så det meste af spændingsfaldet ligger her. Længere væk er arealet så stort, at spændingen er flad: neutral jord. Kurven kaldes <strong>potentialebjerget</strong>. For en halvkugleformet elektrode er <span class="mn-formel" data-latex="U_{x}= \frac{\rho \cdot I}{2\pi \cdot x}" data-tekst="U_x = ρ · I / (2π · x)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>x</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>ρ</mi><mo>·</mo><mi>I</mi></mrow><mrow><mrow><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mi>x</mi></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>.</p>
+<ul>
+<li><strong>Skridtspænding:</strong> spændingen mellem fødderne, når man står på bjergets skråning.</li>
+<li><strong>Berøringsspænding:</strong> spændingen mellem en berørt, spændingsførende del og det sted, man står.</li>
+</ul>
+<h3>Hvorfor måles der i forhold til neutral jord, og hvor mange målinger skal der til?</h3>
+<p>Elektrodens modstand er hele modstanden fra elektroden og ud til neutral jord. Står spændingsspyddet inde på et potentialebjerg, måler man kun en del af den, eller får strømspyddets bjerg med.</p>
+<p>Der skal <strong>tre målinger</strong> til, med spændingsspyddet ved 55, 60 og 65 % af afstanden a. Er de næsten ens, står spyddet på det flade stykke, altså i neutral jord.</p>
+<h3>Wheatstones målebro og beregning ud fra målinger mellem elektroder</h3>
+<p>Broen har fire modstande i en firkant og et nulinstrument i diagonalen. I balance går der ingen strøm i diagonalen:</p>
+<p><span class="mn-formel" data-latex="R_{x}= \frac{R_{2}\cdot R_{3}}{R_{4}}" data-tekst="R_x = R_2 · R_3 / R_4"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>x</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>·</mo><msub><mi>R</mi><mn>3</mn></msub></mrow><msub><mi>R</mi><mn>4</mn></msub></mfrac></mrow></mrow></math></span></p>
+<p>Har du tre elektroder A, B og C, måler du dem to og to. Hver måling er summen af to overgangsmodstande, så:</p>
+<p><span class="mn-formel" data-latex="R_{A}= \frac{R_{\mathrm{AB}}+R_{\mathrm{AC}}-R_{\mathrm{BC}}}{2}" data-tekst="R_A = (R_AB + R_AC − R_BC) / 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>A</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">AB</mi></msub><mo>+</mo><msub><mi>R</mi><mi mathvariant="normal">AC</mi></msub><mo>−</mo><msub><mi>R</mi><mi mathvariant="normal">BC</mi></msub></mrow></mrow><mn>2</mn></mfrac></mrow></mrow></math></span></p>
+<p>Eksempel: <span class="mn-formel" data-latex="R_{\mathrm{AB}}= 50\,\mathrm{Ω}" data-tekst="R_AB = 50 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">AB</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>50</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R_{\mathrm{AC}}= 60\,\mathrm{Ω}" data-tekst="R_AC = 60 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">AC</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>60</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="R_{\mathrm{BC}}= 70\,\mathrm{Ω}" data-tekst="R_BC = 70 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">BC</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>70</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span> giver <span class="mn-formel" data-latex="R_{A}= 20\,\mathrm{Ω}" data-tekst="R_A = 20 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>A</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>20</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="R_{B}= 30\,\mathrm{Ω}" data-tekst="R_B = 30 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>B</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>30</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="R_{C}= 40\,\mathrm{Ω}" data-tekst="R_C = 40 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>C</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>40</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>. Elektroderne skal stå så langt fra hinanden, at potentialebjergene ikke overlapper.</p>
+<h3>Kompensationsmålebroen (UV9, figur 10.4.6)</h3>
+<p>Der sendes en kendt vekselstrøm gennem jordelektroden og strømspyddet. Spændingen fra elektroden til spændingsspyddet sammenlignes med en justerbar spænding, som instrumentet selv laver ud fra den samme strøm. Når nulinstrumentet viser 0, er de to spændinger ens, og <span class="mn-formel" data-latex="R_{E}" data-tekst="R_E"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow></mrow></math></span> kan aflæses på skalaen.</p>
+<p><strong>Fordelen:</strong> ved balance går der ingen strøm i spændingsspyddet. Dets egen overgangsmodstand <span class="mn-formel" data-latex="R_{P}" data-tekst="R_P"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>P</mi></msub></mrow></mrow></math></span> giver derfor intet spændingsfald og påvirker ikke resultatet.</p>
+<blockquote>
+<p><strong>Tjek figuren</strong>
+Svaret beskriver kompensationsprincippet generelt. Hold det op mod figur 10.4.6 i UV9, så du bruger de samme betegnelser.</p>
+</blockquote>
+<h3>Hvad er kriteriet for, at målingerne kan godkendes?</h3>
+<p><span class="mn-formel" data-latex="\frac{R_{\mathrm{max}}-R_{\mathrm{min}}}{R_{\mathrm{min}}}\cdot 100\%\le 3\%" data-tekst="(R_max − R_min) / R_min · 100 % ≤ 3 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mfrac><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub></mrow></mrow><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow><mo>≤</mo><mrow><mrow><mn>3</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></p>
+<h3>Beregne tolerancen på resultatet ud fra måleudstyrets usikkerhed</h3>
+<p><span class="mn-formel" data-latex="\Delta R= \frac{p}{100}\cdot R_{\mathrm{vist}}+c" data-tekst="ΔR = p / 100 · R_vist + c"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>R</mi></mrow></mrow><mo>=</mo><mrow><mrow><mfrac><mi>p</mi><mn>100</mn></mfrac><mo>·</mo><msub><mi>R</mi><mi mathvariant="normal">vist</mi></msub></mrow><mo>+</mo><mi>c</mi></mrow></mrow></math></span> · opløsning</p>
+<p>Eksempel: 20,0 Ω med en tolerance på 2 % af visningen plus 3 cifre og opløsning 0,1 Ω giver <span class="mn-formel" data-latex="\Delta R= 0{,}4+0{,}3= 0{,}7\,\mathrm{Ω}" data-tekst="ΔR = 0,4 + 0,3 = 0,7 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>R</mi></mrow></mrow><mo>=</mo><mrow><mn>0,4</mn><mo>+</mo><mn>0,3</mn></mrow><mo>=</mo><mrow><mrow><mn>0,7</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>. Resultatet skrives <span class="mn-formel" data-latex="R_{E}= 20{,}0\pm 0{,}7\,\mathrm{Ω}" data-tekst="R_E = 20,0 ± 0,7 Ω"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow><mo>=</mo><mrow><mn>20,0</mn><mo>±</mo><mrow><mn>0,7</mn><mspace width="0.2em"/><mi mathvariant="normal">Ω</mi></mrow></mrow></mrow></math></span>. Tallene er eksempler, så brug dem fra databladet.</p>
+<h3>Hvad gør man, hvis målingerne er meget forskellige?</h3>
+<p>Potentialebjergene overlapper, så afstanden a skal <strong>fordobles</strong>, og de tre målinger tages om. Tjek også, at spyddene står på lige linje og væk fra rør og andre jordinger, og at <span class="mn-formel" data-latex="R_{C}" data-tekst="R_C"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>C</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="R_{P}" data-tekst="R_P"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi>P</mi></msub></mrow></mrow></math></span> ikke er for høje. Er de det, vandes jorden, eller spyddene slås dybere.</p>
+<h3>Hvad gør man, hvis overgangsmodstanden er for stor?</h3>
+<ul>
+<li>Længere eller dybere spyd, gerne ned til fugtig jord.</li>
+<li>Flere spyd i parallel med mindst én spydlængdes afstand.</li>
+<li>Ringjord eller fundamentsjord.</li>
+<li>Et sted med bedre jordforhold.</li>
+</ul>
+<h2 id="lm-trafo" style="scroll-margin-top:4.5rem">5 · Transformerundersøgelse</h2>
+<h3>Udføre tomgangsforsøg, kortslutningsforsøg og spændingsfaldsmålinger</h3>
+<ul>
+<li><strong>Tomgang:</strong> nominel spænding på primærsiden og åben sekundærside. Mål <span class="mn-formel" data-latex="U_{1}" data-tekst="U_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>1</mn></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="I_{0}" data-tekst="I_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="P_{0}" data-tekst="P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="U_{20}" data-tekst="U_20"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>20</mn></msub></mrow></mrow></math></span>.</li>
+<li><strong>Kortslutning:</strong> kontrollér 0 V, kortslut sekundærsiden, og skru langsomt op, til <span class="mn-formel" data-latex="I= I_{N}" data-tekst="I = I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>I</mi></mrow><mo>=</mo><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span>. Mål <span class="mn-formel" data-latex="U_{\mathrm{1k}}" data-tekst="U_1k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi mathvariant="normal">1k</mi></msub></mrow></mrow></math></span>, <span class="mn-formel" data-latex="I_{1}" data-tekst="I_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="P_{k}" data-tekst="P_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>k</mi></msub></mrow></mrow></math></span>.</li>
+<li><strong>Spændingsfald:</strong> belast med symmetrisk R-, L- og C-last. Mål spændingen før og efter, og sammenlign med beregningen.</li>
+</ul>
+<h3>Hvordan afhænger tomgangstabet af spændingen?</h3>
+<p><span class="mn-formel" data-latex="P_{0}= P_{\mathrm{0N}}\cdot {\left(\frac{U}{U_{N}}\right)}^{2}" data-tekst="P_0 = P_0N · (U / U_N)²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">0N</mi></msub><mo>·</mo><msup><mrow><mo fence="true">(</mo><mrow><mrow><mfrac><mi>U</mi><msub><mi>U</mi><mi>N</mi></msub></mfrac></mrow></mrow><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow></mrow></mrow></math></span></p>
+<p>Tabet følger spændingen i anden, så halv spænding giver en fjerdedel af tabet.</p>
+<h3>Hvordan afhænger kobbertabet af belastningsgraden?</h3>
+<p><span class="mn-formel" data-latex="P_{\mathrm{Cu}}= {x}^{2}\cdot P_{k}" data-tekst="P_Cu = x² · P_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu</mi></msub></mrow><mo>=</mo><mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>·</mo><msub><mi>P</mi><mi>k</mi></msub></mrow></mrow></mrow></math></span>, hvor <span class="mn-formel" data-latex="x= \frac{I}{I_{N}}" data-tekst="x = I / I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>x</mi></mrow><mo>=</mo><mrow><mfrac><mi>I</mi><msub><mi>I</mi><mi>N</mi></msub></mfrac></mrow></mrow></math></span></p>
+<p>Halv last giver en fjerdedel af kobbertabet.</p>
+<h3>Hvordan beregnes virkningsgraden?</h3>
+<p><span class="mn-formel" data-latex="\eta = \frac{P_{2}}{P_{2}+P_{0}+{x}^{2}\cdot P_{k}}" data-tekst="η = P_2 / (P_2 + P_0 + x² · P_k)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>η</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>2</mn></msub><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>+</mo><msub><mi>P</mi><mn>0</mn></msub><mo>+</mo><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>·</mo><msub><mi>P</mi><mi>k</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></p>
+<p><span class="mn-formel" data-latex="P_{2}= x\cdot S_{N}\cdot \,\cos\,\varphi " data-tekst="P_2 = x · S_N · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mrow><mi>x</mi><mo>·</mo><msub><mi>S</mi><mi>N</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>. Virkningsgraden er størst, når kobbertab = jerntab, altså ved <span class="mn-formel" data-latex="x= \sqrt{\frac{P_{0}}{P_{k}}}" data-tekst="x = √(P_0 / P_k)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>x</mi></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><mfrac><msub><mi>P</mi><mn>0</mn></msub><msub><mi>P</mi><mi>k</mi></msub></mfrac></mrow></mrow></msqrt></mrow></mrow></math></span>.</p>
+<h3>Hvad viser wattmetrene i Aron-kobling ved tomgang og kortslutning?</h3>
+<p><span class="mn-formel" data-latex="W_{a}= U_{L}\cdot I_{L}" data-tekst="W_a = U_L · I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>W</mi><mi>a</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></mrow></math></span> · cos(30° + φ) og <span class="mn-formel" data-latex="W_{b}= U_{L}\cdot I_{L}" data-tekst="W_b = U_L · I_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>W</mi><mi>b</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub><mo>·</mo><msub><mi>I</mi><mi>L</mi></msub></mrow></mrow></mrow></math></span> · cos(30° − φ)</p>
+<ul>
+<li><strong>Tomgang:</strong> strømmen er næsten ren magnetisering, så <span class="mn-formel" data-latex="\,\cos\,\varphi _{0}" data-tekst="cos φ_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>0</mn></msub></mrow></mrow></mrow></math></span> er lav. Er den under 0,5, viser det ene wattmeter negativt. <span class="mn-formel" data-latex="P_{0}" data-tekst="P_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mrow></math></span> er stadig summen med fortegn.</li>
+<li><strong>Kortslutning:</strong> på en lille transformer er <span class="mn-formel" data-latex="\,\cos\,\varphi _{k}" data-tekst="cos φ_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mi>k</mi></msub></mrow></mrow></mrow></math></span> høj, og begge viser positivt, men forskelligt. På store transformere er X meget større end R, så <span class="mn-formel" data-latex="\,\cos\,\varphi _{k}" data-tekst="cos φ_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mi>k</mi></msub></mrow></mrow></mrow></math></span> er lav, og det ene kan også her vise negativt.</li>
+</ul>
+<h3>Bestemme spændingsfald efter definitionen og den tilnærmede formel</h3>
+<ul>
+<li>Definition: <span class="mn-formel" data-latex="\Delta U= U_{1}-U_{2}" data-tekst="ΔU = U_1 − U_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>=</mo><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>−</mo><msub><mi>U</mi><mn>2</mn></msub></mrow></mrow></math></span> (forskellen i talværdi, henført til samme side)</li>
+<li>Tilnærmet: <span class="mn-formel" data-latex="\Delta U\approx I\cdot \left(R\cdot \,\cos\,\varphi +X\cdot \,\sin\,\varphi \right)" data-tekst="ΔU ≈ I · (R · cos φ + X · sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>≈</mo><mrow><mrow><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>R</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>+</mo><mrow><mi>X</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span> pr. fase</li>
+</ul>
+<p>De to ligger tæt på hinanden ved normale spændingsfald. Den forkerte metode, <span class="mn-formel" data-latex="\Delta U= I\cdot Z" data-tekst="ΔU = I · Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow><mo>=</mo><mrow><mrow><mi>I</mi><mo>·</mo><mi>Z</mi></mrow></mrow></mrow></math></span>, giver for stort et tal, medmindre lastens vinkel er den samme som impedansens.</p>
+<h3>Beregne og henføre impedanser</h3>
+<ul>
+<li><span class="mn-formel" data-latex="Z_{1}= \frac{U_{\mathrm{1k,f}}}{I_{\mathrm{1N}}}" data-tekst="Z_1 = U_1k,f / I_1N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi mathvariant="normal">1k,f</mi></msub><msub><mi>I</mi><mi mathvariant="normal">1N</mi></msub></mfrac></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="R_{1}= Z_{1}\cdot \,\cos\,\varphi _{k}" data-tekst="R_1 = Z_1 · cos φ_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mi>k</mi></msub></mrow></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="X_{1}= Z_{1}\cdot \,\sin\,\varphi _{k}" data-tekst="X_1 = Z_1 · sin φ_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mi>k</mi></msub></mrow></mrow></mrow></mrow></math></span></li>
+<li>Fra sekundær til primær: <span class="mn-formel" data-latex="Z&#x27;= {n}^{2}\cdot Z" data-tekst="Z&#x27; = n² · Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>Z</mi><mo>′</mo></mrow></mrow><mo>=</mo><mrow><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>·</mo><mi>Z</mi></mrow></mrow></mrow></math></span></li>
+</ul>
+<p>Fra primær til sekundær divideres der med <span class="mn-formel" data-latex="{n}^{2}" data-tekst="n²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow></mrow></math></span>.</p>
+<h3>Beregne tværimpedansen</h3>
+<ul>
+<li><span class="mn-formel" data-latex="R_{\mathrm{Fe}}= \frac{{U_{f}}^{2}}{P_{\mathrm{0,fase}}}" data-tekst="R_Fe = U_f² / P_0,fase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">Fe</mi></msub></mrow><mo>=</mo><mrow><mfrac><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup><msub><mi>P</mi><mi mathvariant="normal">0,fase</mi></msub></mfrac></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="X_{h}= \frac{{U_{f}}^{2}}{Q_{\mathrm{0,fase}}}" data-tekst="X_h = U_f² / Q_0,fase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>h</mi></msub></mrow><mo>=</mo><mrow><mfrac><msubsup><mi>U</mi><mi>f</mi><mn>2</mn></msubsup><msub><mi>Q</mi><mi mathvariant="normal">0,fase</mi></msub></mfrac></mrow></mrow></math></span></li>
+</ul>
+<p><span class="mn-formel" data-latex="P_{\mathrm{0,fase}}= \frac{P_{0}}{3}" data-tekst="P_0,fase = P_0 / 3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">0,fase</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>0</mn></msub><mn>3</mn></mfrac></mrow></mrow></math></span>, og <span class="mn-formel" data-latex="Q_{0}" data-tekst="Q_0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Q</mi><mn>0</mn></msub></mrow></mrow></math></span> findes af <span class="mn-formel" data-latex="Q_{0}= \sqrt{{S_{0}}^{2}-{P_{0}}^{2}}" data-tekst="Q_0 = √(S_0² − P_0²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>Q</mi><mn>0</mn></msub></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><msubsup><mi>S</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>P</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mrow></msqrt></mrow></mrow></math></span>.</p>
+<h3>Hvorfor ses der bort fra r₁ og x₁ ved tomgangsforsøget?</h3>
+<p>Tomgangsstrømmen er kun få procent af <span class="mn-formel" data-latex="I_{N}" data-tekst="I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span>. Spændingsfaldet over <span class="mn-formel" data-latex="r_{1}" data-tekst="r_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>r</mi><mn>1</mn></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="x_{1}" data-tekst="x_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></mrow></math></span> er derfor næsten 0, og kobbertabet, som følger <span class="mn-formel" data-latex="{I}^{2}" data-tekst="I²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow></mrow></math></span>, er ubetydeligt. Hele spændingen ligger over tværgrenen.</p>
+<h3>Hvorfor ses der bort fra <span class="mn-formel" data-latex="R_{\mathrm{Fe}}" data-tekst="R_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="X_{h}" data-tekst="X_h"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>h</mi></msub></mrow></mrow></math></span> ved belastning og kortslutning?</h3>
+<p>Tværgrenen har meget større impedans end seriegrenen. Ved belastning er strømmen i den lille i forhold til laststrømmen. Ved kortslutningsforsøget er spændingen kun 3–10 % af <span class="mn-formel" data-latex="U_{N}" data-tekst="U_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>N</mi></msub></mrow></mrow></math></span>, og jerntabet følger <span class="mn-formel" data-latex="{U}^{2}" data-tekst="U²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>U</mi><mn>2</mn></msup></mrow></mrow></math></span>, så det er under 1 % af det normale.</p>
+<h3>Hvilken metode bruges til beregning af parallelkoblede transformere?</h3>
+<p>De regnes som to impedanser i parallel med samme spændingsfald:</p>
+<p><span class="mn-formel" data-latex="I_{A}\cdot Z_{A}= I_{B}\cdot Z_{B}" data-tekst="I_A · Z_A = I_B · Z_B"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>I</mi><mi>A</mi></msub><mo>·</mo><msub><mi>Z</mi><mi>A</mi></msub></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>·</mo><msub><mi>Z</mi><mi>B</mi></msub></mrow></mrow></mrow></math></span></p>
+<p><span class="mn-formel" data-latex="\frac{S_{A}}{S_{B}}= \frac{S_{\mathrm{NA}}\cdot e_{\mathrm{kB}}}{S_{\mathrm{NB}}\cdot e_{\mathrm{kA}}}" data-tekst="S_A / S_B = (S_NA · e_kB) / (S_NB · e_kA)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><msub><mi>S</mi><mi>A</mi></msub><msub><mi>S</mi><mi>B</mi></msub></mfrac></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mrow><msub><mi>S</mi><mi mathvariant="normal">NA</mi></msub><mo>·</mo><msub><mi>e</mi><mi mathvariant="normal">kB</mi></msub></mrow></mrow></mrow><mrow><mrow><mrow><msub><mi>S</mi><mi mathvariant="normal">NB</mi></msub><mo>·</mo><msub><mi>e</mi><mi mathvariant="normal">kA</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></p>
+<p>Transformeren med lavest <span class="mn-formel" data-latex="e_{k}" data-tekst="e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow></mrow></math></span> tager forholdsvis mest last og bliver først fuldt belastet.</p>
+<p>Eksempel: to ens transformere på 100 kVA med <span class="mn-formel" data-latex="e_{k}= 4\%" data-tekst="e_k = 4 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>4</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span> og 5 % deler en last på 180 kVA som 100 og 80 kVA. Metoden forudsætter, at de to impedanser har næsten samme vinkel.</p>
+<h3>Hvilke fordele har D/Y-koblede transformere?</h3>
+<ul>
+<li>Stjernen på sekundærsiden giver nulpunkt og dermed både 230 V og 400 V.</li>
+<li>Trekanten på primærsiden klarer usymmetrisk last uden stor forskydning af stjernepunktet, fordi en 1-faset last kun belaster én primærvikling.</li>
+<li>Strømme af 3. harmoniske kan løbe rundt i trekanten og kommer ikke ud i nettet på primærsiden.</li>
+</ul>
+<h2 id="lm-ik" style="scroll-margin-top:4.5rem">6 · Transformer, Ik og koblingsciffer</h2>
+<h3>Bestemme og måle koblingscifferet</h3>
+<ol>
+<li>Forbind A og a, og sæt lav spænding (100 V) på primærsiden.</li>
+<li>Mål spændingerne mellem primær- og sekundærklemmerne: B–b, B–c, C–b og C–c, samt sekundærspændingen.</li>
+<li>Tegn primærtrekanten i målestok.</li>
+<li>Slå cirkler fra B og C med de målte spændinger som radius. Skæringerne giver b og c.</li>
+<li>Aflæs vinklen mellem primær- og sekundærvektorerne, og del med 30°.</li>
+</ol>
+<p>Eksempel: 150° bagud giver ciffer 5.</p>
+<h3>Vælge korrekt sammenkobling med en transformer med andet koblingsciffer</h3>
+<table>
+<thead>
+<tr>
+<th>Gruppe</th>
+<th>Cifre</th>
+<th>Kan parallelkobles med</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I</td>
+<td>0, 4, 8</td>
+<td>Samme gruppe, ved at flytte faserne cyklisk på sekundærsiden</td>
+</tr>
+<tr>
+<td>II</td>
+<td>2, 6, 10</td>
+<td>Samme gruppe, på samme måde</td>
+</tr>
+<tr>
+<td>III</td>
+<td>1, 5</td>
+<td>Samme gruppe, og gruppe IV ved at bytte to faser på begge sider</td>
+</tr>
+<tr>
+<td>IV</td>
+<td>7, 11</td>
+<td>Samme gruppe, og gruppe III på samme måde</td>
+</tr>
+</tbody>
+</table>
+<p>Gruppe I og II kan ikke kobles med III og IV. Omsætningsforhold og <span class="mn-formel" data-latex="e_{k}" data-tekst="e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>e</mi><mi>k</mi></msub></mrow></mrow></math></span> skal også passe.</p>
+<h3>Vise sammenkobling af to transformere med forskellige koblingscifre</h3>
+<p>Eksempel med Dyn5 og Dyn11:</p>
+<ol>
+<li>Byt to faser på primærsiden af den ene og de tilsvarende to på sekundærsiden.</li>
+<li>Forbind stjernepunkterne, og sæt spænding på begge primærsider.</li>
+<li>Mål mellem de sekundærklemmer, der skal samles. Alle tre skal vise <strong>0 V</strong>.</li>
+<li>Viser de en spænding, er koblingen forkert, og så må der ikke samles.</li>
+<li>Gør anlægget spændingsløst, før du ændrer noget eller laver den endelige forbindelse.</li>
+</ol>
+<h3>Bestemme Ik ved 1-, 2- og 3-faset kortslutning</h3>
+<ul>
+<li>3-faset: <span class="mn-formel" data-latex="I_{\mathrm{k3}}= \frac{I_{N}\cdot 100}{e_{k}}" data-tekst="I_k3 = I_N · 100 / e_k"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msub><mi>I</mi><mi>N</mi></msub><mo>·</mo><mn>100</mn></mrow><msub><mi>e</mi><mi>k</mi></msub></mfrac></mrow></mrow></math></span></li>
+<li>2-faset: <span class="mn-formel" data-latex="I_{\mathrm{k2}}= \left(\frac{\sqrt{3}}{2}\right)\cdot I_{\mathrm{k3}}\approx 0{,}87\cdot I_{\mathrm{k3}}" data-tekst="I_k2 = (√3 / 2) · I_k3 ≈ 0,87 · I_k3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k2</mi></msub></mrow><mo>=</mo><mrow><mrow><mrow><mo fence="true">(</mo><mrow><mrow><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></mrow></mrow><mo fence="true">)</mo></mrow><mo>·</mo><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow></mrow><mo>≈</mo><mrow><mrow><mn>0,87</mn><mo>·</mo><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow></mrow></mrow></math></span></li>
+<li>1-faset på klemmerne af en Dyn: <span class="mn-formel" data-latex="I_{\mathrm{k1}}\approx I_{\mathrm{k3}}" data-tekst="I_k1 ≈ I_k3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k1</mi></msub></mrow><mo>≈</mo><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow></mrow></math></span></li>
+</ul>
+<h3>Forklare kortslutningerne ud fra modellen med 3 enfasede i stjerne</h3>
+<p>Hver fase er en spændingskilde <span class="mn-formel" data-latex="U_{f}" data-tekst="U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></math></span> i serie med Z.</p>
+<ul>
+<li><strong>3-faset:</strong> hver fase driver sin egen kortslutning, <span class="mn-formel" data-latex="I_{\mathrm{k3}}= \frac{U_{f}}{Z}" data-tekst="I_k3 = U_f / Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi>f</mi></msub><mi>Z</mi></mfrac></mrow></mrow></math></span>.</li>
+<li><strong>2-faset:</strong> netspændingen driver strømmen gennem to impedanser, <span class="mn-formel" data-latex="I_{\mathrm{k2}}= \frac{\sqrt{3}\cdot U_{f}}{2\cdot Z}" data-tekst="I_k2 = √3 · U_f / (2 · Z)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k2</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub></mrow><mrow><mrow><mrow><mn>2</mn><mo>·</mo><mi>Z</mi></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>, altså <span class="mn-formel" data-latex="0{,}87\cdot I_{\mathrm{k3}}" data-tekst="0,87 · I_k3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>0,87</mn><mo>·</mo><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow></mrow></mrow></math></span>. Den tredje fase er strømløs.</li>
+<li><strong>1-faset:</strong> kun én fase og nullen er med, <span class="mn-formel" data-latex="I_{\mathrm{k1}}= \frac{U_{f}}{Z}" data-tekst="I_k1 = U_f / Z"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k1</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>U</mi><mi>f</mi></msub><mi>Z</mi></mfrac></mrow></mrow></math></span>, det samme som <span class="mn-formel" data-latex="I_{\mathrm{k3}}" data-tekst="I_k3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub></mrow></mrow></math></span>, når nullens impedans er lille.</li>
+</ul>
+<p>På primærsiden går strømmen kun i de faser, der også er kortsluttet på sekundærsiden.</p>
+<h3>Forklare kortslutningerne ud fra D/Y-koblingen</h3>
+<p>Hver sekundærfase hører til én primærvikling, som ligger mellem to linjer. Strømmen fordeles derfor anderledes på primærsiden, hvor <span class="mn-formel" data-latex="I_{\mathrm{k3}}&#x27;" data-tekst="I_k3&#x27;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub><mo>′</mo></mrow></mrow></mrow></math></span> er den 3-fasede strøm henført til primærsiden:</p>
+<table>
+<thead>
+<tr>
+<th>Fejl på sekundærsiden</th>
+<th>Primære linjestrømme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3-faset</td>
+<td><span class="mn-formel" data-latex="I_{\mathrm{k3}}&#x27;" data-tekst="I_k3&#x27;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub><mo>′</mo></mrow></mrow></mrow></math></span> i alle tre</td>
+</tr>
+<tr>
+<td>2-faset</td>
+<td><span class="mn-formel" data-latex="I_{\mathrm{k3}}&#x27;" data-tekst="I_k3&#x27;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub><mo>′</mo></mrow></mrow></mrow></math></span> i én linje og det halve i de to andre</td>
+</tr>
+<tr>
+<td>1-faset</td>
+<td><span class="mn-formel" data-latex="\frac{I_{\mathrm{k3}}&#x27;}{\sqrt{3}}" data-tekst="I_k3&#x27; / √3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><msub><mi>I</mi><mi mathvariant="normal">k3</mi></msub><mo>′</mo></mrow><msqrt><mn>3</mn></msqrt></mfrac></mrow></mrow></math></span> i to linjer og 0 i den tredje</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lm-parallel" style="scroll-margin-top:4.5rem">7 · Generator, synkronisering og paralleldrift</h2>
+<h3>Krav før indkobling</h3>
+<ol>
+<li>Samme fasefølge.</li>
+<li>Samme spænding (generatoren gerne 5–10 V over nettet).</li>
+<li>Samme frekvens (generatoren lidt hurtigere).</li>
+<li>Samme fasevinkel (synkronoskopet ved kl. 12).</li>
+</ol>
+<h3>Hvorfor bruges voltmeter, frekvensmeter, synkronoskop og fasefølgeviser?</h3>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Kontrollerer</th>
+<th>Fejl giver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltmeter</td>
+<td>Samme spænding</td>
+<td>Reaktiv udligningsstrøm</td>
+</tr>
+<tr>
+<td>Frekvensmeter</td>
+<td>Samme frekvens</td>
+<td>Effektpendling</td>
+</tr>
+<tr>
+<td>Synkronoskop</td>
+<td>Fasevinkel, og om generatoren er for hurtig eller langsom</td>
+<td>Strøm- og momentstød</td>
+</tr>
+<tr>
+<td>Fasefølgeviser</td>
+<td>Samme omdrejningsretning på drejefeltet</td>
+<td>Kortslutningslignende strøm</td>
+</tr>
+</tbody>
+</table>
+<h3>Gennemføre synkronisering</h3>
+<ol>
+<li>Kør generatoren op på ca. 1.500 o/min.</li>
+<li>Magnetisér til 400 V, og læg 5–10 V til.</li>
+<li>Kontrollér fasefølgen.</li>
+<li>Justér hastigheden, til synkronoskopet drejer langsomt med uret.</li>
+<li>Kobl ind lige før kl. 12.</li>
+<li>Giv straks lidt mere drivmoment, så generatoren ikke går i motordrift.</li>
+</ol>
+<h3>Fordele P- og Q-effekt</h3>
+<ul>
+<li><strong>P</strong> styres med drivmaskinen (governor eller moment). Mere moment giver større lastvinkel: <span class="mn-formel" data-latex="P= \frac{3\cdot E\cdot U_{f}\cdot \,\sin\,\delta }{X_{s}}" data-tekst="P = 3 · E · U_f · sin δ / X_s"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>3</mn><mo>·</mo><mi>E</mi><mo>·</mo><msub><mi>U</mi><mi>f</mi></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>δ</mi></mrow></mrow><msub><mi>X</mi><mi>s</mi></msub></mfrac></mrow></mrow></math></span>.</li>
+<li><strong>Q</strong> styres med magnetiseringen. Mere magnetisering giver mere leveret Q.</li>
+</ul>
+<p>Skal lasten flyttes mellem to generatorer i ø-drift, skrues den ene op og den anden tilsvarende ned, så frekvens og spænding holdes.</p>
+<h3>Aflaste og frakoble generatoren fra nettet</h3>
+<ol>
+<li>Sænk drivmomentet, til P er nær 0 (100–150 W i labbet).</li>
+<li>Justér magnetiseringen, til Q er nær 0, så strømmen er mindst mulig.</li>
+<li>Åbn generatorafbryderen.</li>
+<li>Tag magnetiseringen af, og stop drivmaskinen.</li>
+</ol>
+<p>P må ikke blive negativ, for så er generatoren i motordrift, og bakeffektrelæet udløser.</p>
+<h3>Formålet med AVR</h3>
+<p>AVR'en (automatisk spændingsregulator) måler klemspændingen og styrer magnetiseringen, så spændingen holdes konstant, når lasten ændrer sig. I paralleldrift er den med til at fordele Q.</p>
+<h3>Redegøre for spændingsstatik</h3>
+<p><span class="mn-formel" data-latex="S_{u}= \frac{U_{\mathrm{tomgang}}-U_{\mathrm{fuldlast}}}{U_{N}}\cdot 100\%" data-tekst="S_u = (U_tomgang − U_fuldlast) / U_N · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>S</mi><mi>u</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><mrow><mrow><msub><mi>U</mi><mi mathvariant="normal">tomgang</mi></msub><mo>−</mo><msub><mi>U</mi><mi mathvariant="normal">fuldlast</mi></msub></mrow></mrow><msub><mi>U</mi><mi>N</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></p>
+<p>Spændingen falder lidt, når generatoren leverer mere Q. Det gør, at parallelle generatorer deler den reaktive last stabilt i stedet for at arbejde mod hinanden.</p>
+<h3>Redegøre for frekvensstatik</h3>
+<p><span class="mn-formel" data-latex="S_{f}= \frac{f_{\mathrm{tomgang}}-f_{\mathrm{fuldlast}}}{f_{N}}\cdot 100\%" data-tekst="S_f = (f_tomgang − f_fuldlast) / f_N · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>S</mi><mi>f</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><mrow><mrow><msub><mi>f</mi><mi mathvariant="normal">tomgang</mi></msub><mo>−</mo><msub><mi>f</mi><mi mathvariant="normal">fuldlast</mi></msub></mrow></mrow><msub><mi>f</mi><mi>N</mi></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></p>
+<p>Frekvensen falder lidt med stigende P, typisk 3–5 % fra tomgang til fuld last. Generatorer med samme statik deler lasten i forhold til deres mærkeeffekt. Den med lavest statik tager mest af en laststigning.</p>
+<h3>Redegøre for isokron drift</h3>
+<p>Isokron drift er statik 0 %: frekvensen er den samme ved al last. Det passer til en generator alene. To isokrone generatorer i parallel vil "slås" om lasten, medmindre regulatorerne er forbundet med lastdeling. Man kan også køre én isokront og resten med statik. Så tager den isokrone alle lastændringer.</p>
+<h2 id="lm-fo" style="scroll-margin-top:4.5rem">8 · Frekvensomformer med reluktansmotor</h2>
+<h3>Frekvensomformerens opbygning i 3 elementer</h3>
+<ol>
+<li><strong>Ensretter:</strong> laver netspændingen om til pulserende DC, typisk med en 6-puls diodebro.</li>
+<li><strong>Mellemkreds:</strong> kondensatorer og eventuelt en spole udglatter. Spændingen er <span class="mn-formel" data-latex="U_{\mathrm{DC}}\approx \sqrt{2}\cdot U_{L}" data-tekst="U_DC ≈ √2 · U_L"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi mathvariant="normal">DC</mi></msub></mrow><mo>≈</mo><mrow><mrow><msqrt><mn>2</mn></msqrt><mo>·</mo><msub><mi>U</mi><mi>L</mi></msub></mrow></mrow></mrow></math></span>, ca. 565 V på 400 V net.</li>
+<li><strong>Vekselretter:</strong> seks IGBT'er laver med PWM en ny 3-faset spænding med variabel frekvens og størrelse.</li>
+</ol>
+<h3>Det ikke-lineære strømoptag og sammenhængen med lasten</h3>
+<p>Dioderne leder kun, når netspændingen er højere end kondensatorens spænding. Strømmen kommer derfor i korte pulser omkring toppene. Ved stigende last bliver pulserne længere, og grundtonen vokser mere end de harmoniske. <strong>THDi i procent falder</strong> derfor med lasten, mens de harmoniske strømme i ampere stiger.</p>
+<h3>Måle og analysere THDu og THDi med beregning</h3>
+<p><span class="mn-formel" data-latex="\mathrm{THD}_{i}= \frac{\sqrt{\sum {I_{h}}^{2}}}{I_{1}}\cdot 100\%" data-tekst="THD_i = √(Σ I_h²) / I_1 · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>THD</mi><mi>i</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><msqrt><mrow><mrow><mrow><mo>∑</mo><msubsup><mi>I</mi><mi>h</mi><mn>2</mn></msubsup></mrow></mrow></mrow></msqrt><msub><mi>I</mi><mn>1</mn></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></p>
+<p><span class="mn-formel" data-latex="\mathrm{THD}_{u}= \frac{\sqrt{\sum {U_{h}}^{2}}}{U_{1}}\cdot 100\%" data-tekst="THD_u = √(Σ U_h²) / U_1 · 100 %"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>THD</mi><mi>u</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><msqrt><mrow><mrow><mrow><mo>∑</mo><msubsup><mi>U</mi><mi>h</mi><mn>2</mn></msubsup></mrow></mrow></mrow></msqrt><msub><mi>U</mi><mn>1</mn></msub></mfrac><mo>·</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mrow></mrow></math></span></p>
+<p>Mål før omformeren. Notér grundtonen og de ulige harmoniske. En 6-puls ensretter giver <span class="mn-formel" data-latex="h= 6k\pm 1" data-tekst="h = 6k ± 1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>h</mi></mrow><mo>=</mo><mrow><mrow><mn>6</mn><mi>k</mi></mrow><mo>±</mo><mn>1</mn></mrow></mrow></math></span>, altså 5, 7, 11, 13.</p>
+<p>Eksempel: <span class="mn-formel" data-latex="I_{1}= 2{,}0\,\mathrm{A}" data-tekst="I_1 = 2,0 A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>2,0</mn><mspace width="0.2em"/><mi mathvariant="normal">A</mi></mrow></mrow></mrow></math></span>, <span class="mn-formel" data-latex="I_{5}= 1{,}2\,\mathrm{A}" data-tekst="I_5 = 1,2 A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>5</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>1,2</mn><mspace width="0.2em"/><mi mathvariant="normal">A</mi></mrow></mrow></mrow></math></span> og <span class="mn-formel" data-latex="I_{7}= 0{,}9\,\mathrm{A}" data-tekst="I_7 = 0,9 A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>7</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>0,9</mn><mspace width="0.2em"/><mi mathvariant="normal">A</mi></mrow></mrow></mrow></math></span> giver <span class="mn-formel" data-latex="\sqrt{{1{,}2}^{2}+{0{,}9}^{2}}= 1{,}5\,\mathrm{A}" data-tekst="√(1,2² + 0,9²) = 1,5 A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msqrt><mrow><mrow><msup><mn>1,2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0,9</mn><mn>2</mn></msup></mrow></mrow></msqrt></mrow><mo>=</mo><mrow><mrow><mn>1,5</mn><mspace width="0.2em"/><mi mathvariant="normal">A</mi></mrow></mrow></mrow></math></span> og THDi = 75 %. <span class="mn-formel" data-latex="I_{\mathrm{RMS}}= \sqrt{{2{,}0}^{2}+{1{,}5}^{2}}= 2{,}5\,\mathrm{A}" data-tekst="I_RMS = √(2,0² + 1,5²) = 2,5 A"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><msup><mn>2,0</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1,5</mn><mn>2</mn></msup></mrow></mrow></msqrt></mrow><mo>=</mo><mrow><mrow><mn>2,5</mn><mspace width="0.2em"/><mi mathvariant="normal">A</mi></mrow></mrow></mrow></math></span>.</p>
+<p>THDu opstår, når de harmoniske strømme løber gennem nettets impedans, og er størst i et svagt net.</p>
+<h3>Måle og beregne optagen effekt</h3>
+<p>Mål P med THD-meteret før omformeren. Kontrollér med grundtonen:</p>
+<p><span class="mn-formel" data-latex="P= \sqrt{3}\cdot U\cdot I_{1}\cdot \,\cos\,\varphi _{1}" data-tekst="P = √3 · U · I_1 · cos φ_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mi>U</mi><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow></mrow></mrow></mrow></math></span></p>
+<p>Bruges <span class="mn-formel" data-latex="I_{\mathrm{RMS}}" data-tekst="I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mrow></mrow></math></span> i stedet for <span class="mn-formel" data-latex="I_{1}" data-tekst="I_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mrow></math></span>, skal der ganges med PF og ikke <span class="mn-formel" data-latex="\,\cos\,\varphi _{1}" data-tekst="cos φ_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow></mrow></mrow></math></span>.</p>
+<h3>Beregne virkningsgraden</h3>
+<ul>
+<li>Frekvensomformer: <span class="mn-formel" data-latex="\eta _{\mathrm{FO}}= \frac{P_{\mathrm{ud,FO}}}{P_{\mathrm{ind,FO}}}" data-tekst="η_FO = P_{ud,FO} / P_{ind,FO}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">FO</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mi mathvariant="normal">ud,FO</mi></msub><msub><mi>P</mi><mi mathvariant="normal">ind,FO</mi></msub></mfrac></mrow></mrow></math></span></li>
+<li>Motor: <span class="mn-formel" data-latex="\eta _{\mathrm{motor}}= \frac{M\cdot \omega }{P_{\mathrm{ud,FO}}}" data-tekst="η_motor = M · ω / P_{ud,FO}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">motor</mi></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>M</mi><mo>·</mo><mi>ω</mi></mrow><msub><mi>P</mi><mi mathvariant="normal">ud,FO</mi></msub></mfrac></mrow></mrow></math></span>, hvor <span class="mn-formel" data-latex="\omega = \frac{2\pi \cdot n}{60}" data-tekst="ω = 2π · n / 60"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>ω</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mi>n</mi></mrow><mn>60</mn></mfrac></mrow></mrow></math></span></li>
+<li>Samlet: <span class="mn-formel" data-latex="\eta _{\mathrm{samlet}}= \eta _{\mathrm{FO}}\cdot \eta _{\mathrm{motor}}" data-tekst="η_samlet = η_FO · η_motor"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">samlet</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>η</mi><mi mathvariant="normal">FO</mi></msub><mo>·</mo><msub><mi>η</mi><mi mathvariant="normal">motor</mi></msub></mrow></mrow></mrow></math></span></li>
+</ul>
+<h3>Forskellen på cos φ og PF</h3>
+<p><strong>cos φ</strong> gælder kun vinklen mellem grundtonerne af spænding og strøm. <strong><span class="mn-formel" data-latex="\mathrm{PF}= \frac{P}{S}" data-tekst="PF = P / S"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>PF</mi></mrow><mo>=</mo><mrow><mfrac><mi>P</mi><mi>S</mi></mfrac></mrow></mrow></math></span></strong> har alle harmoniske med. De er ens ved rene sinuskurver. En frekvensomformer kan have cos φ tæt på 1 og en PF på fx 0,7:</p>
+<p><span class="mn-formel" data-latex="\mathrm{PF}= \frac{\,\cos\,\varphi _{1}\cdot I_{1}}{I_{\mathrm{RMS}}}" data-tekst="PF = cos φ_1 · I_1 / I_RMS"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>PF</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><msub><mi>φ</mi><mn>1</mn></msub></mrow><mo>·</mo><msub><mi>I</mi><mn>1</mn></msub></mrow><msub><mi>I</mi><mi mathvariant="normal">RMS</mi></msub></mfrac></mrow></mrow></math></span></p>
+<h3>Reluktansmotorens princip</h3>
+<p>Reluktans er magnetisk modstand. Rotoren er formet, så feltet har lettere ved at gå igennem den ene vej end den anden. Den drejer sig derfor, til den magnetiske modstand er mindst, og følger på den måde statorens felt.</p>
+<h3>SynRM-motorens princip og egenskaber</h3>
+<p>Statoren er en almindelig 3-faset vikling med drejefelt. Rotoren er lamineret jern med luftspalter, uden vikling og magneter. <strong>d-aksen</strong> har lav reluktans og <strong>q-aksen</strong> høj. Rotoren følger drejefeltet synkront: <span class="mn-formel" data-latex="n= \frac{60\cdot f}{p}" data-tekst="n = 60 · f / p"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>n</mi></mrow><mo>=</mo><mrow><mfrac><mrow><mn>60</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac></mrow></mrow></math></span>, uden slip. Momentet vokser med lastvinklen og med forskellen mellem <span class="mn-formel" data-latex="L_{d}" data-tekst="L_d"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>L</mi><mi>d</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="L_{q}" data-tekst="L_q"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>L</mi><mi>q</mi></msub></mrow></mrow></math></span>.</p>
+<h3>SynRM-motorens fordele og ulemper</h3>
+<table>
+<thead>
+<tr>
+<th>Fordele</th>
+<th>Ulemper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Næsten ingen rotortab, så høj virkningsgrad</td>
+<td>Lavere effektfaktor, så større strøm fra omformeren</td>
+</tr>
+<tr>
+<td>Køligere rotor og lejer</td>
+<td>Kræver frekvensomformer</td>
+</tr>
+<tr>
+<td>Ingen magneter og en enkel, robust rotor</td>
+<td>Kan normalt ikke starte direkte på nettet</td>
+</tr>
+<tr>
+<td>Præcis hastighed uden slip</td>
+<td>Kan have mere momentrippel og støj</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lm-spm" style="scroll-margin-top:4.5rem">Eksempler på eksamensspørgsmål</h2>
+<p>Spørgsmålene er dem, der står i dokumentet. Er svaret givet i et læringsmål ovenfor, er det kun kort her.</p>
+<h3>Transformer: Hvordan bestemmes koblingscifferet, og hvordan parallelkobles med en anden transformer?</h3>
+<p>Se cirkelslagsmetoden og gruppetabellen under <a href="#lm-ik">Ik og koblingsciffer</a>. Husk at vise 0 V mellem klemmerne, før de samles.</p>
+<h3>Transformer: Hvorfor forbindes sekundær- og primærviklingen før målingen?</h3>
+<p>De to sider er galvanisk adskilt og har ikke noget fælles punkt. Uden en forbindelse er spændingen mellem fx B og b ikke defineret, og voltmeteret viser noget tilfældigt. Når A og a forbindes, får de to trekanter et fælles punkt og kan tegnes i samme diagram.</p>
+<h3>Transformer: Hvad er fordelen ved en D/Y-koblet transformer?</h3>
+<p>Nulpunkt på sekundærsiden, god til usymmetrisk last, og trekanten fanger 3. harmoniske.</p>
+<h3>Transformer: Hvad skyldes inrush?</h3>
+<p>Fluxen er integralet af spændingen. Kobles der ind i spændingens nulgennemgang, kan fluxen nå næsten <span class="mn-formel" data-latex="2\cdot \Phi _{\mathrm{max}}" data-tekst="2 · Φ_max"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>2</mn><mo>·</mo><msub><mi>Φ</mi><mi mathvariant="normal">max</mi></msub></mrow></mrow></mrow></math></span> plus remanensen. Kernen går i mætning, og magnetiseringsstrømmen bliver i de første perioder mange gange mærkestrømmen. Indkobling ved spændingsmaksimum giver mindst inrush.</p>
+<h3>Transformer: Hvad sker der, hvis jernet går i mætning?</h3>
+<p>Fluxen kan næsten ikke stige mere, så <span class="mn-formel" data-latex="X_{h}" data-tekst="X_h"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>h</mi></msub></mrow></mrow></math></span> falder kraftigt. Magnetiseringsstrømmen bliver stor og spids med mange harmoniske, især den 3. Tab, varme og støj stiger, og sekundærspændingen bliver forvrænget.</p>
+<h3>Transformer: Hvilke tab bestemmes ved tomgangsforsøget?</h3>
+<p>Jerntabene: hysteresetab og hvirvelstrømstab. Kobbertabet er ubetydeligt, fordi strømmen er lille.</p>
+<h3>Transformer: Hvilken fejl begås med den tilnærmede spændingsfaldsformel?</h3>
+<p>Formlen tager kun den del af spændingsfaldet med, der ligger i samme retning som <span class="mn-formel" data-latex="U_{2}" data-tekst="U_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>2</mn></msub></mrow></mrow></math></span>. Den vinkelrette del ses der bort fra:</p>
+<p><span class="mn-formel" data-latex="\delta U= I\cdot \left(X\cdot \,\cos\,\varphi -R\cdot \,\sin\,\varphi \right)" data-tekst="δU = I · (X · cos φ − R · sin φ)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>δ</mi><mi>U</mi></mrow></mrow><mo>=</mo><mrow><mrow><mi>I</mi><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mrow><mi>X</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>−</mo><mrow><mi>R</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow></math></span></p>
+<p>Den præcise værdi er <span class="mn-formel" data-latex="U_{1}= \sqrt{{\left(U_{2}+\Delta U\right)}^{2}+{\delta U}^{2}}" data-tekst="U_1 = √((U_2 + ΔU)² + δU²)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><msqrt><mrow><mrow><msup><mrow><mo fence="true">(</mo><mrow><mrow><msub><mi>U</mi><mn>2</mn></msub><mo>+</mo><mrow><mi>Δ</mi><mi>U</mi></mrow></mrow></mrow><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>δ</mi><mi>U</mi></mrow><mn>2</mn></msup></mrow></mrow></msqrt></mrow></mrow></math></span>, så fejlen er ca. <span class="mn-formel" data-latex="\frac{{\delta U}^{2}}{2\cdot U_{1}}" data-tekst="δU² / (2 · U_1)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><msup><mrow><mi>δ</mi><mi>U</mi></mrow><mn>2</mn></msup><mrow><mrow><mrow><mn>2</mn><mo>·</mo><msub><mi>U</mi><mn>1</mn></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span>. Er δU 5 % af spændingen, bliver fejlen kun ca. 0,13 % af spændingen.</p>
+<h3>Transformer: Hvad er forudsætningen for at bruge den tilnærmede metode?</h3>
+<p>At vinklen mellem <span class="mn-formel" data-latex="U_{1}" data-tekst="U_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>1</mn></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="U_{2}" data-tekst="U_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>2</mn></msub></mrow></mrow></math></span> er lille, altså at spændingsfaldet er lille i forhold til spændingen. Så er forskellen i talværdi næsten lig med projektionen på <span class="mn-formel" data-latex="U_{2}" data-tekst="U_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mn>2</mn></msub></mrow></mrow></math></span>.</p>
+<blockquote>
+<p><strong>Tjek bogen</strong>
+Spørgsmålet henviser til Bog 3, side 64 øverst. Svaret er den almindelige begrundelse, så sammenlign med bogens formulering.</p>
+</blockquote>
+<h3>Transformer: Hvad er ksi (ξ) for en strømtransformer?</h3>
+<blockquote>
+<p><strong>Usikkert svar</strong>
+ξ står ikke i noterne til EL2. Den er sandsynligvis bogens tegn for strømtransformerens omsætningsforhold, <span class="mn-formel" data-latex="\frac{I_{1}}{I_{2}}= \frac{N_{2}}{N_{1}}" data-tekst="I_1 / I_2 = N_2 / N_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><msub><mi>I</mi><mn>1</mn></msub><msub><mi>I</mi><mn>2</mn></msub></mfrac></mrow><mo>=</mo><mrow><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span>, så 100/5 A giver 20. Slå tegnet op i Bog 3 under måletransformere, før du bruger svaret.</p>
+</blockquote>
+<h3>Generator: Hvordan indkobles et generatorsæt parallelt med elnettet, og hvilket udstyr skal bruges?</h3>
+<p>Opfyld de fire krav, og kobl ind lige før kl. 12. Udstyret er voltmetre, frekvensmetre, synkronoskop (eller synkroniseringslamper), fasefølgeviser, generatorafbryder, regulering af hastighed og magnetisering samt beskyttelse, blandt andet bakeffektrelæ. Se <a href="#lm-parallel">Paralleldrift</a>.</p>
+<h3>Generator: Hvordan fordeles P og Q, og hvad gør magnetiseringen?</h3>
+<p>P følger drivmomentet, Q følger magnetiseringen. Ændres magnetiseringen i paralleldrift med nettet, er P uændret, mens Q, strømmen og cos φ ændrer sig. Overmagnetiseret leverer generatoren Q. Undermagnetiseret optager den Q.</p>
+<h3>Generator: Vis med strøm- og spændingsdiagram, hvordan P og Q fordeles</h3>
+<p>Tegn <span class="mn-formel" data-latex="U_{f}" data-tekst="U_f"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>U</mi><mi>f</mi></msub></mrow></mrow></math></span> vandret (fast, bestemt af nettet), og <span class="mn-formel" data-latex="E= U+jX_{s}\cdot I" data-tekst="E = U + jX_s · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>E</mi></mrow><mo>=</mo><mrow><mi>U</mi><mo>+</mo><mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span>.</p>
+<ul>
+<li><strong>Mere P:</strong> E drejer længere frem (større δ). Den lodrette del, <span class="mn-formel" data-latex="E\cdot \,\sin\,\delta " data-tekst="E · sin δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>E</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>δ</mi></mrow></mrow></mrow></mrow></math></span>, vokser, og den aktive del af strømmen, <span class="mn-formel" data-latex="I\cdot \,\cos\,\varphi " data-tekst="I · cos φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>, bliver større.</li>
+<li><strong>Mere Q:</strong> E bliver længere, men <span class="mn-formel" data-latex="E\cdot \,\sin\,\delta " data-tekst="E · sin δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>E</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>δ</mi></mrow></mrow></mrow></mrow></math></span> er uændret. Spidsen af E flytter sig vandret, og kun den reaktive del af strømmen, <span class="mn-formel" data-latex="I\cdot \,\sin\,\varphi " data-tekst="I · sin φ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>I</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow></mrow></mrow></math></span>, ændres.</li>
+</ul>
+<h3>Generator: Hvad betyder AVR?</h3>
+<p>Automatic Voltage Regulator, automatisk spændingsregulator. Den holder spændingen konstant ved at styre magnetiseringen.</p>
+<h3>Generator: Beregn frekvensen efter aflastning med statik på 6 %</h3>
+<p>Driften er <span class="mn-formel" data-latex="P= 0{,}75\cdot P_{N}" data-tekst="P = 0,75 · P_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>P</mi></mrow><mo>=</mo><mrow><mrow><mn>0,75</mn><mo>·</mo><msub><mi>P</mi><mi>N</mi></msub></mrow></mrow></mrow></math></span> ved <span class="mn-formel" data-latex="f= f_{N}= 60\,\mathrm{Hz}" data-tekst="f = f_N = 60 Hz"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>f</mi></mrow><mo>=</mo><mrow><msub><mi>f</mi><mi>N</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>60</mn><mspace width="0.2em"/><mi>Hz</mi></mrow></mrow></mrow></math></span>.</p>
+<p><span class="mn-formel" data-latex="f_{\mathrm{ny}}= f+\frac{S_{f}\cdot f_{N}\cdot \left(P_{\mathrm{før}}-P_{\mathrm{efter}}\right)}{100\cdot P_{N}}" data-tekst="f_ny = f + (S_f · f_N · (P_før − P_efter)) / (100 · P_N)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>f</mi><mi mathvariant="normal">ny</mi></msub></mrow><mo>=</mo><mrow><mi>f</mi><mo>+</mo><mfrac><mrow><mrow><mrow><msub><mi>S</mi><mi>f</mi></msub><mo>·</mo><msub><mi>f</mi><mi>N</mi></msub><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">før</mi></msub><mo>−</mo><msub><mi>P</mi><mi mathvariant="normal">efter</mi></msub></mrow></mrow><mo fence="true">)</mo></mrow></mrow></mrow></mrow><mrow><mrow><mrow><mn>100</mn><mo>·</mo><msub><mi>P</mi><mi>N</mi></msub></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></p>
+<ul>
+<li>Fuld aflastning til 0: <span class="mn-formel" data-latex="f= 60+0{,}06\cdot 60\cdot 0{,}75= 62{,}7\,\mathrm{Hz}" data-tekst="f = 60 + 0,06 · 60 · 0,75 = 62,7 Hz"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>f</mi></mrow><mo>=</mo><mrow><mn>60</mn><mo>+</mo><mrow><mn>0,06</mn><mo>·</mo><mn>60</mn><mo>·</mo><mn>0,75</mn></mrow></mrow><mo>=</mo><mrow><mrow><mn>62,7</mn><mspace width="0.2em"/><mi>Hz</mi></mrow></mrow></mrow></math></span></li>
+<li>Aflastning til <span class="mn-formel" data-latex="0{,}25\cdot P_{N}" data-tekst="0,25 · P_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>0,25</mn><mo>·</mo><msub><mi>P</mi><mi>N</mi></msub></mrow></mrow></mrow></math></span>: <span class="mn-formel" data-latex="f= 60+0{,}06\cdot 60\cdot 0{,}50= 61{,}8\,\mathrm{Hz}" data-tekst="f = 60 + 0,06 · 60 · 0,50 = 61,8 Hz"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>f</mi></mrow><mo>=</mo><mrow><mn>60</mn><mo>+</mo><mrow><mn>0,06</mn><mo>·</mo><mn>60</mn><mo>·</mo><mn>0,50</mn></mrow></mrow><mo>=</mo><mrow><mrow><mn>61,8</mn><mspace width="0.2em"/><mi>Hz</mi></mrow></mrow></mrow></math></span></li>
+</ul>
+<blockquote>
+<p><strong>Trykfejl i opgaven</strong>
+I dokumentet står der, at generatoren aflastes fra <span class="mn-formel" data-latex="0{,}75\cdot P_{N}" data-tekst="0,75 · P_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>0,75</mn><mo>·</mo><msub><mi>P</mi><mi>N</mi></msub></mrow></mrow></mrow></math></span> til <span class="mn-formel" data-latex="0{,}75\cdot P_{N}" data-tekst="0,75 · P_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>0,75</mn><mo>·</mo><msub><mi>P</mi><mi>N</mi></msub></mrow></mrow></mrow></math></span>. Det er ingen ændring, så et af tallene må være forkert. Brug metoden med det tal, du får til prøven.</p>
+</blockquote>
+<h3>Generator: Hvordan frakobles generatorsættet fra elnettet?</h3>
+<p>Aflast P til nær 0 og Q til nær 0, åbn generatorafbryderen, tag magnetiseringen af, og stop drivmaskinen.</p>
+<h3>Generator: Hvilke tab optræder i en generator?</h3>
+<ul>
+<li>Kobbertab i statoren: <span class="mn-formel" data-latex="P_{\mathrm{Cu}}= 3\cdot {I}^{2}\cdot R" data-tekst="P_Cu = 3 · I² · R"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu</mi></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><msup><mi>I</mi><mn>2</mn></msup><mo>·</mo><mi>R</mi></mrow></mrow></mrow></math></span></li>
+<li>Kobbertab i magnetiseringsviklingen: <span class="mn-formel" data-latex="P_{m}= U_{m}\cdot I_{m}" data-tekst="P_m = U_m · I_m"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>m</mi></msub></mrow><mo>=</mo><mrow><mrow><msub><mi>U</mi><mi>m</mi></msub><mo>·</mo><msub><mi>I</mi><mi>m</mi></msub></mrow></mrow></mrow></math></span></li>
+<li>Jerntab: hysterese og hvirvelstrømme</li>
+<li>Mekaniske tab: lejer og ventilation</li>
+<li>Tillægstab: spredningsfelter og harmoniske</li>
+</ul>
+<h3>Generator: Hvad menes med spændingsstatik?</h3>
+<p>At spændingen falder lidt med stigende reaktiv last, så generatorerne kan dele Q stabilt. Se <a href="#lm-parallel">Paralleldrift</a>.</p>
+<h3>Generator: Vis og forklar ækvivalentdiagrammet</h3>
+<p>Pr. fase: E i serie med R og <span class="mn-formel" data-latex="X_{s}" data-tekst="X_s"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow></mrow></math></span> ud til klemmerne med spændingen U. <span class="mn-formel" data-latex="X_{s}= X_{σ}+X_{a}" data-tekst="X_s = X_σ + X_a"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow><mo>=</mo><mrow><msub><mi>X</mi><mi>σ</mi></msub><mo>+</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></mrow></math></span>, og R er normalt så lille, at den kan udelades.</p>
+<h3>Asynkronmotor: Mål de nødvendige data, og beregn virkningsgrad og cos φ</h3>
+<ol>
+<li>Mål U, I, <span class="mn-formel" data-latex="P_{1}" data-tekst="P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow></mrow></math></span> (wattmeter), M og n.</li>
+<li><span class="mn-formel" data-latex="P_{1}= 3\cdot W" data-tekst="P_1 = 3 · W"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mrow><mn>3</mn><mo>·</mo><mi>W</mi></mrow></mrow></mrow></math></span> med 1 wattmeter, eller <span class="mn-formel" data-latex="P_{1}= W_{1}+W_{2}" data-tekst="P_1 = W1 + W2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub></mrow></mrow></math></span> med to.</li>
+<li><span class="mn-formel" data-latex="P_{2}= \frac{M\cdot 2\pi \cdot n}{60}" data-tekst="P_2 = M · 2π · n / 60"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow><mfrac><mrow><mi>M</mi><mo>·</mo><mn>2</mn><mi>π</mi><mo>·</mo><mi>n</mi></mrow><mn>60</mn></mfrac></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="\eta = \frac{P_{2}}{P_{1}}" data-tekst="η = P_2 / P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>η</mi></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mfrac></mrow></mrow></math></span></li>
+<li><span class="mn-formel" data-latex="\,\cos\,\varphi = \frac{P_{1}}{\sqrt{3}\cdot U\cdot I}" data-tekst="cos φ = P_1 / (√3 · U · I)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mfrac><msub><mi>P</mi><mn>1</mn></msub><mrow><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mi>U</mi><mo>·</mo><mi>I</mi></mrow></mrow></mrow></mfrac></mrow></mrow></math></span></li>
+</ol>
+<p>Med to wattmetre kan vinklen også findes af <span class="mn-formel" data-latex="\,\tan\,\varphi = \frac{\sqrt{3}\cdot \left(W_{b}-W_{a}\right)}{W_{a}+W_{b}}" data-tekst="tan φ = √3 · (W_b − W_a) / (W_a + W_b)"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mspace width="0.17em"/><mi>tan</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></mrow><mo>=</mo><mrow><mfrac><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><msub><mi>W</mi><mi>b</mi></msub><mo>−</mo><msub><mi>W</mi><mi>a</mi></msub></mrow></mrow><mo fence="true">)</mo></mrow></mrow><mrow><mrow><msub><mi>W</mi><mi>a</mi></msub><mo>+</mo><msub><mi>W</mi><mi>b</mi></msub></mrow></mrow></mfrac></mrow></mrow></math></span>.</p>
+<h3>Asynkronmotor: Mål med tang om én, to og tre faseledere, og forklar visningen</h3>
+<ul>
+<li>Én leder: linjestrømmen I.</li>
+<li>To ledere: også I, fordi summen af to strømme med 120° imellem er lige så stor som den tredje.</li>
+<li>Tre ledere: 0, fordi summen af strømmene i et 3-ledernet er nul.</li>
+</ul>
+<h3>Asynkronmotor: Hvorfor giver 1-wattmeteret negativt udslag?</h3>
+<p>Et wattmeter viser <span class="mn-formel" data-latex="U\cdot I" data-tekst="U · I"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi>U</mi><mo>·</mo><mi>I</mi></mrow></mrow></mrow></math></span> · cos(vinklen mellem dem). Visningen bliver negativ, når vinklen er over 90°. Med spænding og strøm fra samme fase kan det kun ske, hvis strømspolen (tangen) eller spændingsspolen er vendt, eller hvis motoren arbejder som generator. Er spændingsspolen sat på en forkert fase, er vinklen også forkert. Vend den spole, der sidder forkert, i spændingsløs tilstand.</p>
+<h3>Asynkronmotor: Hvilken forudsætning ligger bag, at <span class="mn-formel" data-latex="I_{\mathrm{WL}}" data-tekst="I_WL"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">WL</mi></msub></mrow></mrow></math></span> er konstant i motormodellen?</h3>
+<p>At motoren kører med <strong>konstant spænding og frekvens</strong>. Så er fluxen konstant, og dermed er den wattløse strøm til magnetiseringen, <span class="mn-formel" data-latex="I_{\mathrm{WL}}" data-tekst="I_WL"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi mathvariant="normal">WL</mi></msub></mrow></mrow></math></span>, den samme fra tomgang til fuld last. Man ser samtidig bort fra den ekstra reaktive strøm, som spredningsreaktanserne giver, når lasten stiger.</p>
+<h3>Asynkronmotor: Hvad er konsekvensen af en tung start?</h3>
+<p>Startstrømmen er 4–8 · <span class="mn-formel" data-latex="I_{N}" data-tekst="I_N"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>I</mi><mi>N</mi></msub></mrow></mrow></math></span>, indtil motoren nærmer sig fuld hastighed. En let start varer kort tid, men en tung start kan vare mange sekunder. Varmen følger <span class="mn-formel" data-latex="{I}^{2}\cdot t" data-tekst="I² · t"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>·</mo><mi>t</mi></mrow></mrow></mrow></math></span>, så viklinger og rotor bliver varme, motorværnet kan udløse, og spændingen på nettet falder. Falder spændingen, falder momentet med <span class="mn-formel" data-latex="{U}^{2}" data-tekst="U²"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msup><mi>U</mi><mn>2</mn></msup></mrow></mrow></math></span>, og starten bliver endnu længere. Løsninger: motorværn til tung start, frekvensomformer eller slæberingsmotor.</p>
+<p><strong>Skitsen:</strong> strømmen på y-aksen og tiden på x-aksen. Kurven ligger næsten vandret på startstrømmen og falder først til driftsstrømmen, når motoren er forbi kipmomentet.</p>
+<h3>Asynkronmotor: Vis og forklar Sankey-diagrammet</h3>
+<p><span class="mn-formel" data-latex="P_{1}" data-tekst="P_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow></mrow></math></span>, minus <span class="mn-formel" data-latex="P_{\mathrm{Cu1}}" data-tekst="P_Cu1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu1</mi></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="P_{\mathrm{Fe}}" data-tekst="P_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span>, giver <span class="mn-formel" data-latex="P_{δ}" data-tekst="P_δ"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi>δ</mi></msub></mrow></mrow></math></span>. Minus <span class="mn-formel" data-latex="P_{\mathrm{Cu2}}" data-tekst="P_Cu2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">Cu2</mi></msub></mrow></mrow></math></span> giver <span class="mn-formel" data-latex="P_{\mathrm{mek}}" data-tekst="P_mek"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">mek</mi></msub></mrow></mrow></math></span>. Minus <span class="mn-formel" data-latex="P_{\mathrm{frik}}" data-tekst="P_frik"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">frik</mi></msub></mrow></mrow></math></span> giver <span class="mn-formel" data-latex="P_{2}" data-tekst="P_2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow></mrow></math></span>. Se <a href="#lm-asynkron">Asynkronmotor</a>.</p>
+<h3>Asynkronmotor: Hvad fastlægges med wattmeter W3?</h3>
+<p>Med W1 og W2 i Aron-kobling måles hele effekten P. Et tredje wattmeter med strøm- og spændingsspole på samme fase og nul måler effekten i den ene fase. Ved symmetrisk last skal <span class="mn-formel" data-latex="3\cdot W_{3}" data-tekst="3 · W3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mn>3</mn><mo>·</mo><msub><mi>W</mi><mn>3</mn></msub></mrow></mrow></mrow></math></span> være lig med <span class="mn-formel" data-latex="W_{1}+W_{2}" data-tekst="W1 + W2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub></mrow></mrow></math></span>, så W3 kontrollerer målingen og symmetrien.</p>
+<blockquote>
+<p><strong>Se på opstillingen</strong>
+Sidder W3's strømspole i én fase og spændingsspolen mellem de to andre faser, viser det i stedet den reaktive effekt: <span class="mn-formel" data-latex="Q= \sqrt{3}\cdot W_{3}" data-tekst="Q = √3 · W3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>Q</mi></mrow><mo>=</mo><mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><msub><mi>W</mi><mn>3</mn></msub></mrow></mrow></mrow></math></span>. Aflæs koblingen, før du svarer.</p>
+</blockquote>
+<h3>Asynkronmotor: Bestem viklingsmodstanden med åbent klemdæksel</h3>
+<p>Gør motoren spændingsløs, fjern laskerne, og mål U1–U2, V1–V2 og W1–W2 direkte. De tre værdier skal være næsten ens. Sidder laskerne i, bruges <span class="mn-formel" data-latex="R_{\mathrm{fase}}= \frac{R_{\mathrm{mål}}}{2}" data-tekst="R_fase = R_mål / 2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">fase</mi></msub></mrow><mo>=</mo><mrow><mfrac><msub><mi>R</mi><mi mathvariant="normal">mål</mi></msub><mn>2</mn></mfrac></mrow></mrow></math></span> i stjerne og <span class="mn-formel" data-latex="R_{\mathrm{fase}}= \frac{3}{2}\cdot R_{\mathrm{mål}}" data-tekst="R_fase = 3 / 2 · R_mål"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">fase</mi></msub></mrow><mo>=</mo><mrow><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>·</mo><msub><mi>R</mi><mi mathvariant="normal">mål</mi></msub></mrow></mrow></mrow></math></span> i trekant.</p>
+<h3>Asynkronmotor: Fordele og ulemper ved Y/D-start</h3>
+<table>
+<thead>
+<tr>
+<th>Fordele</th>
+<th>Ulemper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Startstrømmen fra nettet er kun 1/3</td>
+<td>Startmomentet er også kun 1/3</td>
+</tr>
+<tr>
+<td>Billig og enkel</td>
+<td>Strøm- og momentstød ved omkobling</td>
+</tr>
+<tr>
+<td>Mindre spændingsfald på nettet</td>
+<td>Kræver 6 klemmer og en motor, der er Δ-koblet ved netspændingen</td>
+</tr>
+</tbody>
+</table>
+<h3>Asynkronmotor: Vis tilslutning af et kondensatorbatteri i Y-kobling</h3>
+<p>Forbind den ene side af de tre kondensatorer i et stjernepunkt og den anden side til L1, L2 og L3, parallelt med motoren. Hver kondensator får 230 V. Stjernepunktet behøver ikke nul, fordi batteriet er symmetrisk. Husk afladning, før klemmerne berøres.</p>
+<h3>Asynkronmotor: Skitsér og forklar ækvivalentdiagrammet</h3>
+<p>Pr. fase: <span class="mn-formel" data-latex="R_{1}" data-tekst="R_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mrow></math></span> og <span class="mn-formel" data-latex="X_{1}" data-tekst="X_1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow></mrow></math></span> i serie (statoren), derefter tværgrenen <span class="mn-formel" data-latex="R_{\mathrm{Fe}}" data-tekst="R_Fe"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>R</mi><mi mathvariant="normal">Fe</mi></msub></mrow></mrow></math></span> parallelt med <span class="mn-formel" data-latex="X_{h}" data-tekst="X_h"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><msub><mi>X</mi><mi>h</mi></msub></mrow></mrow></math></span> (jerntab og magnetisering), og til sidst rotoren henført til statorsiden, <span class="mn-formel" data-latex="X_{2}&#x27;" data-tekst="X_2&#x27;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><msub><mi>X</mi><mn>2</mn></msub><mo>′</mo></mrow></mrow></mrow></math></span> i serie med <span class="mn-formel" data-latex="\frac{R_{2}&#x27;}{s}" data-tekst="R_2&#x27; / s"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow><mi>s</mi></mfrac></mrow></mrow></math></span>.</p>
+<p><span class="mn-formel" data-latex="\frac{R_{2}&#x27;}{s}= R_{2}&#x27;+\frac{R_{2}&#x27;\cdot \left(1-s\right)}{s}" data-tekst="R_2&#x27; / s = R_2&#x27; + R_2&#x27; · (1 − s) / s"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow><mi>s</mi></mfrac></mrow><mo>=</mo><mrow><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow><mo>+</mo><mfrac><mrow><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>′</mo></mrow><mo>·</mo><mrow><mo fence="true">(</mo><mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></mrow><mo fence="true">)</mo></mrow></mrow><mi>s</mi></mfrac></mrow></mrow></math></span></p>
+<p>Det første led er rotorens kobbertab, det andet er den mekaniske effekt.</p></section>
+  <section class="del" id="d-formler" role="tabpanel"></section>
+  <section class="del" id="d-quiz" role="tabpanel">
+    <p>Svar på spørgsmålene, før du kigger i noterne. Ved talopgaver har du to forsøg, og komma og punktum virker begge.</p>
+    <div id="quiz"></div>
+    <div id="score"></div>
+  </section>
+</main>
+<script>
+const QUIZ = [];
+const NOGLE = "mn-el2-laeringsmaal", SAMLET = "" === "1";
+const q = new URLSearchParams(location.search);
+
+// tilbage-link til den side man kom fra
+const fra = q.get("fra");
+if (fra && /^[a-z0-9-]+$/.test(fra)) {
+  const a = document.getElementById("tilbage");
+  a.href = "../../index.html#" + fra;
+  a.textContent = "‹ " + (q.get("navn") || "Tilbage");
+}
+
+// faner
+const tabs = [...document.querySelectorAll("#tabs button")];
+function vis(del) {
+  if (!document.getElementById("d-" + del)) del = "noter";
+  tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.del === del));
+  document.querySelectorAll(".del").forEach(s => s.hidden = s.id !== "d-" + del);
+}
+tabs.forEach(b => b.addEventListener("click", () => {
+  vis(b.dataset.del);
+  const u = new URL(location.href); u.searchParams.set("vis", b.dataset.del); history.replaceState(null, "", u);
+  window.scrollTo(0, 0);
+}));
+// tomme dele skjules i fanerne
+["noter", "formler"].forEach(d => { if (!document.getElementById("d-" + d).textContent.trim()) tabs.find(b => b.dataset.del === d).hidden = true; });
+if (!QUIZ.length) tabs.find(b => b.dataset.del === "quiz").hidden = true;
+if (SAMLET) { document.getElementById("tabs").hidden = true; vis("quiz"); }
+else { const v = q.get("vis") || "noter", t = tabs.find(b => b.dataset.del === v && !b.hidden) || tabs.find(b => !b.hidden); vis(t ? t.dataset.del : "noter"); }
+
+// tabeller kan scrolles på mobil
+document.querySelectorAll(".del table").forEach(t => { const w = document.createElement("div"); w.className = "tbl"; t.before(w); w.append(t); });
+
+// quiz
+let gemt = {};
+try { gemt = JSON.parse(localStorage.getItem(NOGLE) || "{}"); } catch (e) {}
+const gem = () => { try { localStorage.setItem(NOGLE, JSON.stringify(gemt)); } catch (e) {} };
+// Danske og engelske skrivemåder virker begge: "85.200", "85200", "1.150,5", "0,86", "0.86".
+// Et enkelt punktum efterfulgt af tre cifre kan både være tusindtal og decimal, så begge tolkninger prøves.
+const tolk = s => { s = String(s).replace(/[\s\u00a0]/g, "").replace("−", "-");
+  if (!/^-?[\d.,]+$/.test(s)) return [];
+  if (s.includes(",")) return [parseFloat(s.replace(/\./g, "").replace(",", "."))];
+  if ((s.match(/\./g) || []).length > 1) return [parseFloat(s.replace(/\./g, ""))];
+  const ud = [parseFloat(s)];
+  if (/^-?\d+\.\d{3}$/.test(s)) ud.push(parseFloat(s.replace(".", "")));
+  return ud; };
+const fmt = x => x.toLocaleString("da-DK", { maximumFractionDigits: 4 });
+
+function bygQuiz() {
+  const rod = document.getElementById("quiz"); rod.innerHTML = "";
+  QUIZ.forEach((s, i) => {
+    const el = document.createElement("div"); el.className = "q";
+    el.innerHTML = `<div class="nr">Spørgsmål ${i + 1} af ${QUIZ.length}${SAMLET ? `<span class="emnetag">${s.emne}</span>` : ""}</div><div class="tekst">${s.q}</div>`;
+    const g = gemt[i];
+    if (s.valg) {
+      const v = document.createElement("div"); v.className = "valg";
+      s.valg.forEach((t, j) => {
+        const b = document.createElement("button"); b.innerHTML = t;
+        b.addEventListener("click", () => { gemt[i] = { valgt: j, ok: j === s.rigtig }; gem(); bygQuiz(); });
+        v.append(b);
+      });
+      el.append(v);
+      if (g) {
+        [...v.children].forEach((b, j) => { b.disabled = true; if (j === s.rigtig) b.classList.add("ok"); else if (j === g.valgt) b.classList.add("bad"); });
+        el.insertAdjacentHTML("beforeend", `<div class="svar ${g.ok ? "ok" : "bad"}"><b>${g.ok ? "Rigtigt." : "Ikke helt."}</b>${s.f || ""}</div>`);
+      }
+    } else {
+      const f = document.createElement("div"); f.className = "tal";
+      f.innerHTML = `<input inputmode="decimal" aria-label="Dit svar" placeholder="Dit svar"> <span class="enhed">${s.enhed || ""}</span> <button class="knap">Tjek</button> <button class="knap stille">Vis facit</button>`;
+      const [inp, , tjek, opgiv] = f.children;
+      el.append(f);
+      const faerdig = g && (g.ok || g.forsog >= 2 || g.opgivet);
+      if (g && g.svar != null) inp.value = g.svar;
+      if (faerdig) {
+        inp.disabled = tjek.disabled = opgiv.disabled = true;
+        el.insertAdjacentHTML("beforeend", `<div class="svar ${g.ok ? "ok" : "bad"}"><b>${g.ok ? "Rigtigt." : "Facit: " + fmt(s.tal) + " " + (s.enhed || "")}</b>${s.losning ? s.losning + "<br>" : ""}${s.f || ""}</div>`);
+      } else if (g && g.forsog === 1) {
+        el.insertAdjacentHTML("beforeend", `<div class="svar hint"><b>Ikke helt. Tjek din opstilling og prøv igen.</b>Du har ét forsøg tilbage.</div>`);
+      }
+      const svar = () => {
+        const xs = tolk(inp.value); if (!xs.length || xs.some(isNaN)) { inp.focus(); return; }
+        const ok = xs.some(x => Math.abs(x - s.tal) <= Math.max(s.tol, Math.abs(s.tal) * 1e-9));
+        const forsog = ((g && g.forsog) || 0) + 1;
+        gemt[i] = { svar: inp.value, ok, forsog }; gem(); bygQuiz();
+      };
+      tjek.addEventListener("click", svar);
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") svar(); });
+      opgiv.addEventListener("click", () => { gemt[i] = { svar: inp.value, ok: false, forsog: 2, opgivet: true }; gem(); bygQuiz(); });
+    }
+    rod.append(el);
+  });
+  // score
+  const faerdige = QUIZ.map((s, i) => gemt[i] && (s.valg || gemt[i].ok || gemt[i].forsog >= 2));
+  const antal = faerdige.filter(Boolean).length, rigtige = QUIZ.filter((s, i) => gemt[i] && gemt[i].ok).length;
+  const forkerte = QUIZ.map((s, i) => faerdige[i] && !gemt[i].ok ? `<li>${s.q.replace(/<[^>]+>/g, "")}${SAMLET ? ` <em>(${s.emne})</em>` : ""}</li>` : "").join("");
+  document.getElementById("score").innerHTML = antal === 0 ? "" : `<div class="score">
+    <h2>${rigtige} af ${QUIZ.length} rigtige${antal < QUIZ.length ? ` · ${QUIZ.length - antal} mangler` : ""}</h2>
+    ${forkerte ? `<p>Tag med i repetitionen:</p><ul>${forkerte}</ul>` : antal === QUIZ.length ? "<p>Alle rigtige. Tag quizzen igen om et par uger.</p>" : ""}
+    <button class="knap stille" id="nulstil">Start forfra</button></div>`;
+  const n = document.getElementById("nulstil");
+  if (n) n.addEventListener("click", () => { gemt = {}; gem(); bygQuiz(); window.scrollTo(0, document.getElementById("d-quiz").offsetTop - 70); });
+}
+if (QUIZ.length) bygQuiz();
+</script>
+<script src="modeller.js"></script>
+</body>
+</html>
