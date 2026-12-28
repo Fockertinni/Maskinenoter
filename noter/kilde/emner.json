@@ -442,6 +442,14 @@
    "formler": true
   },
   {
+   "id": "laeringsmaal",
+   "navn": "Læringsmål med svar",
+   "ikon": "eksamen",
+   "intro": "Alle læringsmål til den praktiske prøve i Elektroteknik 2 (2026) besvaret ét for ét med formler eller tekst, plus svar på eksemplerne på eksamensspørgsmål.",
+   "quiz": 0,
+   "formler": false
+  },
+  {
    "id": "trefaset",
    "navn": "Trefaset belastning",
    "ikon": "trefase",
