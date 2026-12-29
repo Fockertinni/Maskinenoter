@@ -98,7 +98,7 @@ progress{width:100%;accent-color:var(--accent)}
         <optgroup label="M5"><option>Elektroteknik 2</option><option>Procesanalyse og automation 1</option><option>Forbrændingsmotoranlæg</option><option>Driftsøkonomi</option></optgroup>
         <optgroup label="M6"><option>El-autorisation 1</option><option>Procesanalyse og automation 2</option><option>Energiforsyningsanlæg</option><option>Organisation</option></optgroup>
         <optgroup label="M7"><option>El-autorisation 2</option><option>Procesanalyse og automation 3</option><option>Køle- og indeklimaanlæg</option><option>Ledelsessystemer</option></optgroup>
-        <optgroup label="M8 og M9"><option>Valgfag</option><option>Projektledelse</option><option>Personaleledelse</option><option>Bachelorprojekt</option></optgroup>
+        <optgroup label="M8 og M9"><option>Valgfag</option><option>Projektledelse</option><option>Personaleledelse</option><option>Professionspraktik</option><option>Bachelorprojekt</option></optgroup>
           <option>Andet</option>
         </select>
       </div>
@@ -150,6 +150,13 @@ progress{width:100%;accent-color:var(--accent)}
     k = auth.klient; mig = auth.bruger;
     mine();
   }
+
+  // Kommer man fra et tomt fag på forsiden (?fag=...&semester=M6), er fag og semester valgt på forhånd
+  var fra = new URLSearchParams(location.search);
+  ["fag", "semester"].forEach(function (id) {
+    var v = fra.get(id);
+    if (v && Array.prototype.some.call($("#" + id).options, function (o) { return o.value === v; })) $("#" + id).value = v;
+  });
 
   // ---------- Vælg fil ----------
   var fil = null;
