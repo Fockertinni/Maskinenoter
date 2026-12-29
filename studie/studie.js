@@ -608,6 +608,7 @@ body.mn-har-bar{padding-bottom:64px}\
     var x = findFagEmne(), h1 = sc.querySelector("h1");
     if (!x.f || !h1) return;
     var anker = sc.querySelector(".meta") || sc.querySelector(".intro") || h1;
+    if (!x.e && !(x.f.emner || []).length) return;   // tomt fag (M6-M9): intet at vise fremskridt for
     if (!x.e && location.hash.slice(1).split("-").length === 2) {
       var p = fagFremskridt(x.f), fid = encodeURIComponent(x.f.id);
       var harQuiz = !!x.f.quiz;

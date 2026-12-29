@@ -146,6 +146,10 @@ a.quiet.eks { color: var(--fg); border-color: var(--accent); }
 .traek .oplaes button[aria-pressed="true"], .traek .oplaes button.spiller { color: var(--accent); border-color: var(--accent); }
 .traek .oplaes svg { width: 15px; height: 15px; }
 @media print { .traek .oplaes { display: none !important; } }
+.tomt { margin-top: clamp(2rem, 5vw, 3rem); max-width: 620px; padding: clamp(1.5rem, 4vw, 2.2rem); border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.tomt h2 { margin: 0; font-size: 1.35rem; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+.tomt p { margin: .7rem 0 0; color: var(--muted); line-height: 1.5; }
+.tomt .indsend { margin-top: 1.4rem; }
 .back { display: inline-block; margin-top: 2rem; color: var(--accent); text-decoration: none; font-weight: 500; }
 .back:hover { text-decoration: underline; }
 
@@ -767,6 +771,8 @@ function shipSVG() {
    ===================================================================== */
 const $ = s => document.querySelector(s);
 const harIndhold = fag => fag.emner && fag.emner.length > 0;
+// M6 til M9 kan åbnes, selv om der ikke er noter endnu: fagene viser en opfordring til at sende noter ind
+const kanAabnes = (s, f) => harIndhold(f) || s.n >= 6;
 const delAntal = e => DELE.filter(([k]) => e.dele && e.dele[k]).length;
 
 function tile({ href, navn, ikon, c }) {
@@ -912,9 +918,9 @@ function forside() {
 function semesterSide(s) {
   visApp(`M${s.n}`, `
     <h1>${s.n}. semester</h1>
-    <div class="tiles">${s.fag.map(f => tile({ href: harIndhold(f) ? `#m${s.n}-${f.id}` : null, navn: f.navn, ikon: f.ikon, c: farve(f.ikon) })).join("")}</div>
+    <div class="tiles">${s.fag.map(f => tile({ href: kanAabnes(s, f) ? `#m${s.n}-${f.id}` : null, navn: f.navn, ikon: f.ikon, c: farve(f.ikon) })).join("")}</div>
     <div class="knapper">
-      ${s.n >= 4 ? quizKnap(`#m${s.n}-quiz`, `Quiz for hele ${s.n}. semester`, !!s.quiz) : ""}
+      ${s.quiz || (s.n >= 4 && s.fag.some(harIndhold)) ? quizKnap(`#m${s.n}-quiz`, `Quiz for hele ${s.n}. semester`, !!s.quiz) : ""}
       ${s.fag.some(f => f.traek) ? `<a class="quiet eks" href="#m${s.n}-eksamen">${svg("eksamen")}Eksamensforberedelse</a>` : ""}
     </div>`,
     [[`M${s.n}`]]);
@@ -1037,6 +1043,14 @@ function traekSide(s, f) {
     tegn();
   }).catch(() => { boks.innerHTML = `<p class="lille">Spørgsmålene kunne ikke hentes. Prøv at genindlæse siden.</p>`; });
 }
+/* Fag uden emner: opfordring til at sende noter ind. Forsvinder af sig selv, når faget får sit første emne. */
+function tomtFag(s, f) {
+  return `<section class="tomt">
+      <h2>Er du studerende med noter til dette semester?</h2>
+      <p>Der er ikke skrevet noget om ${esc(f.navn)} endnu. Send gerne dine noter ind, så andre maskinmesterstuderende også kan bruge dem.</p>
+      <a class="indsend" href="indsend.html?fag=${encodeURIComponent(f.navn)}&semester=M${s.n}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Indsend dine noter</a>
+    </section>`;
+}
 function fagSide(s, f) {
   visApp(f.navn, `
     <h1>${esc(f.navn)}</h1>
@@ -1044,8 +1058,8 @@ function fagSide(s, f) {
       ${f.laeringsmaal ? `<a href="${f.laeringsmaal}" target="_blank" rel="noopener">Læringsmål ↗</a>` : ""}
       <a class="matknap" href="materiale.html?fag=${encodeURIComponent(f.navn)}">${svg("noter")}Materiale fra undervisere</a>
     </div>
-    <div class="tiles">${f.emner.map(e => tile({ href: delAntal(e) ? `#m${s.n}-${f.id}-${e.id}` : null, navn: e.navn, ikon: e.ikon, c: farve(f.ikon) })).join("")}</div>
-    ${quizKnap(`#m${s.n}-${f.id}-quiz`, `Quiz for hele ${f.navn}`, !!f.quiz)}`,
+    ${harIndhold(f) ? `<div class="tiles">${f.emner.map(e => tile({ href: delAntal(e) ? `#m${s.n}-${f.id}-${e.id}` : null, navn: e.navn, ikon: e.ikon, c: farve(f.ikon) })).join("")}</div>
+    ${quizKnap(`#m${s.n}-${f.id}-quiz`, `Quiz for hele ${f.navn}`, !!f.quiz)}` : tomtFag(s, f)}`,
     [[`M${s.n}`, `m${s.n}`], [f.navn]], "side");
 }
 function emneSide(s, f, e) {
@@ -1083,7 +1097,7 @@ function rute() {
   }
   const f = s.fag.find(x => x.id === fagId);
   if (!f) return semesterSide(s);
-  if (!emneId) return harIndhold(f) ? fagSide(s, f) : semesterSide(s);
+  if (!emneId) return kanAabnes(s, f) ? fagSide(s, f) : semesterSide(s);
   if (emneId === "quiz") return quizSide(s, f);
   const e = f.emner.find(x => x.id === emneId);
   return e ? emneSide(s, f, e) : fagSide(s, f);

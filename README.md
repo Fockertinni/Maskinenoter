@@ -54,6 +54,7 @@ Find faget i `SEMESTRE`, og tilføj én post til dets `emner`:
   } },
 ```
 
+- Fag på M6 til M9 uden emner kan åbnes og viser "Er du studerende med noter til dette semester?" med link til `indsend.html`. Teksten forsvinder af sig selv, når faget får sit første emne.
 - `id` må kun indeholde små bogstaver og tal (ingen bindestreg). Den bliver en del af adressen.
 - Kun de dele, der har et link, bliver vist som felter. `null` betyder, at delen ikke findes endnu.
 - Et emne uden nogen dele vises som et nedtonet felt.
