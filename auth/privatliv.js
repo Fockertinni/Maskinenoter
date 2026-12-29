@@ -14,6 +14,7 @@
   var rod = (document.currentScript && document.currentScript.src || "").replace(/auth\/privatliv\.js(\?.*)?$/, "");
   var ny = !md.privatliv;
   var b = document.createElement("div");
+  b.id = "mn-privat";
   b.setAttribute("role", "region");
   b.setAttribute("aria-label", "Privatlivspolitik");
   b.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;" +

@@ -289,6 +289,10 @@ html[data-theme="light"] .mn-ui{--mn-bg:#ffffff;--mn-bg2:#f0f2f5;--mn-fg:#1d1d1f
 @keyframes mnFund{0%,40%{background:rgba(240,138,53,.35);box-shadow:0 0 0 6px rgba(240,138,53,.35)}100%{background:transparent;box-shadow:none}}\
 h2,h3,h4{scroll-margin-top:84px}\
 body.mn-har-bar{padding-bottom:64px}\
+/* popup-beskeder (nyhed, privatliv, labs, emnetræk) løftes fri af bjælken; admins "Rediger side" ligger også dér på telefon */\
+body.mn-har-bar{--mn-loeft:calc(78px + env(safe-area-inset-bottom,0px))}\
+@media (max-width:720px){body.mn-har-bar:has(.mnr-knap){--mn-loeft:calc(134px + env(safe-area-inset-bottom,0px))}}\
+body.mn-har-bar :is(.mnf-ny,#mn-privat,#toast.toast,.mn-toast,p#besked.mn-popup){bottom:var(--mn-loeft)!important}\
 @media print{.mn-ui,.mn-bar{display:none!important}}\
 /* forsiden */\
 .mn-studie{position:relative;z-index:2;padding-block:0 4rem;max-width:1240px}\
