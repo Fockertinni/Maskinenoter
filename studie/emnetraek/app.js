@@ -7,9 +7,10 @@ const FAGE = {
     hent: () => fetch("forb/data.json").then(r => r.json()).then(d => d.emner) },
   el2: { navn: "Elektroteknik 2", mappe: "el2/", noegle: "emnetraek-el2", hale: "-el2", ord: ["emne", "emnet", "emner", "nyt"], minut: 5,
     intro: "8 emner ligger med bagsiden op. Vælg et kort, tegn, regn og svar som til den mundtlige eksamen.",
-    // De 8 emner fra listen over læringsmål, i samme rækkefølge som laboratorierne. Hvert emne har flere sæt spørgsmål (kortene i eksamenskort.json).
-    // Har skolen selv skrevet eksempler på eksamensspørgsmål til emnet, er det kun dem, der trækkes. Resten af læringsmålene vælges på siden
-    temaer: ["Symmetrisk og usymmetrisk belastning", "Generatorundersøgelse", "Asynkronmotorens effektforhold og fasekompensering", "Jordmodstandsmåling", "Transformerundersøgelse", "Transformer Ik og koblingsciffer", "Generator paralleldrift", "Frekvensomformer med reluktansmotor"],
+    // De 8 emner med numrene på deres sæt i eksamenskort.json. Transformerundersøgelse er to emner: tomgangs- og kortslutningsforsøg.
+    // Sæt, der ikke står her (jordmodstand, 8 og 9), er ikke med i trækket. Har skolen selv skrevet eksempler på eksamensspørgsmål
+    // til emnet, er det kun dem, der trækkes. Resten af læringsmålene vælges på siden
+    temaer: [["Symmetrisk og usymmetrisk belastning", [1, 2]], ["Generatorundersøgelse", [3, 4]], ["Asynkronmotorens effektforhold og fasekompensering", [5, 6, 7]], ["Transformerundersøgelse", [10]], ["Transformerundersøgelse", [11]], ["Transformer Ik og koblingsciffer", [12, 13, 14]], ["Generator paralleldrift", [15, 16, 17]], ["Frekvensomformer med reluktansmotor", [18, 19]]],
     // Svarene kommer fra læringsmålene (noter/kilde/eksamenskort_el2.py). Links i dem er skrevet fra roden af siden
     hent: () => fetch("../../noter/el2/eksamenskort.json").then(r => r.json()).then(d => d.map(k => ({ ...k, titel: k.titel.replace(/ \(eksempel \d\)$/, ""), spm: k.spm.map((s, i) => ({ nr: `${k.nr}.${i + 1}`, vis: i + 1, q: s.q, lm: s.lm, a: s.a.replace(/(href|src)="noter\//g, '$1="../../noter/').replace(/<a /g, '<a target="_blank" ').replace(/<table>/g, '<div class="tbl"><table>').replace(/<\/table>/g, "</table></div>") })) }))) },
 };
@@ -110,8 +111,9 @@ function stat(e) {
 }
 const temaFor = e => TEMAER.find(t => t.saet.includes(e));
 function lavTemaer() {
-  TEMAER = FAG.temaer ? FAG.temaer.map((titel, i) => ({ nr: String(i + 1), titel, saet: EMNER.filter(e => e.lab === i + 1) })) : EMNER.map(e => ({ nr: e.nr, titel: e.titel, saet: [e] }));
-  TEMAER.forEach(t => { const ex = t.saet.filter(e => e.eksempel); t.traek = ex.length ? ex : t.saet; t.saet.forEach((e, i) => e.saetNavn = !FAG.temaer ? "" : !ex.length ? `Del ${i + 1}` : e.eksempel ? `Skolens eksempel ${ex.indexOf(e) + 1}` : "Øvrige læringsmål"); });
+  TEMAER = FAG.temaer ? FAG.temaer.map(([titel, numre], i) => ({ nr: String(i + 1), titel, saet: EMNER.filter(e => numre.includes(+e.nr)) })) : EMNER.map(e => ({ nr: e.nr, titel: e.titel, saet: [e] }));
+  EMNER = TEMAER.flatMap(t => t.saet);
+  TEMAER.forEach(t => { const ex = t.saet.filter(e => e.eksempel); t.traek = ex.length ? ex : t.saet; t.saet.forEach((e, i) => e.saetNavn = !FAG.temaer ? "" : t.saet.length === 1 ? e.titel : !ex.length ? `Del ${i + 1}` : e.eksempel ? `Skolens eksempel ${ex.indexOf(e) + 1}` : "Øvrige læringsmål"); });
 }
 const sidst = t => Math.max(...t.saet.map(e => (G.trukket[e.nr] || [0, 0])[1]));
 function vaegt(e) {
@@ -167,7 +169,7 @@ let UI = {};   // spørgsmålets åbne svar, blandede valg osv. for det aktuelle
 const ui = k => UI[k] || (UI[k] = {});
 function tegnEmne() {
   const e = emne(G.nu.nr), t = temaFor(e);
-  $("v-emne").innerHTML = `<p class="emnenr">${Stor(ETAL)} ${t.nr}</p><h1>${esc(t.titel)}</h1>${t.saet.length > 1 ? `<div class="seg saetvalg" id="saetvalg">${t.saet.map(x => `<button type="button" data-saet="${x.nr}" aria-pressed="${x === e}">${esc(x.saetNavn)}</button>`).join("")}</div><p class="saettitel">${esc(e.titel)}</p>` : ""}${e.lab ? `<div class="forsoeg"><p><b>Forsøget hører til Lab ${e.lab}.</b> ${e.eksempel ? "Spørgsmålene er skolens egne eksempler." : "Spørgsmålene er lavet ud fra læringsmålene."}</p><div class="raekke"><a class="knap" href="../../modeller/el2/lab${e.lab}.html?vis=sim" target="_blank">Åbn simulatoren til Lab ${e.lab}</a>${REGN[e.nr] ? `<button type="button" class="knap let" id="tilRegn">Regn på målingerne</button>` : ""}</div></div>` : ""}<div class="trin" id="trin"></div><div id="spm"></div><div id="videre"></div><div id="regn" hidden></div>`;
+  $("v-emne").innerHTML = `<p class="emnenr">${Stor(ETAL)} ${t.nr}</p><h1>${esc(t.titel)}</h1>${t.saet.length > 1 ? `<div class="seg saetvalg" id="saetvalg">${t.saet.map(x => `<button type="button" data-saet="${x.nr}" aria-pressed="${x === e}">${esc(x.saetNavn)}</button>`).join("")}</div>` : ""}${FAG.temaer ? `<p class="saettitel">${esc(e.titel)}</p>` : ""}${e.lab ? `<div class="forsoeg"><p><b>Forsøget hører til Lab ${e.lab}.</b> ${e.eksempel ? "Spørgsmålene er skolens egne eksempler." : "Spørgsmålene er lavet ud fra læringsmålene."}</p><div class="raekke"><a class="knap" href="../../modeller/el2/lab${e.lab}.html?vis=sim" target="_blank">Åbn simulatoren til Lab ${e.lab}</a>${REGN[e.nr] ? `<button type="button" class="knap let" id="tilRegn">Regn på målingerne</button>` : ""}</div></div>` : ""}<div class="trin" id="trin"></div><div id="spm"></div><div id="videre"></div><div id="regn" hidden></div>`;
   if ($("saetvalg")) $("saetvalg").onclick = v => { const b = v.target.closest("button"); if (b && b.dataset.saet !== e.nr) startEmne(b.dataset.saet, false, G.nu.slut); };
   if ($("tilRegn")) $("tilRegn").onclick = () => { ui("regn").aaben = true; regnBoks(e); $("regn").scrollIntoView({ behavior: "smooth" }); };
   if (REGN[e.nr]) regnBoks(e);
@@ -326,7 +328,7 @@ function tegnOverblik() {
   const harMaal = FAG === FAGE.el2, m = harMaal && visMaal;
   const maalListe = () => { const g = {}; [...maal].forEach(([k, x]) => (g[x.gruppe] = g[x.gruppe] || []).push([k, x]));
     return Object.keys(g).sort((a, b) => a.localeCompare(b, "da", { numeric: true })).map(n => `<section class="maalgruppe"><h2>${esc(n)} <small>${g[n].filter(([k]) => G.vurd[k] === "ok").length} af ${g[n].length} sikker</small></h2>${(svagest ? g[n].sort((a, b) => (G.vurd[b[0]] === "usikker") - (G.vurd[a[0]] === "usikker")) : g[n]).map(([k, x]) => `<button type="button" class="maal ${G.vurd[k] || ""}" data-maal="${esc(k)}"><i></i><span>${esc(k)}</span><small>${{ ok: "Sikker", usikker: "Usikker" }[G.vurd[k]] || "Ikke vurderet"}</small></button>`).join("")}</section>`).join(""); };
-  const kortListe = () => `<div class="liste">${s.map(({ e, s: x }) => `<button type="button" data-nr="${e.nr}"><span class="n">${e.nr}</span><span class="t">${esc(e.titel)}</span><span class="felter">${e.saet.flatMap(x => x.spm).map(q => `<i class="${vurdering(q)}"></i>`).join("")}</span><small>${[x.trukket ? `trukket ${x.trukket} ${x.trukket === 1 ? "gang" : "gange"}` : "ikke trukket", x.ok ? `${x.ok} sikker` : "", x.usikre ? `${x.usikre} usikker` : "", e.saet.flatMap(emneModeller).some(y => G.model[y.id] === "f") ? "forkert model valgt sidst" : "", e.saet.some(x => G.regn[x.nr] === "f") ? "regnefejl sidst" : e.saet.some(x => G.regn[x.nr] === "r") ? "regnet rigtigt" : "", ...e.saet.filter(x => G.karakter[x.nr]).map(x => "censor: " + esc(G.karakter[x.nr]))].filter(Boolean).join(" · ")}</small></button>`).join("")}</div>`;
+  const kortListe = () => `<div class="liste">${s.map(({ e, s: x }) => `<button type="button" data-nr="${e.nr}"><span class="n">${e.nr}</span><span class="t">${esc(e.titel)}${FAG.temaer && e.saet.length === 1 ? `<br><small>${esc(e.saet[0].titel)}</small>` : ""}</span><span class="felter">${e.saet.flatMap(x => x.spm).map(q => `<i class="${vurdering(q)}"></i>`).join("")}</span><small>${[x.trukket ? `trukket ${x.trukket} ${x.trukket === 1 ? "gang" : "gange"}` : "ikke trukket", x.ok ? `${x.ok} sikker` : "", x.usikre ? `${x.usikre} usikker` : "", e.saet.flatMap(emneModeller).some(y => G.model[y.id] === "f") ? "forkert model valgt sidst" : "", e.saet.some(x => G.regn[x.nr] === "f") ? "regnefejl sidst" : e.saet.some(x => G.regn[x.nr] === "r") ? "regnet rigtigt" : "", ...e.saet.filter(x => G.karakter[x.nr]).map(x => "censor: " + esc(G.karakter[x.nr]))].filter(Boolean).join(" · ")}</small></button>`).join("")}</div>`;
   $("v-overblik").innerHTML = `<h1>${harMaal ? "Overblik over læringsmålene" : `Overblik over de ${N} ${FLERTAL}`}</h1><div class="tal"><div><b>${s.filter(x => x.s.trukket).length}/${N}</b><span>${FLERTAL} trukket</span></div><div><b>${ok}</b><span>${enhed} sikker</span></div><div><b>${usikre}</b><span>${enhed} usikker</span></div><div><b>${maal.size - ok - usikre}</b><span>ikke vurderet</span></div></div>
     <div class="raekke">${harMaal ? seg("segVis", ["Læringsmål", "Emner"], visMaal ? 0 : 1) : ""}${seg("segOrden", ["I rækkefølge", "Svageste først"], svagest ? 1 : 0)}</div>
     ${m ? maalListe() : kortListe()}
@@ -394,7 +396,7 @@ function tegnCensor() {
   skrivLs(PROEVE, P);
   const e = emne(P.nr), tm = temaFor(e), v = $("v-censor"), sk = emneModeller(e).filter(m => harSkitse(m.id)), figs = [...new Set(e.spm.flatMap(s => (SPMFIG[s.nr] || "").split(" ").filter(Boolean)))];
   const spurgt = P.h.filter(x => x.rolle === "bot").length, udkast = laesLs(UDKAST, {});
-  v.innerHTML = `<p class="emnenr">Censor · ${ETAL} ${tm.nr}</p><h1>${esc(tm.titel)}</h1>${tm.saet.length > 1 ? `<p class="saettitel">${esc(e.saetNavn)}: ${esc(e.titel)}</p>` : ""}
+  v.innerHTML = `<p class="emnenr">Censor · ${ETAL} ${tm.nr}</p><h1>${esc(tm.titel)}</h1>${FAG.temaer ? `<p class="saettitel">${tm.saet.length > 1 ? esc(e.saetNavn) + ": " : ""}${esc(e.titel)}</p>` : ""}
     <details ${P.h.length ? "" : "open"}><summary>Underspørgsmål</summary><ol>${e.spm.map(s => `<li>${s.q}</li>`).join("")}</ol></details>
     ${figs.length || sk.length ? `<details><summary>Figurer${sk.length ? " og dine tegninger" : ""}</summary><div class="figs">${sk.map(m => `<div class="min"><img alt="Din tegning til spørgsmål ${(e.spm.find(q => q.nr === m.nr) || m).vis || m.nr}" src="${skitseLaerred(m.id).toDataURL()}"><span>Din tegning til spørgsmål ${(e.spm.find(q => q.nr === m.nr) || m).vis || m.nr}</span></div>`).join("")}${figs.map(figKnap).join("")}</div></details>` : ""}
     <div class="log" aria-live="polite"></div><div id="cBund"></div>`;
