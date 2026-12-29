@@ -1,6 +1,6 @@
 # Maskinmester-botten: sådan sætter du den op
 
-Botten er et chatfelt på alle fagsider. Den svarer med Claude Haiku ud fra noterne til det fag, man står i. Kun indloggede kan bruge den, og hver bruger har et dagligt loft.
+Botten er et chatfelt på alle sider undtagen forsiden. Den svarer med Claude Haiku ud fra noterne til det fag, man står i. På sider uden et fag (fx profilen) bruger den det senest brugte fag, eller man vælger et. Kun indloggede kan bruge den, og hver bruger har et dagligt loft.
 
 **Vigtigt:** API-nøglen må aldrig ligge på hjemmesiden eller i GitHub. Den skal kun ind i Supabase (trin 3). Send den heller ikke til Kalle.
 
@@ -38,7 +38,7 @@ Du skal bruge ca. 15 minutter. Rækkefølgen er vigtig.
 
 ## 5. Merge pull requesten
 
-Når PR'en er merget, kommer knappen **Spørg botten** frem nederst til højre på alle fagsider. GitHub Pages er normalt opdateret efter 1–2 minutter.
+Når PR'en er merget, kommer knappen **Spørg botten** frem nederst til højre på alle sider undtagen forsiden. GitHub Pages er normalt opdateret efter 1–2 minutter.
 
 ## 6. Test
 
@@ -59,7 +59,7 @@ Botten læser `bot/kontekst/<fag>.md`. Filerne bygges automatisk, når noterne b
 
 ## Teknik (til Kalle)
 
-- `bot/bot.js` hentes af `auth/vagt.js` efter login. Den vises på `noter/<fag>/`, `modeller/el2/` og på forsiden, når man har klikket ind på et fag (`#m5-el2` osv.). Slå fra på en side med `data-bot="nej"` på vagt.js-tagget.
+- `bot/bot.js` hentes af `auth/vagt.js` efter login. Den vises på alle sider undtagen selve forsiden (og `login.html` og `privatliv.html`, som ikke kræver login). Faget læses af adressen (`noter/<fag>/`, `modeller/el2/`, `plc/`, `?fag=<fag>`, `#m5-el2`); ellers vælger man faget i chatten. Slå fra på en side med `data-bot="nej"` på vagt.js-tagget.
 - `supabase/functions/maskinmester-botten/index.ts`: tjekker login, kalder `bot_status()` (loft), henter noterne, spørger Claude med prompt caching, logger i `bot_forbrug` med service role.
 - Valgfrie secrets: `BOT_MODEL` (standard `claude-haiku-5-5`), `MN_SIDE_URL` (standard `https://maskinenoter.dk`).
 

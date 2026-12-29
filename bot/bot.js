@@ -1,7 +1,9 @@
 /* Maskinenoter: Maskinmester-botten.
    Hentes automatisk af auth/vagt.js, når man er logget ind.
-   Viser en knap "Spørg botten" nederst til højre på alle fagsider (noter/<fag>/ og modeller/el2/)
-   og på forsiden (index.html), når man har klikket ind på et fag (#m5-el2, #m5-el2-trefaset osv.).
+   Viser en knap "Spørg botten" nederst til højre på alle sider undtagen selve forsiden
+   (index.html uden semester i adressen). Faget læses af adressen: noter/<fag>/, modeller/el2/,
+   plc/, ?fag=<fag> eller #m5-<fag>. Har siden intet fag (fx profil.html), fortsætter botten med
+   det senest brugte fag i fanen, eller spørger hvilket fag det handler om.
    Spørgsmålet sendes til Supabase Edge Function'en "maskinmester-botten", som spørger Claude
    ud fra fagets noter (bot/kontekst/<fag>.md). API-nøglen ligger kun i Supabase.
    En side kan slå botten fra med data-bot="nej" på vagt.js-tagget. */
@@ -20,15 +22,25 @@
     el2: "Elektroteknik 2", pa1: "Procesanalyse og automation 1", forb: "Forbrændingsmotoranlæg", drift: "Driftsøkonomi",
   };
   var FORSIDE = STI === "" || STI === "index.html";
-  var m = STI.match(/^noter\/([a-z0-9]+)\//);
-  var fag = m ? m[1] : (/^modeller\/el2\//.test(STI) ? "el2" : null);
-  // Forsiden: faget læses af adressen (#m5-el2). Uden fag i adressen er knappen skjult.
-  function fagFraHash() {
-    var h = decodeURIComponent(location.hash.slice(1)).split("-");
-    return /^m\d$/.test(h[0]) && FAG[h[1]] ? h[1] : null;
+  // Er vi på selve forsiden? Så er knappen skjult.
+  function paaForsiden() { return FORSIDE && !/^#m[1-9](-|$)/.test(location.hash); }
+  // Sidens eget fag, eller null hvis siden ikke hører til ét bestemt fag
+  function sidensFag() {
+    var f = null, m = STI.match(/^noter\/([a-z0-9]+)\//);
+    if (FORSIDE) {
+      var h = location.hash.slice(1).split("-");   // #m5-el2-trefaset eller #m5-eksamen-forb
+      f = h[1] === "eksamen" ? h[2] : h[1];
+    } else if (m) f = m[1];
+    else if (/^modeller\/el2\//.test(STI)) f = "el2";
+    else if (/^plc\//.test(STI)) f = "pa1";
+    else f = new URLSearchParams(location.search).get("fag");
+    return kendt(f);
   }
-  if (FORSIDE) fag = fagFraHash();
-  else if (!fag || !FAG[fag]) return;
+  function kendt(f) { return f && Object.prototype.hasOwnProperty.call(FAG, f) ? f : null; }
+  // Senest brugte fag i denne fane: bruges på sider uden eget fag
+  function senesteFag() { try { return kendt(sessionStorage.getItem("mn-bot-fag")); } catch (e) { return null; } }
+  function husk(f) { try { if (f) sessionStorage.setItem("mn-bot-fag", f); else sessionStorage.removeItem("mn-bot-fag"); } catch (e) {} }
+  var fag = null;
 
   function NOEGLE() { return "mn-bot-" + fag; }
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -97,6 +109,7 @@
     ".mnb-tænker span{display:inline-block;animation:mnb-p 1.2s infinite}",
     ".mnb-tænker span:nth-child(2){animation-delay:.2s}.mnb-tænker span:nth-child(3){animation-delay:.4s}",
     "@keyframes mnb-p{0%,80%,100%{opacity:.2}40%{opacity:1}}",
+    ".mnb-felt textarea:disabled,.mnb-ikon:disabled{opacity:.5}",
     ".mnb-forslag{display:flex;flex-wrap:wrap;gap:.4rem}",
     ".mnb-forslag button{background:none;border:1px solid var(--b-li);border-radius:999px;padding:.3rem .7rem;font-size:.85rem!important;color:var(--b-mu);cursor:pointer;text-align:left}",
     ".mnb-forslag button:hover{color:var(--b-fg);border-color:var(--b-ac)}",
@@ -139,6 +152,7 @@
         "<span>Spørg botten</span></button>" +
       '<section class="mnb-panel" role="dialog" aria-label="Maskinmester-botten" hidden>' +
         '<div class="mnb-top"><div class="mnb-titel"><b>Maskinmester-botten</b><small data-undertitel></small></div>' +
+          '<button type="button" class="mnb-ikon" data-skift title="Vælg et andet fag" hidden>Skift fag</button>' +
           '<button type="button" class="mnb-ikon" data-ny title="Start en ny samtale">Ny samtale</button>' +
           '<button type="button" class="mnb-ikon" data-luk aria-label="Luk">✕</button></div>' +
         '<div class="mnb-log" aria-live="polite"></div>' +
@@ -152,7 +166,8 @@
 
     var knap = rod.querySelector(".mnb-aabn"), panel = rod.querySelector(".mnb-panel"), log = rod.querySelector(".mnb-log");
     var form = rod.querySelector("form"), felt = rod.querySelector("textarea"), send = rod.querySelector(".mnb-send"), tael = rod.querySelector("[data-tael]");
-    var historik = gemt(), venter = false;
+    var skift = rod.querySelector("[data-skift]"), ny = rod.querySelector("[data-ny]"), undertitel = rod.querySelector("[data-undertitel]");
+    var historik = [], venter = false;
 
     function vis(t) { tael.textContent = t; }
     function opdaterTael(brugt, loft) { if (loft && loft < 100000) vis(brugt + " af " + loft + " i dag"); else vis(""); }
@@ -166,6 +181,9 @@
     }
     function tegn() {
       log.innerHTML = "";
+      felt.disabled = send.disabled = !fag;
+      felt.placeholder = fag ? "Skriv dit spørgsmål …" : "Vælg først et fag";
+      if (!fag) { vaelgFag(); return; }
       var hej = boble("bot", "Hej! Jeg er **Maskinmester-botten**. Spørg mig om " + FAG[fag] + ", så svarer jeg ud fra noterne på siden og linker til emnerne.");
       if (!historik.length) {
         var f = document.createElement("div");
@@ -182,23 +200,41 @@
       log.scrollTop = log.scrollHeight;
     }
 
-    var undertitel = rod.querySelector("[data-undertitel]");
-    // Vis knappen kun når der er et fag (på forsiden skifter det, når man klikker rundt)
-    function skiftFag(nyt) {
-      if (!FAG[nyt]) { fag = null; panel.hidden = true; knap.hidden = true; return; }
-      if (nyt !== fag) {
-        fag = nyt; historik = gemt();
-        undertitel.textContent = "Svarer ud fra noterne til " + FAG[fag];
-        if (!panel.hidden) tegn();
-      }
-      if (panel.hidden) knap.hidden = false;
+    // Sider uden eget fag: spørg hvilket fag det handler om
+    function vaelgFag() {
+      boble("bot", "Hej! Jeg er **Maskinmester-botten**. Hvilket fag handler dit spørgsmål om?");
+      var f = document.createElement("div");
+      f.className = "mnb-forslag";
+      Object.keys(FAG).forEach(function (id) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = FAG[id];
+        b.onclick = function () { saetFag(id); tegn(); felt.focus(); };
+        f.appendChild(b);
+      });
+      log.appendChild(f);
     }
-    var start0 = fag; fag = null; skiftFag(start0);
-    if (FORSIDE) window.addEventListener("hashchange", function () { if (!venter) skiftFag(fagFraHash()); });
+    function saetFag(nyt) {
+      fag = nyt; husk(fag);
+      historik = fag ? gemt() : [];
+      undertitel.textContent = fag ? "Svarer ud fra noterne til " + FAG[fag] : "Vælg et fag";
+      skift.hidden = !fag || !!sidensFag();
+      ny.hidden = !fag;
+    }
+    // Følger adressen: skjult på forsiden, ellers sidens fag eller det senest brugte
+    function opdater() {
+      if (paaForsiden()) { panel.hidden = true; knap.hidden = true; return; }
+      var nyt = sidensFag() || senesteFag(), andet = nyt !== fag;
+      saetFag(nyt);
+      if (panel.hidden) knap.hidden = false;
+      else if (andet) tegn();
+    }
+    opdater();
+    if (FORSIDE) window.addEventListener("hashchange", function () { if (!venter) opdater(); });
 
     function aabn() {
+      opdater();   // nogle sider skifter ?fag= undervejs
       panel.hidden = false; knap.hidden = true;
-      tegn(); felt.focus();
+      tegn(); (fag ? felt : log.querySelector("button")).focus();
       auth.klient.rpc("bot_status").then(function (r) {
         var s = r.data && r.data[0];
         if (s) opdaterTael(s.brugt_i_dag, s.loft_pr_bruger);
@@ -221,7 +257,7 @@
     function spoerg() {
       var q = felt.value.trim();
       if (!q || venter) return;
-      venter = true; send.disabled = true;
+      venter = true; send.disabled = skift.disabled = true;
       felt.value = ""; felt.style.height = "";
       var forslag = log.querySelector(".mnb-forslag"); if (forslag) forslag.remove();
       boble("bruger", q);
@@ -254,15 +290,17 @@
         log.appendChild(f);
         felt.value = q;
       }).then(function () {
-        venter = false; send.disabled = false;
+        venter = false; send.disabled = skift.disabled = false;
         log.scrollTop = log.scrollHeight;
-        felt.focus();
+        if (FORSIDE) opdater();   // adressen kan være skiftet, mens botten tænkte
+        if (!panel.hidden) felt.focus();
       });
     }
 
     knap.addEventListener("click", aabn);
     rod.querySelector("[data-luk]").addEventListener("click", luk);
-    rod.querySelector("[data-ny]").addEventListener("click", function () { historik = []; gem(historik); tegn(); felt.focus(); });
+    skift.addEventListener("click", function () { saetFag(null); tegn(); log.querySelector("button").focus(); });
+    ny.addEventListener("click", function () { historik = []; gem(historik); tegn(); felt.focus(); });
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") luk(); });
     form.addEventListener("submit", function (e) { e.preventDefault(); spoerg(); });
     felt.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); spoerg(); } });
