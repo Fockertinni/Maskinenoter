@@ -46,11 +46,14 @@ a { color: inherit; }
   background: transparent; }
 .privatliv-link { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); bottom: calc(.8rem + env(safe-area-inset-bottom, 0px)); font-size: .78rem; color: var(--hero-muted); text-decoration: none; opacity: .75; }
 .privatliv-link:hover, .privatliv-link:focus-visible { opacity: 1; text-decoration: underline; }
-.hero .wrap { position: relative; z-index: 2; width: 100%; max-width: 1240px; display: grid; grid-template-rows: auto 1fr auto; padding-block: 1.5rem 3rem; }
+.hero .wrap { position: relative; z-index: 2; width: 100%; max-width: 1240px; display: grid; grid-template-rows: auto 1fr auto auto; padding-block: 1.5rem 3rem; }
 .mark { display: inline-flex; align-items: center; gap: .55rem; font-weight: 600; font-size: 1rem; letter-spacing: -.01em; text-decoration: none; color: var(--hero-fg); justify-self: start; }
 .mark svg { width: 24px; height: 24px; }
-.hero h1 { align-self: end; margin: 0 0 2.25rem; font-weight: 700; font-size: clamp(3rem, 8.5vw, 7rem); line-height: .95; letter-spacing: -.045em; }
-.hero h1 span { display: block; color: var(--hero-muted); font-weight: 500; font-size: .28em; letter-spacing: -.01em; margin-top: .9rem; }
+.hero h1 { align-self: end; margin: 0; font-weight: 700; font-size: clamp(3rem, 8.5vw, 7rem); line-height: .95; letter-spacing: -.045em; }
+.hero h1 span { display: block; }
+.undertitel { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin: .7rem 0 2rem; color: var(--hero-muted); font-weight: 500; font-size: calc(.28 * clamp(3rem, 8.5vw, 7rem)); letter-spacing: -.01em; line-height: 1.1; }
+.undertitel a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.25rem; border-radius: 14px; background: var(--accent); color: #1a0e04; font-size: 1.1rem; font-weight: 700; text-decoration: none; transition: filter .2s; }
+.undertitel a:hover { filter: brightness(1.12); }
 /* Skjult tekst: samme farve som baggrunden (gennemsigtig), synlig først når den markeres */
 .hero h1 .skjult { color: transparent; margin: 0 0 .5rem; font-weight: 600; font-size: .32em; letter-spacing: -.01em; }
 .hero h1 .skjult::selection { color: #0a131c; background: var(--accent); }
@@ -243,7 +246,8 @@ a.quiet.eks { color: var(--fg); border-color: var(--accent); }
     <div class="ship" id="ship" aria-hidden="true"></div>
     <div class="wrap">
       <a class="mark" href="#start" aria-label="Maskinenoter forside"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="#f08a35"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Maskinenoter</a>
-      <h1><span class="skjult" aria-hidden="true">JesterMaxxing</span>Maskinenoter<span>Maskinmesteruddannelsen</span></h1>
+      <h1><span class="skjult" aria-hidden="true">JesterMaxxing</span>Maskinenoter</h1>
+      <p class="undertitel"><span>Maskinmesteruddannelsen</span><a href="studie/emnetraek/index.html">Eksamen</a></p>
       <div>
         <p class="sembar-label" id="sembar-label">Semester</p>
         <nav class="sembar" id="sembar" aria-labelledby="sembar-label"></nav>
