@@ -4100,3 +4100,274 @@ Alle formler fra Elektroteknik 2 samlet på ét sted og ordnet efter emne. God t
 | E = I / r² · cos α | lux |
 | E_vandret = I · cos³α / h² | Lampe i højden h |
 | E_m = n · Φ · UF · MF / A | Rumbelysning |
+
+
+## Emne: Eksamenskort
+Side: studie/emnetraek/index.html?fag=el2
+
+## 1 · Symmetrisk last i stjerne og trekant
+Forsøgsopstilling i lab 1.
+### 1.1 Tilslut belastningen i stjernekobling.
+Modelsvar: Tilslutte belastning i stjernekobling
+### 1.2 Tilslut belastningen i trekantkobling.
+Modelsvar: Tilslutte belastning i trekantkobling
+### 1.3 Beregn strømme og spændinger.
+Modelsvar: Beregne strømme og spændinger
+### 1.4 Vælg mellem 1-, 2- og 3-wattmetermetoden ud fra belastningen, og begrund valget.
+Modelsvar: Vælge mellem 1-, 2- og 3-wattmetermetoden
+### 1.5 Mål spænding, strøm og modstand, og vurdér resultatet.
+Modelsvar: Måle spænding, strøm og modstand og vurdere resultatet
+### 1.6 Læs typeskiltet, og vurdér, om komponenten kan benyttes i stjerne- eller trekantkobling.
+Modelsvar: Læse typeskilte: stjerne eller trekant?
+## 2 · Usymmetrisk last og forskudt stjernepunkt
+Forsøgsopstilling i lab 1.
+### 2.1 Beregn det forskudte stjernepunkt.
+Modelsvar: Beregne det forskudte stjernepunkt
+### 2.2 Mål det forskudte stjernepunkt i forhold til forsyningens nulpunkt.
+Modelsvar: Måle det forskudte stjernepunkt i forhold til forsyningens nulpunkt
+### 2.3 Demonstrér Kirchhoffs 1. lov ved måling med strømtang.
+Modelsvar: Demonstrere Kirchhoffs 1. lov med strømtang
+### 2.4 Hvorfor er der en pil, som viser retning, på en strømtangs kæber?
+Modelsvar: Hvorfor har strømtangen en pil på kæberne?
+### 2.5 Mål effekten, og forklar, hvorfor der bruges en lus over strømspolen ved indkobling.
+Modelsvar: Måle effekt med 1, 2 og 3 wattmetre og bruge lus over strømspolen
+### 2.6 Hvor stor er måleusikkerheden ifølge databladet, og hvad betyder den for resultatet?
+Modelsvar: Overveje måleusikkerhed ud fra databladet
+## 3 · AC-generator, magnetiseringskarakteristik
+Forsøgsopstilling i lab 2.
+### 3.1 Optag magnetiseringskarakteristikken. Hvilken del af kurven er arbejdsområdet, og hvorfor er Φ-remanent vigtig?
+Modelsvar: Optage magnetiseringskarakteristikken
+### 3.2 Hvad sker der, hvis strømretningen i magnetiseringskredsen vendes? Skitsér hysteresesløjfen.
+Modelsvar: Hvad sker der, hvis strømmen i magnetiseringskredsen vendes?
+### 3.3 Vis og forklar generatorens ækvivalentdiagram.
+Modelsvar: Generator: Vis og forklar ækvivalentdiagrammet
+### 3.4 Hvilke krav skal være opfyldt før indkobling i ø-drift?
+Modelsvar: Krav før indkobling i ø-drift
+### 3.5 Mål gennemgang (virksom beskyttelsesleder), og vurdér resultatet.
+Modelsvar: Måle gennemgang (virksom beskyttelsesleder)
+### 3.6 Generatoren giver ikke den spænding, du forventer. Hvordan fejlfinder du?
+Modelsvar: Fejlfinde ved manglende spænding og uventede målinger
+## 4 · AC-generator, belastningskarakteristik
+Forsøgsopstilling i lab 2.
+### 4.1 Optag belastningskarakteristikken, og forklar sammenhængen.
+Modelsvar: Optage belastningskarakteristikken og forklare den
+### 4.2 Forklar sammenhængen mellem ækvivalentskema, vektordiagram, spændingsfald og ankerreaktion.
+Modelsvar: Sammenhængen mellem ækvivalentskema, vektordiagram, spændingsfald og ankerreaktion
+### 4.3 Hvad er forskellen på sprednings- og ankerreaktans, og har de samme retning?
+Modelsvar: Forskellen på sprednings- og ankerreaktans, og har de samme retning?
+### 4.4 Læs typeskiltene, og vurdér, om komponenterne kan klare spænding, strøm og effekt.
+Modelsvar: Læse typeskilte: kan komponenten klare spænding, strøm og effekt?
+### 4.5 Gennemfør opstillingen, og kontrollér den mod tilslutningsdiagrammet.
+Modelsvar: Gennemføre opstilling og kontrollere mod tilslutningsdiagrammet
+### 4.6 Hvilke tab optræder i en generator?
+Modelsvar: Generator: Hvilke tab optræder i en generator?
+## 5 · Asynkronmotor: direkte start, 1-wattmetermetode og tilsluttet fasekompensering
+Forsøgsopstilling i lab 3.
+### 5.1 Mål nødvendige data, og beregn motorens virkningsgrad.
+Modelsvar: Asynkronmotor: Mål de nødvendige data, og beregn virkningsgrad og cos φ
+### 5.2 Mål strømmen med tangamperemeter omkring hhv. én, to og tre faseledere, og forklar visningen.
+Modelsvar: Asynkronmotor: Mål med tang om én, to og tre faseledere, og forklar visningen
+### 5.3 Hvorfor giver 1-wattmeteret negativt udslag?
+Modelsvar: Asynkronmotor: Hvorfor giver 1-wattmeteret negativt udslag?
+### 5.4 Hvilken forudsætning ligger til grund for antagelsen, at IWL er konstant i motormodellen?
+Modelsvar: Asynkronmotor: Hvilken forudsætning ligger bag, at I_WL er konstant i motormodellen?
+### 5.5 Skitsér og diskutér konsekvensen af en tung start (strøm/tid).
+Modelsvar: Asynkronmotor: Hvad er konsekvensen af en tung start?
+### 5.6 Vis og forklar motorens Sankey-diagram.
+Modelsvar: Forklare Sankey-diagrammet
+## 6 · Asynkronmotor: direkte start, 2 wattmetre (W1, W2) og 1 wattmeter (W3)
+Forsøgsopstilling i lab 3.
+### 6.1 Beregn motorens virkningsgrad og cos φ på baggrund af måling.
+Modelsvar: Asynkronmotor: Mål de nødvendige data, og beregn virkningsgrad og cos φ
+### 6.2 Forklar, hvad der fastlægges ved måling med wattmeter W3.
+Modelsvar: Asynkronmotor: Hvad fastlægges med wattmeter W3?
+### 6.3 Bestem viklingsmodstanden på motor med åbent klemdæksel.
+Modelsvar: Asynkronmotor: Bestem viklingsmodstanden med åbent klemdæksel
+### 6.4 Diskutér fordele og ulemper ved Y/D-start.
+Modelsvar: Asynkronmotor: Fordele og ulemper ved Y/D-start
+### 6.5 Vis tilslutning af kondensatorbatteri i Y-kobling.
+Modelsvar: Asynkronmotor: Vis tilslutning af et kondensatorbatteri i Y-kobling
+### 6.6 Skitsér og forklar motorens ækvivalentdiagram.
+Modelsvar: Asynkronmotor: Skitsér og forklar ækvivalentdiagrammet
+## 7 · Asynkronmotor: belastningsbænk, tab og fasekompensering
+Forsøgsopstilling i lab 3.
+### 7.1 Anvend belastningsbænken, og bestem motorens akseleffekt.
+Modelsvar: Anvende belastningsbænk
+### 7.2 Hvorfor er motorens P₀ afhængig af DC-generatorens magnetiseringsstrøm uden belastning?
+Modelsvar: Hvorfor afhænger motorens P₀ af DC-generatorens magnetiseringsstrøm uden belastning?
+### 7.3 Mål og beregn viklingsmodstanden ved Y- og D-kobling.
+Modelsvar: Måle og beregne viklingsmodstanden ved Y- og D-kobling
+### 7.4 Beregn motorens tab efter den forenklede model.
+Modelsvar: Motorens tab efter den forenklede model
+### 7.5 Beregn motorens tab efter den fulde model.
+Modelsvar: Motorens tab efter den fulde model
+### 7.6 Beregn den ønskede fasekompensering, og eftervis den ved måling med kondensatorbatteri i Y- eller D-kobling.
+Modelsvar: Beregne fasekompensering og eftervise den
+## 8 · Overgangsmodstand til neutral jord: målingen
+Forsøgsopstilling i lab 4.
+### 8.1 Hvad har indflydelse på jordens specifikke modstand?
+Modelsvar: Hvad påvirker jordens specifikke modstand?
+### 8.2 Måles der med DC eller AC? Forklar hvorfor.
+Modelsvar: Måles der med DC eller AC?
+### 8.3 Hvordan spredes strømmen i jorden? Forklar potentialebjerg, skridt- og berøringsspænding.
+Modelsvar: Strømmens spredning, potentialebjerg, skridt- og berøringsspænding
+### 8.4 Hvorfor måles der i forhold til neutral jord, og hvor mange målinger skal der til?
+Modelsvar: Hvorfor måles der i forhold til neutral jord, og hvor mange målinger skal der til?
+### 8.5 Hvad er kriteriet for, at målingerne kan godkendes?
+Modelsvar: Hvad er kriteriet for, at målingerne kan godkendes?
+### 8.6 Hvad skal gøres, hvis målingerne er meget forskellige?
+Modelsvar: Hvad gør man, hvis målingerne er meget forskellige?
+## 9 · Overgangsmodstand til neutral jord: målebroer og resultat
+Forsøgsopstilling i lab 4.
+### 9.1 Forklar målemetoden med Wheatstones målebro, og beregn ud fra oplyste målinger mellem elektroderne.
+Modelsvar: Wheatstones målebro og beregning ud fra målinger mellem elektroder
+### 9.2 Forklar kompensationsmålebroen (M5 UV9, fig. 10.4.6).
+Modelsvar: Kompensationsmålebroen (UV9, figur 10.4.6)
+### 9.3 Hvordan beregnes tolerancen på resultatet ud fra måleudstyrets usikkerhed?
+Modelsvar: Beregne tolerancen på resultatet ud fra måleudstyrets usikkerhed
+### 9.4 Hvad er kriteriet for, at målingerne kan godkendes?
+Modelsvar: Hvad er kriteriet for, at målingerne kan godkendes?
+### 9.5 Hvad skal gøres, hvis overgangsmodstanden er for stor?
+Modelsvar: Hvad gør man, hvis overgangsmodstanden er for stor?
+### 9.6 Mål gennemgang (virksom beskyttelsesleder), og vurdér resultatet.
+Modelsvar: Måle gennemgang (virksom beskyttelsesleder)
+## 10 · 3-faset transformer, tomgangsforsøg
+Forsøgsopstilling i lab 5.
+### 10.1 Udfør tomgangsforsøget, og forklar, hvad du måler.
+Modelsvar: Udføre tomgangsforsøg, kortslutningsforsøg og spændingsfaldsmålinger
+### 10.2 Hvordan afhænger tomgangstabet af spændingen?
+Modelsvar: Hvordan afhænger tomgangstabet af spændingen?
+### 10.3 Beregn tværimpedansen.
+Modelsvar: Beregne tværimpedansen
+### 10.4 Hvorfor ses der bort fra r₁ og x₁ ved tomgangsforsøget?
+Modelsvar: Hvorfor ses der bort fra r₁ og x₁ ved tomgangsforsøget?
+### 10.5 Hvilken visning fås på wattmetrene i Aron-kobling ved tomgangs- og kortslutningsforsøg?
+Modelsvar: Hvad viser wattmetrene i Aron-kobling ved tomgang og kortslutning?
+### 10.6 Hvordan beregnes transformerens virkningsgrad?
+Modelsvar: Hvordan beregnes virkningsgraden?
+## 11 · 3-faset transformer, kortslutningsforsøg
+Forsøgsopstilling i lab 5.
+### 11.1 Udfør kortslutningsforsøget, og forklar, hvad du måler.
+Modelsvar: Udføre tomgangsforsøg, kortslutningsforsøg og spændingsfaldsmålinger
+### 11.2 Hvordan afhænger kobbertabet af belastningsgraden?
+Modelsvar: Hvordan afhænger kobbertabet af belastningsgraden?
+### 11.3 Beregn og henfør impedanserne.
+Modelsvar: Beregne og henføre impedanser
+### 11.4 Hvorfor ses der bort fra RFe og Xh ved belastning og kortslutning?
+Modelsvar: Hvorfor ses der bort fra R_Fe og X_h ved belastning og kortslutning?
+### 11.5 Bestem spændingsfaldet efter definitionen og med den tilnærmede formel. Hvorfor bruger vi den tilnærmede?
+Modelsvar: Bestemme spændingsfald efter definitionen og den tilnærmede formel | Beregne tilnærmet spændingsfald, og hvorfor vi bruger det
+### 11.6 Hvilken metode bruges ved beregning på parallelkoblede transformere?
+Modelsvar: Hvilken metode bruges til beregning af parallelkoblede transformere?
+## 12 · 3-faset transformer, Ik og koblingsciffer m.m. (eksempel 1)
+Forsøgsopstilling i lab 6.
+### 12.1 Bestem transformerens koblingsciffer.
+Modelsvar: Bestemme og måle koblingscifferet
+### 12.2 Bestem/vis, hvordan parallelkobling med en anden transformer med kendt koblingsciffer er mulig.
+Modelsvar: Vælge korrekt sammenkobling med en transformer med andet koblingsciffer | Vise sammenkobling af to transformere med forskellige koblingscifre
+### 12.3 Hvorfor etableres der forbindelse mellem sekundær- og primærviklinger før måling (spm. 1)?
+Modelsvar: Transformer: Hvorfor forbindes sekundær- og primærviklingen før målingen?
+### 12.4 Hvad er fordelen ved en D/Y-koblet transformer?
+Modelsvar: Hvilke fordele har D/Y-koblede transformere?
+### 12.5 Hvad skyldes inrush?
+Modelsvar: Transformer: Hvad skyldes inrush?
+### 12.6 Hvad er resultatet, hvis transformerjernet går i mætning?
+Modelsvar: Transformer: Hvad sker der, hvis jernet går i mætning?
+## 13 · 3-faset transformer, Ik og koblingsciffer m.m. (eksempel 2)
+Forsøgsopstilling i lab 6.
+### 13.1 Bestem transformerens koblingsciffer.
+Modelsvar: Bestemme og måle koblingscifferet
+### 13.2 Bestem/vis, hvordan parallelkobling med en anden transformer med kendt koblingsciffer er mulig.
+Modelsvar: Vælge korrekt sammenkobling med en transformer med andet koblingsciffer | Vise sammenkobling af to transformere med forskellige koblingscifre
+### 13.3 Hvilke tab bestemmes ved tomgangsforsøg?
+Modelsvar: Transformer: Hvilke tab bestemmes ved tomgangsforsøget?
+### 13.4 Redegør for fejlen, der begås ved brug af den tilnærmede spændingsfaldsformel.
+Modelsvar: Transformer: Hvilken fejl begås med den tilnærmede spændingsfaldsformel?
+### 13.5 Hvad er forudsætningen for brug af tilnærmet-metoden (bog 3, side 64 øverst)?
+Modelsvar: Transformer: Hvad er forudsætningen for at bruge den tilnærmede metode?
+### 13.6 Hvad er ksi (ξ) for en strømtransformer?
+Modelsvar: Transformer: Hvad er ksi (ξ) for en strømtransformer?
+## 14 · 3-faset transformer, 1-, 2- og 3-faset kortslutning
+Forsøgsopstilling i lab 6.
+### 14.1 Bestem Ik ved 1-, 2- og 3-faset kortslutning.
+Modelsvar: Bestemme Ik ved 1-, 2- og 3-faset kortslutning
+### 14.2 Forklar kortslutningerne ud fra modellen med 3 enfasede i stjerne.
+Modelsvar: Forklare kortslutningerne ud fra modellen med 3 enfasede i stjerne
+### 14.3 Forklar kortslutningerne ud fra modellen med D/Y-kobling.
+Modelsvar: Forklare kortslutningerne ud fra D/Y-koblingen
+### 14.4 Vælg korrekt sammenkobling med en transformer med et andet koblingsciffer.
+Modelsvar: Vælge korrekt sammenkobling med en transformer med andet koblingsciffer
+### 14.5 Vis sammenkobling af to transformere med forskellige koblingscifre.
+Modelsvar: Vise sammenkobling af to transformere med forskellige koblingscifre
+### 14.6 Læs typeskiltet, og vurdér, om transformeren kan klare spænding, strøm og effekt.
+Modelsvar: Læse typeskilte: kan komponenten klare spænding, strøm og effekt?
+## 15 · Generator, paralleldrift (eksempel 1)
+Forsøgsopstilling i lab 7.
+### 15.1 Vis/forklar indkobling af generatorsæt parallelt med elnettet.
+Modelsvar: Gennemføre synkronisering | Krav før indkobling
+### 15.2 Vis, hvordan P- og Q-effekt kan fordeles.
+Modelsvar: Fordele P- og Q-effekt
+### 15.3 Redegør for nødvendigt udstyr, når en generator skal indkobles på net.
+Modelsvar: Generator: Hvordan indkobles et generatorsæt parallelt med elnettet, og hvilket udstyr skal bruges?
+### 15.4 Vis ved hjælp af strøm- og spændingsdiagram, hvordan aktiv og reaktiv effekt kan fordeles.
+Modelsvar: Generator: Vis med strøm- og spændingsdiagram, hvordan P og Q fordeles
+### 15.5 Hvad betyder AVR?
+Modelsvar: Generator: Hvad betyder AVR?
+### 15.6 En generators laststatik Sf er 6 %. I en given driftssituation er P = 0,75 · PN og f = fN = 60 Hz. Bestem frekvensen umiddelbart efter en spontan aflastning af generatoren. (Dokumentet skriver, at der aflastes til 0,75 · PN, hvilket må være en trykfejl. Regn med aflastning til 0 og til 0,25 · PN.)
+Modelsvar: Generator: Beregn frekvensen efter aflastning med statik på 6 %
+## 16 · Generator, paralleldrift (eksempel 2)
+Forsøgsopstilling i lab 7.
+### 16.1 Vis/forklar indkobling af generatorsæt parallelt med elnettet.
+Modelsvar: Gennemføre synkronisering | Krav før indkobling
+### 16.2 Vis/forklar, hvordan magnetiseringen af generatoren indvirker på fordelingen af P og Q.
+Modelsvar: Generator: Hvordan fordeles P og Q, og hvad gør magnetiseringen?
+### 16.3 Vis, hvordan generatorsæt frakobles elnettet.
+Modelsvar: Aflaste og frakoble generatoren fra nettet
+### 16.4 Hvilke tab optræder i en generator?
+Modelsvar: Generator: Hvilke tab optræder i en generator?
+### 16.5 Hvad menes med spændingsstatik?
+Modelsvar: Redegøre for spændingsstatik
+### 16.6 Vis/forklar generatorens ækvivalentdiagram.
+Modelsvar: Generator: Vis og forklar ækvivalentdiagrammet
+## 17 · Generator, synkronisering og statik
+Forsøgsopstilling i lab 7.
+### 17.1 Forklar kravene, som skal være opfyldt før indkobling.
+Modelsvar: Krav før indkobling
+### 17.2 Hvorfor benyttes voltmeter, frekvensmeter, synkronoskop og fasefølgeviser?
+Modelsvar: Hvorfor bruges voltmeter, frekvensmeter, synkronoskop og fasefølgeviser?
+### 17.3 Forklar formålet med AVR (automatisk spændingsregulering).
+Modelsvar: Formålet med AVR
+### 17.4 Redegør for spændingsstatik.
+Modelsvar: Redegøre for spændingsstatik
+### 17.5 Redegør for frekvensstatik.
+Modelsvar: Redegøre for frekvensstatik
+### 17.6 Redegør for isokron drift.
+Modelsvar: Redegøre for isokron drift
+## 18 · Frekvensomformer: opbygning, strømoptag og THD
+Forsøgsopstilling i lab 8.
+### 18.1 Redegør for frekvensomformerens opbygning i 3 elementer.
+Modelsvar: Frekvensomformerens opbygning i 3 elementer
+### 18.2 Forklar det ikke-lineære strømoptag og sammenhængen med lasten.
+Modelsvar: Det ikke-lineære strømoptag og sammenhængen med lasten
+### 18.3 Mål og analysér THDu og THDi, og udfør beregninger.
+Modelsvar: Måle og analysere THDu og THDi med beregning
+### 18.4 Vis, hvordan du betjener THD-meteret (Energy Power Analyzer).
+Modelsvar: Betjene THD-meteret (Energy Power Analyzer)
+### 18.5 Karakterisér ikke-lineære belastninger.
+Modelsvar: Karakterisere ikke-lineære belastninger
+### 18.6 Redegør for virkeeffekt og power faktor ved ikke-lineære belastninger.
+Modelsvar: Virkeeffekt og power faktor ved ikke-lineære belastninger
+## 19 · Frekvensomformer med AC-reluktansmotor: effekt og motor
+Forsøgsopstilling i lab 8.
+### 19.1 Mål og beregn optagen effekt for frekvensomformeren.
+Modelsvar: Måle og beregne optagen effekt
+### 19.2 Beregn frekvensomformerens virkningsgrad.
+Modelsvar: Beregne virkningsgraden
+### 19.3 Forklar forskellen på cos φ og PF (power factor).
+Modelsvar: Forskellen på cos φ og PF
+### 19.4 Forklar reluktansmotorens princip.
+Modelsvar: Reluktansmotorens princip
+### 19.5 Forklar SynRM-motorens princip og egenskaber.
+Modelsvar: SynRM-motorens princip og egenskaber
+### 19.6 Forklar SynRM-motorens fordele og ulemper.
+Modelsvar: SynRM-motorens fordele og ulemper

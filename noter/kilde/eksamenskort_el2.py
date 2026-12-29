@@ -160,13 +160,20 @@ ERSTATTET = {T + "Hvordan bestemmes koblingscifferet, og hvordan parallelkobles 
              G + "Hvordan frakobles generatorsættet fra elnettet?", G + "Hvad menes med spændingsstatik?", A + "Vis og forklar Sankey-diagrammet"}
 
 
+GRUPPE = {}   # læringsmål -> afsnittet, det står under
+
+
 def svar():
-    ud = {}
-    for blok in re.split(r"^### ", KILDE.read_text(encoding="utf-8"), flags=re.M)[1:]:
+    ud, gruppe = {}, ""
+    for blok in re.split(r"^### ", KILDE.read_text(encoding="utf-8"), flags=re.M):
+        nu, g = gruppe, re.findall(r"^## ([^{\n]+)", blok, flags=re.M)
+        if g: gruppe = g[-1].strip()          # gælder fra den næste overskrift
+        if blok.startswith("---") or not nu: continue
         navn, _, tekst = blok.partition("\n")
         tekst = re.split(r"^## ", tekst, flags=re.M)[0]
         tekst = re.sub(r"\]\(#", "](noter/el2/laeringsmaal.html#", tekst)
         if navn.strip() in ud: raise SystemExit(f"To svar med samme overskrift: {navn}")
+        GRUPPE[navn.strip()] = nu
         ud[navn.strip()] = tekst.strip()
     return ud
 
@@ -181,7 +188,7 @@ def main():
             for r in ref:
                 if r not in S: raise SystemExit(f"{titel}: intet svar med overskriften {r!r}")
             brugt.update(ref)
-            rk.append({"q": q, "a": "\n".join((f"<p><strong>{r}</strong></p>" if len(ref) > 1 else "") + md(S[r], True) for r in ref)})
+            rk.append({"q": q, "lm": [[r, GRUPPE[r]] for r in ref], "a": "\n".join((f"<p><strong>{r}</strong></p>" if len(ref) > 1 else "") + md(S[r], True) for r in ref)})
         ud.append({"nr": str(i), "lab": lab, "anker": anker, "titel": titel, "eksempel": eksempel, "spm": rk})
     mangler = set(S) - brugt - ERSTATTET
     if mangler: raise SystemExit("Ikke med på noget kort: " + "; ".join(sorted(mangler)))

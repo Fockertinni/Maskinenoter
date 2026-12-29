@@ -48,6 +48,11 @@ h3 { font-size: 17px; margin: 0 0 4px; }
 #figlag .knap { position: fixed; top: 12px; right: 12px; }
 #figlag .zoom { right: 96px; }
 
+/* fagvalg */
+.fagvalg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fagvalg a { background: var(--bord); color: var(--fg); text-decoration: none; border: 2px solid transparent; border-radius: 22px; padding: clamp(22px, 4vw, 40px); min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.fagvalg a:hover { border-color: var(--accent); } .fagvalg strong { font: 700 clamp(25px, 3.4vw, 36px)/1.1 var(--hoved); letter-spacing: -.02em; overflow-wrap: anywhere; } .fagvalg span { max-width: 40ch; }
+
 /* emnet */
 .emnenr { font: 600 21px var(--hoved); color: var(--accent); margin: 0; }
 .trin { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 8px; }
@@ -108,7 +113,31 @@ pre { overflow-x: auto; background: var(--flade2); border-radius: 10px; padding:
 .videre { margin-top: 18px; }
 .slut { background: var(--bord); border-radius: 18px; padding: clamp(18px, 3vw, 30px); margin-top: 18px; } .slut p { margin: 0 0 14px; max-width: 60ch; }
 
+a.knap { display: inline-flex; align-items: center; text-decoration: none; }
+.svar a { color: #7fb4ff; }
+.lm { margin: 8px 0 0; }
+
+/* forsøget og regneopgaven (el2) */
+.forsoeg { margin-top: 16px; background: var(--bord); border-radius: 16px; padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; } .forsoeg p { margin: 0; }
+.maalt { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; } .maalt div { background: var(--flade2); border-radius: 10px; padding: 8px 14px; } .maalt dt { font-size: 14px; color: var(--svag); } .maalt dd { margin: 0; font-weight: 700; font-size: 18px; }
+.regnfelter { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-bottom: 18px; align-items: end; }
+.regnfelter label { display: grid; gap: 5px; font-weight: 600; } .regnfelter small { min-height: 20px; font-weight: 600; font-size: 14px; color: var(--svag); }
+.regnfelter .ind { display: flex; align-items: center; gap: 8px; } .regnfelter em { font-style: normal; color: var(--svag); min-width: 30px; }
+.regnfelter input { flex: 1; font: inherit; color: var(--fg); background: #0e1b28; border: 1px solid var(--linje); border-radius: 10px; min-height: 46px; padding: 0 12px; }
+.regnfelter .ok input { border-color: var(--ok); } .regnfelter .ok small { color: var(--ok); } .regnfelter .nej input { border-color: var(--fejl); } .regnfelter .nej small { color: var(--fejl); }
+.facit { background: #0e1b28; border-radius: 12px; padding: 14px 18px 14px 40px; margin: 18px 0 0; } .facit li { margin: 6px 0; overflow-wrap: anywhere; }
+
+/* formler fra noterne (samme regler som i noter/kilde/skabelon.html) */
+@font-face { font-family: "MN Math"; src: url("../../noter/stix-two-math.woff2") format("woff2"); font-display: swap; }
+.mn-formel { font-weight: 400; } .mn-formel math { font-size: 1.12em; font-family: "MN Math", "Cambria Math", math; math-style: normal; }
+div.mn-formel { margin: .35em 0; max-width: 100%; overflow-x: auto; } .mn-formel msqrt { margin-inline-end: -.3em; }
+pre.formel.wm { font: 1rem/2.3 var(--hoved); white-space: pre-wrap; } td .mn-formel, li .mn-formel, p .mn-formel { white-space: nowrap; }
+.m { --surface: #0e1b28; --shadow: none; --line: var(--linje); --muted: var(--svag); --mono: ui-monospace, Menlo, Consolas, monospace; --sans: var(--hoved); --soft: var(--flade2); --ok-bg: var(--okbg); --bad-bg: var(--fejlbg); }
+
 /* overblik */
+.maalgruppe { margin-top: 26px; } .maalgruppe h2 small { font-weight: 500; font-size: 15px; color: var(--svag); letter-spacing: 0; }
+.maal { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--linje); background: none; padding: 10px 6px; min-height: 46px; } .maal:hover { background: var(--flade); }
+.maal i { flex: none; width: 14px; height: 14px; border-radius: 4px; background: #35495e; } .maal.ok i { background: var(--ok); } .maal.usikker i { background: var(--fejl); } .maal span { flex: 1; } .maal small { color: var(--svag); white-space: nowrap; }
 .tal { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 18px 0; } .tal b { display: block; font: 700 42px/1 var(--hoved); } .tal span { color: var(--svag); font-size: 15px; }
 .liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
 .liste button { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 10px; text-align: left; border: 0; border-radius: 12px; background: var(--flade); padding: 13px 14px; }
@@ -126,10 +155,12 @@ details { background: var(--flade); border-radius: 14px; padding: 12px 18px; mar
 #besked { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg); border-radius: 12px; padding: 10px 18px; margin: 0; z-index: 70; width: max-content; max-width: 92vw; font-weight: 600; }
 
 @media (max-width: 760px) {
+  .fagvalg a { min-height: 150px; }
   .bord { grid-template-columns: repeat(6, minmax(0, 1fr)); border-width: 7px; padding: 14px 12px; gap: 9px; }
-  .valg, .liste { grid-template-columns: minmax(0, 1fr); }
+  .valg, .liste, .fagvalg { grid-template-columns: minmax(0, 1fr); }
   .figs img { height: 230px; }
   body { font-size: 16px; } nav button { padding: 0 7px; } .hjem { padding: 0 10px; font-size: 22px; } .hjem span { display: none; } nav { gap: 0; } .top { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 #cBund, .boks, .navnespil { scroll-margin-top: 84px; }
+.inter { max-width: 680px; }

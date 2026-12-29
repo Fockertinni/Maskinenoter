@@ -10,6 +10,7 @@ Kilder:
   noter/kilde/<fag>/*.md   afsnittene "# Noter", "# Formler" og "# Kort" (quizzen springes over)
   noter/pa1/*.html          teksten fra PA1-siderne (de har ingen markdown-kilde)
 """
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -95,6 +96,17 @@ def fra_html(fil: Path) -> str:
     return f"## Emne: {navn}\nSide: noter/{fil.parent.name}/{fil.name}\n\n{p.tekst()}\n"
 
 
+def eksamenskort() -> str:
+    """Forsøgsopstillingerne til censor (studie/emnetraek?fag=el2). Modelsvarene står allerede i Læringsmål med svar,
+    så her er kun overskrifterne. Edge Function'en slår dem op (proeveSpoergsmaal)."""
+    ud = ["## Emne: Eksamenskort", "Side: studie/emnetraek/index.html?fag=el2", ""]
+    for k in json.loads((ROD / "noter/el2/eksamenskort.json").read_text(encoding="utf-8")):
+        ud.append(f"## {k['nr']} · {k['titel']}\nForsøgsopstilling i lab {k['lab']}.")
+        for i, s in enumerate(k["spm"], 1):
+            ud.append(f"### {k['nr']}.{i} {re.sub('<[^>]+>', '', s['q'])}\nModelsvar: " + " | ".join(l[0] for l in s["lm"]))
+    return "\n".join(ud) + "\n"
+
+
 def byg():
     UD.mkdir(parents=True, exist_ok=True)
     for fag, titel in FAG.items():
@@ -105,6 +117,8 @@ def byg():
             dele = [fra_html(f) for f in sorted((ROD / "noter" / fag).glob("*.html")) if f.name != "quiz.html"]
         if not dele:
             continue
+        if fag == "el2":
+            dele.append(eksamenskort())
         tekst = f"# {titel}\nNoter til faget, fra Maskinenoter.dk.\n\n" + "\n\n".join(dele)
         (UD / f"{fag}.md").write_text(tekst, encoding="utf-8")
         print(f"bot/kontekst/{fag}.md  {len(tekst) // 1000} kB  ({len(dele)} emner)")

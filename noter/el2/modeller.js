@@ -396,5 +396,6 @@ M.lys = el => {
   t();
 };
 
-document.querySelectorAll(".m[data-m]").forEach(el => { const f = M[el.dataset.m]; if (f) try { f(el); } catch (e) { el.textContent = "Modellen kunne ikke vises."; console.error(e); } });
+window.el2Model = el => { const f = M[el.dataset.m]; if (f) try { f(el); } catch (e) { el.textContent = "Modellen kunne ikke vises."; console.error(e); } };   // bruges også af studie/emnetraek
+document.querySelectorAll(".m[data-m]").forEach(el => { if (!el.firstChild) window.el2Model(el); });
 })();

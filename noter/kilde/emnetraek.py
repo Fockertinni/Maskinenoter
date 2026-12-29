@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Bygger studie/emnetraek/data.json og fig/ (Eksamen-knappen på forsiden).
+"""Bygger studie/emnetraek/forb/data.json og fig/ (Eksamen-knappen på forsiden).
 Kør efter ændringer i forb/14-eksamen2026.md: python3 noter/kilde/emnetraek.py   (kræver markdown og pillow)
 Figurerne klippes ud af noter/forb/eksamen2026/s-NN.jpg efter tabellen F: navn: (side, x0, y0, x1, y1) i en 640 px bred side."""
 import sys, json, shutil
 from pathlib import Path
-HER = Path(__file__).resolve().parent; REPO = HER.parents[1]; UD = REPO / "studie/emnetraek"
+HER = Path(__file__).resolve().parent; REPO = HER.parents[1]; UD = REPO / "studie/emnetraek/forb"
 sys.path.insert(0, str(HER))
 import byg as mn
 from PIL import Image
@@ -46,7 +46,7 @@ _, d = mn.laes(raa)
 g = mn.kort(d["Kort"], "x")
 ud = []
 for x in g:
-    ud.append({"nr": x["nr"], "titel": x["titel"], "spm": [{"nr": k["nr"], "q": k["q"], "a": k["a"].replace("eksamen2026/sankey-29.jpg", "fig/sankey-29.jpg").replace("<table>", '<div class="tbl"><table>').replace("</table>", "</table></div>")} for k in x["kort"]]})
+    ud.append({"nr": x["nr"], "titel": x["titel"], "spm": [{"nr": k["nr"], "q": k["q"], "a": k["a"].replace("eksamen2026/sankey-29.jpg", "forb/fig/sankey-29.jpg").replace("<table>", '<div class="tbl"><table>').replace("</table>", "</table></div>")} for k in x["kort"]]})
 (UD / "fig").mkdir(parents=True, exist_ok=True)
 S = 1754 / 640; str_ = {}
 for k, (n, a, b, c, e) in F.items():

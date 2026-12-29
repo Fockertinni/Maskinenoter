@@ -77,7 +77,15 @@ Noter til faget:`;
 // Nyt fag: tilføj en linje her og i MOCK i studie/mock.html.
 const MOCK: Record<string, { emne: string; proeve: string }> = {
   forb: { emne: "Eksamen 2026", proeve: "mundtlig prøve i Forbrændingsmotoranlæg (M5) på maskinmesteruddannelsen" },
+  el2: { emne: "Eksamenskort", proeve: "mundtlig prøve i Elektroteknik 2 (M5) på maskinmesteruddannelsen, hvor den studerende har trukket en forsøgsopstilling fra laboratoriet" },
 };
+
+function afsnit(kontekst: string, navn: string) {
+  const i = kontekst.indexOf(`\n### ${navn}\n`);
+  if (i < 0) return navn;
+  const rest = kontekst.slice(i + navn.length + 6), slut = rest.search(/^##+ /m);
+  return (slut < 0 ? rest : rest.slice(0, slut)).trim();
+}
 
 // Finder ét prøvespørgsmål med underspørgsmål og modelsvar i noterne, fx "## 7 · To-takts dieselmotoren"
 function proeveSpoergsmaal(kontekst: string, fag: string, nr: string): string | null {
@@ -88,7 +96,9 @@ function proeveSpoergsmaal(kontekst: string, fag: string, nr: string): string | 
   if (!m || m.index === undefined) return null;
   const rest = del.slice(m.index);
   const slut = rest.slice(3).search(/^## (\d+ · |Emne: )/m);
-  return (slut < 0 ? rest : rest.slice(0, slut + 3)).replace(/^sider:.*$/m, "").trim();
+  const tekst = (slut < 0 ? rest : rest.slice(0, slut + 3)).replace(/^sider:.*$/m, "").trim();
+  // "Modelsvar: A | B" henviser til afsnit med overskriften "### A" i noterne (Elektroteknik 2)
+  return tekst.replace(/^Modelsvar: (.*)$/gm, (_, navne: string) => "Modelsvar:\n" + navne.split(" | ").map((n) => afsnit(kontekst, n)).join("\n\n"));
 }
 
 function censorInstruks(fag: string) {
