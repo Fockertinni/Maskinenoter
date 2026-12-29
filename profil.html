@@ -32,8 +32,10 @@ h1{margin:.15rem 0 .2rem;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1;lett
 .maerke.ok{background:#1e4a2e;color:var(--ok)}.maerke.fejl{background:#4a2420;color:var(--fejl)}.maerke.admin{background:#4a3420;color:var(--accent)}
 .streak{display:inline-flex;align-items:center;gap:.15em;margin-left:.45em;padding:.08em .45em .08em .3em;border-radius:999px;background:#4a3420;color:#ffb36b;font-size:.62em;font-weight:750;vertical-align:.18em;letter-spacing:0;font-variant-numeric:tabular-nums}
 .streak svg{width:.95em;height:.95em}
-.billedknapper{display:flex;gap:.8rem;margin-top:.4rem;font-size:.85rem}
-.billedknapper button{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;font:inherit;text-decoration:underline}
+.hovedknapper{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:.7rem;font-size:.85rem}
+.hoved-tekst{flex:1;min-width:0}
+.navn-form{gap:.6rem;margin:.35rem 0 .5rem;max-width:26rem}
+#fjern-billede{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;font:inherit;text-decoration:underline}
 h2{font-size:1.2rem;margin:2.6rem 0 1rem}
 h2 small{font-weight:500;color:var(--muted);font-size:.85rem;margin-left:.4rem}
 .kort{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
@@ -125,12 +127,17 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
       <span class="avatar-ret" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
       <input type="file" id="billedfil" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
     </div>
-    <div>
+    <div class="hoved-tekst">
       <p class="kicker">Min profil</p>
-      <h1><span id="navn">Henter …</span><span class="streak" id="streak" hidden></span></h1>
+      <h1 id="navn-linje"><span id="navn">Henter …</span><span class="streak" id="streak" hidden></span></h1>
+      <form class="navn-form" id="navn-form" hidden>
+        <input name="nytnavn" aria-label="Nyt navn" autocomplete="name" required maxlength="80">
+        <div class="knapper"><button class="knap lille" type="submit" id="navn-gem">Gem navn</button><button class="knap sek lille" type="button" id="navn-annuller">Annuller</button></div>
+      </form>
       <p class="under" id="info"></p>
       <div class="maerker" id="maerker"></div>
-      <div class="billedknapper" id="billedknapper" hidden><button type="button" id="fjern-billede">Fjern billede</button></div>
+      <div class="hovedknapper" id="hovedknapper"><button class="knap sek lille" type="button" id="skift-navn" hidden>Skift navn</button><button type="button" id="fjern-billede" hidden>Fjern billede</button></div>
+      <p class="besked" id="navn-besked" role="status" hidden style="margin-top:.7rem"></p>
     </div>
   </div>
 
@@ -284,11 +291,11 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
   }
   function visBillede() {
     var av = $("#avatar");
-    if (!P || !P.billede) { av.classList.remove("foto"); av.style.backgroundImage = ""; av.textContent = initialer((P && P.navn) || A.navn); $("#billedknapper").hidden = true; return; }
+    if (!P || !P.billede) { av.classList.remove("foto"); av.style.backgroundImage = ""; av.textContent = initialer((P && P.navn) || A.navn); $("#fjern-billede").hidden = true; return; }
     A.klient.storage.from("profilbilleder").createSignedUrl(P.billede, 3600).then(function (r) {
       if (r.error || !r.data) return;
       av.style.backgroundImage = 'url("' + r.data.signedUrl + '")'; av.classList.add("foto"); av.textContent = "";
-      $("#billedknapper").hidden = false;
+      $("#fjern-billede").hidden = false;
       try { sessionStorage.setItem("mn-avatar", JSON.stringify({ sti: P.billede, url: r.data.signedUrl, til: Date.now() + 50 * 60000 })); } catch (e) {}
     });
   }
@@ -454,6 +461,7 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     var profil = a.klient.from("profiler").select("*").eq("id", a.bruger.id).maybeSingle().then(function (r) {
       if (r.error) besked($("#fejl"), "Kunne ikke hente din profil: " + r.error.message, false);
       P = r.data; visProfil(); visBillede();
+      $("#skift-navn").hidden = !P;
     });
     var data = Promise.all([hentJson("fag.json"), hentJson("quiz.json")]).then(function (x) { FAG = x[0]; QZ = x[1]; });
     var laest = a.klient.from("laest").select("sti").then(function (r) { if (!r.error) LAEST = new Set(r.data.map(function (x) { return x.sti; })); });
@@ -473,6 +481,37 @@ details p{margin:.2rem 0 1rem;color:var(--muted);font-size:.92rem}
     $("#fjern-billede").onclick = function () {
       var gammel = P && P.billede; if (!gammel) return;
       gemBillede(null).catch(function (e) { besked($("#fejl"), "Kunne ikke fjerne billedet: " + e.message, false); });
+    };
+
+    // Skift navn (knappen under navnet)
+    var nf = $("#navn-form");
+    function redigerNavn(til) {
+      nf.hidden = !til; $("#navn-linje").hidden = $("#hovedknapper").hidden = til;
+      if (til) { $("#navn-besked").hidden = true; nf.nytnavn.value = P.navn || ""; nf.nytnavn.focus(); nf.nytnavn.select(); }
+      else $("#skift-navn").focus();
+    }
+    $("#skift-navn").onclick = function () { redigerNavn(true); };
+    $("#navn-annuller").onclick = function () { $("#navn-besked").hidden = true; redigerNavn(false); };
+    nf.onkeydown = function (e) { if (e.key === "Escape" && !$("#navn-gem").disabled) $("#navn-annuller").click(); };
+    nf.onsubmit = function (e) {
+      e.preventDefault();
+      if ($("#navn-gem").disabled) return;
+      var navn = nf.nytnavn.value.trim().replace(/\s+/g, " ").slice(0, 80);
+      if (!navn) return besked($("#navn-besked"), "Skriv dit navn.", false);
+      function laas(ja) { $("#navn-gem").disabled = $("#navn-annuller").disabled = ja; }
+      laas(true);
+      a.klient.from("profiler").update({ navn: navn }).eq("id", a.bruger.id).select("navn").then(function (r) {
+        if (r.error) throw r.error;
+        if (!r.data || !r.data.length) throw new Error("Log ud og ind igen, og prøv igen.");
+        a.navn = navn;
+        P = Object.assign({}, P, { navn: navn });
+        // Navnet i hjørnet af forsiden kommer fra login-oplysningerne, så de skal også rettes
+        return a.klient.auth.updateUser({ data: { navn: navn } }).catch(function (x) { return { error: x }; });
+      }).then(function (r) {
+        laas(false); redigerNavn(false); visProfil(); $("#form").navn.value = navn;
+        if (r.error) besked($("#navn-besked"), "Dit navn er skiftet på profilen, men ikke i hjørnet af forsiden. Prøv at skifte det igen.", false);
+        else besked($("#navn-besked"), "Dit navn er skiftet.", true);
+      }).catch(function (x) { laas(false); besked($("#navn-besked"), "Kunne ikke skifte navn: " + (x.message || x), false); });
     };
 
     // Eksamen
