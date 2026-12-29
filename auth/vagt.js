@@ -106,7 +106,7 @@
         if (mig.getAttribute("data-faelles") !== "nej") hent(ROD + "faelles/faelles.js").catch(function () {});
         // Besked om privatlivspolitikken, hvis man ikke har set den nyeste version
         hent(ROD + "auth/privatliv.js").catch(function () {});
-        // Maskinmester-botten (AI-chat på fagsiderne): slås fra på en side med data-bot="nej"
+        // Maskinmester-botten (AI-chat på alle sider undtagen forsiden): slås fra på en side med data-bot="nej"
         if (mig.getAttribute("data-bot") !== "nej") hent(ROD + "bot/bot.js").catch(function () {});
       });
     });
