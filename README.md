@@ -118,7 +118,7 @@ Bemærk: de skjulte filer ligger stadig på serveren, så den der kender den pr�
 Knappen "Eksamensforberedelse" på semestersiden trækker tilfældigt (uden gentagelser, gemt i browseren) for de fag, der har `traek:` i index.html:
 
 - Forbrændingsmotoranlæg: et af de 30 prøvespørgsmål til eksamen 2026. Listen `noter/forb/eksamen2026-spm.json` bygges af `noter/kilde/byg.py`.
-- Elektroteknik 2: en af labøvelserne 1-8 (emner med `el2Lab`).
+- Elektroteknik 2: en af 19 forsøgsopstillinger med 6 spørgsmål og svar, som ved den praktiske prøve. Kortene rettes i `noter/kilde/eksamenskort_el2.py` → `noter/el2/eksamenskort.json` (køres også af `byg.py`). Svarene hentes fra `noter/kilde/el2/00b-laeringsmaal.md`.
 - Driftsøkonomi: et af 10 øve-eksamenssæt med facit. Rettes i `noter/kilde/eksamenssaet_drift.py`, kør den for at lave `noter/drift/eksamenssaet.json`.
 - PA1: en af 10 PLC-opgaver i samme form som eksamen 2024. Rettes i `noter/kilde/eksamenssaet_pa1.py` → `noter/pa1/eksamensopgaver.json`.
 

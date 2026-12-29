@@ -78,7 +78,7 @@ Hvis du kun når én ting: kunne tegne vektordiagrammet E = U + jX_s·I for indu
 
 ## 3 · Det du skal kunne tegne
 
-1. **Vektordiagram ved induktiv last:** U vandret, I bagud med φ, jX_s·I vinkelret på I, E som summen, δ mellem U og E.
+1. **Vektordiagram ved induktiv last:** U lodret som reference på y-aksen, I bagud med φ (til højre), jX_s·I vinkelret på I, E som summen, δ mellem U og E.
 2. **Samme ved kapacitiv last**, hvor E kan blive mindre end U.
 3. **Magnetiseringskarakteristikken** med remanens, lineært område, mætning og hysterese.
 4. **Belastningskarakteristikken** med de tre kurver for R, L og C.
