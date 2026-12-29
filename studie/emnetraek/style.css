@@ -30,6 +30,7 @@ h3 { font-size: 17px; margin: 0 0 4px; }
 .kort { aspect-ratio: 5 / 7; border: 0; padding: 0; border-radius: 9%/6.5%; background: #f5ead9; box-shadow: 0 3px 8px #0007; transform: rotate(var(--r)); transition: transform .18s, box-shadow .18s; }
 .kort svg { display: block; width: 100%; height: 100%; }
 .kort:hover, .kort:focus-visible { transform: rotate(0) translateY(-8px) scale(1.05); box-shadow: 0 12px 22px #0009; }
+.bord.faa { grid-template-columns: repeat(4, minmax(0, 150px)); justify-content: center; gap: clamp(12px, 2.4vw, 26px); }
 .under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 30px; margin-top: 20px; }
 .under p { margin: 0; color: var(--svag); max-width: 46ch; }
 .seg { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; background: var(--flade); padding: 4px; border-radius: 12px; }
@@ -90,17 +91,19 @@ canvas.tavle { display: block; width: 100%; max-width: 640px; aspect-ratio: 16 /
 .navnespil .plade.egen { background: #122130; max-width: 640px; }
 .navnespil .plade img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .navnespil .plade.egen .nb text { display: none; }
-.felt { position: absolute; container-type: size; display: grid; place-items: center; border: 1.5px solid #b9530f; background: #fff2e3; color: #17222d; border-radius: 5px; padding: 0; font-size: 13px; line-height: 1.05; font-weight: 700; overflow: visible; min-width: 22px; min-height: 20px; }
+.rul { overflow-x: auto; overscroll-behavior-x: contain; }
+.felt { position: absolute; display: grid; place-items: center; border: 1.5px solid #b9530f; background: #fff2e3; color: #17222d; border-radius: 5px; padding: 0; font-size: 13px; line-height: 1.05; font-weight: 700; overflow: visible; min-width: 22px; min-height: 20px; }
 .felt::after { content: ""; position: absolute; inset: -9px; }
-.felt i { display: none; font-style: normal; text-align: center; overflow-wrap: anywhere; }
-.felt.fyldt { background: #ffd9ae; } .felt.ok { background: #b9efcb; border-color: #1f8a48; } .felt.nej { background: #ffc6bf; border-color: #c4362c; }
-@container (min-width: 84px) { .felt.fyldt i { display: block; } .felt.fyldt b { display: none; } .felt i { display: block; } .felt i:empty { display: none; } i:not(:empty) + b { display: none; } }
+.felt i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; width: min-content; min-width: calc(100% + 3px); min-height: calc(100% + 3px); padding: 2px 4px; display: grid; place-items: center; background: #ffd9ae; border: 1.5px solid #b9530f; border-radius: 5px; font-size: 12px; font-style: normal; text-align: center; }
+.felt i:empty { display: none; } .felt.fyldt b { visibility: hidden; } .felt.fyldt { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.felt.valgt i { outline: 3px solid var(--accent); } .felt.ok i { background: #b9efcb; border-color: #1f8a48; } .felt.nej i { background: #ffc6bf; border-color: #c4362c; }
+.felt.maal, .felt.maal i { outline: 4px solid #2f7cf0; background: #cfe2ff; }
 .brikker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; min-height: 46px; }
 .brik { border: 1px solid var(--accent); background: #2a2018; border-radius: 9px; padding: 0 13px; min-height: 44px; font-weight: 600; touch-action: none; user-select: none; -webkit-user-select: none; }
 .brik[aria-pressed=true] { background: var(--accent); color: var(--paa); }
 .brik.sat { border-color: var(--linje); background: var(--flade2); }
 .brik.ok { border-color: var(--ok); color: var(--ok); } .brik.nej { border-color: var(--fejl); color: var(--fejl); }
-.flyver { position: fixed; z-index: 60; pointer-events: none; transform: translate(-50%, -120%); background: var(--accent); color: var(--paa); }
+.flyver { position: fixed; z-index: 99995; line-height: 44px; white-space: nowrap; pointer-events: none; transform: translate(-50%, -50%); box-shadow: 0 8px 20px #0009; background: var(--accent); color: var(--paa); }
 
 .svar { border-top: 1px solid var(--linje); margin-top: 20px; padding-top: 16px; }
 .svar p, .svar li { max-width: 68ch; } .svar img { max-width: 100%; background: #fff; border-radius: 10px; }
@@ -113,6 +116,7 @@ pre { overflow-x: auto; background: var(--flade2); border-radius: 10px; padding:
 .videre { margin-top: 18px; }
 .slut { background: var(--bord); border-radius: 18px; padding: clamp(18px, 3vw, 30px); margin-top: 18px; } .slut p { margin: 0 0 14px; max-width: 60ch; }
 
+.saetvalg { width: max-content; max-width: 100%; margin-top: 14px; } .saettitel { margin: 8px 0 0; color: var(--svag); font-weight: 600; max-width: 65ch; }
 a.knap { display: inline-flex; align-items: center; text-decoration: none; }
 .svar a { color: #7fb4ff; }
 .lm { margin: 8px 0 0; }
@@ -155,6 +159,7 @@ details { background: var(--flade); border-radius: 14px; padding: 12px 18px; mar
 #besked { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg); border-radius: 12px; padding: 10px 18px; margin: 0; z-index: 70; width: max-content; max-width: 92vw; font-weight: 600; }
 
 @media (max-width: 760px) {
+  .rul .plade { min-width: 620px; } .felt i { font-size: 11px; padding: 1px 3px; }
   .fagvalg a { min-height: 150px; }
   .bord { grid-template-columns: repeat(6, minmax(0, 1fr)); border-width: 7px; padding: 14px 12px; gap: 9px; }
   .valg, .liste, .fagvalg { grid-template-columns: minmax(0, 1fr); }
@@ -164,3 +169,4 @@ details { background: var(--flade); border-radius: 14px; padding: 12px 18px; mar
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 #cBund, .boks, .navnespil { scroll-margin-top: 84px; }
 .inter { max-width: 680px; }
+@media (max-width: 760px) { .bord.faa { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

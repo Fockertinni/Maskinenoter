@@ -5,10 +5,14 @@ const FAGE = {
   forb: { navn: "Forbrændingsmotoranlæg", mappe: "forb/", noegle: "emnetraek-forb", hale: "", ord: ["emne", "emnet", "emner", "nyt"], minut: 10,
     intro: "30 emner ligger med bagsiden op. Vælg et kort, og svar som til eksamen.",
     hent: () => fetch("forb/data.json").then(r => r.json()).then(d => d.emner) },
-  el2: { navn: "Elektroteknik 2", mappe: "el2/", noegle: "emnetraek-el2", hale: "-el2", ord: ["opstilling", "opstillingen", "opstillinger", "ny"], minut: 5,
-    intro: "19 forsøgsopstillinger ligger med bagsiden op. Vælg et kort, tegn, regn og svar som til den mundtlige eksamen.",
+  el2: { navn: "Elektroteknik 2", mappe: "el2/", noegle: "emnetraek-el2", hale: "-el2", ord: ["emne", "emnet", "emner", "nyt"], minut: 5,
+    intro: "8 emner ligger med bagsiden op. Vælg et kort, tegn, regn og svar som til den mundtlige eksamen.",
+    // De 8 emner med numrene på deres sæt i eksamenskort.json. Transformerundersøgelse er to emner: tomgangs- og kortslutningsforsøg.
+    // Sæt, der ikke står her (jordmodstand, 8 og 9), er ikke med i trækket. Har skolen selv skrevet eksempler på eksamensspørgsmål
+    // til emnet, er det kun dem, der trækkes. Resten af læringsmålene vælges på siden
+    temaer: [["Symmetrisk og usymmetrisk belastning", [1, 2]], ["Generatorundersøgelse", [3, 4]], ["Asynkronmotorens effektforhold og fasekompensering", [5, 6, 7]], ["Transformerundersøgelse", [10]], ["Transformerundersøgelse", [11]], ["Transformer Ik og koblingsciffer", [12, 13, 14]], ["Generator paralleldrift", [15, 16, 17]], ["Frekvensomformer med reluktansmotor", [18, 19]]],
     // Svarene kommer fra læringsmålene (noter/kilde/eksamenskort_el2.py). Links i dem er skrevet fra roden af siden
-    hent: () => fetch("../../noter/el2/eksamenskort.json").then(r => r.json()).then(d => d.map(k => ({ ...k, spm: k.spm.map((s, i) => ({ nr: `${k.nr}.${i + 1}`, q: s.q, lm: s.lm, a: s.a.replace(/(href|src)="noter\//g, '$1="../../noter/').replace(/<a /g, '<a target="_blank" ').replace(/<table>/g, '<div class="tbl"><table>').replace(/<\/table>/g, "</table></div>") })) }))) },
+    hent: () => fetch("../../noter/el2/eksamenskort.json").then(r => r.json()).then(d => d.map(k => ({ ...k, titel: k.titel.replace(/ \(eksempel \d\)$/, ""), spm: k.spm.map((s, i) => ({ nr: `${k.nr}.${i + 1}`, vis: i + 1, q: s.q, lm: s.lm, a: s.a.replace(/(href|src)="noter\//g, '$1="../../noter/').replace(/<a /g, '<a target="_blank" ').replace(/<table>/g, '<div class="tbl"><table>').replace(/<\/table>/g, "</table></div>") })) }))) },
 };
 const fagId = new URLSearchParams(location.search).get("fag"), FAG = Object.hasOwn(FAGE, fagId || "") ? FAGE[fagId] : null;
 const hentScript = src => new Promise((ok, fejl) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fejl; document.body.append(s); });
@@ -26,7 +30,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const bland = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const medAuth = fn => window.mnAuth ? fn(window.mnAuth) : document.addEventListener("mn-auth", e => fn(e.detail), { once: true });
-let EMNER = [];
+let EMNER = [];   // sæt af spørgsmål. I Forbrænding er et sæt det samme som et emne
+let TEMAER = [];  // det, man trækker: { nr, titel, saet: [...] }
 
 /* ---------- det, der huskes: i browseren og på profilen (tabellen studiedata, nøgle FAG.noegle) ----------
    vurd: spørgsmål (el2: læringsmål) -> ok/usikker · regn: opstilling -> r/f · model: tegning -> r/f · trukket: emne -> [antal, tid] · nu: det emne, man er i gang med */
@@ -104,37 +109,46 @@ function stat(e) {
   const v = e.spm.map(vurdering), m = emneModeller(e);
   return { ok: v.filter(x => x === "ok").length, usikre: v.filter(x => x === "usikker").length, fejl: m.filter(x => G.model[x.id] === "f").length + (G.regn[e.nr] === "f" ? 1 : 0), n: v.length, trukket: (G.trukket[e.nr] || [0])[0] };
 }
+const temaFor = e => TEMAER.find(t => t.saet.includes(e));
+function lavTemaer() {
+  TEMAER = FAG.temaer ? FAG.temaer.map(([titel, numre], i) => ({ nr: String(i + 1), titel, saet: EMNER.filter(e => numre.includes(+e.nr)) })) : EMNER.map(e => ({ nr: e.nr, titel: e.titel, saet: [e] }));
+  EMNER = TEMAER.flatMap(t => t.saet);
+  TEMAER.forEach(t => { const ex = t.saet.filter(e => e.eksempel); t.traek = ex.length ? ex : t.saet; t.saet.forEach((e, i) => e.saetNavn = !FAG.temaer ? "" : t.saet.length === 1 ? e.titel : !ex.length ? `Del ${i + 1}` : e.eksempel ? `Skolens eksempel ${ex.indexOf(e) + 1}` : "Øvrige læringsmål"); });
+}
+const sidst = t => Math.max(...t.saet.map(e => (G.trukket[e.nr] || [0, 0])[1]));
 function vaegt(e) {
-  const s = stat(e), sidst = Object.entries(G.trukket).sort((a, b) => b[1][1] - a[1][1]).slice(0, 5).map(x => x[0]);
-  let w = 1 + 1.5 * s.usikre + s.fejl + (s.trukket ? 0 : 1);
-  if (s.ok === s.n && !s.fejl) w = .35;
-  return sidst[0] === e.nr ? 0 : sidst.includes(e.nr) ? w * .3 : w;
+  const s = stat(e); return s.ok === s.n && !s.fejl ? .35 : 1 + 1.5 * s.usikre + s.fejl + (s.trukket ? 0 : 1);
 }
+const lod = (l, v) => { const w = l.map(v); let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < w.length; i++) { r -= w[i]; if (r < 0) return l[i]; } return l.find((_, i) => w[i] > 0) || l[0]; };
+// Først emnet, så et af dets sæt. De sidst trukne kommer sjældnere, og det samme emne kommer aldrig to gange i træk
 function traekEmne() {
-  const w = EMNER.map(vaegt); let r = Math.random() * w.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < w.length; i++) { r -= w[i]; if (r < 0) return EMNER[i]; }
-  return EMNER.find((e, i) => w[i] > 0);
+  const nyligt = TEMAER.filter(sidst).sort((a, b) => sidst(b) - sidst(a)).slice(0, Math.ceil(TEMAER.length / 6));
+  const t = lod(TEMAER, t => t === nyligt[0] ? 0 : t.traek.reduce((a, e) => a + vaegt(e), 0) / t.traek.length * (nyligt.includes(t) ? .3 : 1));
+  const senest = t.traek.length > 1 && t.traek.find(e => (G.trukket[e.nr] || [0, 0])[1] === sidst(t) && sidst(t));
+  return lod(t.traek, e => e === senest ? .3 * vaegt(e) : vaegt(e));
 }
-const BAGSIDE = `<svg viewBox="0 0 50 70" aria-hidden="true"><rect x="3.5" y="3.5" width="43" height="63" rx="3" fill="#d9691c"/><rect x="6" y="6" width="38" height="58" rx="2" fill="none" stroke="#f5ead9" stroke-width=".8"/><g fill="none" stroke="#f5ead9" stroke-width="1.7" stroke-linejoin="round"><path d="M16 30V13h18v17"/><path d="M18 19h14v9H18zM18 22h14M25 28l5 17"/><circle cx="25" cy="49" r="9"/><circle cx="30" cy="45" r="1.4" fill="#f5ead9"/></g></svg>`;
+const BAGSIDER = { forb: `<svg viewBox="0 0 50 70" aria-hidden="true"><rect x="3.5" y="3.5" width="43" height="63" rx="3" fill="#d9691c"/><rect x="6" y="6" width="38" height="58" rx="2" fill="none" stroke="#f5ead9" stroke-width=".8"/><g fill="none" stroke="#f5ead9" stroke-width="1.7" stroke-linejoin="round"><path d="M16 30V13h18v17"/><path d="M18 19h14v9H18zM18 22h14M25 28l5 17"/><circle cx="25" cy="49" r="9"/><circle cx="30" cy="45" r="1.4" fill="#f5ead9"/></g></svg>`,
+  el2: `<svg viewBox="0 0 50 70" aria-hidden="true"><rect x="3.5" y="3.5" width="43" height="63" rx="3" fill="#1d5fa6"/><rect x="6" y="6" width="38" height="58" rx="2" fill="none" stroke="#f5ead9" stroke-width=".8"/><g fill="none" stroke="#f5ead9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14v14.5M25 14v11.5M34 14v14.5"/><circle cx="25" cy="38" r="12.5"/><path d="M17 38c2.7-7.5 5.3-7.5 8 0s5.3 7.5 8 0"/><path d="M25 50.5v4M19 54.5h12M21.5 57h7M24 59.5h2"/></g><g fill="#f5ead9"><circle cx="16" cy="12.5" r="1.9"/><circle cx="25" cy="12.5" r="1.9"/><circle cx="34" cy="12.5" r="1.9"/></g></svg>` };
 function tegnBord() {
-  $("bord").innerHTML = Array.from({ length: EMNER.length }, (_, i) => `<button type="button" class="kort" style="--r:${((i * 37) % 9 - 4) * .8}deg" aria-label="Kort ${i + 1} med bagsiden op">${BAGSIDE}</button>`).join("");
+  $("bord").classList.toggle("faa", TEMAER.length < 12);
+  $("bord").innerHTML = Array.from({ length: TEMAER.length }, (_, i) => `<button type="button" class="kort" style="--r:${((i * 37) % 9 - 4) * .8}deg" aria-label="Kort ${i + 1} med bagsiden op">${BAGSIDER[fagId]}</button>`).join("");
   $("tid").innerHTML = [0, 5, 10, 15, 20].map(m => `<button type="button" data-m="${m}" aria-pressed="${G.minut === m}">${m ? m + " min" : "Intet ur"}</button>`).join("");
-  const s = EMNER.map(stat), set = s.filter(x => x.trukket).length, usikre = s.reduce((a, x) => a + x.usikre, 0);
-  $("bordInfo").textContent = set ? `Du har haft ${set} af ${EMNER.length} ${FLERTAL}. ` + (usikre ? `${usikre} spørgsmål er markeret som usikre, og de ${FLERTAL} trækkes oftere.` : `Marker spørgsmål som usikre, så trækkes de ${FLERTAL} oftere.`) : `${Stor(FLERTAL)}, du er usikker på, bliver trukket oftere.`;
+  const s = EMNER.map(stat), set = TEMAER.filter(sidst).length, usikre = s.reduce((a, x) => a + x.usikre, 0);
+  $("bordInfo").textContent = set ? `Du har haft ${set} af ${TEMAER.length} ${FLERTAL}. ` + (usikre ? `${usikre} spørgsmål er markeret som usikre, og de ${FLERTAL} trækkes oftere.` : `Marker spørgsmål som usikre, så trækkes de ${FLERTAL} oftere.`) : `${Stor(FLERTAL)}, du er usikker på, bliver trukket oftere.`;
 }
 $("tid").onclick = e => { const b = e.target.closest("button"); if (b) { G.minut = +b.dataset.m; gem(); tegnBord(); } };
 $("bord").onclick = e => {
   if (!e.target.closest(".kort") || !EMNER.length) return;
-  const m = traekEmne(), l = $("kortlag");
-  l.innerHTML = `<div class="trukket"><div class="vend"><span>Du har trukket ${ETAL}</span><b>${m.nr}</b><strong lang="da">${esc(m.titel)}</strong><span>${m.spm.length} spørgsmål</span></div><div class="raekke"><button type="button" class="knap" id="start">${G.minut ? `Start med ${G.minut} min` : "Start"}</button><button type="button" class="knap let" id="tilbage">Læg tilbage</button></div></div>`;
+  const m = traekEmne(), t = temaFor(m), l = $("kortlag");
+  l.innerHTML = `<div class="trukket"><div class="vend"><span>Du har trukket ${ETAL}</span><b>${t.nr}</b><strong lang="da">${esc(t.titel)}</strong><span>${m.saetNavn ? esc(m.saetNavn) + ", " : ""}${m.spm.length} spørgsmål</span></div><div class="raekke"><button type="button" class="knap" id="start">${G.minut ? `Start med ${G.minut} min` : "Start"}</button><button type="button" class="knap let" id="tilbage">Læg tilbage</button></div></div>`;
   l.hidden = false; $("start").focus();
-  if (lydTil) laesOp(`Du har trukket ${ETAL} ${m.nr}, ${esc(m.titel)}`);
+  if (lydTil) laesOp(`Du har trukket ${ETAL} ${t.nr}, ${esc(t.titel)}`);
   $("start").onclick = () => { l.hidden = true; startEmne(m.nr, true); };
   $("tilbage").onclick = () => { l.hidden = true; stilLyd(); };
 };
-function startEmne(nr, trukket) {
+function startEmne(nr, trukket, slut = 0) {
   if (trukket) { const t = G.trukket[nr] || [0, 0]; G.trukket[nr] = [t[0] + 1, Date.now()]; }
-  G.nu = { nr: String(nr), vist: 1, slut: trukket && G.minut ? Date.now() + G.minut * 60000 : 0 };
+  G.nu = { nr: String(nr), vist: 1, slut: trukket && G.minut ? Date.now() + G.minut * 60000 : slut };
   UI = {}; P = null; skrivLs(PROEVE, null); gem(); vis("emne"); startUr();
   if (lydTil) laesOp(emne(nr).spm[0].q);
 }
@@ -154,8 +168,9 @@ $("ur").onclick = () => { if (G.nu) { G.nu.slut = 0; gem(); } startUr(); };
 let UI = {};   // spørgsmålets åbne svar, blandede valg osv. for det aktuelle emne
 const ui = k => UI[k] || (UI[k] = {});
 function tegnEmne() {
-  const e = emne(G.nu.nr);
-  $("v-emne").innerHTML = `<p class="emnenr">${Stor(ETAL)} ${e.nr}</p><h1>${esc(e.titel)}</h1>${e.lab ? `<div class="forsoeg"><p><b>Forsøget hører til Lab ${e.lab}.</b> ${e.eksempel ? "Spørgsmålene er skolens egne eksempler." : "Spørgsmålene er lavet ud fra læringsmålene."}</p><div class="raekke"><a class="knap" href="../../modeller/el2/lab${e.lab}.html?vis=sim" target="_blank">Åbn simulatoren til Lab ${e.lab}</a>${REGN[e.nr] ? `<button type="button" class="knap let" id="tilRegn">Regn på målingerne</button>` : ""}</div></div>` : ""}<div class="trin" id="trin"></div><div id="spm"></div><div id="videre"></div><div id="regn" hidden></div>`;
+  const e = emne(G.nu.nr), t = temaFor(e);
+  $("v-emne").innerHTML = `<p class="emnenr">${Stor(ETAL)} ${t.nr}</p><h1>${esc(t.titel)}</h1>${t.saet.length > 1 ? `<div class="seg saetvalg" id="saetvalg">${t.saet.map(x => `<button type="button" data-saet="${x.nr}" aria-pressed="${x === e}">${esc(x.saetNavn)}</button>`).join("")}</div>` : ""}${FAG.temaer ? `<p class="saettitel">${esc(e.titel)}</p>` : ""}${e.lab ? `<div class="forsoeg"><p><b>Forsøget hører til Lab ${e.lab}.</b> ${e.eksempel ? "Spørgsmålene er skolens egne eksempler." : "Spørgsmålene er lavet ud fra læringsmålene."}</p><div class="raekke"><a class="knap" href="../../modeller/el2/lab${e.lab}.html?vis=sim" target="_blank">Åbn simulatoren til Lab ${e.lab}</a>${REGN[e.nr] ? `<button type="button" class="knap let" id="tilRegn">Regn på målingerne</button>` : ""}</div></div>` : ""}<div class="trin" id="trin"></div><div id="spm"></div><div id="videre"></div><div id="regn" hidden></div>`;
+  if ($("saetvalg")) $("saetvalg").onclick = v => { const b = v.target.closest("button"); if (b && b.dataset.saet !== e.nr) startEmne(b.dataset.saet, false, G.nu.slut); };
   if ($("tilRegn")) $("tilRegn").onclick = () => { ui("regn").aaben = true; regnBoks(e); $("regn").scrollIntoView({ behavior: "smooth" }); };
   if (REGN[e.nr]) regnBoks(e);
   for (let i = 0; i < G.nu.vist; i++) tilfoej(e, i, false);
@@ -163,7 +178,7 @@ function tegnEmne() {
 }
 function tegnTrin() {
   const e = emne(G.nu.nr);
-  $("trin").innerHTML = e.spm.map((s, i) => `<button type="button" data-i="${i}" class="${vurdering(s)}" ${i < G.nu.vist ? "" : "disabled"} aria-label="Spørgsmål ${s.nr}">${i + 1}</button>`).join("");
+  $("trin").innerHTML = e.spm.map((s, i) => `<button type="button" data-i="${i}" class="${vurdering(s)}" ${i < G.nu.vist ? "" : "disabled"} aria-label="Spørgsmål ${s.vis || s.nr}">${i + 1}</button>`).join("");
   $("trin").onclick = v => { const b = v.target.closest("button"); if (b) $("s" + b.dataset.i).scrollIntoView({ behavior: "smooth" }); };
   const flere = G.nu.vist < e.spm.length;
   $("videre").innerHTML = flere ? `<div class="raekke videre"><button type="button" class="knap" id="naeste">Næste spørgsmål (${G.nu.vist + 1} af ${e.spm.length})</button><button type="button" class="knap let" id="alle">Vis alle</button></div>`
@@ -177,7 +192,7 @@ const figKnap = f => `<button type="button" data-fig="${f}"><img src="${FIGDIR}$
 function tilfoej(e, i, ny) {
   const s = e.spm[i], u = ui(s.nr), a = document.createElement("article"); a.className = "sp" + (ny ? " ny" : ""); a.id = "s" + i;
   const spil = NAVNE[s.nr], figs = (SPMFIG[s.nr] || "").split(" ").filter(f => f && !(spil && spil.fig === f));
-  a.innerHTML = `<div class="nr"><span>Spørgsmål ${s.nr}</span><button type="button" class="lyt" data-tekst="Læs op">Læs op</button></div><p class="q">${s.q}</p>
+  a.innerHTML = `<div class="nr"><span>Spørgsmål ${s.vis || s.nr}</span><button type="button" class="lyt" data-tekst="Læs op">Læs op</button></div><p class="q">${s.q}</p>
     ${figs.length ? `<div class="figs">${figs.map(figKnap).join("")}</div>` : ""}${s.lm ? `<p class="svagt lm">Læringsmål: ${s.lm.map(l => esc(l[0])).join(" · ")}</p>` : ""}<div class="spil"></div><div class="modeller"></div>
     <div class="raekke videre"><button type="button" class="knap let visSvar" aria-expanded="false">Vis svar</button></div>
     <div class="svar" hidden><button type="button" class="lyt" data-tekst="Læs svaret op">Læs svaret op</button>${s.a}<div class="inter"></div><p><b>Hvor sikker var du?</b></p><div class="raekke vurder"><button type="button" class="ok">Sikker</button><button type="button" class="usikker">Usikker</button></div></div>`;
@@ -189,7 +204,7 @@ function tilfoej(e, i, ny) {
   vk.onclick = () => { u.svar = !u.svar; saetSvar(); }; saetSvar();
   const vb = a.querySelectorAll(".vurder button"), saetV = () => vb.forEach(b => b.setAttribute("aria-pressed", vurdering(s) === b.className));
   vb.forEach(b => b.onclick = () => { saetVurdering(s, vurdering(s) === b.className ? "" : b.className); gem(); document.querySelectorAll("#spm .sp").forEach(x => x.saetV()); tegnTrin(); }); a.saetV = saetV; saetV();
-  if (spil) navnespil(a.querySelector(".spil"), "Sæt navne på figuren", `<div class="plade"><img src="${FIGDIR}${spil.fig}.jpg" alt="${esc(FIG[spil.fig])} uden navne"></div>`, spil.felter, spil.fig);
+  if (spil) navnespil(a.querySelector(".spil"), "Sæt navne på figuren", `<div class="plade"><img src="${FIGDIR}${spil.fig}.jpg" alt="${esc(FIG[spil.fig])} uden navne"></div>`, spil.felter, ui("navne" + s.nr), spil.fig);
   modellerFor(s.nr).forEach(m => { const b = document.createElement("div"); b.className = "boks"; a.querySelector(".modeller").append(b); modelboks(b, m); });
 }
 document.addEventListener("click", e => {
@@ -225,10 +240,10 @@ function modelboks(b, m) {
   const rigtig = u.valgt === 0;
   b.innerHTML = `<h2>${rigtig ? "Rigtigt valgt" : `Det rigtige er ${"ABC"[u.orden.indexOf(0)]}`}</h2><p class="svagt">${esc(m.spm)}</p>${min}<div class="valg svaret">${u.orden.map((o, i) => `<div class="vist ${o ? "" : "rigtig"} ${o === u.valgt ? "valgt" : ""}"><span class="bogstav">${"ABC"[i]}</span>${m.v[o][0]}<p><span class="dom">${o ? "Forkert" : "Rigtig"}${o === u.valgt ? ", dit valg" : ""}.</span> ${esc(m.v[o][1])}</p></div>`).join("")}</div>
     <div class="raekke"><button type="button" class="knap let igen">Prøv igen</button></div><div class="spil2"></div>`;
-  b.querySelector(".igen").onclick = () => { delete UI["m" + m.id]; modelboks(b, m); };
+  b.querySelector(".igen").onclick = () => { delete UI["m" + m.id]; delete UI["navneModel" + m.id]; modelboks(b, m); };
   if (m.navne) {
     const felter = [...new DOMParser().parseFromString(m.v[0][0], "text/html").querySelectorAll(".nb")].map(g => { const [x, y, w, h] = g.dataset.r.split(",").map(Number); return [g.dataset.n, x / 3.2, y / 2.2, (x + w) / 3.2, (y + h) / 2.2]; });
-    navnespil(b.querySelector(".spil2"), "Sæt navne på tegningen", `<div class="plade egen">${m.v[0][0]}</div>`, felter);
+    navnespil(b.querySelector(".spil2"), "Sæt navne på tegningen", `<div class="plade egen">${m.v[0][0]}</div>`, felter, ui("navneModel" + m.id));
   }
 }
 function tavle(b, id) {
@@ -244,38 +259,68 @@ function tavle(b, id) {
   const ro = new ResizeObserver(mal); ro.observe(k);
 }
 
-/* ---------- sæt navne på: træk en brik hen på et felt, eller tryk på brikken og så på feltet ---------- */
-function navnespil(b, titel, plade, felter, fig) {
+/* ---------- sæt navne på: træk en brik hen på et felt (eller fra felt til felt), eller tryk på brikken og så på feltet ----------
+   u gemmer, hvor navnene sidder, så de bliver, når man går til overblikket og tilbage igen */
+function navnespil(b, titel, plade, felter, u, fig) {
   b.className = "boks navnespil";
-  let sat = felter.map(() => null), valgt = null, tjekket = false; const orden = bland(felter.map((_, i) => i));
-  b.innerHTML = `<h2>${titel}</h2><p class="svagt">Træk navnene hen på felterne, eller tryk på et navn og derefter på et felt.</p>${plade}<div class="brikker"></div><div class="raekke"><button type="button" class="knap tjek" disabled>Tjek navnene</button><button type="button" class="knap let forfra">Start forfra</button>${fig ? `<button type="button" class="knap let" data-fig="${fig}">Vis figuren med navne</button>` : ""}<span class="res svagt" role="status"></span></div>`;
-  const p = b.querySelector(".plade"), br = b.querySelector(".brikker");
-  p.insertAdjacentHTML("beforeend", felter.map((f, i) => `<button type="button" class="felt" data-i="${i}" style="left:${f[1]}%;top:${f[2]}%;width:${f[3] - f[1]}%;height:${f[4] - f[2]}%"><i></i><b>${i + 1}</b></button>`).join(""));
+  if (!u.sat) { u.sat = felter.map(() => null); u.orden = bland(felter.map((_, i) => i)); u.tjekket = false; }
+  let valgt = null, traekkes = false;
+  b.innerHTML = `<h2>${titel}</h2><p class="svagt">Træk navnene hen på felterne, eller tryk på et navn og derefter på et felt.</p><div class="rul">${plade}</div><div class="brikker"></div><div class="raekke"><button type="button" class="knap tjek" disabled>Tjek navnene</button><button type="button" class="knap let forfra">Start forfra</button>${fig ? `<button type="button" class="knap let" data-fig="${fig}">Vis figuren med navne</button>` : ""}<span class="res svagt" role="status"></span></div>`;
+  const p = b.querySelector(".plade"), rul = b.querySelector(".rul"), br = b.querySelector(".brikker");
+  p.insertAdjacentHTML("beforeend", felter.map((f, i) => `<button type="button" class="felt" data-i="${i}" style="left:${f[1]}%;top:${f[2]}%;width:${f[3] - f[1]}%;height:${f[4] - f[2]}%"><b>${i + 1}</b><i></i></button>`).join(""));
   const zoner = [...p.querySelectorAll(".felt")];
+  // Navnet må gerne være bredere end feltet, men skal blive inde på tegningen
+  const tilpas = () => { const P = p.getBoundingClientRect(); if (P.width) zoner.forEach(z => { const n = z.lastChild; n.style.translate = ""; if (!n.textContent) return; const r = n.getBoundingClientRect(); n.style.translate = `${Math.max(P.left + 1 - r.left, 0) + Math.min(P.right - 1 - r.right, 0)}px ${Math.max(P.top + 1 - r.top, 0) + Math.min(P.bottom - 1 - r.bottom, 0)}px`; }); };
   const tegn = () => {
-    zoner.forEach((z, i) => { const n = sat[i]; z.className = "felt" + (n == null ? "" : " fyldt") + (tjekket && n != null ? felter[n][0] === felter[i][0] ? " ok" : " nej" : ""); z.firstChild.textContent = n == null ? "" : felter[n][0]; z.setAttribute("aria-label", `Felt ${i + 1}: ${n == null ? "tomt" : felter[n][0]}`); });
-    br.innerHTML = orden.map(n => { const f = sat.indexOf(n), d = tjekket && f >= 0 ? felter[n][0] === felter[f][0] ? " ok" : " nej" : ""; return `<button type="button" class="brik${f >= 0 ? " sat" : ""}${d}" data-n="${n}" aria-pressed="${valgt === n}">${f >= 0 ? `${f + 1}. ` : ""}${esc(felter[n][0])}</button>`; }).join("");
-    b.querySelector(".tjek").disabled = sat.some(x => x == null);
+    const { sat, tjekket } = u;
+    zoner.forEach((z, i) => { const n = sat[i]; z.className = "felt" + (n == null ? "" : " fyldt" + (n === valgt ? " valgt" : "")) + (tjekket && n != null ? felter[n][0] === felter[i][0] ? " ok" : " nej" : ""); z.lastChild.textContent = n == null ? "" : felter[n][0]; z.setAttribute("aria-label", `Felt ${i + 1}: ${n == null ? "tomt" : felter[n][0]}`); });
+    br.innerHTML = u.orden.map(n => { const f = sat.indexOf(n), d = tjekket && f >= 0 ? felter[n][0] === felter[f][0] ? " ok" : " nej" : ""; return `<button type="button" class="brik${f >= 0 ? " sat" : ""}${d}" data-n="${n}" aria-pressed="${valgt === n}">${f >= 0 ? `${f + 1}. ` : ""}${esc(felter[n][0])}</button>`; }).join("");
+    const r = sat.filter((n, i) => n != null && felter[n][0] === felter[i][0]).length;
+    b.querySelector(".tjek").disabled = sat.some(x => x == null); b.querySelector(".res").textContent = !tjekket ? "" : r === felter.length ? "Alle navne sidder rigtigt." : `${r} af ${felter.length} er rigtige. Flyt de røde.`;
+    tilpas();
   };
-  const saet = (n, i) => { const fra = sat.indexOf(n); if (fra >= 0) sat[fra] = null; if (i != null) sat[i] = n; valgt = null; tjekket = false; b.querySelector(".res").textContent = ""; tegn(); };
-  zoner.forEach((z, i) => z.onclick = () => { if (valgt != null) saet(valgt, i); else if (sat[i] != null) { valgt = sat[i]; tegn(); } });
-  const naermest = (x, y) => { let bedst = null, d = 34; zoner.forEach((z, i) => { const r = z.getBoundingClientRect(), a = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); if (a < d) { d = a; bedst = i; } }); return bedst; };
-  br.onpointerdown = e => {
-    const k = e.target.closest(".brik"); if (!k || e.button) return; const n = +k.dataset.n, x0 = e.clientX, y0 = e.clientY; let g = null;
-    const flyt = v => { if (!g && Math.hypot(v.clientX - x0, v.clientY - y0) > 7) { g = document.createElement("div"); g.className = "brik flyver"; g.style.lineHeight = "44px"; g.textContent = felter[n][0]; document.body.append(g); } if (g) { g.style.left = v.clientX + "px"; g.style.top = v.clientY + "px"; const kant = v.clientY < 110 ? -12 : v.clientY > innerHeight - 50 ? 12 : 0; if (kant) scrollBy(0, kant); } };
-    const slip = v => { removeEventListener("pointermove", flyt); removeEventListener("pointerup", slip); removeEventListener("pointercancel", slip); if (g) { g.remove(); if (v.type === "pointerup") { const i = naermest(v.clientX, v.clientY); if (i != null || sat.includes(n)) saet(n, i); } } else if (v.type === "pointerup") { valgt = valgt === n ? null : n; tegn(); } };
+  const saet = (n, i) => { const { sat } = u, fra = sat.indexOf(n); if (fra >= 0) sat[fra] = null; if (i != null) sat[i] = n; valgt = null; u.tjekket = false; tegn(); };
+  zoner.forEach((z, i) => {
+    z.onclick = () => { if (traekkes) return; if (valgt != null && valgt !== u.sat[i]) saet(valgt, i); else { valgt = valgt == null ? u.sat[i] : null; tegn(); } };
+    z.onpointerdown = e => { if (!e.button && u.sat[i] != null) traek(e, u.sat[i]); };
+  });
+  const naermest = (x, y) => { let bedst = null, d = 30; zoner.forEach((z, i) => { const r = z.getBoundingClientRect(), a = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); if (a < d) { d = a; bedst = i; } }); return bedst; };
+  // Under en finger vises navnet lige over fingeren, så man kan se det. Det lander dér, hvor navnet er, ellers under fingeren
+  function traek(e, n) {
+    const x0 = e.clientX, y0 = e.clientY, loeft = e.pointerType === "mouse" ? 0 : 46; let g = null, x = x0, y = y0, maal = null, ramme;
+    traekkes = false;
+    const sigt = () => { const m = naermest(x, y - loeft); return m == null && loeft ? naermest(x, y) : m; };
+    const vis = () => { g.style.left = x + "px"; g.style.top = y - loeft + "px"; maal = sigt(); zoner.forEach((z, i) => z.classList.toggle("maal", i === maal)); };
+    const rulMed = () => {   // ruller, så længe man holder navnet ved kanten
+      const dy = y - loeft < 100 ? -9 : y > innerHeight - 60 ? 9 : 0, R = rul.getBoundingClientRect(), dx = y - loeft > R.top && y - loeft < R.bottom ? x < R.left + 36 ? -7 : x > R.right - 36 ? 7 : 0 : 0;
+      if (dy) scrollBy(0, dy); if (dx) rul.scrollLeft += dx; if (dy || dx) vis(); ramme = requestAnimationFrame(rulMed);
+    };
+    const flyt = v => {
+      if (v.pointerId !== e.pointerId) return; x = v.clientX; y = v.clientY;
+      if (!g) { if (Math.hypot(x - x0, y - y0) <= 7) return; traekkes = true; g = document.createElement("div"); g.className = "brik flyver"; g.textContent = felter[n][0]; document.body.append(g); ramme = requestAnimationFrame(rulMed); }
+      vis();
+    };
+    const slip = v => {
+      if (v.pointerId !== e.pointerId) return;
+      removeEventListener("pointermove", flyt); removeEventListener("pointerup", slip); removeEventListener("pointercancel", slip); cancelAnimationFrame(ramme);
+      zoner.forEach(z => z.classList.remove("maal")); setTimeout(() => traekkes = false);
+      if (g) { g.remove(); if (v.type === "pointerup" && (maal != null || u.sat.includes(n))) saet(n, maal); }
+      else if (v.type === "pointerup" && e.target.closest(".brik")) { valgt = valgt === n ? null : n; tegn(); }
+    };
     addEventListener("pointermove", flyt); addEventListener("pointerup", slip); addEventListener("pointercancel", slip);
-  };
+  }
+  br.onpointerdown = e => { const k = e.target.closest(".brik"); if (k && !e.button) traek(e, +k.dataset.n); };
   br.onkeydown = e => { const k = e.target.closest(".brik"); if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); const n = +k.dataset.n; valgt = valgt === n ? null : n; tegn(); (br.querySelector(`[data-n="${n}"]`) || br).focus(); } };
-  b.querySelector(".tjek").onclick = () => { tjekket = true; tegn(); const r = sat.filter((n, i) => felter[n][0] === felter[i][0]).length; b.querySelector(".res").textContent = r === felter.length ? "Alle navne sidder rigtigt." : `${r} af ${felter.length} er rigtige. Flyt de røde.`; };
-  b.querySelector(".forfra").onclick = () => { sat = felter.map(() => null); valgt = null; tjekket = false; b.querySelector(".res").textContent = ""; tegn(); };
-  tegn();
+  b.querySelector(".tjek").onclick = () => { u.tjekket = true; tegn(); };
+  b.querySelector(".forfra").onclick = () => { u.sat = felter.map(() => null); valgt = null; u.tjekket = false; tegn(); };
+  tegn(); new ResizeObserver(tilpas).observe(p);
 }
 
 /* ---------- overblik ---------- */
 let svagest = false, visMaal = true;
 function tegnOverblik() {
-  const s = EMNER.map(e => ({ e, s: stat(e) })), N = EMNER.length, enhed = FAG === FAGE.el2 ? "læringsmål" : "spørgsmål";
+  const samlet = t => t.saet.map(stat).reduce((a, x) => { Object.keys(x).forEach(k => a[k] = (a[k] || 0) + x[k]); return a; }, {});
+  const s = TEMAER.map(e => ({ e, s: samlet(e) })), N = TEMAER.length, enhed = FAG === FAGE.el2 ? "læringsmål" : "spørgsmål";
   const maal = new Map(); EMNER.forEach(e => e.spm.forEach((q, i) => (q.lm || [[q.nr, ""]]).forEach(l => { if (!maal.has(l[0])) maal.set(l[0], { gruppe: l[1], steder: [] }); maal.get(l[0]).steder.push([e, i]); })));
   const antal = v => [...maal.keys()].filter(k => G.vurd[k] === v).length, ok = antal("ok"), usikre = antal("usikker");
   if (svagest) s.sort((a, b) => (b.s.usikre * 1.5 + b.s.fejl - b.s.ok * .2) - (a.s.usikre * 1.5 + a.s.fejl - a.s.ok * .2));
@@ -283,16 +328,16 @@ function tegnOverblik() {
   const harMaal = FAG === FAGE.el2, m = harMaal && visMaal;
   const maalListe = () => { const g = {}; [...maal].forEach(([k, x]) => (g[x.gruppe] = g[x.gruppe] || []).push([k, x]));
     return Object.keys(g).sort((a, b) => a.localeCompare(b, "da", { numeric: true })).map(n => `<section class="maalgruppe"><h2>${esc(n)} <small>${g[n].filter(([k]) => G.vurd[k] === "ok").length} af ${g[n].length} sikker</small></h2>${(svagest ? g[n].sort((a, b) => (G.vurd[b[0]] === "usikker") - (G.vurd[a[0]] === "usikker")) : g[n]).map(([k, x]) => `<button type="button" class="maal ${G.vurd[k] || ""}" data-maal="${esc(k)}"><i></i><span>${esc(k)}</span><small>${{ ok: "Sikker", usikker: "Usikker" }[G.vurd[k]] || "Ikke vurderet"}</small></button>`).join("")}</section>`).join(""); };
-  const kortListe = () => `<div class="liste">${s.map(({ e, s: x }) => `<button type="button" data-nr="${e.nr}"><span class="n">${e.nr}</span><span class="t">${esc(e.titel)}</span><span class="felter">${e.spm.map(q => `<i class="${vurdering(q)}"></i>`).join("")}</span><small>${[x.trukket ? `trukket ${x.trukket} ${x.trukket === 1 ? "gang" : "gange"}` : "ikke trukket", x.ok ? `${x.ok} sikker` : "", x.usikre ? `${x.usikre} usikker` : "", emneModeller(e).some(y => G.model[y.id] === "f") ? "forkert model valgt sidst" : "", { r: "regnet rigtigt", f: "regnefejl sidst" }[G.regn[e.nr]], G.karakter[e.nr] ? "censor: " + esc(G.karakter[e.nr]) : ""].filter(Boolean).join(" · ")}</small></button>`).join("")}</div>`;
+  const kortListe = () => `<div class="liste">${s.map(({ e, s: x }) => `<button type="button" data-nr="${e.nr}"><span class="n">${e.nr}</span><span class="t">${esc(e.titel)}${FAG.temaer && e.saet.length === 1 ? `<br><small>${esc(e.saet[0].titel)}</small>` : ""}</span><span class="felter">${e.saet.flatMap(x => x.spm).map(q => `<i class="${vurdering(q)}"></i>`).join("")}</span><small>${[x.trukket ? `trukket ${x.trukket} ${x.trukket === 1 ? "gang" : "gange"}` : "ikke trukket", x.ok ? `${x.ok} sikker` : "", x.usikre ? `${x.usikre} usikker` : "", e.saet.flatMap(emneModeller).some(y => G.model[y.id] === "f") ? "forkert model valgt sidst" : "", e.saet.some(x => G.regn[x.nr] === "f") ? "regnefejl sidst" : e.saet.some(x => G.regn[x.nr] === "r") ? "regnet rigtigt" : "", ...e.saet.filter(x => G.karakter[x.nr]).map(x => "censor: " + esc(G.karakter[x.nr]))].filter(Boolean).join(" · ")}</small></button>`).join("")}</div>`;
   $("v-overblik").innerHTML = `<h1>${harMaal ? "Overblik over læringsmålene" : `Overblik over de ${N} ${FLERTAL}`}</h1><div class="tal"><div><b>${s.filter(x => x.s.trukket).length}/${N}</b><span>${FLERTAL} trukket</span></div><div><b>${ok}</b><span>${enhed} sikker</span></div><div><b>${usikre}</b><span>${enhed} usikker</span></div><div><b>${maal.size - ok - usikre}</b><span>ikke vurderet</span></div></div>
-    <div class="raekke">${harMaal ? seg("segVis", ["Læringsmål", "Opstillinger"], visMaal ? 0 : 1) : ""}${seg("segOrden", ["I rækkefølge", "Svageste først"], svagest ? 1 : 0)}</div>
+    <div class="raekke">${harMaal ? seg("segVis", ["Læringsmål", "Emner"], visMaal ? 0 : 1) : ""}${seg("segOrden", ["I rækkefølge", "Svageste først"], svagest ? 1 : 0)}</div>
     ${m ? maalListe() : kortListe()}
     <p class="svagt">${m ? "Tryk på et læringsmål for at åbne det spørgsmål, hvor det bruges." : `Tryk på ${NYT === "ny" ? "en" : "et"} ${ETAL} for at åbne ${NYT === "ny" ? "den" : "det"} uden ur.`}</p>`;
   if (harMaal) $("segVis").onclick = e => { const b = e.target.closest("button"); if (b) { visMaal = b.dataset.i === "0"; tegnOverblik(); } };
   $("segOrden").onclick = e => { const b = e.target.closest("button"); if (b) { svagest = b.dataset.i === "1"; tegnOverblik(); } };
   $("v-overblik").onclick = e => {
     const b = e.target.closest("[data-nr], [data-maal]"); if (!b) return;
-    if (b.dataset.nr) return startEmne(b.dataset.nr, false);
+    if (b.dataset.nr) return startEmne(lod(TEMAER.find(t => t.nr === b.dataset.nr).traek, vaegt).nr, false);
     const st = maal.get(b.dataset.maal).steder, [k, i] = st[Math.floor(Math.random() * st.length)];
     startEmne(k.nr, false); while (G.nu.vist <= i) tilfoej(k, G.nu.vist++, false); gem(); tegnTrin(); $("s" + i).scrollIntoView();
   };
@@ -349,15 +394,15 @@ function startTale() {
 function aabnCensor() { if (!P) P = laesLs(PROEVE, null); if (!P || P.nr !== G.nu.nr) P = { nr: G.nu.nr, h: [], dom: null }; vis("censor"); tegnCensor(); }
 function tegnCensor() {
   skrivLs(PROEVE, P);
-  const e = emne(P.nr), v = $("v-censor"), sk = emneModeller(e).filter(m => harSkitse(m.id)), figs = [...new Set(e.spm.flatMap(s => (SPMFIG[s.nr] || "").split(" ").filter(Boolean)))];
+  const e = emne(P.nr), tm = temaFor(e), v = $("v-censor"), sk = emneModeller(e).filter(m => harSkitse(m.id)), figs = [...new Set(e.spm.flatMap(s => (SPMFIG[s.nr] || "").split(" ").filter(Boolean)))];
   const spurgt = P.h.filter(x => x.rolle === "bot").length, udkast = laesLs(UDKAST, {});
-  v.innerHTML = `<p class="emnenr">Censor · ${ETAL} ${e.nr}</p><h1>${esc(e.titel)}</h1>
+  v.innerHTML = `<p class="emnenr">Censor · ${ETAL} ${tm.nr}</p><h1>${esc(tm.titel)}</h1>${FAG.temaer ? `<p class="saettitel">${tm.saet.length > 1 ? esc(e.saetNavn) + ": " : ""}${esc(e.titel)}</p>` : ""}
     <details ${P.h.length ? "" : "open"}><summary>Underspørgsmål</summary><ol>${e.spm.map(s => `<li>${s.q}</li>`).join("")}</ol></details>
-    ${figs.length || sk.length ? `<details><summary>Figurer${sk.length ? " og dine tegninger" : ""}</summary><div class="figs">${sk.map(m => `<div class="min"><img alt="Din tegning til ${m.nr}" src="${skitseLaerred(m.id).toDataURL()}"><span>Din tegning til ${m.nr}</span></div>`).join("")}${figs.map(figKnap).join("")}</div></details>` : ""}
+    ${figs.length || sk.length ? `<details><summary>Figurer${sk.length ? " og dine tegninger" : ""}</summary><div class="figs">${sk.map(m => `<div class="min"><img alt="Din tegning til spørgsmål ${(e.spm.find(q => q.nr === m.nr) || m).vis || m.nr}" src="${skitseLaerred(m.id).toDataURL()}"><span>Din tegning til spørgsmål ${(e.spm.find(q => q.nr === m.nr) || m).vis || m.nr}</span></div>`).join("")}${figs.map(figKnap).join("")}</div></details>` : ""}
     <div class="log" aria-live="polite"></div><div id="cBund"></div>`;
   const log = v.querySelector(".log");
   const boble = (rolle, t) => { const d = document.createElement("div"); d.className = "b" + (rolle === "bruger" ? " mig" : ""); const n = document.createElement("b"), x = document.createElement("span"); n.textContent = rolle === "bruger" ? "Dig" : "Censor"; x.textContent = t; d.append(n, x); log.append(d); return x; };
-  boble("bot", `Velkommen til. Du har trukket ${ETAL} ${e.nr}, ${e.titel}. Du må gerne starte med at fremlægge.`);
+  boble("bot", `Velkommen til. Du har trukket ${ETAL} ${tm.nr}, ${tm.titel}. Du må gerne starte med at fremlægge.`);
   P.h.forEach(x => boble(x.rolle, x.tekst));
   const bund = $("cBund");
   if (P.dom) return tegnDom(bund, e);
@@ -402,7 +447,7 @@ function tegnDom(b, e) {
 /* ---------- start ---------- */
 $("fagNavn").textContent = "Eksamen i " + FAG.navn; $("traekTitel").textContent = `Træk ${NYT === "ny" ? "en" : "et"} ${ETAL}`; $("introTekst").textContent = FAG.intro; $("nEmne").textContent = Stor(ETAL);
 $("nEmne").hidden = !G.nu;
-FAG.hent().then(d => { EMNER = d; tegnBord(); forbindDb(); if (G.nu && emne(G.nu.nr)) { startUr(); vis("emne"); } else { G.nu = null; vis("traek"); } })
+FAG.hent().then(d => { EMNER = d; lavTemaer(); tegnBord(); forbindDb(); if (G.nu && emne(G.nu.nr)) { startUr(); vis("emne"); } else { G.nu = null; vis("traek"); } })
   .catch(f => { console.error(f); $("bordInfo").textContent = "Kortene kunne ikke hentes. Genindlæs siden."; });
 }
 }
