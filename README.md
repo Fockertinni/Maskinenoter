@@ -124,11 +124,14 @@ Knappen "Eksamensforberedelse" på semestersiden trækker tilfældigt (uden gent
 
 ## Eksamen: emnetræk (studie/emnetraek/)
 
-Knappen "Eksamen" ved siden af "Maskinmesteruddannelsen" på forsiden åbner emnetrækket i Forbrændingsmotoranlæg: træk et af 30 emner, spørgsmål ét ad gangen, tegn selv, vælg mellem tre modeller, sæt navne på, og gå til censor.
+Knappen "Eksamen" ved siden af "Maskinmesteruddannelsen" på forsiden åbner et fagvalg (`index.html`), og derfra `?fag=forb` (30 emner) eller `?fag=el2` (19 forsøgsopstillinger ud fra læringsmålene). Man trækker et kort, får spørgsmålene ét ad gangen, tegner selv, vælger mellem tre modeller og går til censor.
 
-- `modeller.js`: de 41 modelvalg (den første tegning er den rigtige, rækkefølgen blandes på siden), hvilke figurer der hører til hvert spørgsmål, og felterne til "Sæt navne på".
-- `data.json` og `fig/` bygges af `python3 noter/kilde/emnetraek.py` ud fra `noter/kilde/forb/14-eksamen2026.md`.
-- Censor er Maskinmester-botten (samme `tilstand: "censor"` som mock-eksamen), oplæsning er `studie/oplaes.js`, og fremskridt gemmes i `studiedata` med nøglen `emnetraek-forb`. Ingen ny SQL.
+- `app.js` er fælles for fagene. Øverst står `FAGE` med navn, data, ord og standardtid for hvert fag. `tegn.js` er fælles byggeklodser til tegningerne.
+- `<fag>/modeller.js`: modelvalgene (den første tegning er den rigtige, rækkefølgen blandes på siden). Forbrænding har også figurer og felter til "Sæt navne på". EL2 har også regneopgaverne (`REGN`, ét sæt tilfældige måletal pr. opstilling) og de interaktive modeller, der vises sammen med svaret (`INTER`).
+- Forbrænding: `forb/data.json` og `forb/fig/` bygges af `python3 noter/kilde/emnetraek.py` ud fra `noter/kilde/forb/14-eksamen2026.md`.
+- EL2: kort og svar er `noter/el2/eksamenskort.json` (se ovenfor). Sikker/usikker gemmes pr. læringsmål, så et læringsmål, der er på flere kort, følger med. Kommer der nye kort eller en ny rækkefølge, skal numrene i `el2/modeller.js` passe.
+- Censor er Maskinmester-botten (samme `tilstand: "censor"` som mock-eksamen). Modelsvarene til EL2 findes via "Eksamenskort" sidst i `bot/kontekst/el2.md`. Fagene står i `MOCK` i Edge Function'en, som skal rulles ud igen, når der kommer et nyt.
+- Oplæsning er `studie/oplaes.js`, og fremskridt gemmes i `studiedata` med nøglerne `emnetraek-forb` og `emnetraek-el2`. Ingen ny SQL.
 
 ## Studieværktøjer (søg, fremskridt, favoritter, eksamenstilstand, flashcards, app)
 

@@ -4,7 +4,7 @@
 <script src="../../auth/vagt.js" data-rediger="nej" data-bot="nej"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Emnetræk i Forbrændingsmotoranlæg · Maskinenoter</title>
+<title>Emnetræk til eksamen · Maskinenoter</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,20 +12,29 @@
   <div class="top">
     <nav aria-label="Sider">
       <a href="../../index.html" class="hjem" aria-label="Til forsiden">‹ <span>&nbsp;Forside</span></a>
-      <button type="button" data-gaa="traek">Træk</button>
+      <button type="button" data-gaa="traek" hidden>Træk</button>
       <button type="button" data-gaa="emne" id="nEmne" hidden>Emne</button>
-      <button type="button" data-gaa="overblik">Overblik</button>
+      <button type="button" data-gaa="overblik" hidden>Overblik</button>
     </nav>
     <div class="hoejre">
-      <button type="button" id="lydKnap" class="pille" aria-pressed="false">Læs op: fra</button>
+      <button type="button" id="lydKnap" class="pille" aria-pressed="false" hidden>Læs op: fra</button>
       <button type="button" id="ur" class="pille ur" hidden title="Tryk for at stoppe uret"></button>
     </div>
   </div>
 </header>
 <main>
-  <section id="v-traek">
-    <h1>Træk et emne</h1>
-    <p class="intro">Eksamen i Forbrændingsmotoranlæg: 30 emner ligger med bagsiden op. Vælg et kort, og svar som til eksamen.</p>
+  <section id="v-fag" hidden>
+    <h1>Hvilket fag skal du op i?</h1>
+    <p class="intro">Træk et kort, svar på spørgsmålene ét ad gangen, tegn modellerne selv, og gå til censor.</p>
+    <div class="fagvalg">
+      <a href="?fag=forb"><strong>Forbrændingsmotoranlæg</strong><span>30 emner fra eksamen 2026 med figurer og modelvalg.</span></a>
+      <a href="?fag=el2"><strong>Elektroteknik 2</strong><span>19 forsøgsopstillinger ud fra læringsmålene med diagrammer, regneopgaver og simulatorer.</span></a>
+    </div>
+  </section>
+  <section id="v-traek" hidden>
+    <p class="emnenr" id="fagNavn"></p>
+    <h1 id="traekTitel">Træk et emne</h1>
+    <p class="intro" id="introTekst"></p>
     <div class="bord" id="bord"></div>
     <div class="under">
       <div><b id="tidLabel">Forberedelsestid</b>
@@ -41,7 +50,7 @@
 <div id="figlag" class="lag" hidden role="dialog" aria-modal="true" aria-label="Figur"></div>
 <p id="besked" role="status" hidden></p>
 <script src="../oplaes.js"></script>
-<script src="modeller.js"></script>
+<script src="tegn.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
