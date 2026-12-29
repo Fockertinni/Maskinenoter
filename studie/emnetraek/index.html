@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<script src="../../auth/vagt.js" data-rediger="nej" data-bot="nej"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emnetræk i Forbrændingsmotoranlæg · Maskinenoter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <nav aria-label="Sider">
+      <a href="../../index.html" class="hjem" aria-label="Til forsiden">‹ <span>&nbsp;Forside</span></a>
+      <button type="button" data-gaa="traek">Træk</button>
+      <button type="button" data-gaa="emne" id="nEmne" hidden>Emne</button>
+      <button type="button" data-gaa="overblik">Overblik</button>
+    </nav>
+    <div class="hoejre">
+      <button type="button" id="lydKnap" class="pille" aria-pressed="false">Læs op: fra</button>
+      <button type="button" id="ur" class="pille ur" hidden title="Tryk for at stoppe uret"></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="v-traek">
+    <h1>Træk et emne</h1>
+    <p class="intro">Eksamen i Forbrændingsmotoranlæg: 30 emner ligger med bagsiden op. Vælg et kort, og svar som til eksamen.</p>
+    <div class="bord" id="bord"></div>
+    <div class="under">
+      <div><b id="tidLabel">Forberedelsestid</b>
+        <div class="seg" id="tid" role="group" aria-labelledby="tidLabel"></div></div>
+      <p id="bordInfo"></p>
+    </div>
+  </section>
+  <section id="v-emne" hidden></section>
+  <section id="v-overblik" hidden></section>
+  <section id="v-censor" hidden></section>
+</main>
+<div id="kortlag" class="lag" hidden role="dialog" aria-modal="true" aria-label="Dit emne"></div>
+<div id="figlag" class="lag" hidden role="dialog" aria-modal="true" aria-label="Figur"></div>
+<p id="besked" role="status" hidden></p>
+<script src="../oplaes.js"></script>
+<script src="modeller.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

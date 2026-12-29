@@ -122,6 +122,14 @@ Knappen "Eksamensforberedelse" på semestersiden trækker tilfældigt (uden gent
 - Driftsøkonomi: et af 10 øve-eksamenssæt med facit. Rettes i `noter/kilde/eksamenssaet_drift.py`, kør den for at lave `noter/drift/eksamenssaet.json`.
 - PA1: en af 10 PLC-opgaver i samme form som eksamen 2024. Rettes i `noter/kilde/eksamenssaet_pa1.py` → `noter/pa1/eksamensopgaver.json`.
 
+## Eksamen: emnetræk (studie/emnetraek/)
+
+Knappen "Eksamen" ved siden af "Maskinmesteruddannelsen" på forsiden åbner emnetrækket i Forbrændingsmotoranlæg: træk et af 30 emner, spørgsmål ét ad gangen, tegn selv, vælg mellem tre modeller, sæt navne på, og gå til censor.
+
+- `modeller.js`: de 41 modelvalg (den første tegning er den rigtige, rækkefølgen blandes på siden), hvilke figurer der hører til hvert spørgsmål, og felterne til "Sæt navne på".
+- `data.json` og `fig/` bygges af `python3 noter/kilde/emnetraek.py` ud fra `noter/kilde/forb/14-eksamen2026.md`.
+- Censor er Maskinmester-botten (samme `tilstand: "censor"` som mock-eksamen), oplæsning er `studie/oplaes.js`, og fremskridt gemmes i `studiedata` med nøglen `emnetraek-forb`. Ingen ny SQL.
+
 ## Studieværktøjer (søg, fremskridt, favoritter, eksamenstilstand, flashcards, app)
 
 - `studie/studie.js` hentes automatisk af `auth/vagt.js` på alle sider. Den giver studiebaren nederst til højre (søg, gem som favorit, markér som læst, "Fandt du en fejl?", Profil), søgningen (tast `/`), "Fortsæt hvor du slap", favoritter og fremskridt på forsiden, og den gemmer quizsvar på profilen.
