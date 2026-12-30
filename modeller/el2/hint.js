@@ -208,3 +208,10 @@
   if (typeof oRender === 'function') window.render = function () { var r = oRender.apply(this, arguments); try { pynt(); tegn(); } catch (e) { console.warn('hint', e); } return r; };
   try { if (typeof update === 'function') update(); else render(); } catch (e) { }
 })();
+
+/* ?akt=N vælger aktiviteten med det samme (links fra studie/emnetraek) */
+(function () {
+  var n = new URLSearchParams(location.search).get('akt');
+  var b = /^\d$/.test(n || '') && document.querySelector('#actsel button[data-act="' + n + '"]');
+  if (b) b.click();
+})();

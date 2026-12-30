@@ -5,7 +5,7 @@ const FAGE = {
   forb: { navn: "Forbrændingsmotoranlæg", mappe: "forb/", noegle: "emnetraek-forb", hale: "", ord: ["emne", "emnet", "emner", "nyt"], minut: 10,
     intro: "30 emner ligger med bagsiden op. Vælg et kort, og svar som til eksamen.",
     hent: () => fetch("forb/data.json").then(r => r.json()).then(d => d.emner) },
-  el2: { navn: "Elektroteknik 2", mappe: "el2/", noegle: "emnetraek-el2", hale: "-el2", ord: ["emne", "emnet", "emner", "nyt"], minut: 5,
+  el2: { navn: "Elektroteknik 2", mappe: "el2/", guide: true, noegle: "emnetraek-el2", hale: "-el2", ord: ["emne", "emnet", "emner", "nyt"], minut: 5,
     intro: "8 emner ligger med bagsiden op. Vælg et kort, tegn, regn og svar som til den mundtlige eksamen.",
     // De 8 emner med numrene på deres sæt i eksamenskort.json. Transformerundersøgelse er to emner: tomgangs- og kortslutningsforsøg.
     // Sæt, der ikke står her (jordmodstand, 8 og 9), er ikke med i trækket. Har skolen selv skrevet eksempler på eksamensspørgsmål
@@ -20,11 +20,11 @@ if (!FAG) document.getElementById("v-fag").hidden = false;
 else {
   document.querySelectorAll("header [data-gaa], #lydKnap").forEach(x => x.hidden = false); document.getElementById("v-traek").hidden = false;
   document.title = `Emnetræk i ${FAG.navn} · Maskinenoter`; const h = document.querySelector(".hjem"); h.href = "index.html"; h.setAttribute("aria-label", "Vælg et andet fag"); h.querySelector("span").textContent = "\u00a0Fag";
-  hentScript(FAG.mappe + "modeller.js").then(start, () => document.getElementById("bordInfo").textContent = "Siden kunne ikke hentes. Genindlæs den.");
+  hentScript(FAG.mappe + "modeller.js").then(() => FAG.guide && hentScript(FAG.mappe + "guide.js").catch(() => {})).then(start, () => document.getElementById("bordInfo").textContent = "Siden kunne ikke hentes. Genindlæs den.");
 }
 
 function start() {
-const { MODELLER, FIG, SPMFIG, NAVNE, REGN = {}, INTER = {}, NOTER = {} } = window.TRAEK;
+const { MODELLER, FIG, SPMFIG, NAVNE, REGN = {}, INTER = {}, NOTER = {}, GUIDE = {}, AKT = {} } = window.TRAEK;
 const [ETAL, BEST, FLERTAL, NYT] = FAG.ord, Stor = t => t[0].toUpperCase() + t.slice(1), FIGDIR = FAG.mappe + "fig/";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -188,12 +188,17 @@ function tegnTrin() {
     $("alle").onclick = () => { while (G.nu.vist < e.spm.length) tilfoej(e, G.nu.vist++, true); gem(); tegnTrin(); };
   } else { $("tilCensor").onclick = aabnCensor; $("nytEmne").onclick = () => vis("traek"); }
 }
+// Hvad der skal laves og måles, før spørgsmålet kan besvares (el2/guide.js). Linket åbner aktiviteten i simulatoren
+function guideBoks(e, s) {
+  const g = GUIDE[s.nr]; if (!g) return "";
+  return `<div class="guide"><h3>${g[0] ? "Lav det her først" : "Før du svarer"}</h3>${g[0] ? `<p><b>Lab ${e.lab}, aktivitet ${AKT[e.lab][g[0]]}</b></p>` : ""}<p>${saenk(g[1])}</p><p><b>Hav klar:</b> ${saenk(g[2])}</p>${g[0] ? `<a href="../../modeller/el2/lab${e.lab}.html?vis=sim&akt=${g[0]}" target="_blank">Åbn aktiviteten i Lab ${e.lab}</a>` : ""}</div>`;
+}
 const figKnap = f => `<button type="button" data-fig="${f}"><img src="${FIGDIR}${f}.jpg" alt="${esc(FIG[f])}" loading="lazy"><span>${esc(FIG[f])}</span></button>`;
 function tilfoej(e, i, ny) {
   const s = e.spm[i], u = ui(s.nr), a = document.createElement("article"); a.className = "sp" + (ny ? " ny" : ""); a.id = "s" + i;
   const spil = NAVNE[s.nr], figs = (SPMFIG[s.nr] || "").split(" ").filter(f => f && !(spil && spil.fig === f));
   a.innerHTML = `<div class="nr"><span>Spørgsmål ${s.vis || s.nr}</span><button type="button" class="lyt" data-tekst="Læs op">Læs op</button></div><p class="q">${s.q}</p>
-    ${figs.length ? `<div class="figs">${figs.map(figKnap).join("")}</div>` : ""}${s.lm ? `<p class="svagt lm">Læringsmål: ${s.lm.map(l => esc(l[0])).join(" · ")}</p>` : ""}<div class="spil"></div><div class="modeller"></div>
+    ${figs.length ? `<div class="figs">${figs.map(figKnap).join("")}</div>` : ""}${s.lm ? `<p class="svagt lm">Læringsmål: ${s.lm.map(l => esc(l[0])).join(" · ")}</p>` : ""}${guideBoks(e, s)}<div class="spil"></div><div class="modeller"></div>
     <div class="raekke videre"><button type="button" class="knap let visSvar" aria-expanded="false">Vis svar</button></div>
     <div class="svar" hidden><button type="button" class="lyt" data-tekst="Læs svaret op">Læs svaret op</button>${s.a}<div class="inter"></div><p><b>Hvor sikker var du?</b></p><div class="raekke vurder"><button type="button" class="ok">Sikker</button><button type="button" class="usikker">Usikker</button></div></div>`;
   $("spm").append(a);
